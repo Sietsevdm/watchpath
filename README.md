@@ -1,27 +1,41 @@
 # Watchpath
 
-Standalone multi-profile franchise tracker with 20 franchises, 49 watch orders and 324 catalog entries. Pick a franchise and an order, then check off titles or use Mark watched. Up next follows the first unchecked entry in the order, even while filtering. Click a check again to undo it. Character debuts can contain spoilers.
+Read-only Plex and Silo watch orders for 20 franchises, 49 routes and 324 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
-## Portainer on Docker Standalone
+## Deploy on Portainer with Docker Standalone
 
-1. Download the raw [portainer.yml](portainer.yml) file. In Portainer open Stacks → Add stack → Upload, name the stack watchpath and select the file.
-2. Optionally set WATCHPATH_PORT to change the default host port of 8098. Deploy the stack. Docker pulls node:24-alpine. No GitHub credentials or local build are needed.
-3. Open http://YOUR-SERVER:8098 on your trusted network. For updates replace the stack contents with the new YAML and retain the same stack name and volume.
+1. Download the raw [portainer.yml](portainer.yml). In Stacks → Add stack → Upload, select the file and name the stack watchpath. For an existing installation, replace the stack YAML and keep the same stack name and volume. The old progress.json remains unused. Manual checkmarks are never imported or sent to either service.
+2. Set at least one of the environment variables below in Portainer. Use addresses reachable by the container. Avoid localhost unless the service actually shares the container. Use HTTPS with valid certificates where available. Redirects are rejected.
+3. Deploy or update the stack. Open http://YOUR-SERVER:8098 on your trusted network or your HTTPS reverse proxy. Docker pulls node:24-alpine. The stack includes the app and needs no GitHub credentials.
 
-Choose or create a named profile on first use. Click your name in the header to switch. Select the same name on another device to share your own checkmarks. Each profile has separate watched titles, progress and Up Next. The browser remembers the last profile and each person's order preferences locally.
+| Variable | Example | Purpose |
+| --- | --- | --- |
+| PLEX_URL | http://192.168.1.100:32400 | Plex Media Server base URL, without /web. Requires a claimed server accessible by the viewer's Plex account and outbound access to plex.tv. |
+| SILO_URL | https://silo.example.com | Silo base URL without /api/v2. Configure Silo's public URL so the browser can open its activation link. |
+| WATCHPATH_PORT | 8098 | Optional host port |
+| SECURE_COOKIE | true | Set true when serving Watchpath over HTTPS. Defaults to false for local HTTP. |
 
-When upgrading, keep the same stack and volume. The original checklist appears under Shared. New profiles start empty. Back up progress.json before upgrading, as older versions cannot read the new format.
+## Connect and switch viewers
 
-Profiles have no password. Anyone with access can select and edit any profile. Keep the port private and use an authenticated reverse proxy for remote access. Active tabs refresh every ten seconds. Browser storage remembers the selected franchise and order. The stack stores progress.json on the progress named volume mounted at /home/node. Back up this file and keep the volume when redeploying. Run one instance.
+Choose Sign in, open the approval link and approve in Plex or Silo. Return to Watchpath. If prompted, select the existing Silo household viewer and enter its PIN if required. To add the other service, click the connected service name in the header. Connect only accounts belonging to the same person. Plex uses the authenticated account, without a separate Plex Home managed-user switcher.
 
-Posters and backgrounds load from images.metahub.space using IMDb IDs. That service receives browser requests for artwork. Tracking works without images. No media server or API keys required.
+An HttpOnly cookie identifies this browser session across tabs. Sign out of Watchpath before handing a device to someone else. Repeat sign-in on other devices. Tokens and cached results stay in server memory for up to 24 hours or until sign-out or restart. Disconnect removes the local connection. To revoke provider access, use the provider's authorized devices or sessions settings. Run one instance and keep the app private. Use HTTPS especially for PINs and session cookies. Provider tokens may grant broader permissions than Watchpath uses.
+
+## Progress rules
+
+- A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
+- For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
+- Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If one provider fails, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
+- All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Artwork loads separately from images.metahub.space by IMDb ID.
 
 ## Development
 
-Run `node server.mjs` with Node 24 or newer. Local progress defaults to the current directory. HOST, PORT and DATA_DIR can override the defaults. Use an existing writable directory.
+Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. The stack embeds gzip/base64 source and expands it into temporary storage on startup.
 
-After changes run `node bundle.mjs` to regenerate the stack. It embeds the five runtime files as gzip/base64 in the startup command and unpacks them into temporary storage. Review the source and regenerate locally if preferred. Run `python smoke.py` with Python Playwright and Microsoft Edge installed to test the bundle on localhost port 18099 with temporary storage and artwork blocked.
+Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers account isolation, split episodes, duplicate movies, read-only calls, disconnection, outage handling and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+
+References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 
 ## Credits and license
 
-GPL-3.0. The catalog adapts the [franchise packs by tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs), retaining franchise names, IDs, entries and routes. The standalone frontend and server are new. Artwork belongs to its respective owners and is not included in the repository.
+GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Artwork belongs to its respective owners and is not included.

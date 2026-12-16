@@ -1,0 +1,36 @@
+// Test-only fetch replacement. Never bundled or sent to real providers.
+const fs=require('node:fs')
+global.fetch=async (url,{method,headers,body})=>{
+  const u=new URL(url)
+  const path=u.pathname.replace(/^\/api\/v2/,'')
+  const respond=data=>Response.json(data)
+  const media=data=>respond({MediaContainer:data})
+  fs.appendFileSync('calls',method+' '+path+'\n')
+  if(method==='POST'){
+    if(path==='/pins')return respond({id:42,code:'example'})
+    if(path==='/auth/device/start')return respond({device_code:'example',user_code:'1234-5678',verification_uri_complete:'https://silo.example/activate',interval:1})
+    if(path==='/auth/device/poll')return respond({status:'approved',tokens:{access_token:'silo-secret'}})
+    if(path==='/profiles/2/verify-pin'&&JSON.parse(body).pin==='1234')return respond({valid:true,profile_token:'viewer'})
+    throw Error()
+  }
+  if(path==='/pins/42')return respond({authToken:'plex-auth'})
+  if(path==='/resources')return respond([{clientIdentifier:'test',accessToken:'server-token'}])
+  if(path==='/identity')return media({machineIdentifier:'test'})
+  if(headers.Authorization==='Bearer silo-secret'){
+    if(path==='/profiles')return respond({items:[{name:'One',id:'1'},{name:'Two',id:'2',has_pin:true}]})
+    if(headers['X-Profile-Id']!=='2'||headers['X-Profile-Token']!=='viewer')throw Error()
+    if(path==='/catalog'){
+      if(fs.existsSync('offline'))throw Error()
+      if(!u.searchParams.get('cursor'))return respond({items:[{type:'movie',content_id:'im',tmdb_id:'1726',user_state:{played:true}}],page:{has_more:true,next_cursor:'a'}})
+      return respond({items:[{type:'movie',content_id:'h',tmdb_id:'1724',user_state:{played:true}},{type:'series',content_id:'wv',tmdb_id:'85271'}]})
+    }
+    if(path==='/catalog/series/wv/seasons')return respond({items:[{season_number:1}]})
+    if(path.endsWith('/episodes'))return respond({items:[1,2].map(n=>({episode_number:n,user_data:{played:n===2}}))})
+  }
+  if(headers['X-Plex-Token']!=='server-token')throw Error()
+  if(path==='/library/sections')return media({Directory:[{key:1,type:'movie'},{key:2,type:'show'}]})
+  if(path==='/library/sections/1/all')return media({size:1,Metadata:[{ratingKey:7,viewCount:1,Guid:[{id:'imdb://tt0371746'}]}]})
+  if(path==='/library/sections/2/all')return media({size:1,Metadata:[{ratingKey:8,Guid:[{id:'tvdb://362392'}]}]})
+  if(path==='/library/metadata/8/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({parentIndex:1,index,viewCount:index===1?1:0}))})
+  throw Error()
+}

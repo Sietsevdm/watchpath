@@ -1,51 +1,113 @@
 const $=s=>document.querySelector(s)
-const dialog=$('dialog')
-const profile=localStorage.getItem('watchpath.viewer')
-const prefix='viewer.'+profile+'.'
-const response=await fetch('/profiles')
-if(!response.ok)throw Error('Cannot load profiles')
-const people=await response.json()
-function selectProfile(i){
-  localStorage.setItem('watchpath.viewer',i)
+const dialog=$('dialog'),notice=$('#notice'),people=$('#people')
+let version,session,attempt=0
+async function api(path,extra={}){
+  const res=await fetch('/'+path,{method:'POST',headers:{'X-Watchpath':'1','X-Version':version||'',...extra}})
+  if(res.status===401){location.reload();throw Error()}
+  if(!res.ok)throw Error()
+  return res.json()
+}
+function button(label,fn){
+  const b=document.createElement('button')
+  b.textContent=label
+  b.onclick=async()=>{
+    b.disabled=true
+    try{await fn()}catch{notice.textContent='Connection failed. Check access and try again.'}
+    finally{b.disabled=false}
+  }
+  people.append(b)
+}
+function menu(){
+  attempt++
+  people.replaceChildren()
+  notice.textContent=session.providers.length?'':'Set PLEX_URL or SILO_URL in Portainer and redeploy.'
+  for(const name of session.providers){
+    if(session.connected.includes(name))button('Disconnect '+name,async()=>{await api('disconnect/'+name);changed()})
+    else button('Sign in with '+name,()=>connect(name))
+  }
+  if(session.connected.length){
+    button('Sign out of Watchpath',async()=>{await api('logout');changed()})
+    button('Back to watchlist',()=>dialog.close())
+  }
+}
+async function connect(name){
+  const token=++attempt
+  people.replaceChildren()
+  button('Cancel',menu)
+  notice.textContent='Preparing sign-in…'
+  const data=await api('start/'+name)
+  if(token!==attempt)return
+  const link=document.createElement('a')
+  link.href=data.url
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  link.textContent='Open '+name+' to approve →'
+  people.prepend(link)
+  notice.textContent=(data.code?'Code '+data.code+' · ':'')+'Approve in the new tab, then return here.'
+  let delay=data.delay
+  while(token===attempt){
+    await new Promise(resolve=>setTimeout(resolve,Math.max(3,delay||5)*1000))
+    if(token!==attempt)return
+    const r=await api('poll/'+name)
+    if(token!==attempt)return
+    if(r.ok)return changed()
+    if(r.choices){
+      people.replaceChildren()
+      notice.textContent='Choose your Silo viewer.'
+      const pin=document.createElement('input')
+      pin.type='password'
+      pin.placeholder='Silo PIN if required'
+      pin.inputMode='numeric'
+      if(r.choices.some(c=>c.has_pin))people.append(pin)
+      r.choices.forEach((c,i)=>button(c.name+(c.has_pin?' · PIN':''),async()=>{
+        const value=pin.value
+        pin.value=''
+        await api('select/Silo',{'X-Choice':String(i),'X-Pin':value})
+        changed()
+      }))
+      button('Cancel',menu)
+      return
+    }
+    delay=r.delay
+  }
+}
+const changes=typeof BroadcastChannel==='function'?new BroadcastChannel('watchpath-session'):null
+if(changes)changes.onmessage=()=>location.reload()
+function changed(){
+  changes?.postMessage('changed')
   location.reload()
 }
-people.forEach((name,i)=>{
-  const button=document.createElement('button')
-  button.textContent=name
-  button.onclick=()=>selectProfile(i)
-  $('#people').append(button)
-})
-$('#viewer').onclick=()=>dialog.showModal()
-$('form').onsubmit=async e=>{
-  e.preventDefault()
-  $('#create').disabled=true
-  try{
-    const r=await fetch('/profiles',{method:'POST',headers:{'X-Watchpath':'1','X-Name':encodeURIComponent($('#person').value.trim())}})
-    if(r.ok)return selectProfile(await r.json())
-    $('#notice').textContent=r.status===409?'Name in use. Refresh to see all profiles.':'Choose a valid name or try again.'
-  }catch{$('#notice').textContent='Connection failed. Try again.'}
-  finally{$('#create').disabled=false}
-}
-if(!Object.hasOwn(people,profile)){
-  dialog.oncancel=e=>e.preventDefault()
+$('#viewer').onclick=()=>{menu();dialog.showModal()}
+dialog.oncancel=e=>{if(!session?.connected.length)e.preventDefault()}
+dialog.onclose=()=>attempt++
+try{
+  session=await api('session')
+  version=session.version
+  if(session.connected.length){
+    $('#viewer').textContent=session.connected.join(' + ')
+    $('main').hidden=false
+    $('#pack').hidden=false
+    await start()
+  }else $('#viewer').click()
+}catch{
+  notice.textContent='Unable to load Watchpath. Reload to retry.'
   dialog.showModal()
-  $('#viewer').hidden=true
-  $('#pack').hidden=true
-}else{
-  $('#viewer').textContent=people[profile]
-  $('main').hidden=false
-  start()
 }
 async function start(){
+const prefix='watchpath.'
+let counts={}
+
 const pack=$('#pack'),order=$('#order'),search=$('input[type=search]'),tabs=[...$('#tabs').children]
 const catalog=await fetch('/catalog.json').then(r=>r.json())
-let current, watched=new Set(), filter=0, busy=false, ready=false
-const id=n=>current.id+'/'+n.key
-const seen=n=>watched.has(id(n))
-const info=n=>[n.year,n.type==='movie'?'Movie':'Series',n.seasons?.length?'S'+n.seasons.join(', '):'',n.group].filter(Boolean).join('  ·  ')
+let current, watched=new Set(), filter=0, ready=false
+
+const seen=n=>watched.has(n.key)
+const info=n=>[n.year,n.type==='movie'?'Movie':'Series',n.seasons?.length?'S'+n.seasons.join(', '):'',n.group,counts[n.key]?.join(' / ')?counts[n.key].join('/')+' episodes':''].filter(Boolean).join('  ·  ')
 const art=(n,type)=>'https://images.metahub.space/'+type+'/medium/'+n.imdb+'/img'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 function render(){
+  if(!ready)return
+  $('main').classList.remove('loading')
   const route=current.routes[order.value]
   const entries=route.keys.map(k=>current.nodes.find(n=>n.key===k))
   const count=entries.filter(seen).length
@@ -55,14 +117,12 @@ function render(){
   $('h1').textContent=next?hero.title:'All caught up'
   $('#meta').textContent=next?info(hero):current.name
   if($('#scene').src!==art(hero,'background')) $('#scene').src=art(hero,'background')
-  $('#mark').hidden=!next
-  $('#mark').onclick=()=>toggle(id(hero),true)
+  $('#status').textContent=counts[hero.key]?.join(' / ')?counts[hero.key].join(' / ')+' episodes watched':''
   $('h2').textContent=current.name
   $('#summary').textContent=count+' of '+entries.length+' watched'
   $('#percent').textContent=Math.round(100*count/entries.length)+'%'
   $('progress').value=count/entries.length
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',filter===i))
-  const focus=document.activeElement.dataset.key
   $('#list').innerHTML=entries.map((n,i)=>{
     const done=seen(n)
     if((filter===1&&done)||(filter===2&&!done)||!n.title.toLowerCase().includes(search.value.trim().toLowerCase()))return ''
@@ -71,9 +131,8 @@ function render(){
       '<img alt="" loading="lazy" src="'+art(n,'poster')+'"><div><strong>'+esc(n.title)+'</strong>'+
       (n===next?' <small>UP NEXT</small>':'')+'<p>'+esc(info(n))+'</p>'+
       (cast?'<details><summary>Character debuts</summary>'+cast+'</details>':'')+
-      '</div><button data-key="'+id(n)+'" aria-label="Watched '+esc(n.title)+'" aria-pressed="'+done+'">'+(done?'✓':'')+'</button></article>'
+      '</div><span class="check" aria-label="'+(done?'Watched':'Unwatched')+'">'+(done?'✓':'')+'</span></article>'
   }).join('')||'<p>No titles match these filters.</p>'
-  if(focus) [...document.querySelectorAll('[data-key]')].find(b=>b.dataset.key===focus)?.focus({preventScroll:true})
 }
 function choose(){
   current=catalog.find(p=>p.id===pack.value)
@@ -83,7 +142,12 @@ function choose(){
   else if(current.routes.release)order.value='release'
   search.value=''
   filter=0
-  if(ready)render()
+  ready=false
+  watched.clear()
+  counts={}
+  $('#list').replaceChildren()
+  $('main').classList.add('loading')
+  sync()
 }
 for(const p of catalog)pack.add(new Option(p.name,p.id))
 if(catalog.some(p=>p.id===localStorage[prefix+'pack']))pack.value=localStorage[prefix+'pack']
@@ -91,35 +155,27 @@ pack.onchange=()=>{localStorage[prefix+'pack']=pack.value;choose()}
 order.onchange=()=>{localStorage.setItem(prefix+current.id,order.value);render()}
 tabs.forEach((b,i)=>b.onclick=()=>{filter=i;render()})
 search.oninput=render
-$('#list').onclick=e=>{
-  const key=e.target.dataset.key
-  if(key)toggle(key,!watched.has(key))
-}
 let revision=0
-async function sync(key,add){
+async function sync(){
   const token=++revision
+  $('#error').textContent='Reading '+session.connected.join(' + ')+'…'
   try{
-    const res=await fetch('/progress'+(key?'/'+key:''),{method:key?(add?'PUT':'DELETE'):'GET',headers:{'X-Watchpath':'1','X-Profile':profile},signal:AbortSignal.timeout(8000)})
-    if(!res.ok)throw Error()
-    const ids=await res.json()
+    const r=await api('progress/'+current.id)
     if(token!==revision)return
-    $('#error').textContent=''
-    if(!ready||ids.length!==watched.size||ids.some(i=>!watched.has(i))){
-      watched=new Set(ids)
-      ready=true
-      render()
-    }
+    if(r.failed.length===session.connected.length)throw Error()
+    $('#error').textContent=r.failed.length?'Partial progress. Reconnect '+r.failed.join(' and ')+'.':''
+    counts=r.counts
+    watched=new Set(r.watched)
+    ready=true
+    render()
   }catch{
-    if(token===revision)$('#error').textContent=key?'Save failed. Check your connection and try again.':'Unable to refresh progress. Retrying…'
+    if(token!==revision)return
+    ready=false
+    $('main').classList.add('loading')
+    $('#error').textContent='Could not refresh progress. Check server access or reconnect via the account menu.'
   }
 }
-async function toggle(key,add){
-  if(busy)return
-  busy=true
-  await sync(key,add)
-  busy=false
-}
 choose()
-await sync()
-setInterval(()=>{if(!busy&&!document.hidden)sync()},10000)
+setInterval(()=>{if(!document.hidden)sync()},300000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 }

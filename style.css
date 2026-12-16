@@ -21,7 +21,7 @@ h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.05em;line-height:1.04;margin:
 p,#summary,article span,summary{color:#abb5c2}
 p{margin:6px 0}
 #meta{color:#e0e6ea}
-#mark,article.done button{background:var(--mint);color:#09221c;border-color:transparent;font-weight:750}
+article.done .check{background:var(--mint);color:#09221c;border-color:transparent;font-weight:750}
 #mark{margin-top:24px;padding:13px 20px}
 #mark:hover{background:#a3ffdf}
 h2{font-size:26px;letter-spacing:-.8px;margin:0}
@@ -42,7 +42,7 @@ article strong{font-size:18px}
 article p,details{font-size:13px}
 details{line-height:1.7}
 article small{display:inline-block;font-size:10px;letter-spacing:1px;background:#21493e;padding:4px 7px;border-radius:5px;margin-left:6px}
-article button{margin-left:auto;border-radius:50%;min-width:34px;height:34px;padding:0;border:2px solid #52616a;font-size:20px}
+article .check{margin-left:auto;border-radius:50%;min-width:34px;height:34px;padding:0;border:2px solid #52616a;font-size:20px}
 #error:not(:empty){padding:15px;color:#ffcc90}
 @media(max-width:680px){
 nav strong{font-size:19px}
@@ -72,3 +72,9 @@ nav{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
 #viewer{max-width:45%}
 #pack{max-width:100%;width:100%}
 }
+
+[hidden],main.loading>:not(#error){display:none!important}
+article .check{display:grid;place-items:center;color:#0b1713;font-weight:bold}
+#people a{display:block;color:#62ebbc;padding:14px;background:#18372e;border-radius:10px;font-weight:bold}
+#people input{width:100%}
+#status{color:var(--mint)}
