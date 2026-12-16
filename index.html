@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</strong>
+<select id="pack" aria-label="Franchise"></select></nav></header>
+<main><div role="alert" id="error">Loading watch orders…</div>
+<section><img id="scene" alt=""><div class="copy">
+<small id="label"></small><h1></h1><p id="meta"></p>
+<button id="mark">✓ &nbsp; Mark watched</button></div></section>
+<div class="line"><h2></h2><select id="order" aria-label="Watch order"></select></div>
+<div class="line"><span id="summary"></span><b id="percent"></b></div>
+<progress aria-label="Completion"></progress>
+<div class="line filters"><div id="tabs"><button>All</button><button>Unwatched</button><button>Watched</button></div>
+<input type="search" placeholder="Search titles…" aria-label="Search titles"></div>
+<div id="list"></div></main></body></html>
