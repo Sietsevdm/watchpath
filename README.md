@@ -2,18 +2,101 @@
 
 Read-only Plex and Silo watch orders for 20 franchises, 49 routes and 324 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
-## Deploy on Portainer with Docker Standalone
+## Deploy directly from GitHub with Portainer
 
-1. Download the raw [portainer.yml](portainer.yml). In Stacks → Add stack → Upload, select the file and name the stack watchpath. For an existing installation, replace the stack YAML and keep the same stack name and volume. The old progress.json remains unused. Manual checkmarks are never imported or sent to either service.
-2. Set at least one of the environment variables below in Portainer. Use addresses reachable by the container. Avoid localhost unless the service actually shares the container. Use HTTPS with valid certificates where available. Redirects are rejected.
-3. Deploy or update the stack. Open http://YOUR-SERVER:8098 on your trusted network or your HTTPS reverse proxy. Docker pulls node:24-alpine. The stack includes the app and needs no GitHub credentials.
+Use a **Docker Standalone** environment. Portainer pulls the Compose file from this private repository. Both variants run the bundled app on `node:24-alpine`. No local build, YAML upload, image registry login or relative path volumes are needed.
 
-| Variable | Example | Purpose |
+| Where is Nginx Proxy Manager (NPM)? | Compose path | NPM forwards to |
 | --- | --- | --- |
-| PLEX_URL | http://192.168.1.100:32400 | Plex Media Server base URL, without /web. Requires a claimed server accessible by the viewer's Plex account and outbound access to plex.tv. |
-| SILO_URL | https://silo.example.com | Silo base URL without /api/v2. Configure Silo's public URL so the browser can open its activation link. |
-| WATCHPATH_PORT | 8098 | Optional host port |
-| SECURE_COOKIE | true | Set true when serving Watchpath over HTTPS. Defaults to false for local HTTP. |
+| Same Docker host as Watchpath (recommended) | [portainer-proxy.yml](portainer-proxy.yml) | `http://watchpath:8098` over a shared network |
+| Different host, or direct LAN access | [portainer.yml](portainer.yml) | Docker host LAN IP and published port, e.g. `http://192.168.1.50:8098` |
+
+Deploy **one** variant. The walkthrough uses the same-host option and the example domain `watch.example.com`. Replace all example addresses with your own.
+
+**Moving from an uploaded stack?** Record the existing environment variables and back up the old volume first. You can stage the new Git stack under a different stack name such as `watchpath-git`. Stop the old instance before switching traffic if the ports or network aliases conflict. Test the Git deployment before retiring the old one. A new stack name creates a separate volume. Watchpath ignores old manual checkmarks and never sends them to Plex or Silo.
+
+### 1. Prepare the proxy network (same host only)
+
+1. In Portainer, select the environment running NPM. Go to **Networks → Add network**. Enter `watchpath_proxy`, choose **bridge**, leave **Internal** off so Watchpath can reach the providers, and create the network. Skip creation if using an existing user-defined bridge shared with NPM.
+2. Open **Containers**, select the NPM **application** container, and scroll to **Connected networks**. Select `watchpath_proxy` and click **Join network**. Leave its existing networks connected. There is no need to attach the database.
+3. If NPM is stack-managed, a manual network join can disappear when its container is recreated. For a permanent connection, merge the following into the **NPM stack** in its source file. Use the actual NPM service name. Preserve any custom networks already in use. Keep `default` if it currently connects NPM to its database. Redeploy NPM and verify both connections.
+
+```yaml
+services:
+  app:
+    networks:
+      - default
+      - watchpath_proxy
+networks:
+  watchpath_proxy:
+    external: true
+```
+
+This is a fragment for NPM. The Watchpath proxy stack already declares the network. Its lack of a published port is intentional.
+
+### 2. Give Portainer read access to GitHub
+
+If Portainer already has a GitHub credential with read access to this repository, reuse it. Otherwise, follow these steps.
+
+1. As the GitHub account owner, open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new). Name the token `Portainer Watchpath`, set an expiration and choose resource owner `Sietsevdm`.
+2. Select **Only select repositories → watchpath**. Under **Repository permissions**, grant **Contents → Read-only**. Keep the required metadata permission. Generate the token and copy it directly into Portainer's Git credential field. Keep it out of the repository URL, Compose file and app variables.
+3. In Portainer versions with **Sources**, open **Sources → Add new → Git repository**, or choose **Create new source** from the stack form. Enter the values below, save and use **Test Connection**. If your version shows repository fields directly in the stack form, enter the same values there in step 3.
+
+| Git source field | Value |
+| --- | --- |
+| Source name | `watchpath-github` |
+| Repository URL | `https://github.com/Sietsevdm/watchpath.git` |
+| Authentication | Enabled |
+| Git provider, if shown | GitHub |
+| Username, if shown | `Sietsevdm` |
+| Personal access token / password | The read-only GitHub token |
+| Skip TLS verification | Disabled |
+
+### 3. Create the Git stack
+
+1. Open your Docker environment, select **Stacks → Add stack**, name it `watchpath` and choose **Repository** or **Git repository**.
+2. Select the saved source `watchpath-github` or fill in the Git fields above. Set **Repository reference** to `refs/heads/main` (select `main` if shown in a branch picker). Set **Compose path** to `portainer-proxy.yml` for the shared network, or `portainer.yml` for a published LAN port. Enter the filename alone. Leave additional paths empty.
+3. Under **Environment variables**, click **Add an environment variable** for each applicable row. Enter the name and value separately without quotes. Configure at least one provider, or both for combined progress.
+
+| Name | Example value | When to set it |
+| --- | --- | --- |
+| `PLEX_URL` | `http://192.168.1.100:32400` | Plex server base URL without `/web`. Use a claimed server accessible by the viewer's Plex account. Watchpath also needs outbound access to plex.tv. |
+| `SILO_URL` | `https://silo.example.com` | Silo base URL without `/api/v2`. Set Silo's public URL so the browser can open the activation link. |
+| `PROXY_NETWORK` | `watchpath_proxy` | Proxy stack only. Override if the existing Docker network has a different name. |
+| `SECURE_COOKIE` | `true` | Use true for HTTPS, including HTTPS terminated by NPM. Defaults to true in the proxy stack. Use false only for direct trusted LAN HTTP. |
+| `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays 8098. |
+
+Use provider addresses reachable **from the Watchpath container**. Localhost points back to Watchpath. Use valid HTTPS certificates where available and the final provider URL because redirects are rejected. Each viewer signs in later. No Plex or Silo account token belongs in the stack.
+
+4. Leave **GitOps updates** off for the first deployment. Choose who can manage the stack, then click **Deploy the stack**.
+5. In **Containers**, locate the Watchpath container and wait for **healthy**. For the proxy stack, confirm it shares the network from step 1 with NPM. For direct LAN access, visit `http://192.168.1.50:8098/health` using your Docker host IP and port. Expect `ok`.
+
+### 4. Configure Nginx Proxy Manager
+
+1. Create a DNS record for your Watchpath hostname pointing to **NPM**. For private access, use local DNS pointing to NPM's LAN address and a DNS-validated certificate for a domain you own. Keep the app behind your LAN, VPN or an appropriate NPM access list. Keep the NPM management port and Watchpath's backend port private.
+2. In NPM open **Hosts → Proxy Hosts → Add Proxy Host**. On **Details**, use the following values.
+
+| Field | Same Docker host | Separate hosts |
+| --- | --- | --- |
+| Domain Names | `watch.example.com` | `watch.example.com` |
+| Scheme | `http` | `http` |
+| Forward Hostname / IP | `watchpath` | Docker host LAN IP, e.g. `192.168.1.50` |
+| Forward Port | `8098` | Published `WATCHPATH_PORT`, normally `8098` |
+| Cache Assets | Off | Off |
+| Websockets Support | Off | Off |
+
+3. Under **SSL**, select an existing certificate covering the hostname or request a Let's Encrypt certificate. For a private hostname under a domain you control, use **DNS Challenge** and configure your DNS provider. HTTP validation requires public reachability on port 80. Enable **Force SSL**, optionally enable **HTTP/2**, accept the certificate terms if prompted, and save. No custom location or path rewrite is needed.
+4. Open `https://watch.example.com/health` and check for `ok`. Open the site root, connect one provider, then add the second from the header. Check a movie you know is watched. The health endpoint verifies the web server only.
+
+### Update and troubleshoot
+
+- **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Recreating the container signs viewers out. Keep the stack Git-connected for future updates.
+- **Repository not found or authentication failed** — Check the repository URL, selected repository permission and token expiry. Test the source again. A missing Compose file usually means the branch or root-relative filename is wrong.
+- **External network not found or 502** — Compare the exact network name and both container memberships in Portainer. Recheck the upstream scheme and port. In the NPM container, localhost refers to NPM itself.
+- **Sign-in loop** — Use the HTTPS URL when secure cookies are enabled. Disable proxy caching. Check that the provider is reachable from Watchpath and that the browser can reach the approval link.
+- **504 during a large library scan** — Check provider connectivity first. If only long scans time out, add `proxy_read_timeout 300s;` in the proxy host's **Advanced** tab and save.
+
+See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/git), [stack creation](https://docs.portainer.io/user/docker/stacks/add), [stack updates](https://docs.portainer.io/user/docker/stacks/edit), [GitHub tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens), [NPM shared networking](https://nginxproxymanager.com/advanced-config/), [certificate challenges](https://letsencrypt.org/docs/challenge-types/).
 
 ## Connect and switch viewers
 
@@ -30,7 +113,7 @@ An HttpOnly cookie identifies this browser session across tabs. Sign out of Watc
 
 ## Development
 
-Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. The stack embeds gzip/base64 source and expands it into temporary storage on startup.
+Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed gzip/base64 source and expand it into temporary storage on startup.
 
 Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers account isolation, split episodes, duplicate movies, read-only calls, disconnection, outage handling and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
