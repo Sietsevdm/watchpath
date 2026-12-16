@@ -52,6 +52,8 @@ with tempfile.TemporaryDirectory() as d:
             assert sources('WandaVision')==['Watched on Plex']
             assert page.inner_text('h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
+            page.wait_for_function("() => document.querySelector('#pack option[value=harry-potter]').text.endsWith('\u2713')")
+            assert not page.locator('#pack option[value=mcu]').text_content().endswith('\u2713')
             def silo():
                 link('Silo')
                 page.fill('#people input','1234')
@@ -132,6 +134,7 @@ with tempfile.TemporaryDirectory() as d:
             check_logos('Plex','Silo')
             page.wait_for_selector('#error:text-matches("Showing saved")')
             assert page.locator('article.done').count()==3
+            assert page.locator('#pack option[value=harry-potter]').text_content().endswith('\u2713')
             assert sources('WandaVision')==['Watched on Plex','Watched on Silo']
             Path(d,'down').unlink()
             page.reload()
@@ -147,17 +150,18 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#viewer')
             silo()
             page.wait_for_selector('article.done')
-            assert 'Partial progress' in page.inner_text('#error')
+            page.wait_for_selector('#error:text-matches("Partial progress")')
             page.click('#viewer')
             click('Disconnect Plex')
             check_logos('Silo')
+            assert page.locator('#pack option[value=harry-potter]').text_content()=='Harry Potter'
             page.click('#viewer')
             click('Sign out of Watchpath')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
             assert not list(vault.glob('*.session'))
             browser.close()
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
-        assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==1
+        assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
         print('Passed read-only sync, overlap, split episodes, isolation, outage, logout and all routes')
     finally:

@@ -112,6 +112,8 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 
 ## Progress rules
 
+- A ✓ beside a franchise in the dropdown means every catalog entry is watched across the connected services. Finishing a shorter route alone does not qualify. Saved marks appear on load while Watchpath checks other franchises in the background.
+
 - The logos beside each check show which services reported a watched movie or at least one watched episode. Both logos can appear on a partially watched season. The check reflects combined completion, and synced history can appear on both services even if you only played the title once.
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.

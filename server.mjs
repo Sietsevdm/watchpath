@@ -13,6 +13,19 @@ const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
 import {session,save,logout,connect} from './sessions.mjs'
 
+function completed(s){
+  const ids=[]
+  for(const pack of catalog){
+    const results=[]
+    for(const [provider,a] of s.accounts){
+      const snapshot=a.snapshots?.[pack.id]
+      if(snapshot)results.push({provider,...snapshot})
+    }
+    if(results.length&&combine(pack.nodes,results).watched.length===pack.nodes.length)ids.push(pack.id)
+  }
+  return ids
+}
+
 async function handle(req,res){
   res.setHeader('Cache-Control','no-store')
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' https:; frame-ancestors 'none'; base-uri 'none'")
@@ -24,18 +37,18 @@ async function handle(req,res){
   if(req.method!=='POST'||req.headers['x-watchpath']!=='1'||req.headers['sec-fetch-site']==='cross-site')return send(403)
   const s=session(req,res)
   if(!s)return send(401)
-  if(req.url==='/session')return json({providers,connected:[...s.accounts.keys()],version:s.version})
+  if(req.url==='/session')return json({providers,completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name]=req.url.split('/')
   if(action==='logout'){logout(s,res);return json({})}
-  if(action==='progress'||action==='cached'){
+  if(['progress','cached','check'].includes(action)){
     const pack=catalog.find(p=>p.id===name)
     if(!pack||!s.accounts.size)return send(400)
     const failed=[],results=[],stale=[]
     let updated=false
     await Promise.all([...s.accounts].map(async([provider,a])=>{
       a.snapshots??={}
-      if(action==='progress'){
+      if(action!=='cached'&&!(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.until-300000)){
         try{
           a.onRefresh=()=>save(s)
           const job=(a.queue||Promise.resolve()).then(()=>collect(a,pack.nodes))
@@ -55,7 +68,9 @@ async function handle(req,res){
       }
     }))
     if(updated)save(s)
-    return json({...combine(pack.nodes,results),available:results.length,failed,stale})
+    const data=combine(pack.nodes,results)
+    if(action==='check')return json({complete:data.watched.length===pack.nodes.length,failed})
+    return json({...data,available:results.length,failed,stale})
   }
   if(!providers.includes(name))return send(400)
   if(action==='disconnect'){

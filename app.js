@@ -189,7 +189,34 @@ function choose(){
   $('main').classList.add('loading')
   sync()
 }
-for(const p of catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en')))pack.add(new Option(p.name,p.id))
+const options=new Map()
+function markComplete(p,done){
+  const option=options.get(p.id)
+  const label=p.name+(done?'  ✓':'')
+  if(option.text!==label)option.text=label
+}
+for(const p of catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en'))){
+  const option=new Option(p.name,p.id)
+  options.set(p.id,option)
+  pack.add(option)
+  markComplete(p,session.completed.includes(p.id))
+}
+let checking=false,lastCheck=0
+async function refreshCompletion(){
+  if(checking||Date.now()-lastCheck<295000)return
+  checking=true
+  try{
+    for(const p of catalog){
+      if(p===current)continue
+      const {complete,failed}=await api('check/'+p.id)
+      if(p!==current)markComplete(p,complete)
+      if(failed.length===session.connected.length)break
+    }
+    lastCheck=Date.now()
+  }catch{
+    // Keep saved marks if a background refresh fails.
+  }finally{checking=false}
+}
 pack.value=catalog[0].id
 if(catalog.some(p=>p.id===localStorage[prefix+'pack']))pack.value=localStorage[prefix+'pack']
 pack.onchange=()=>{localStorage[prefix+'pack']=pack.value;choose()}
@@ -202,6 +229,7 @@ function display(r){
   sources=r.sources
   links=r.links
   watched=new Set(r.watched)
+  markComplete(current,current.nodes.every(seen))
   ready=true
   render()
 }
@@ -223,6 +251,7 @@ async function sync(){
     if(r.failed.length)messages.push('Check access or reconnect '+r.failed.join(' and ')+'.')
     error.textContent=messages.join(' ')
     display(r)
+    if(!r.failed.length)refreshCompletion()
   }catch{
     if(token!==revision)return
     error.textContent=(ready?'Showing saved progress. ':'')+'Refresh failed. Check server access or reconnect via the account menu.'
