@@ -5,13 +5,15 @@ import {bases,begin,poll,select,collect,combine} from './providers.mjs'
 
 const files=new Map(Object.entries({
   '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
+  '/title.woff2':['title.woff2','font/woff2'], '/OFL.txt':['OFL.txt','text/plain'],
+  '/portraits.json':['portraits.json','application/json'],
   '/favicon.svg':['favicon.svg','image/svg+xml'],
   '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
   '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
-import {session,save,logout,connect} from './sessions.mjs'
+import {session,save,logout,connect,preference,setPreference} from './sessions.mjs'
 
 function completed(s){
   const ids=[]
@@ -21,7 +23,7 @@ function completed(s){
       const snapshot=a.snapshots?.[pack.id]
       if(snapshot)results.push({provider,...snapshot})
     }
-    if(results.length&&combine(pack.nodes,results).watched.length===pack.nodes.length)ids.push(pack.id)
+    if(results.length&&combine(pack.nodes,results,false).watched.length===pack.nodes.length)ids.push(pack.id)
   }
   return ids
 }
@@ -37,9 +39,10 @@ async function handle(req,res){
   if(req.method!=='POST'||req.headers['x-watchpath']!=='1'||req.headers['sec-fetch-site']==='cross-site')return send(403)
   const s=session(req,res)
   if(!s)return send(401)
-  if(req.url==='/session')return json({providers,completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
+  if(req.url==='/session')return json({providers,view:preference(s)||'map',completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name]=req.url.split('/')
+  if(action==='view')return setPreference(s,name)?json({view:name}):send(400)
   if(action==='logout'){logout(s,res);return json({})}
   if(['progress','cached','check'].includes(action)){
     const pack=catalog.find(p=>p.id===name)
@@ -63,12 +66,12 @@ async function handle(req,res){
       }
       const snapshot=a.snapshots[name]
       if(snapshot){
-        results.push({provider,...snapshot})
+        results.push({provider,machineIdentifier:a.machineIdentifier,...snapshot})
         if(failed.includes(provider))stale.push({provider,at:snapshot.at})
       }
     }))
     if(updated)save(s)
-    const data=combine(pack.nodes,results)
+    const data=combine(pack.nodes,results,action!=='check')
     if(action==='check')return json({complete:data.watched.length===pack.nodes.length,failed})
     return json({...data,available:results.length,failed,stale})
   }

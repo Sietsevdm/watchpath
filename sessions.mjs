@@ -31,8 +31,8 @@ export function save(s){
   if(active.get(s.key)!==s)return
   const path=filename(s.key)
   if(!s.accounts.size){rmSync(path,{force:true});return}
-  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots})=>({
-    provider,base:bases[provider],headers,machineIdentifier,snapshots,
+  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots,viewerId})=>({
+    provider,base:bases[provider],headers,machineIdentifier,snapshots,viewerId,
     tokens:tokens&&{access_token:tokens.access_token,refresh_token:tokens.refresh_token}
   }))
   const iv=randomBytes(12)
@@ -58,6 +58,32 @@ export function session(req,res){
   return s
 }
 
+// Scope a combined session to the selected Silo household member. Never
+// key preferences by server alone, since a server has multiple viewers.
+function preferencePath(s){
+  const a=s.accounts.get('Silo')||s.accounts.get('Plex')
+  if(!a)return
+  const viewer=a.provider==='Silo'?a.headers['X-Profile-Id']:a.viewerId||a.headers['X-Plex-Client-Identifier']
+  if(!viewer)return
+  const id=JSON.stringify([a.provider,bases[a.provider],String(viewer)])
+  return join(dir,createHash('sha256').update(id).digest('hex')+'.view')
+}
+export function preference(s){
+  const file=preferencePath(s)
+  if(!file)return
+  try{
+    const view=readFileSync(file,'utf8')
+    if(view==='map'||view==='grid')return view
+  }catch(e){if(e.code!=='ENOENT')throw e}
+}
+export function setPreference(s,view){
+  const file=preferencePath(s)
+  if(!file||!['map','grid'].includes(view))return false
+  writeFileSync(file+'.tmp',view,{mode:0o600})
+  renameSync(file+'.tmp',file)
+  return true
+}
+
 export function connect(s,a,res){
   if(active.get(s.key)!==s)throw Error('Session ended')
   if(!s.accounts.size){
@@ -67,7 +93,9 @@ export function connect(s,a,res){
   }
   s.until=Date.now()+lifetime*1000
   s.version=randomUUID()
+  const previous=preference(s)
   s.accounts.set(a.provider,a)
+  if(previous&&!preference(s))setPreference(s,previous)
   s.pending=null
   save(s)
   res.setHeader('Set-Cookie','watchpath='+s.key+'; Max-Age='+lifetime+cookieFlags)

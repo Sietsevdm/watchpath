@@ -19,6 +19,7 @@ global.fetch=async (url,{method,headers,body})=>{
     if(path==='/profiles/2/verify-pin'&&JSON.parse(body).pin==='1234')return respond({valid:true,profile_token:'viewer'})
     throw Error()
   }
+  if(path==='/user')return respond({id:fs.existsSync('other-viewer')?56:42})
   if(path==='/pins/42')return respond({authToken:'plex-auth'})
   if(path==='/resources')return respond([{clientIdentifier:'test',accessToken:'server-token'}])
   if(path==='/identity')return media({machineIdentifier:'test'})
@@ -32,7 +33,7 @@ global.fetch=async (url,{method,headers,body})=>{
       return respond({items:[{type:'movie',content_id:'movie:iron-man-2',tmdb_id:'10138',user_state:{played:false}},{type:'movie',content_id:'h',tmdb_id:'1724',user_state:{played:true}},{type:'series',content_id:'wv',tmdb_id:'85271'}]})
     }
     if(path==='/catalog/series/wv/seasons')return respond({items:[{season_number:1}]})
-    if(path.endsWith('/episodes'))return respond({items:[1,2].map(n=>({episode_number:n,user_data:{played:n===2}}))})
+    if(path.endsWith('/episodes'))return respond({items:[1,2].map(n=>({episode_number:n,content_id:'episode:wv-'+n,title:'Wanda '+n,user_data:{played:n===2}}))})
   }
   if(headers['X-Plex-Token']!=='server-token')throw Error()
   if(path==='/library/sections')return media({Directory:[{key:1,type:'movie'},{key:2,type:'show'}]})
@@ -44,7 +45,7 @@ global.fetch=async (url,{method,headers,body})=>{
     return media({size:Metadata.length,Metadata})
   }
   if(path==='/library/sections/2/all')return media({size:2,Metadata:[{ratingKey:9,Guid:[{id:'imdb://tt0773262'}]},{ratingKey:8,Guid:[{id:'tvdb://362392'}]}]})
-  if(path==='/library/metadata/9/allLeaves')return media({size:2,Metadata:[{parentIndex:1,index:1,viewCount:1},{parentIndex:2,index:1,viewCount:0}]})
-  if(path==='/library/metadata/8/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({parentIndex:1,index,viewCount:index===1?1:0}))})
+  if(path==='/library/metadata/9/allLeaves')return media({size:2,Metadata:[{parentIndex:1,index:1,ratingKey:50,viewCount:1},{parentIndex:2,index:1,ratingKey:51,viewCount:0}]})
+  if(path==='/library/metadata/8/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({parentIndex:1,index,ratingKey:30+index,title: "Episode "+index,viewCount:index===1?1:0}))})
   throw Error()
 }

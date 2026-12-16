@@ -100,7 +100,17 @@ See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/
 
 Choose Sign in, open the approval link and approve in Plex or Silo. Return to Watchpath. If prompted, select the existing Silo household viewer and enter its PIN if required. To add the other service, click the connected service name in the header. Connect only accounts belonging to the same person. Plex uses the authenticated account, without a separate Plex Home managed-user switcher.
 
-**Open a title.** Click the Plex or Silo icon by a checkmark to open the corresponding movie or series in a new tab. Up Next also offers links for matches in your libraries, even before you watch them. Plex opens Plex Web. Silo opens the configured web address. Each web player may prompt for its own sign-in. Watchpath never includes credentials in these links or starts playback.
+### Choose a view and open titles
+
+**Map** is the default. Follow the path through each chapter or switch to **Grid** for a compact poster view. Use **Jump to next** to find the first unwatched title in the current order. Search and filter work in both views.
+
+Watchpath saves the choice on the existing `progress` volume. With Silo connected, the selected household viewer owns the preference. With Plex alone, the preference follows the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
+
+- Each movie or series has a button for every connected service. A dimmed button means Watchpath has no matching link in that service. A tick on a button shows that the service reported watch history.
+- Select a poster, title or episode count to open details. Series show all matched episodes in season order, with separate Plex and Silo links when both are available. Older saved progress gains episode links after the first successful refresh.
+- Links open Plex Web or your configured Silo site in a new tab. Each player may prompt for its own sign-in. Watchpath never includes credentials in these links or starts playback.
+
+### Sessions and progress
 
 **Stay signed in.** Each browser stays connected for up to 90 days from the last successful connection. Watchpath stores encrypted provider credentials and the last successful progress for each loaded franchise under `/home/node/sessions` on the existing `progress` volume. Local development uses `.watchpath-sessions` or `SESSION_DIR`. The random decryption key is held in an HttpOnly cookie. Keep the cookie, hostname and volume. Clearing cookies, private browsing, a different browser or changing a provider base URL can require signing in again. Service revocation or Silo PIN expiry can also require reconnecting.
 
@@ -114,21 +124,23 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 
 - A ✓ beside a franchise in the dropdown means every catalog entry is watched across the connected services. Finishing a shorter route alone does not qualify. Saved marks appear on load while Watchpath checks other franchises in the background.
 
-- The logos beside each check show which services reported a watched movie or at least one watched episode. Both logos can appear on a partially watched season. The check reflects combined completion, and synced history can appear on both services even if you only played the title once.
+- The large check on a poster reflects combined completion. Both service buttons can show ticks on a partially watched season if each service reports at least one watched episode. Synced history can appear on both services even if you only played the title once.
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
 - For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
 - Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
-- All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Artwork loads separately from images.metahub.space by IMDb ID.
+- All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Posters, logos and backgrounds load from images.metahub.space by IMDb ID. Selected cast photos load from TVmaze.
 
 ## Development
 
 Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed gzip/base64 source and expand it into temporary storage on startup.
 
-Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers account isolation, split episodes, duplicate movies, read-only calls, disconnection, outage handling and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers both views, saved layout choices across sign-ins, episode links, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 
 ## Credits and license
 
 GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.
+
+Cast photos come from [TVmaze](https://www.tvmaze.com/). The bundled Big Shoulders Display font is distributed under the [SIL Open Font License](OFL.txt).

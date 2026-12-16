@@ -1,19 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
-<body><header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</strong>
-<button id="viewer">Accounts</button><select id="pack" hidden aria-label="Franchise"></select></nav></header>
-<dialog aria-labelledby="who"><h2 id="who">Connect your accounts</h2>
+<body class="road">
+<header><div class="wrap head">
+<a href="#top" class="brand"><svg width="35" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</a>
+<div class="divider" hidden></div>
+<label id="pick" hidden><span></span><i data-icon="down"></i><select id="pack" aria-label="Franchise"></select></label>
+<div class="push"></div>
+<button aria-label="Find a title" id="search" hidden><i data-icon="search"></i></button>
+<button id="viewer">Accounts</button>
+</div></header>
+<dialog id="accounts" aria-labelledby="who"><h2 id="who">Connect your accounts</h2>
 <p>Choose one service or connect both to combine watched titles. Watchpath only reads playback history.</p>
 <div id="people"></div>
 <p id="notice" role="alert"></p></dialog>
-<main hidden><div role="alert" id="error">Loading watch orders…</div>
-<section><img id="scene" alt=""><div class="copy">
-<small id="label"></small><h1></h1><p id="meta"></p>
-<div id="open-title"></div></div></section>
-<div class="line"><h2></h2><select id="order" aria-label="Watch order"></select></div>
-<div class="line"><span id="summary"></span><b id="percent"></b></div>
-<progress aria-label="Completion"></progress>
-<div class="line filters"><div id="tabs"><button>All</button><button>Unwatched</button><button>Watched</button></div>
-<input type="search" placeholder="Search titles…" aria-label="Search titles"></div>
-<div id="list"></div></main></body></html>
+<main id="top" hidden>
+<div role="status" id="error">Loading watch orders…</div>
+<section class="hero"><img class="backdrop" alt=""><div class="wrap">
+<div class="focus"><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
+<h1><span></span><img id="wordmark" alt=""></h1>
+<div id="meta"></div>
+<div class="actions" id="open-title"></div></div>
+<div class="tracker"><div id="percent" class="percent"></div><div class="watched"></div><div class="push"></div><button id="jump">Jump to next<i data-icon="arrow"></i></button></div>
+<div class="segments"></div>
+</div></section>
+<div class="bar"><div class="wrap toolbar"><div id="routes"></div><div class="push"></div>
+<button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
+<div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
+<div id="chapters"></div></main>
+<footer hidden class="wrap">Cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
+<dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+</body></html>

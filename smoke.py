@@ -3,12 +3,16 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url='http://127.0.0.1:18099'
-cmd=json.loads(Path('portainer.yml').read_text().split('command: ')[1].splitlines()[0])
+def stack_command(filename):
+    return json.loads(Path(filename).read_text().split('command: ')[1].splitlines()[0])
+
+cmd=stack_command('portainer.yml')
+assert cmd==stack_command('portainer-proxy.yml')
 with tempfile.TemporaryDirectory() as d:
     Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(cmd[3])+";"+cmd[2])
     def start():
         return subprocess.Popen(['node','--require',str(Path('mock.cjs').resolve()),'boot.cjs'],cwd=d,
-        env=dict(os.environ,PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
+        env=dict(os.environ,SESSION_DIR=str(Path(d,'.watchpath-sessions')),SECURE_COOKIE='false',PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
     proc=start()
     try:
         time.sleep(.6)
@@ -18,14 +22,15 @@ with tempfile.TemporaryDirectory() as d:
             page=browser.new_page(viewport=dict(width=375,height=812))
             page.route('https://**',lambda route:route.abort())
             page.set_default_timeout(8000)
-            page.on('pageerror',lambda e: print(e))
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(url)
             page.wait_for_function('''() => {
                 const logos = [...document.querySelectorAll('#people .provider img')]
                 return logos.length === 2 && logos.every(img => img.naturalWidth > 0)
             }''')
             if os.environ.get('WATCHPATH_SCREENSHOT'):
-                page.locator('dialog').screenshot(path=os.environ['WATCHPATH_SCREENSHOT'])
+                page.locator('#accounts').screenshot(path=os.environ['WATCHPATH_SCREENSHOT'])
             def click(label):
                 page.get_by_role('button',name=label,exact=True).click()
             def link(name):
@@ -45,13 +50,15 @@ with tempfile.TemporaryDirectory() as d:
             check_logos('Plex')
             page.wait_for_selector('article.done')
             def sources(title):
-                row=page.locator('article').filter(has_text=title).first
-                return row.locator('.sources img').evaluate_all('imgs=>imgs.map(i=>i.alt)')
+                row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
+                return row.locator('.sources img[alt^=Watched]').evaluate_all('imgs=>imgs.map(i=>i.alt)')
             assert sources('Iron Man')==['Watched on Plex']
             assert sources('The Incredible Hulk')==[]
             assert sources('WandaVision')==['Watched on Plex']
-            assert page.inner_text('h1')=='The Incredible Hulk'
+            assert page.text_content('h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
+            assert page.locator('article .service').count()==62
+            assert page.locator('article .service',has_text='Silo').count()==0
             page.wait_for_function("() => document.querySelector('#pack option[value=harry-potter]').text.endsWith('\u2713')")
             assert not page.locator('#pack option[value=mcu]').text_content().endswith('\u2713')
             def silo():
@@ -61,12 +68,12 @@ with tempfile.TemporaryDirectory() as d:
                 check_logos('Plex','Silo')
             page.click('#viewer')
             silo()
-            page.wait_for_selector('article.done')
-            assert page.inner_text('h1')=='Iron Man 2'
+            page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
+            assert page.text_content('h1')=='Iron Man 2'
             assert page.locator('#open-title a').get_attribute('href')=='https://silo.example/item/movie%3Airon-man-2'
-            assert sources('Iron Man 2')==[]
+            assert sources('Iron Man 2')==[], sources('Iron Man 2')
             def targets(title):
-                row=page.locator('article').filter(has_text=title).first
+                row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
                 return row.locator('.sources a').evaluate_all("links=>links.map(a=>[a.href,a.target])")
             plex='https://app.plex.tv/desktop/#!/server/test/details?key=%2Flibrary%2Fmetadata%2F'
             assert targets('Iron Man')==[[plex+'7','_blank'],['https://silo.example/item/im','_blank']]
@@ -89,28 +96,63 @@ with tempfile.TemporaryDirectory() as d:
             page.set_viewport_size(dict(width=375,height=812))
             assert page.locator('article.done').count()==3
             assert page.locator('article.done').filter(has_text='WandaVision').count()==1
-            assert not page.locator('article button').count()
+            assert page.locator('#road').get_attribute('aria-pressed')=='true'
+            assert page.locator('article .service').count()==124
+            assert targets('Iron Man 2')==[['https://silo.example/item/movie%3Airon-man-2','_blank']]
+            def episodes():
+                page.locator('article').filter(has_text='WandaVision').locator('.episodeButton').click()
+                eps=page.locator('#panel .episodes li')
+                assert eps.count()==2
+                for i in [0,1]:
+                    row=eps.nth(i)
+                    assert row.locator('a').evaluate_all("aa=>aa.map(a=>a.href)")==[plex+str(i+31),'https://silo.example/item/episode%3Awv-'+str(i+1)]
+                    assert row.locator('.played span').inner_text()==['Plex','Silo'][i]
+                page.click('#close')
+            episodes()
+            def toggle(mode):
+                with page.expect_response(url+'/view/'+mode) as event:
+                    page.click('#road' if mode=='map' else '#shelf')
+                assert event.value.ok
+            toggle('grid')
+            episodes()
+            page.reload()
+            page.wait_for_selector('body.shelf article.done')
+            assert page.locator('article .service').count()==124
+            page.click('#filter')
+            page.click('[data-filter=Watched]')
+            assert page.locator('article').count()==3
+            page.click('#jump')
+            assert page.locator('article').count()==62
+            page.click('#search')
+            page.fill('.content input','Wanda')
+            page.click('#results button:first-child')
+            assert page.locator('.jumpFocus').filter(has_text='WandaVision').count()==1
+            toggle('map')
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             other=browser.new_page()
             other.goto(url)
             other.wait_for_selector('dialog[open]')
             assert not other.locator('main').is_visible()
-            for p in json.loads(Path('catalog.json').read_text()):
-                page.select_option('#pack',p['id'])
-                page.wait_for_selector('article')
-                if p['id']=='dexter':
-                    assert page.locator('article.done').count()==1
-                    assert sources('Dexter (Season 1)')==['Watched on Plex']
-                    assert sources('Dexter (Season 2)')==[]
-                for key,r in p['routes'].items():
-                    page.select_option('#order',key)
-                    assert page.locator('article').count()==len(r['keys'])
-                    if p['id']=='harry-potter':
-                        assert page.inner_text('section').strip()=='Harry Potter'
-                        assert page.inner_text('h1')=='Harry Potter'
-                        assert page.inner_text('#percent')=='100%'
-                    else:
-                        assert 'UP NEXT' in page.inner_text('#label')
-                    assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
+            for mode in ('map','grid'):
+                if mode=='grid':
+                    toggle(mode)
+                for p in json.loads(Path('catalog.json').read_text()):
+                    page.select_option('#pack',p['id'])
+                    page.wait_for_selector('article')
+                    if p['id']=='dexter':
+                        assert page.locator('article.done').count()==1
+                        assert sources('Dexter (Season 1)')==['Watched on Plex']
+                        assert sources('Dexter (Season 2)')==[]
+                    for key,r in p['routes'].items():
+                        page.locator('[data-route="'+key+'"]').click()
+                        assert page.locator('article').count()==len(r['keys'])
+                        if p['id']=='harry-potter':
+                            assert not page.locator('#label').is_visible()
+                            assert page.text_content('h1')=='Harry Potter'
+                            assert page.inner_text('#percent')=='100%'
+                        else:
+                            assert 'UP NEXT' in page.inner_text('#label')
+                        assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
             page.select_option('#pack','mcu')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
@@ -133,6 +175,8 @@ with tempfile.TemporaryDirectory() as d:
             page.goto(url)
             check_logos('Plex','Silo')
             page.wait_for_selector('#error:text-matches("Showing saved")')
+            assert page.locator('#shelf').get_attribute('aria-pressed')=='true'
+            episodes()
             assert page.locator('article.done').count()==3
             assert page.locator('#pack option[value=harry-potter]').text_content().endswith('\u2713')
             assert sources('WandaVision')==['Watched on Plex','Watched on Silo']
@@ -159,11 +203,42 @@ with tempfile.TemporaryDirectory() as d:
             click('Sign out of Watchpath')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
             assert not list(vault.glob('*.session'))
+            # Each sign-in uses a fresh cookie jar, including for returning viewers.
+            def test_view(provider,expected,change=None,profile=0):
+                ctx=pw.request.new_context(base_url=url,extra_http_headers={'X-Watchpath':'1'})
+                def post(path,**headers):
+                    res=ctx.post('/'+path,headers={'X-Version':version,**headers})
+                    assert res.ok,(path,res.status)
+                    return res.json()
+                version=''
+                version=post('session')['version']
+                post('start/'+provider)
+                data=post('poll/'+provider)
+                if provider=='Silo':
+                    assert len(data['choices'])==2
+                    data=post('select/Silo',**{'X-Choice':str(profile),'X-Pin':'1234' if profile else ''})
+                assert data['ok']
+                session=post('session')
+                version=session['version']
+                assert session['view']==expected,(provider,session['view'])
+                if change:
+                    assert post('view/'+change)['view']==change
+                post('logout')
+                ctx.dispose()
+            test_view('Silo','grid',profile=1)
+            test_view('Silo','map',profile=0)
+            test_view('Plex','map','grid')
+            Path(d,'other-viewer').touch()
+            test_view('Plex','map')
+            Path(d,'other-viewer').unlink()
+            test_view('Plex','grid')
+            assert not list(vault.glob('*.session'))
+            assert not errors,errors
             browser.close()
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed read-only sync, overlap, split episodes, isolation, outage, logout and all routes')
+        print('Passed both layouts, viewer preferences, episode links, read-only sync, restart, isolation, outage, logout and all routes')
     finally:
         proc.terminate()
         proc.wait()

@@ -48,7 +48,14 @@ export async function poll(p){
     const resources=await request(plex+'/resources?includeHttps=1',headers)
     const server=resources.find(r=>machineIdentifier&&r.clientIdentifier===machineIdentifier)
     if(!server?.accessToken)throw Error('Server unavailable')
-    return {provider:'Plex',machineIdentifier,headers:{...p.headers,'X-Plex-Token':server.accessToken}}
+    // The global account ID persists across browser sessions. Older servers
+    // can still sign in when the account endpoint is temporarily unavailable.
+    let viewerId=pin.userId
+    if(!viewerId){
+      const user=await request(plex+'/user',headers).catch(()=>null)
+      viewerId=user?.id
+    }
+    return {provider:'Plex',machineIdentifier,viewerId,headers:{...p.headers,'X-Plex-Token':server.accessToken}}
   }
   const d=await request(silo+'/auth/device/poll',{}, {device_code:p.code})
   if(d.status==='pending'){p.public.delay=d.poll_after;return null}
@@ -124,19 +131,19 @@ async function library(a){
 }
 async function episodes(a,id,seasons){
   const rows=[]
-  function add(s,n,end,done){
+  function add(s,n,end,done,key,title){
     if(seasons?.length&&!seasons.includes(s))return
-    for(let i=Number(n);i<=Number(end||n);i++)rows.push([s+'.'+i,done])
+    for(let i=Number(n);i<=Number(end||n);i++)rows.push([s+'.'+i,done,key,title])
   }
   if(a.provider==='Plex'){
-    await plexPages(a,'/library/metadata/'+encodeURIComponent(id)+'/allLeaves',m=>add(m.parentIndex,m.index,m.indexEnd,m.viewCount>0))
+    await plexPages(a,'/library/metadata/'+encodeURIComponent(id)+'/allLeaves',m=>add(m.parentIndex,m.index,m.indexEnd,m.viewCount>0,m.ratingKey,m.title))
   }else{
     const base='/catalog/series/'+encodeURIComponent(id)+'/seasons'
     const list=await read(a,base)
     for(const {season_number:s} of list.items){
       if(seasons?.length?!seasons.includes(s):!s)continue
       const page=await read(a,base+'/'+Number(s)+'/episodes')
-      for(const e of page.items)add(s,e.episode_number,e.episode_number_end,e.user_data?.played===true)
+      for(const e of page.items)add(s,e.episode_number,e.episode_number_end,e.user_data?.played===true,e.content_id,e.title)
     }
   }
   return rows
@@ -176,8 +183,8 @@ export async function collect(a,nodes){
   }
   return {items:result,links}
 }
-export function combine(nodes,results){
-  const watched=[],counts={},sources={},links={}
+export function combine(nodes,results,includeEpisodes=true){
+  const watched=[],counts={},sources={},links={},episodeList={}
   results.sort((a,b)=>a.provider.localeCompare(b.provider))
   for(const n of nodes){
     links[n.key]=Object.fromEntries(results.filter(r=>r.links[n.key]).map(r=>[r.provider,r.links[n.key]]))
@@ -191,13 +198,27 @@ export function combine(nodes,results){
       if(values.includes(true))watched.push(n.key)
       continue
     }
-    const all=new Set(),done=new Set()
-    for(const rows of values)for(const [id,played] of rows||[]){
-      all.add(id)
-      if(played)done.add(id)
+    const all=new Set(),done=new Set(),episodesById=new Map()
+    for(const {provider,items,machineIdentifier} of results){
+      for(const [id,played,key,title] of items[n.key]||[]){
+        all.add(id)
+        if(played)done.add(id)
+        if(!includeEpisodes)continue
+        // Previously cached rows may lack their provider ID until refreshed.
+        if(!episodesById.has(id))episodesById.set(id,{id,links:{},sources:[]})
+        const episode=episodesById.get(id)
+        if(typeof title==='string'&&title)episode.title ||= title
+        if(key!=null&&(played||!episode.links[provider])){
+          episode.links[provider]=titleLink({provider,machineIdentifier},key)
+        }
+        if(played&&!episode.sources.includes(provider))episode.sources.push(provider)
+      }
+    }
+    if(episodesById.size){
+      episodeList[n.key]=[...episodesById.values()].sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}))
     }
     if(all.size)counts[n.key]=[done.size,all.size]
     if(all.size&&done.size===all.size&&n.seasons?.every(s=>[...all].some(id=>id.startsWith(s+'.')))!==false)watched.push(n.key)
   }
-  return {watched,counts,sources,links}
+  return {watched,counts,sources,links,episodeList}
 }
