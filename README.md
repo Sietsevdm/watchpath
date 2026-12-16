@@ -59,6 +59,7 @@ In Portainer versions with **Sources**, open **Sources → Add new → Git repos
 | --- | --- | --- |
 | `PLEX_URL` | `http://192.168.1.100:32400` | Plex server base URL without `/web`. Use a claimed server accessible by the viewer's Plex account. Watchpath also needs outbound access to plex.tv. |
 | `SILO_URL` | `https://silo.example.com` | Silo base URL without `/api/v2`. Set Silo's public URL so the browser can open the activation link. |
+| `SILO_WEB_URL` | `https://silo.example.com` | Optional browser-facing Silo web address for title links. Defaults to `SILO_URL`. Set this if the container uses an internal hostname. |
 | `PROXY_NETWORK` | `proxy` | Optional. Defaults to `proxy`. Set only for a differently named external network. |
 | `SECURE_COOKIE` | `true` | Use true for HTTPS, including HTTPS terminated by NPM. Defaults to true in the proxy stack. Use false only for direct trusted LAN HTTP. |
 | `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays 8098. |
@@ -87,7 +88,7 @@ Use provider addresses reachable **from the Watchpath container**. Localhost poi
 
 ### Update and troubleshoot
 
-- **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Recreating the container signs viewers out. Keep the stack Git-connected for future updates.
+- **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Keep the same stack name and its progress volume when redeploying. The first upgrade from memory-only sessions requires signing in again once. Keep the stack Git-connected for future updates.
 - **Repository not found or authentication failed** — Check the repository URL, disable Git authentication and verify Portainer can reach github.com. Test the source again. A missing Compose file usually means the branch or root-relative filename is wrong.
 - **External network not found or 502** — Compare the exact network name and both container memberships in Portainer. Recheck the upstream scheme and port. In the NPM container, localhost refers to NPM itself.
 - **Sign-in loop** — Use the HTTPS URL when secure cookies are enabled. Disable proxy caching. Check that the provider is reachable from Watchpath and that the browser can reach the approval link.
@@ -99,7 +100,11 @@ See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/
 
 Choose Sign in, open the approval link and approve in Plex or Silo. Return to Watchpath. If prompted, select the existing Silo household viewer and enter its PIN if required. To add the other service, click the connected service name in the header. Connect only accounts belonging to the same person. Plex uses the authenticated account, without a separate Plex Home managed-user switcher.
 
-An HttpOnly cookie identifies this browser session across tabs. Sign out of Watchpath before handing a device to someone else. Repeat sign-in on other devices. Tokens and cached results stay in server memory for up to 24 hours or until sign-out or restart. Disconnect removes the local connection. To revoke provider access, use the provider's authorized devices or sessions settings. Run one instance and keep the app private. Use HTTPS especially for PINs and session cookies. Provider tokens may grant broader permissions than Watchpath uses.
+**Open a title.** Click the Plex or Silo icon by a checkmark to open the corresponding movie or series in a new tab. Up Next also offers links for matches in your libraries, even before you watch them. Plex opens Plex Web. Silo opens the configured web address. Each web player may prompt for its own sign-in. Watchpath never includes credentials in these links or starts playback.
+
+**Stay signed in.** Each browser stays connected for up to 90 days from the last successful connection. Watchpath stores encrypted provider credentials and the last successful progress for each loaded franchise under `/home/node/sessions` on the existing `progress` volume. Local development uses `.watchpath-sessions` or `SESSION_DIR`. The random decryption key is held in an HttpOnly cookie. Keep the cookie, hostname and volume. Clearing cookies, private browsing, a different browser or changing a provider base URL can require signing in again. Service revocation or Silo PIN expiry can also require reconnecting.
+
+Watchpath displays saved progress while refreshing. An unavailable provider keeps its last successful results with a timestamp. Successful reads replace saved progress, including titles marked unwatched in a provider. Sign out before sharing your device. Disconnect clears that service's local credentials and progress for this browser. Sign out clears both services. To revoke provider access, use the provider's authorized devices or sessions settings. Run one instance and keep the app private. Use HTTPS especially for PINs and session cookies. Provider tokens may grant broader permissions than Watchpath uses.
 
 ## Franchise orders
 
@@ -111,7 +116,7 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
 - For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
-- Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If one provider fails, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
+- Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
 - All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Artwork loads separately from images.metahub.space by IMDb ID.
 
 ## Development

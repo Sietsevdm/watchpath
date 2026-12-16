@@ -6,6 +6,18 @@ for(const [k,v] of Object.entries(bases)){
   if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error('Invalid '+k+' URL')
   bases[k]=v.replace(/\/+$/,'')
 }
+const siloWeb=(process.env.SILO_WEB_URL||bases.Silo||'').replace(/\/+$/,'')
+if(siloWeb){
+  const u=new URL(siloWeb)
+  if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error('Invalid SILO_WEB_URL')
+}
+function titleLink(a,key){
+  if(a.provider==='Plex'){
+    const path=encodeURIComponent('/library/metadata/'+key)
+    return 'https://app.plex.tv/desktop/#!/server/'+encodeURIComponent(a.machineIdentifier)+'/details?key='+path
+  }
+  return siloWeb+'/item/'+encodeURIComponent(key)
+}
 const plex='https://plex.tv/api/v2'
 const silo=bases.Silo+'/api/v2'
 async function request(url,headers={},body){
@@ -36,7 +48,7 @@ export async function poll(p){
     const resources=await request(plex+'/resources?includeHttps=1',headers)
     const server=resources.find(r=>machineIdentifier&&r.clientIdentifier===machineIdentifier)
     if(!server?.accessToken)throw Error('Server unavailable')
-    return {provider:'Plex',headers:{...p.headers,'X-Plex-Token':server.accessToken}}
+    return {provider:'Plex',machineIdentifier,headers:{...p.headers,'X-Plex-Token':server.accessToken}}
   }
   const d=await request(silo+'/auth/device/poll',{}, {device_code:p.code})
   if(d.status==='pending'){p.public.delay=d.poll_after;return null}
@@ -66,6 +78,7 @@ async function read(a,path){
   try{return await get()}catch(e){
     if(e.message!=='Provider HTTP 401')throw e
     a.tokens=await request(silo+'/auth/refresh',{}, {refresh_token:a.tokens.refresh_token})
+    a.onRefresh?.()
     return get()
   }
 }
@@ -131,13 +144,20 @@ async function episodes(a,id,seasons){
 export async function collect(a,nodes){
   if(!a.cache||a.cache.until<Date.now())a.cache={until:Date.now()+300000,index:await library(a),shows:new Map()}
   const {index,shows}=a.cache
-  const result={}
+  const result={},links={}
   for(const n of nodes){
     const tv=n.type!=='movie'
     const ids=['imdb://'+n.imdb,'tmdb://'+n.tmdb,...(n.tvdb?['tvdb://'+n.tvdb]:[])]
     const matches=ids.map(id=>index.get(Number(tv)+id)).find(Boolean)
     if(!matches)continue
-    if(!tv){result[n.key]=[...matches.values()].some(Boolean);continue}
+    const first=matches.keys().next().value
+    links[n.key]=titleLink(a,first)
+    if(!tv){
+      const played=[...matches].find(([,done])=>done)
+      if(played)links[n.key]=titleLink(a,played[0])
+      result[n.key]=Boolean(played)
+      continue
+    }
     const rows=[]
     for(const key of matches.keys()){
       // Plex returns every season in a single paginated feed.
@@ -146,17 +166,21 @@ export async function collect(a,nodes){
       if(!shows.has(k))shows.set(k,await episodes(a,key,seasons))
       for(const row of shows.get(k)){
         const season=Number(row[0].split('.')[0])
-        if(n.seasons?.length?n.seasons.includes(season):season!==0)rows.push(row)
+        if(n.seasons?.length?n.seasons.includes(season):season!==0){
+          if(!rows.length||row[1])links[n.key]=titleLink(a,key)
+          rows.push(row)
+        }
       }
     }
     result[n.key]=rows
   }
-  return result
+  return {items:result,links}
 }
 export function combine(nodes,results){
-  const watched=[],counts={},sources={}
+  const watched=[],counts={},sources={},links={}
   results.sort((a,b)=>a.provider.localeCompare(b.provider))
   for(const n of nodes){
+    links[n.key]=Object.fromEntries(results.filter(r=>r.links[n.key]).map(r=>[r.provider,r.links[n.key]]))
     const values=results.map(r=>r.items[n.key])
     const contributors=results.filter(({items})=>{
       const value=items[n.key]
@@ -175,5 +199,5 @@ export function combine(nodes,results){
     if(all.size)counts[n.key]=[done.size,all.size]
     if(all.size&&done.size===all.size&&n.seasons?.every(s=>[...all].some(id=>id.startsWith(s+'.')))!==false)watched.push(n.key)
   }
-  return {watched,counts,sources}
+  return {watched,counts,sources,links}
 }

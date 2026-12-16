@@ -11,12 +11,9 @@ const files=new Map(Object.entries({
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
-const sessions=new Map()
-setInterval(()=>{
-  for(const [key,s] of sessions)if(s.until<Date.now())sessions.delete(key)
-},60000).unref()
+import {session,save,logout,connect} from './sessions.mjs'
 
-createServer(async(req,res)=>{
+async function handle(req,res){
   res.setHeader('Cache-Control','no-store')
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' https:; frame-ancestors 'none'; base-uri 'none'")
   res.setHeader('Referrer-Policy','no-referrer')
@@ -25,37 +22,47 @@ createServer(async(req,res)=>{
   if(req.method==='GET'&&files.has(req.url))return send(200,...files.get(req.url))
   if(req.method==='GET'&&req.url==='/health')return send(200,'ok')
   if(req.method!=='POST'||req.headers['x-watchpath']!=='1'||req.headers['sec-fetch-site']==='cross-site')return send(403)
-  let key=req.headers.cookie?.match(/(?:^|; *)watchpath=([a-f0-9-]+)/)?.[1]
-  let s=sessions.get(key)
-  if(!s||s.until<Date.now()){
-    if(req.url!=='/session')return send(401)
-    key=randomUUID()
-    s={accounts:new Map(),version:randomUUID(),until:Date.now()+86400000}
-    sessions.set(key,s)
-    res.setHeader('Set-Cookie','watchpath='+key+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400'+(process.env.SECURE_COOKIE==='true'?'; Secure':''))
-  }
+  const s=session(req,res)
+  if(!s)return send(401)
   if(req.url==='/session')return json({providers,connected:[...s.accounts.keys()],version:s.version})
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name]=req.url.split('/')
-  if(action==='logout'){sessions.delete(key);return json({})}
-  if(action==='progress'){
+  if(action==='logout'){logout(s,res);return json({})}
+  if(action==='progress'||action==='cached'){
     const pack=catalog.find(p=>p.id===name)
     if(!pack||!s.accounts.size)return send(400)
-    const failed=[],results=[]
+    const failed=[],results=[],stale=[]
+    let updated=false
     await Promise.all([...s.accounts].map(async([provider,a])=>{
-      try{
-        const job=(a.queue||Promise.resolve()).then(()=>collect(a,pack.nodes))
-        a.queue=job.then(()=>{},()=>{})
-        results.push({provider,items:await job})
-      }catch{failed.push(provider)}
+      a.snapshots??={}
+      if(action==='progress'){
+        try{
+          a.onRefresh=()=>save(s)
+          const job=(a.queue||Promise.resolve()).then(()=>collect(a,pack.nodes))
+          a.queue=job.then(()=>{},()=>{})
+          const data=await job
+          const at=a.cache.until-300000
+          if(a.snapshots[name]?.at!==at){
+            a.snapshots[name]={...data,at}
+            updated=true
+          }
+        }catch{failed.push(provider)}
+      }
+      const snapshot=a.snapshots[name]
+      if(snapshot){
+        results.push({provider,...snapshot})
+        if(failed.includes(provider))stale.push({provider,at:snapshot.at})
+      }
     }))
-    return json({...combine(pack.nodes,results),failed})
+    if(updated)save(s)
+    return json({...combine(pack.nodes,results),available:results.length,failed,stale})
   }
   if(!providers.includes(name))return send(400)
   if(action==='disconnect'){
     s.accounts.delete(name)
     s.pending=null
     s.version=randomUUID()
+    save(s)
     return json({})
   }
   if(s.busy)return send(409)
@@ -79,10 +86,12 @@ createServer(async(req,res)=>{
       await select(p.account,Number(req.headers['x-choice']),req.headers['x-pin']||'')
     }else return send(400)
     if(p!==s.pending)return send(409)
-    s.accounts.set(name,p.account)
-    s.pending=null
-    s.version=randomUUID()
+    connect(s,p.account,res)
     return json({ok:true})
   }catch{return send(502)}
   finally{s.busy=false}
-}).listen(Number(process.env.PORT||8098),process.env.HOST||'0.0.0.0')
+}
+createServer((req,res)=>handle(req,res).catch(()=>{
+  console.error('Watchpath request failed. Check session storage permissions.')
+  res.writeHead(500).end()
+})).listen(Number(process.env.PORT||8098),process.env.HOST||'0.0.0.0')

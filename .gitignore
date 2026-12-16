@@ -1,2 +1,3 @@
 progress.json*
+.watchpath-sessions/
 __pycache__/

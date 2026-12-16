@@ -6,8 +6,10 @@ url='http://127.0.0.1:18099'
 cmd=json.loads(Path('portainer.yml').read_text().split('command: ')[1].splitlines()[0])
 with tempfile.TemporaryDirectory() as d:
     Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(cmd[3])+";"+cmd[2])
-    proc=subprocess.Popen(['node','--require',str(Path('mock.cjs').resolve()),'boot.cjs'],cwd=d,
-        env=dict(os.environ,PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='https://silo.example'))
+    def start():
+        return subprocess.Popen(['node','--require',str(Path('mock.cjs').resolve()),'boot.cjs'],cwd=d,
+        env=dict(os.environ,PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
+    proc=start()
     try:
         time.sleep(.6)
         assert proc.poll() is None
@@ -59,6 +61,15 @@ with tempfile.TemporaryDirectory() as d:
             silo()
             page.wait_for_selector('article.done')
             assert page.inner_text('h1')=='Iron Man 2'
+            assert page.locator('#open-title a').get_attribute('href')=='https://silo.example/item/movie%3Airon-man-2'
+            assert sources('Iron Man 2')==[]
+            def targets(title):
+                row=page.locator('article').filter(has_text=title).first
+                return row.locator('.sources a').evaluate_all("links=>links.map(a=>[a.href,a.target])")
+            plex='https://app.plex.tv/desktop/#!/server/test/details?key=%2Flibrary%2Fmetadata%2F'
+            assert targets('Iron Man')==[[plex+'7','_blank'],['https://silo.example/item/im','_blank']]
+            assert targets('WandaVision')==[[plex+'8','_blank'],['https://silo.example/item/wv','_blank']]
+            assert targets('The Incredible Hulk')==[['https://silo.example/item/h','_blank']]
             assert sources('Iron Man')==sources('WandaVision')==['Watched on Plex','Watched on Silo']
             assert sources('The Incredible Hulk')==['Watched on Silo']
             assert page.evaluate('''() => {
@@ -94,6 +105,33 @@ with tempfile.TemporaryDirectory() as d:
                     assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
             page.select_option('#pack','mcu')
             page.wait_for_selector('article.done')
+            page.wait_for_selector('#error:empty',state='attached')
+            cookies=page.context.cookies()
+            cookie=next(c for c in cookies if c['name']=='watchpath')
+            assert cookie['httpOnly'] and cookie['expires']>time.time()+89*86400
+            vault=Path(d,'.watchpath-sessions')
+            data=next(vault.glob('*.session')).read_bytes()
+            assert all(x not in data for x in [b'server-token',b'silo-secret',b'renewed-token',b'rotated-refresh',b'iron-man',cookie['value'].encode()])
+            page.context.close()
+            proc.terminate()
+            proc.wait()
+            Path(d,'down').touch()
+            proc=start()
+            time.sleep(.6)
+            page=browser.new_page()
+            page.context.add_cookies(cookies)
+            page.route('https://**',lambda route:route.abort())
+            page.set_default_timeout(8000)
+            page.goto(url)
+            check_logos('Plex','Silo')
+            page.wait_for_selector('#error:text-matches("Showing saved")')
+            assert page.locator('article.done').count()==3
+            assert sources('WandaVision')==['Watched on Plex','Watched on Silo']
+            Path(d,'down').unlink()
+            page.reload()
+            page.wait_for_selector('#error:empty',state='attached')
+            assert page.locator('article.done').count()==3
+            assert Path(d,'calls').read_text().count('POST /auth/refresh')==1
             page.click('#viewer')
             click('Disconnect Silo')
             check_logos('Plex')
@@ -110,8 +148,9 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#viewer')
             click('Sign out of Watchpath')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
+            assert not list(vault.glob('*.session'))
             browser.close()
-        allowed={'POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
+        allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==1
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
         print('Passed read-only sync, overlap, split episodes, isolation, outage, logout and all routes')

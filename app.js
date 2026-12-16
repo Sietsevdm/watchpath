@@ -114,7 +114,20 @@ try{
 }
 async function start(){
 const prefix='watchpath.'
-let counts={},sources={}
+let counts={},sources={},links={}
+function titleLink(name,n,hero=false){
+  const link=document.createElement('a')
+  link.href=links[n.key][name]
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  link.title='Open '+n.title+' in '+name
+  link.setAttribute('aria-label',link.title)
+  const logo=providerLogo(name)
+  if(!hero)logo.alt='Watched on '+name
+  link.append(logo)
+  if(hero)link.append('Open in '+name)
+  return link
+}
 
 const pack=$('#pack'),order=$('#order'),search=$('input[type=search]'),tabs=[...$('#tabs').children]
 const catalog=await fetch('/catalog.json').then(r=>r.json())
@@ -136,7 +149,9 @@ function render(){
   $('h1').textContent=next?hero.title:'All caught up'
   $('#meta').textContent=next?info(hero):current.name
   if($('#scene').src!==art(hero,'background')) $('#scene').src=art(hero,'background')
-  $('#status').textContent=counts[hero.key]?.join(' / ')?counts[hero.key].join(' / ')+' episodes watched':''
+  const open=$('#open-title')
+  open.replaceChildren()
+  if(next)for(const name of Object.keys(links[next.key]||{}))open.append(titleLink(name,next,true))
   $('h2').textContent=current.name
   $('#summary').textContent=count+' of '+entries.length+' watched'
   $('#percent').textContent=Math.round(100*count/entries.length)+'%'
@@ -154,9 +169,8 @@ function render(){
   }).join('')||'<p>No titles match these filters.</p>'
   for(const holder of $('#list').querySelectorAll('.sources')){
     for(const name of sources[holder.dataset.sourceKey]||[]){
-      const logo=providerLogo(name)
-      logo.alt=logo.title='Watched on '+name
-      holder.append(logo)
+      const n=current.nodes.find(item=>item.key===holder.dataset.sourceKey)
+      holder.append(titleLink(name,n))
     }
   }
 }
@@ -183,24 +197,35 @@ order.onchange=()=>{localStorage.setItem(prefix+current.id,order.value);render()
 tabs.forEach((b,i)=>b.onclick=()=>{filter=i;render()})
 search.oninput=render
 let revision=0
+function display(r){
+  counts=r.counts
+  sources=r.sources
+  links=r.links
+  watched=new Set(r.watched)
+  ready=true
+  render()
+}
 async function sync(){
   const token=++revision
-  $('#error').textContent='Reading '+session.connected.join(' + ')+'…'
+  const error=$('#error')
+  error.textContent='Refreshing '+session.connected.join(' + ')+'…'
   try{
+    if(!ready){
+      const cached=await api('cached/'+current.id)
+      if(token!==revision)return
+      if(cached.available)display(cached)
+    }
     const r=await api('progress/'+current.id)
     if(token!==revision)return
-    if(r.failed.length===session.connected.length)throw Error()
-    $('#error').textContent=r.failed.length?'Partial progress. Reconnect '+r.failed.join(' and ')+'.':''
-    counts=r.counts
-    sources=r.sources
-    watched=new Set(r.watched)
-    ready=true
-    render()
+    if(!r.available)throw Error()
+    const messages=r.stale.map(({provider,at})=>'Showing saved '+provider+' progress from '+new Date(at).toLocaleString()+'.')
+    if(r.failed.length>r.stale.length)messages.push('Partial progress.')
+    if(r.failed.length)messages.push('Check access or reconnect '+r.failed.join(' and ')+'.')
+    error.textContent=messages.join(' ')
+    display(r)
   }catch{
     if(token!==revision)return
-    ready=false
-    $('main').classList.add('loading')
-    $('#error').textContent='Could not refresh progress. Check server access or reconnect via the account menu.'
+    error.textContent=(ready?'Showing saved progress. ':'')+'Refresh failed. Check server access or reconnect via the account menu.'
   }
 }
 choose()
