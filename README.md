@@ -4,7 +4,7 @@ Read-only Plex and Silo watch orders for 20 franchises, 49 routes and 324 catalo
 
 ## Deploy directly from GitHub with Portainer
 
-Use a **Docker Standalone** environment. Portainer pulls the Compose file from this private repository. Both variants run the bundled app on `node:24-alpine`. No local build, YAML upload, image registry login or relative path volumes are needed.
+Use a **Docker Standalone** environment. Portainer pulls the Compose file from this public repository. Both variants run the bundled app on `node:24-alpine`. No local build, YAML upload, image registry login or relative path volumes are needed.
 
 | Where is Nginx Proxy Manager (NPM)? | Compose path | NPM forwards to |
 | --- | --- | --- |
@@ -34,22 +34,17 @@ networks:
 
 This is a fragment for NPM. The Watchpath proxy stack already declares the network. Its lack of a published port is intentional.
 
-### 2. Give Portainer read access to GitHub
+### 2. Add the public GitHub source
 
-If Portainer already has a GitHub credential with read access to this repository, reuse it. Otherwise, follow these steps.
+Portainer can clone Watchpath without a GitHub account or access token. Leave **Authentication** off. If an existing source uses a saved credential, create a new public source or disable authentication on the Watchpath source.
 
-1. As the GitHub account owner, open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new). Name the token `Portainer Watchpath`, set an expiration and choose resource owner `Sietsevdm`.
-2. Select **Only select repositories → watchpath**. Under **Repository permissions**, grant **Contents → Read-only**. Keep the required metadata permission. Generate the token and copy it directly into Portainer's Git credential field. Keep it out of the repository URL, Compose file and app variables.
-3. In Portainer versions with **Sources**, open **Sources → Add new → Git repository**, or choose **Create new source** from the stack form. Enter the values below, save and use **Test Connection**. If your version shows repository fields directly in the stack form, enter the same values there in step 3.
+In Portainer versions with **Sources**, open **Sources → Add new → Git repository**, or choose **Create new source** from the stack form. Enter the values below, save and use **Test Connection**. If your version shows repository fields directly in the stack form, enter the same values there in step 3.
 
 | Git source field | Value |
 | --- | --- |
 | Source name | `watchpath-github` |
 | Repository URL | `https://github.com/Sietsevdm/watchpath.git` |
-| Authentication | Enabled |
-| Git provider, if shown | GitHub |
-| Username, if shown | `Sietsevdm` |
-| Personal access token / password | The read-only GitHub token |
+| Authentication | Disabled |
 | Skip TLS verification | Disabled |
 
 ### 3. Create the Git stack
@@ -91,12 +86,12 @@ Use provider addresses reachable **from the Watchpath container**. Localhost poi
 ### Update and troubleshoot
 
 - **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Recreating the container signs viewers out. Keep the stack Git-connected for future updates.
-- **Repository not found or authentication failed** — Check the repository URL, selected repository permission and token expiry. Test the source again. A missing Compose file usually means the branch or root-relative filename is wrong.
+- **Repository not found or authentication failed** — Check the repository URL, disable Git authentication and verify Portainer can reach github.com. Test the source again. A missing Compose file usually means the branch or root-relative filename is wrong.
 - **External network not found or 502** — Compare the exact network name and both container memberships in Portainer. Recheck the upstream scheme and port. In the NPM container, localhost refers to NPM itself.
 - **Sign-in loop** — Use the HTTPS URL when secure cookies are enabled. Disable proxy caching. Check that the provider is reachable from Watchpath and that the browser can reach the approval link.
 - **504 during a large library scan** — Check provider connectivity first. If only long scans time out, add `proxy_read_timeout 300s;` in the proxy host's **Advanced** tab and save.
 
-See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/git), [stack creation](https://docs.portainer.io/user/docker/stacks/add), [stack updates](https://docs.portainer.io/user/docker/stacks/edit), [GitHub tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens), [NPM shared networking](https://nginxproxymanager.com/advanced-config/), [certificate challenges](https://letsencrypt.org/docs/challenge-types/).
+See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/git), [stack creation](https://docs.portainer.io/user/docker/stacks/add), [stack updates](https://docs.portainer.io/user/docker/stacks/edit), [NPM shared networking](https://nginxproxymanager.com/advanced-config/), [certificate challenges](https://letsencrypt.org/docs/challenge-types/).
 
 ## Connect and switch viewers
 
