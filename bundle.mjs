@@ -22,7 +22,7 @@ services:
     volumes:
       - progress:/home/node
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:8098/progress').then(r=>process.exit(r.ok?0:1))"]
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8098/health').then(r=>process.exit(r.ok?0:1))"]
       interval: 30s
       timeout: 5s
       retries: 3

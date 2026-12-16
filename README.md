@@ -1,6 +1,6 @@
 # Watchpath
 
-Standalone shared franchise tracker with 20 franchises, 49 watch orders and 324 catalog entries. Pick a franchise and an order, then check off titles or use Mark watched. Up next follows the first unchecked entry in the order, even while filtering. Click a check again to undo it. Character debuts can contain spoilers.
+Standalone multi-profile franchise tracker with 20 franchises, 49 watch orders and 324 catalog entries. Pick a franchise and an order, then check off titles or use Mark watched. Up next follows the first unchecked entry in the order, even while filtering. Click a check again to undo it. Character debuts can contain spoilers.
 
 ## Portainer on Docker Standalone
 
@@ -8,7 +8,11 @@ Standalone shared franchise tracker with 20 franchises, 49 watch orders and 324 
 2. Optionally set WATCHPATH_PORT to change the default host port of 8098. Deploy the stack. Docker pulls node:24-alpine. No GitHub credentials or local build are needed.
 3. Open http://YOUR-SERVER:8098 on your trusted network. For updates replace the stack contents with the new YAML and retain the same stack name and volume.
 
-Everyone with access can read and change the same checklist. There is no login. Keep the port private and use an authenticated reverse proxy for remote access. Active tabs refresh every ten seconds. Browser storage remembers the selected franchise and order. The stack stores progress.json on the progress named volume mounted at /home/node. Back up this file and keep the volume when redeploying. Run one instance.
+Choose or create a named profile on first use. Click your name in the header to switch. Select the same name on another device to share your own checkmarks. Each profile has separate watched titles, progress and Up Next. The browser remembers the last profile and each person's order preferences locally.
+
+When upgrading, keep the same stack and volume. The original checklist appears under Shared. New profiles start empty. Back up progress.json before upgrading, as older versions cannot read the new format.
+
+Profiles have no password. Anyone with access can select and edit any profile. Keep the port private and use an authenticated reverse proxy for remote access. Active tabs refresh every ten seconds. Browser storage remembers the selected franchise and order. The stack stores progress.json on the progress named volume mounted at /home/node. Back up this file and keep the volume when redeploying. Run one instance.
 
 Posters and backgrounds load from images.metahub.space using IMDb IDs. That service receives browser requests for artwork. Tracking works without images. No media server or API keys required.
 

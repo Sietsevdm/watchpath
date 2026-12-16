@@ -59,3 +59,16 @@ article strong{font-size:15px}
 article span{display:none}
 article small{margin:4px 0 0}
 }
+#viewer{margin-left:auto;color:var(--mint);max-width:28%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog{background:#13181e;color:white;border:1px solid var(--edge);border-radius:20px;padding:28px;width:min(420px,95vw)}
+dialog::backdrop{background:#080b10ee}
+#people{display:grid;gap:8px;margin:22px 0;max-height:36vh;overflow:auto}
+#people button{text-align:left;overflow-wrap:anywhere}
+dialog input,dialog form button{width:100%;margin-top:10px}
+#create{background:var(--mint);color:#09221c}
+#notice{color:#ffcc90}
+@media(max-width:680px){
+nav{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}
+#viewer{max-width:45%}
+#pack{max-width:100%;width:100%}
+}

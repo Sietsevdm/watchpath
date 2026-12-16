@@ -2,8 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
 <body><header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</strong>
-<select id="pack" aria-label="Franchise"></select></nav></header>
-<main><div role="alert" id="error">Loading watch orders…</div>
+<button id="viewer">Profiles</button><select id="pack" aria-label="Franchise"></select></nav></header>
+<dialog aria-labelledby="who"><h2 id="who">Who�s watching?</h2>
+<p>Choose your profile to continue your watchlist.</p>
+<div id="people"></div>
+<form><label>New profile<input id="person" required maxlength="32" placeholder="Your name" autocomplete="off"></label>
+<button id="create">Create profile</button></form>
+<p id="notice" role="alert"></p></dialog>
+<main hidden><div role="alert" id="error">Loading watch orders…</div>
 <section><img id="scene" alt=""><div class="copy">
 <small id="label"></small><h1></h1><p id="meta"></p>
 <button id="mark">✓ &nbsp; Mark watched</button></div></section>
