@@ -18,6 +18,12 @@ with tempfile.TemporaryDirectory() as d:
             page.set_default_timeout(8000)
             page.on('pageerror',lambda e: print(e))
             page.goto(url)
+            page.wait_for_function('''() => {
+                const logos = [...document.querySelectorAll('#people .provider img')]
+                return logos.length === 2 && logos.every(img => img.naturalWidth > 0)
+            }''')
+            if os.environ.get('WATCHPATH_SCREENSHOT'):
+                page.locator('dialog').screenshot(path=os.environ['WATCHPATH_SCREENSHOT'])
             def click(label):
                 page.get_by_role('button',name=label,exact=True).click()
             def link(name):

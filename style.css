@@ -78,3 +78,6 @@ article .check{display:grid;place-items:center;color:#0b1713;font-weight:bold}
 #people a{display:block;color:#62ebbc;padding:14px;background:#18372e;border-radius:10px;font-weight:bold}
 #people input{width:100%}
 #status{color:var(--mint)}
+
+#people .provider{display:flex;align-items:center;gap:12px;padding:12px 15px}
+.provider img{width:28px;height:28px;border-radius:7px;object-fit:contain}

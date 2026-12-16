@@ -17,8 +17,10 @@ Deploy **one** variant. The walkthrough uses the same-host option and the exampl
 
 ### 1. Prepare the proxy network (same host only)
 
-1. In Portainer, select the environment running NPM. Go to **Networks → Add network**. Enter `watchpath_proxy`, choose **bridge**, leave **Internal** off so Watchpath can reach the providers, and create the network. Skip creation if using an existing user-defined bridge shared with NPM.
-2. Open **Containers**, select the NPM **application** container, and scroll to **Connected networks**. Select `watchpath_proxy` and click **Join network**. Leave its existing networks connected. There is no need to attach the database.
+**Already using a Docker network named `proxy` for NPM?** Skip to step 2 (GitHub source). Leave `PROXY_NETWORK` unset. If an older stack explicitly sets it, remove that variable or change its value to `proxy` before redeploying.
+
+1. In the NPM Docker environment, open **Networks**. If NPM uses another user-defined bridge, set `PROXY_NETWORK` to its exact name in step 3. If you need a new network, select **Add network**, name it `proxy`, choose **bridge**, leave **Internal** off and create it.
+2. If NPM is not yet attached, open **Containers**, select the NPM application container and find **Connected networks**. Select `proxy` and click **Join network**. Keep the existing networks connected.
 3. If NPM is stack-managed, a manual network join can disappear when its container is recreated. For a permanent connection, merge the following into the **NPM stack** in its source file. Use the actual NPM service name. Preserve any custom networks already in use. Keep `default` if it currently connects NPM to its database. Redeploy NPM and verify both connections.
 
 ```yaml
@@ -26,9 +28,9 @@ services:
   app:
     networks:
       - default
-      - watchpath_proxy
+      - proxy
 networks:
-  watchpath_proxy:
+  proxy:
     external: true
 ```
 
@@ -57,7 +59,7 @@ In Portainer versions with **Sources**, open **Sources → Add new → Git repos
 | --- | --- | --- |
 | `PLEX_URL` | `http://192.168.1.100:32400` | Plex server base URL without `/web`. Use a claimed server accessible by the viewer's Plex account. Watchpath also needs outbound access to plex.tv. |
 | `SILO_URL` | `https://silo.example.com` | Silo base URL without `/api/v2`. Set Silo's public URL so the browser can open the activation link. |
-| `PROXY_NETWORK` | `watchpath_proxy` | Proxy stack only. Override if the existing Docker network has a different name. |
+| `PROXY_NETWORK` | `proxy` | Optional. Defaults to `proxy`. Set only for a differently named external network. |
 | `SECURE_COOKIE` | `true` | Use true for HTTPS, including HTTPS terminated by NPM. Defaults to true in the proxy stack. Use false only for direct trusted LAN HTTP. |
 | `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays 8098. |
 
@@ -116,4 +118,4 @@ References include [Plex authentication](https://forums.plex.tv/t/authenticating
 
 ## Credits and license
 
-GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Artwork belongs to its respective owners and is not included.
+GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.

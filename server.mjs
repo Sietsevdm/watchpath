@@ -5,6 +5,7 @@ import {bases,begin,poll,select,collect,combine} from './providers.mjs'
 
 const files=new Map(Object.entries({
   '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
+  '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
   '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
 const catalog=JSON.parse(files.get('/catalog.json')[0])

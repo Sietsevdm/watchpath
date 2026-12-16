@@ -7,9 +7,16 @@ async function api(path,extra={}){
   if(!res.ok)throw Error()
   return res.json()
 }
-function button(label,fn){
+function button(label,fn,provider){
   const b=document.createElement('button')
   b.textContent=label
+  if(provider){
+    const logo=document.createElement('img')
+    logo.src=provider==='Plex'?'/plex.svg':'/silo.webp'
+    logo.alt=''
+    b.className='provider'
+    b.prepend(logo)
+  }
   b.onclick=async()=>{
     b.disabled=true
     try{await fn()}catch{notice.textContent='Connection failed. Check access and try again.'}
@@ -23,7 +30,7 @@ function menu(){
   notice.textContent=session.providers.length?'':'Set PLEX_URL or SILO_URL in Portainer and redeploy.'
   for(const name of session.providers){
     if(session.connected.includes(name))button('Disconnect '+name,async()=>{await api('disconnect/'+name);changed()})
-    else button('Sign in with '+name,()=>connect(name))
+    else button('Sign in with '+name,()=>connect(name),name)
   }
   if(session.connected.length){
     button('Sign out of Watchpath',async()=>{await api('logout');changed()})
