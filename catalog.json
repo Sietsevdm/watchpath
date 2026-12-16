@@ -10404,5 +10404,967 @@
         ]
       }
     }
+  },
+  {
+    "id": "power-universe",
+    "name": "Power Universe",
+    "nodes": [
+      {
+        "key": "power-1",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 1)",
+        "year": 2014,
+        "seasons": [
+          1
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "power-2",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 2)",
+        "year": 2015,
+        "seasons": [
+          2
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "power-3",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 3)",
+        "year": 2016,
+        "seasons": [
+          3
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "power-4",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 4)",
+        "year": 2017,
+        "seasons": [
+          4
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "power-5",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 5)",
+        "year": 2018,
+        "seasons": [
+          5
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "power-6",
+        "tmdb": 54650,
+        "imdb": "tt3281796",
+        "tvdb": 276562,
+        "type": "tv",
+        "title": "Power (Season 6)",
+        "year": 2019,
+        "seasons": [
+          6
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "ghost-1",
+        "tmdb": 97890,
+        "imdb": "tt10732104",
+        "tvdb": 376837,
+        "type": "tv",
+        "title": "Power Book II: Ghost (Season 1)",
+        "year": 2020,
+        "seasons": [
+          1
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "ghost-2",
+        "tmdb": 97890,
+        "imdb": "tt10732104",
+        "tvdb": 376837,
+        "type": "tv",
+        "title": "Power Book II: Ghost (Season 2)",
+        "year": 2021,
+        "seasons": [
+          2
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "ghost-3",
+        "tmdb": 97890,
+        "imdb": "tt10732104",
+        "tvdb": 376837,
+        "type": "tv",
+        "title": "Power Book II: Ghost (Season 3)",
+        "year": 2023,
+        "seasons": [
+          3
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "ghost-4",
+        "tmdb": 97890,
+        "imdb": "tt10732104",
+        "tvdb": 376837,
+        "type": "tv",
+        "title": "Power Book II: Ghost (Season 4)",
+        "year": 2024,
+        "seasons": [
+          4
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "kanan-1",
+        "tmdb": 124394,
+        "imdb": "tt11761176",
+        "tvdb": 377332,
+        "type": "tv",
+        "title": "Power Book III: Raising Kanan (Season 1)",
+        "year": 2021,
+        "seasons": [
+          1
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "kanan-2",
+        "tmdb": 124394,
+        "imdb": "tt11761176",
+        "tvdb": 377332,
+        "type": "tv",
+        "title": "Power Book III: Raising Kanan (Season 2)",
+        "year": 2022,
+        "seasons": [
+          2
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "kanan-3",
+        "tmdb": 124394,
+        "imdb": "tt11761176",
+        "tvdb": 377332,
+        "type": "tv",
+        "title": "Power Book III: Raising Kanan (Season 3)",
+        "year": 2023,
+        "seasons": [
+          3
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "kanan-4",
+        "tmdb": 124394,
+        "imdb": "tt11761176",
+        "tvdb": 377332,
+        "type": "tv",
+        "title": "Power Book III: Raising Kanan (Season 4)",
+        "year": 2025,
+        "seasons": [
+          4
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "kanan-5",
+        "tmdb": 124394,
+        "imdb": "tt11761176",
+        "tvdb": 377332,
+        "type": "tv",
+        "title": "Power Book III: Raising Kanan (Season 5)",
+        "year": 2026,
+        "seasons": [
+          5
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "force-1",
+        "tmdb": 119845,
+        "imdb": "tt11761194",
+        "tvdb": 377593,
+        "type": "tv",
+        "title": "Power Book IV: Force (Season 1)",
+        "year": 2022,
+        "seasons": [
+          1
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "force-2",
+        "tmdb": 119845,
+        "imdb": "tt11761194",
+        "tvdb": 377593,
+        "type": "tv",
+        "title": "Power Book IV: Force (Season 2)",
+        "year": 2023,
+        "seasons": [
+          2
+        ],
+        "group": "Power Universe"
+      },
+      {
+        "key": "force-3",
+        "tmdb": 119845,
+        "imdb": "tt11761194",
+        "tvdb": 377593,
+        "type": "tv",
+        "title": "Power Book IV: Force (Season 3)",
+        "year": 2025,
+        "seasons": [
+          3
+        ],
+        "group": "Power Universe"
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "kanan-1",
+          "ghost-2",
+          "force-1",
+          "kanan-2",
+          "ghost-3",
+          "force-2",
+          "kanan-3",
+          "ghost-4",
+          "kanan-4",
+          "force-3",
+          "kanan-5"
+        ]
+      },
+      "series": {
+        "name": "Series by series",
+        "keys": [
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "ghost-2",
+          "ghost-3",
+          "ghost-4",
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "force-1",
+          "force-2",
+          "force-3"
+        ]
+      },
+      "story": {
+        "name": "Story order",
+        "keys": [
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "ghost-2",
+          "force-1",
+          "ghost-3",
+          "force-2",
+          "ghost-4",
+          "force-3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "dexter",
+    "name": "Dexter",
+    "nodes": [
+      {
+        "key": "dexter-1",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 1)",
+        "year": 2006,
+        "seasons": [
+          1
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-2",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 2)",
+        "year": 2007,
+        "seasons": [
+          2
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-3",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 3)",
+        "year": 2008,
+        "seasons": [
+          3
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-4",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 4)",
+        "year": 2009,
+        "seasons": [
+          4
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-5",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 5)",
+        "year": 2010,
+        "seasons": [
+          5
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-6",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 6)",
+        "year": 2011,
+        "seasons": [
+          6
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-7",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 7)",
+        "year": 2012,
+        "seasons": [
+          7
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "dexter-8",
+        "tmdb": 1405,
+        "imdb": "tt0773262",
+        "tvdb": 79349,
+        "type": "tv",
+        "title": "Dexter (Season 8)",
+        "year": 2013,
+        "seasons": [
+          8
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "new-blood-1",
+        "tmdb": 131927,
+        "imdb": "tt14164730",
+        "tvdb": 412366,
+        "type": "tv",
+        "title": "Dexter: New Blood (Season 1)",
+        "year": 2021,
+        "seasons": [
+          1
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "original-sin-1",
+        "tmdb": 219937,
+        "imdb": "tt32252772",
+        "tvdb": 430780,
+        "type": "tv",
+        "title": "Dexter: Original Sin (Season 1)",
+        "year": 2024,
+        "seasons": [
+          1
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "resurrection-1",
+        "tmdb": 259909,
+        "imdb": "tt33043892",
+        "tvdb": 452595,
+        "type": "tv",
+        "title": "Dexter: Resurrection (Season 1)",
+        "year": 2025,
+        "seasons": [
+          1
+        ],
+        "group": "Dexter"
+      },
+      {
+        "key": "resurrection-2",
+        "tmdb": 259909,
+        "imdb": "tt33043892",
+        "tvdb": 452595,
+        "type": "tv",
+        "title": "Dexter: Resurrection (Season 2)",
+        "year": 2026,
+        "seasons": [
+          2
+        ],
+        "group": "Dexter"
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "dexter-1",
+          "dexter-2",
+          "dexter-3",
+          "dexter-4",
+          "dexter-5",
+          "dexter-6",
+          "dexter-7",
+          "dexter-8",
+          "new-blood-1",
+          "original-sin-1",
+          "resurrection-1",
+          "resurrection-2"
+        ]
+      },
+      "story": {
+        "name": "Story order",
+        "keys": [
+          "original-sin-1",
+          "dexter-1",
+          "dexter-2",
+          "dexter-3",
+          "dexter-4",
+          "dexter-5",
+          "dexter-6",
+          "dexter-7",
+          "dexter-8",
+          "new-blood-1",
+          "resurrection-1",
+          "resurrection-2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "walking-dead",
+    "name": "The Walking Dead Universe",
+    "nodes": [
+      {
+        "key": "twd-1",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 1)",
+        "year": 2010,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-2",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 2)",
+        "year": 2011,
+        "seasons": [
+          2
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-3",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 3)",
+        "year": 2012,
+        "seasons": [
+          3
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-4",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 4)",
+        "year": 2013,
+        "seasons": [
+          4
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-5",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 5)",
+        "year": 2014,
+        "seasons": [
+          5
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-6",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 6)",
+        "year": 2015,
+        "seasons": [
+          6
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-7",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 7)",
+        "year": 2016,
+        "seasons": [
+          7
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-8",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 8)",
+        "year": 2017,
+        "seasons": [
+          8
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-9",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 9)",
+        "year": 2018,
+        "seasons": [
+          9
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-10",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 10)",
+        "year": 2019,
+        "seasons": [
+          10
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "twd-11",
+        "tmdb": 1402,
+        "imdb": "tt1520211",
+        "tvdb": 153021,
+        "type": "tv",
+        "title": "The Walking Dead (Season 11)",
+        "year": 2021,
+        "seasons": [
+          11
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-1",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 1)",
+        "year": 2015,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-2",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 2)",
+        "year": 2016,
+        "seasons": [
+          2
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-3",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 3)",
+        "year": 2017,
+        "seasons": [
+          3
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-4",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 4)",
+        "year": 2018,
+        "seasons": [
+          4
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-5",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 5)",
+        "year": 2019,
+        "seasons": [
+          5
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-6",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 6)",
+        "year": 2020,
+        "seasons": [
+          6
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-7",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 7)",
+        "year": 2021,
+        "seasons": [
+          7
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "fear-8",
+        "tmdb": 62286,
+        "imdb": "tt3743822",
+        "tvdb": 290853,
+        "type": "tv",
+        "title": "Fear the Walking Dead (Season 8)",
+        "year": 2023,
+        "seasons": [
+          8
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "beyond-1",
+        "tmdb": 94305,
+        "imdb": "tt10148174",
+        "tvdb": 372787,
+        "type": "tv",
+        "title": "The Walking Dead: World Beyond (Season 1)",
+        "year": 2020,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "beyond-2",
+        "tmdb": 94305,
+        "imdb": "tt10148174",
+        "tvdb": 372787,
+        "type": "tv",
+        "title": "The Walking Dead: World Beyond (Season 2)",
+        "year": 2021,
+        "seasons": [
+          2
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "tales-1",
+        "tmdb": 136248,
+        "imdb": "tt15669534",
+        "tvdb": 411314,
+        "type": "tv",
+        "title": "Tales of the Walking Dead (Season 1)",
+        "year": 2022,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "city-1",
+        "tmdb": 194583,
+        "imdb": "tt18546730",
+        "tvdb": 417549,
+        "type": "tv",
+        "title": "The Walking Dead: Dead City (Season 1)",
+        "year": 2023,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "city-2",
+        "tmdb": 194583,
+        "imdb": "tt18546730",
+        "tvdb": 417549,
+        "type": "tv",
+        "title": "The Walking Dead: Dead City (Season 2)",
+        "year": 2025,
+        "seasons": [
+          2
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "city-3",
+        "tmdb": 194583,
+        "imdb": "tt18546730",
+        "tvdb": 417549,
+        "type": "tv",
+        "title": "The Walking Dead: Dead City (Season 3)",
+        "year": 2026,
+        "seasons": [
+          3
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "daryl-1",
+        "tmdb": 211684,
+        "imdb": "tt13062500",
+        "tvdb": 427464,
+        "type": "tv",
+        "title": "The Walking Dead: Daryl Dixon (Season 1)",
+        "year": 2023,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "daryl-2",
+        "tmdb": 211684,
+        "imdb": "tt13062500",
+        "tvdb": 427464,
+        "type": "tv",
+        "title": "The Walking Dead: Daryl Dixon (Season 2)",
+        "year": 2024,
+        "seasons": [
+          2
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "daryl-3",
+        "tmdb": 211684,
+        "imdb": "tt13062500",
+        "tvdb": 427464,
+        "type": "tv",
+        "title": "The Walking Dead: Daryl Dixon (Season 3)",
+        "year": 2025,
+        "seasons": [
+          3
+        ],
+        "group": "The Walking Dead Universe"
+      },
+      {
+        "key": "ones-1",
+        "tmdb": 206586,
+        "imdb": "tt9859436",
+        "tvdb": 427202,
+        "type": "tv",
+        "title": "The Walking Dead: The Ones Who Live (Season 1)",
+        "year": 2024,
+        "seasons": [
+          1
+        ],
+        "group": "The Walking Dead Universe"
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "twd-1",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "fear-1",
+          "twd-6",
+          "fear-2",
+          "twd-7",
+          "fear-3",
+          "twd-8",
+          "fear-4",
+          "twd-9",
+          "fear-5",
+          "twd-10",
+          "beyond-1",
+          "fear-6",
+          "twd-11",
+          "beyond-2",
+          "fear-7",
+          "tales-1",
+          "fear-8",
+          "city-1",
+          "daryl-1",
+          "ones-1",
+          "daryl-2",
+          "city-2",
+          "daryl-3",
+          "city-3"
+        ]
+      },
+      "series": {
+        "name": "Series by series",
+        "keys": [
+          "twd-1",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "twd-6",
+          "twd-7",
+          "twd-8",
+          "twd-9",
+          "twd-10",
+          "twd-11",
+          "fear-1",
+          "fear-2",
+          "fear-3",
+          "fear-4",
+          "fear-5",
+          "fear-6",
+          "fear-7",
+          "fear-8",
+          "beyond-1",
+          "beyond-2",
+          "tales-1",
+          "city-1",
+          "city-2",
+          "city-3",
+          "daryl-1",
+          "daryl-2",
+          "daryl-3",
+          "ones-1"
+        ]
+      }
+    }
   }
 ]

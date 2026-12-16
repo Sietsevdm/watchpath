@@ -83,3 +83,14 @@ article .check{display:grid;place-items:center;color:#0b1713;font-weight:bold}
 
 #people .provider{display:flex;align-items:center;gap:12px;padding:12px 15px}
 .provider img{width:28px;height:28px;border-radius:7px;object-fit:contain}
+
+.completion,.sources{display:flex;align-items:center;gap:8px}
+.completion{margin-left:auto;gap:12px}
+.sources:empty{display:none}
+.sources img{width:24px;height:24px;border-radius:6px}
+.completion .check{margin:0}
+@media(max-width:600px){
+  .completion{flex-direction:column-reverse;gap:6px}
+  .sources{gap:4px}
+  .sources img{width:19px;height:19px;border-radius:5px}
+}

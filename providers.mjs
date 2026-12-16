@@ -112,7 +112,7 @@ async function library(a){
 async function episodes(a,id,seasons){
   const rows=[]
   function add(s,n,end,done){
-    if(!seasons?.length&&s===0||seasons?.length&&!seasons.includes(s))return
+    if(seasons?.length&&!seasons.includes(s))return
     for(let i=Number(n);i<=Number(end||n);i++)rows.push([s+'.'+i,done])
   }
   if(a.provider==='Plex'){
@@ -140,18 +140,29 @@ export async function collect(a,nodes){
     if(!tv){result[n.key]=[...matches.values()].some(Boolean);continue}
     const rows=[]
     for(const key of matches.keys()){
-      const k=JSON.stringify([key,n.seasons])
-      if(!shows.has(k))shows.set(k,await episodes(a,key,n.seasons))
-      rows.push(...shows.get(k))
+      // Plex returns every season in a single paginated feed.
+      const seasons=a.provider==='Plex'?undefined:n.seasons
+      const k=JSON.stringify([key,seasons])
+      if(!shows.has(k))shows.set(k,await episodes(a,key,seasons))
+      for(const row of shows.get(k)){
+        const season=Number(row[0].split('.')[0])
+        if(n.seasons?.length?n.seasons.includes(season):season!==0)rows.push(row)
+      }
     }
     result[n.key]=rows
   }
   return result
 }
 export function combine(nodes,results){
-  const watched=[],counts={}
+  const watched=[],counts={},sources={}
+  results.sort((a,b)=>a.provider.localeCompare(b.provider))
   for(const n of nodes){
-    const values=results.map(r=>r[n.key])
+    const values=results.map(r=>r.items[n.key])
+    const contributors=results.filter(({items})=>{
+      const value=items[n.key]
+      return value===true || (Array.isArray(value)&&value.some(([,played])=>played))
+    })
+    if(contributors.length)sources[n.key]=contributors.map(r=>r.provider)
     if(n.type==='movie'){
       if(values.includes(true))watched.push(n.key)
       continue
@@ -164,5 +175,5 @@ export function combine(nodes,results){
     if(all.size)counts[n.key]=[done.size,all.size]
     if(all.size&&done.size===all.size&&n.seasons?.every(s=>[...all].some(id=>id.startsWith(s+'.')))!==false)watched.push(n.key)
   }
-  return {watched,counts}
+  return {watched,counts,sources}
 }

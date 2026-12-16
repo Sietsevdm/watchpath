@@ -1,6 +1,6 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 20 franchises, 49 routes and 324 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 23 franchises, 56 routes and 383 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -101,7 +101,13 @@ Choose Sign in, open the approval link and approve in Plex or Silo. Return to Wa
 
 An HttpOnly cookie identifies this browser session across tabs. Sign out of Watchpath before handing a device to someone else. Repeat sign-in on other devices. Tokens and cached results stay in server memory for up to 24 hours or until sign-out or restart. Disconnect removes the local connection. To revoke provider access, use the provider's authorized devices or sessions settings. Run one instance and keep the app private. Use HTTPS especially for PINs and session cookies. Provider tokens may grant broader permissions than Watchpath uses.
 
+## Franchise orders
+
+The alphabetical picker includes Power Universe, Dexter and The Walking Dead Universe. These three cover released live-action TV seasons through December 2026. Release order uses season premiere dates. Story order places prequels first and can reveal spoilers. Series by series keeps each show together. The catalog excludes web shorts and unreleased seasons.
+
 ## Progress rules
+
+- The logos beside each check show which services reported a watched movie or at least one watched episode. Both logos can appear on a partially watched season. The check reflects combined completion, and synced history can appear on both services even if you only played the title once.
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
 - For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.

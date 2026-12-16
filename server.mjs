@@ -5,6 +5,7 @@ import {bases,begin,poll,select,collect,combine} from './providers.mjs'
 
 const files=new Map(Object.entries({
   '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
+  '/favicon.svg':['favicon.svg','image/svg+xml'],
   '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
   '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
@@ -45,7 +46,7 @@ createServer(async(req,res)=>{
       try{
         const job=(a.queue||Promise.resolve()).then(()=>collect(a,pack.nodes))
         a.queue=job.then(()=>{},()=>{})
-        results.push(await job)
+        results.push({provider,items:await job})
       }catch{failed.push(provider)}
     }))
     return json({...combine(pack.nodes,results),failed})

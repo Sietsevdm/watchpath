@@ -114,7 +114,7 @@ try{
 }
 async function start(){
 const prefix='watchpath.'
-let counts={}
+let counts={},sources={}
 
 const pack=$('#pack'),order=$('#order'),search=$('input[type=search]'),tabs=[...$('#tabs').children]
 const catalog=await fetch('/catalog.json').then(r=>r.json())
@@ -150,8 +150,15 @@ function render(){
       '<img alt="" loading="lazy" src="'+art(n,'poster')+'"><div><strong>'+esc(n.title)+'</strong>'+
       (n===next?' <small>UP NEXT</small>':'')+'<p>'+esc(info(n))+'</p>'+
       (cast?'<details><summary>Character debuts</summary>'+cast+'</details>':'')+
-      '</div><span class="check" aria-label="'+(done?'Watched':'Unwatched')+'">'+(done?'✓':'')+'</span></article>'
+      '</div><div class="completion"><div class="sources" data-source-key="'+esc(n.key)+'"></div><span class="check" aria-label="'+(done?'Watched':'Unwatched')+'">'+(done?'✓':'')+'</span></div></article>'
   }).join('')||'<p>No titles match these filters.</p>'
+  for(const holder of $('#list').querySelectorAll('.sources')){
+    for(const name of sources[holder.dataset.sourceKey]||[]){
+      const logo=providerLogo(name)
+      logo.alt=logo.title='Watched on '+name
+      holder.append(logo)
+    }
+  }
 }
 function choose(){
   current=catalog.find(p=>p.id===pack.value)
@@ -168,7 +175,8 @@ function choose(){
   $('main').classList.add('loading')
   sync()
 }
-for(const p of catalog)pack.add(new Option(p.name,p.id))
+for(const p of catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en')))pack.add(new Option(p.name,p.id))
+pack.value=catalog[0].id
 if(catalog.some(p=>p.id===localStorage[prefix+'pack']))pack.value=localStorage[prefix+'pack']
 pack.onchange=()=>{localStorage[prefix+'pack']=pack.value;choose()}
 order.onchange=()=>{localStorage.setItem(prefix+current.id,order.value);render()}
@@ -184,6 +192,7 @@ async function sync(){
     if(r.failed.length===session.connected.length)throw Error()
     $('#error').textContent=r.failed.length?'Partial progress. Reconnect '+r.failed.join(' and ')+'.':''
     counts=r.counts
+    sources=r.sources
     watched=new Set(r.watched)
     ready=true
     render()

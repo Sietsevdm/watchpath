@@ -42,6 +42,12 @@ with tempfile.TemporaryDirectory() as d:
             link('Plex')
             check_logos('Plex')
             page.wait_for_selector('article.done')
+            def sources(title):
+                row=page.locator('article').filter(has_text=title).first
+                return row.locator('.sources img').evaluate_all('imgs=>imgs.map(i=>i.alt)')
+            assert sources('Iron Man')==['Watched on Plex']
+            assert sources('The Incredible Hulk')==[]
+            assert sources('WandaVision')==['Watched on Plex']
             assert page.inner_text('h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
             def silo():
@@ -53,6 +59,16 @@ with tempfile.TemporaryDirectory() as d:
             silo()
             page.wait_for_selector('article.done')
             assert page.inner_text('h1')=='Iron Man 2'
+            assert sources('Iron Man')==sources('WandaVision')==['Watched on Plex','Watched on Silo']
+            assert sources('The Incredible Hulk')==['Watched on Silo']
+            assert page.evaluate('''() => {
+                const names = [...document.querySelectorAll('#pack option')].map(o=>o.text)
+                return names.length===23 && names.every((n,i)=>!i||names[i-1].localeCompare(n,'en')<0)
+            }''')
+            icon=page.locator('link[rel=icon]').get_attribute('href')
+            assert page.request.get(url+icon).headers['content-type'].startswith('image/svg+xml')
+            if os.environ.get('WATCHPATH_ROWS'):
+                page.screenshot(path=os.environ['WATCHPATH_ROWS'],clip=dict(x=0,y=530,width=375,height=280))
             page.set_viewport_size(dict(width=1200,height=800))
             check_logos('Plex','Silo')
             if os.environ.get('WATCHPATH_HEADER'):
@@ -68,6 +84,10 @@ with tempfile.TemporaryDirectory() as d:
             for p in json.loads(Path('catalog.json').read_text()):
                 page.select_option('#pack',p['id'])
                 page.wait_for_selector('article')
+                if p['id']=='dexter':
+                    assert page.locator('article.done').count()==1
+                    assert sources('Dexter (Season 1)')==['Watched on Plex']
+                    assert sources('Dexter (Season 2)')==[]
                 for key,r in p['routes'].items():
                     page.select_option('#order',key)
                     assert page.locator('article').count()==len(r['keys'])
@@ -92,6 +112,7 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
             browser.close()
         allowed={'POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
+        assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==1
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
         print('Passed read-only sync, overlap, split episodes, isolation, outage, logout and all routes')
     finally:

@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
-const files=['providers.mjs','server.mjs','catalog.json','index.html','app.js','style.css','plex.svg','silo.webp']
+const files=['providers.mjs','server.mjs','catalog.json','index.html','app.js','style.css','plex.svg','silo.webp','favicon.svg']
 const data=Object.fromEntries(files.map(f=>[f,f.endsWith('.webp')?readFileSync(f,'base64'):readFileSync(f,'utf8').replaceAll('\r\n','\n')]))
 const payload=gzipSync(JSON.stringify(data)).toString('base64')
 const boot="for(const [file,text] of Object.entries(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(process.argv[1],'base64')))))require('node:fs').writeFileSync(file,text,file.endsWith('.webp')?'base64':'utf8');import('./server.mjs')"
