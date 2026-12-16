@@ -145,9 +145,9 @@ function render(){
   const count=entries.filter(seen).length
   const next=entries.find(n=>!seen(n))
   const hero=next||entries.at(-1)
-  $('#label').textContent=next?'▶   UP NEXT   /   '+String(entries.indexOf(next)+1).padStart(2,'0'):'✓   ORDER COMPLETE'
-  $('h1').textContent=next?hero.title:'All caught up'
-  $('#meta').textContent=next?info(hero):current.name
+  $('#label').textContent=next?'▶   UP NEXT   /   '+String(entries.indexOf(next)+1).padStart(2,'0'):''
+  $('h1').textContent=next?hero.title:current.name
+  $('#meta').textContent=next?info(hero):''
   if($('#scene').src!==art(hero,'background')) $('#scene').src=art(hero,'background')
   const open=$('#open-title')
   open.replaceChildren()

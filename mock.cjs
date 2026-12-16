@@ -36,7 +36,13 @@ global.fetch=async (url,{method,headers,body})=>{
   }
   if(headers['X-Plex-Token']!=='server-token')throw Error()
   if(path==='/library/sections')return media({Directory:[{key:1,type:'movie'},{key:2,type:'show'}]})
-  if(path==='/library/sections/1/all')return media({size:1,Metadata:[{ratingKey:7,viewCount:1,Guid:[{id:'imdb://tt0371746'}]}]})
+  if(path==='/library/sections/1/all'){
+    const pack=JSON.parse(fs.readFileSync('catalog.json')).find(p=>p.id==='harry-potter')
+    const Metadata=['tt0371746',...pack.nodes.map(n=>n.imdb)].map((id,i)=>({
+      ratingKey:7+i,viewCount:1,Guid:[{id:'imdb://'+id}]
+    }))
+    return media({size:Metadata.length,Metadata})
+  }
   if(path==='/library/sections/2/all')return media({size:2,Metadata:[{ratingKey:9,Guid:[{id:'imdb://tt0773262'}]},{ratingKey:8,Guid:[{id:'tvdb://362392'}]}]})
   if(path==='/library/metadata/9/allLeaves')return media({size:2,Metadata:[{parentIndex:1,index:1,viewCount:1},{parentIndex:2,index:1,viewCount:0}]})
   if(path==='/library/metadata/8/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({parentIndex:1,index,viewCount:index===1?1:0}))})

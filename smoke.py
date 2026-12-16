@@ -102,6 +102,12 @@ with tempfile.TemporaryDirectory() as d:
                 for key,r in p['routes'].items():
                     page.select_option('#order',key)
                     assert page.locator('article').count()==len(r['keys'])
+                    if p['id']=='harry-potter':
+                        assert page.inner_text('section').strip()=='Harry Potter'
+                        assert page.inner_text('h1')=='Harry Potter'
+                        assert page.inner_text('#percent')=='100%'
+                    else:
+                        assert 'UP NEXT' in page.inner_text('#label')
                     assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
             page.select_option('#pack','mcu')
             page.wait_for_selector('article.done')
