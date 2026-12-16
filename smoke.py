@@ -29,7 +29,18 @@ with tempfile.TemporaryDirectory() as d:
             def link(name):
                 click('Sign in with '+name)
                 page.wait_for_selector('#people a')
+            def check_logos(*names):
+                viewer=page.get_by_role('button',name='Manage accounts: '+' + '.join(names),exact=True)
+                viewer.wait_for()
+                expected=[{'Plex':'/plex.svg','Silo':'/silo.webp'}[n] for n in names]
+                page.wait_for_function('''paths => {
+                    const icons = [...document.querySelectorAll('#viewer img')]
+                    return icons.length===paths.length && icons.every((img,i)=>
+                        img.getAttribute('src')===paths[i] && img.naturalWidth>0)
+                }''',arg=expected)
+                assert viewer.evaluate('b=>b.scrollWidth<=b.clientWidth')
             link('Plex')
+            check_logos('Plex')
             page.wait_for_selector('article.done')
             assert page.inner_text('h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
@@ -37,11 +48,16 @@ with tempfile.TemporaryDirectory() as d:
                 link('Silo')
                 page.fill('#people input','1234')
                 click('Two \u00b7 PIN')
-                page.wait_for_selector('#viewer:text-is("Plex + Silo")')
+                check_logos('Plex','Silo')
             page.click('#viewer')
             silo()
             page.wait_for_selector('article.done')
             assert page.inner_text('h1')=='Iron Man 2'
+            page.set_viewport_size(dict(width=1200,height=800))
+            check_logos('Plex','Silo')
+            if os.environ.get('WATCHPATH_HEADER'):
+                page.locator('#viewer').screenshot(path=os.environ['WATCHPATH_HEADER'])
+            page.set_viewport_size(dict(width=375,height=812))
             assert page.locator('article.done').count()==3
             assert page.locator('article.done').filter(has_text='WandaVision').count()==1
             assert not page.locator('article button').count()
@@ -60,7 +76,7 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('article.done')
             page.click('#viewer')
             click('Disconnect Silo')
-            page.wait_for_selector('#viewer:text-is("Plex")')
+            check_logos('Plex')
             page.wait_for_selector('article.done')
             assert page.locator('article.done').count()==1
             Path(d,'offline').touch()
@@ -68,6 +84,9 @@ with tempfile.TemporaryDirectory() as d:
             silo()
             page.wait_for_selector('article.done')
             assert 'Partial progress' in page.inner_text('#error')
+            page.click('#viewer')
+            click('Disconnect Plex')
+            check_logos('Silo')
             page.click('#viewer')
             click('Sign out of Watchpath')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')

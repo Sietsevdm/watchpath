@@ -7,15 +7,18 @@ async function api(path,extra={}){
   if(!res.ok)throw Error()
   return res.json()
 }
+function providerLogo(provider){
+  const logo=document.createElement('img')
+  logo.src=provider==='Plex'?'/plex.svg':'/silo.webp'
+  logo.alt=''
+  return logo
+}
 function button(label,fn,provider){
   const b=document.createElement('button')
   b.textContent=label
   if(provider){
-    const logo=document.createElement('img')
-    logo.src=provider==='Plex'?'/plex.svg':'/silo.webp'
-    logo.alt=''
     b.className='provider'
-    b.prepend(logo)
+    b.prepend(providerLogo(provider))
   }
   b.onclick=async()=>{
     b.disabled=true
@@ -91,7 +94,16 @@ try{
   session=await api('session')
   version=session.version
   if(session.connected.length){
-    $('#viewer').textContent=session.connected.join(' + ')
+    const viewer=$('#viewer')
+    viewer.replaceChildren()
+    viewer.title='Manage connected accounts'
+    viewer.setAttribute('aria-label','Manage accounts: '+session.connected.join(' + '))
+    session.connected.forEach((name,i)=>{
+      if(i)viewer.append(' + ')
+      const label=document.createElement('span')
+      label.textContent=name
+      viewer.append(providerLogo(name),label)
+    })
     $('main').hidden=false
     $('#pack').hidden=false
     await start()
