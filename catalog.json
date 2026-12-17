@@ -1309,7 +1309,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Story order, following Disney+'s timeline order where it gives one.",
         "keys": [
           "eyes-of-wakanda",
           "captain-america-first-avenger",
@@ -1319,8 +1318,8 @@
           "incredible-hulk",
           "thor",
           "avengers",
-          "thor-dark-world",
           "iron-man-3",
+          "thor-dark-world",
           "winter-soldier",
           "guardians",
           "guardians-2",
@@ -1336,38 +1335,38 @@
           "infinity-war",
           "endgame",
           "loki-s1",
+          "loki-s2",
           "what-if-s1",
           "what-if-s2",
           "what-if-s3",
           "marvel-zombies",
           "wandavision",
-          "falcon-winter-soldier",
           "shang-chi",
-          "eternals",
+          "deadpool-wolverine",
+          "falcon-winter-soldier",
           "far-from-home",
           "no-way-home",
-          "multiverse-of-madness",
+          "eternals",
           "hawkeye",
+          "multiverse-of-madness",
           "moon-knight",
           "wakanda-forever",
           "echo",
           "she-hulk",
           "ms-marvel",
+          "the-marvels",
           "love-and-thunder",
+          "ironheart",
           "werewolf-by-night",
           "guardians-holiday-special",
           "quantumania",
           "guardians-3",
           "secret-invasion",
-          "the-marvels",
-          "loki-s2",
-          "deadpool-wolverine",
           "agatha",
-          "brave-new-world",
-          "daredevil-born-again-s1",
-          "thunderbolts",
-          "ironheart",
           "wonder-man",
+          "daredevil-born-again-s1",
+          "brave-new-world",
+          "thunderbolts",
           "punisher-one-last-kill",
           "daredevil-born-again-s2",
           "brand-new-day",
@@ -2202,7 +2201,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Everything, in in-universe story order, following StarWars.com's official timeline from the High Republic to the fall of the First Order.",
         "keys": [
           "acolyte",
           "phantom-menace",
@@ -2596,7 +2594,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "In-universe story order, starting with Newt Scamander and the rise of Grindelwald in the 1920s–1930s, followed by Harry Potter's years at Hogwarts.",
         "keys": [
           "fantastic-beasts-and-where-to-find-them",
           "fantastic-beasts-the-crimes-of-grindelwald",
@@ -2899,7 +2896,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Story order, from the forging of the Rings in the Second Age to the end of the Third.",
         "keys": [
           "rings-of-power-s1",
           "rings-of-power-s2",
@@ -3223,7 +3219,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "In-universe story order: Valak's abbey in 1952, the birth of Annabelle, the Warrens' cases through the 1970s, and the Smurl haunting of 1986.",
         "keys": [
           "the-nun",
           "annabelle-creation",
@@ -4020,14 +4015,7 @@
       },
       "chronological": {
         "name": "Chronological",
-        "tagline": "Craig's origin first",
-        "description": "Bond's career in story order: Casino Royale shows him earning his 00 status, so Daniel Craig's five films come first, then the classic run from Dr. No to Die Another Day.",
         "keys": [
-          "casino-royale",
-          "quantum-of-solace",
-          "skyfall",
-          "spectre",
-          "no-time-to-die",
           "dr-no",
           "from-russia-with-love",
           "goldfinger",
@@ -4047,7 +4035,12 @@
           "goldeneye",
           "tomorrow-never-dies",
           "the-world-is-not-enough",
-          "die-another-day"
+          "die-another-day",
+          "casino-royale",
+          "quantum-of-solace",
+          "skyfall",
+          "spectre",
+          "no-time-to-die"
         ]
       },
       "craig": {
@@ -4622,7 +4615,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Follows the in-universe timeline pretty closely. The fully accurate timeline splits seasons.",
         "keys": [
           "jurassic-park",
           "the-lost-world-jurassic-park",
@@ -5137,7 +5129,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "The animated story in world order: Aang's three books, the Avatar Aang film after the war, Korra's four books 70 years later, then Seven Havens. The 2010 film and the live-action series retell Aang's story, so they're on release order only.",
         "keys": [
           "atla-book-1",
           "atla-book-2",
@@ -5147,7 +5138,10 @@
           "korra-book-2",
           "korra-book-3",
           "korra-book-4",
-          "seven-havens-book-1"
+          "seven-havens-book-1",
+          "the-last-airbender",
+          "live-action-s1",
+          "live-action-s2"
         ]
       }
     }
@@ -5859,9 +5853,7 @@
         ]
       },
       "chronological": {
-        "name": "In-universe",
-        "tagline": "By stardate",
-        "description": "The prime timeline in story order from the 22nd century to the 32nd, with the alternate Kelvin timeline films before Picard, as startrekviewingguide.com places them. That site also has an episode-by-episode version of this order.",
+        "name": "Chronological",
         "keys": [
           "enterprise",
           "discovery-s1-2",
@@ -6350,6 +6342,21 @@
           "final-reckoning"
         ]
       },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "mi-1966",
+          "mi-1988",
+          "mission-impossible",
+          "mission-impossible-2",
+          "mission-impossible-3",
+          "ghost-protocol",
+          "rogue-nation",
+          "fallout",
+          "dead-reckoning",
+          "final-reckoning"
+        ]
+      },
       "ethan-hunt": {
         "name": "Ethan Hunt saga",
         "tagline": "The eight films",
@@ -6729,7 +6736,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Story order: Tokyo Drift moves to after Fast & Furious 6, where Han's story actually lands, so Furious 7 picks up right after it.",
         "keys": [
           "the-fast-and-the-furious",
           "2-fast-2-furious",
@@ -7080,7 +7086,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Story order: The Continental's 1970s New York comes first, and Ballerina slots in between Chapter 3 and Chapter 4, where it takes place.",
         "keys": [
           "the-continental",
           "john-wick",
@@ -7488,8 +7493,7 @@
         ]
       },
       "chronological": {
-        "name": "Timeline",
-        "description": "Story order, one timeline at a time: the original timeline through The Wolverine, then Days of Future Past resets history and the rest follow the new one. Deadpool & Wolverine comes after Logan because it picks up from Logan's death. X-Men '97 is its own continuity, so it's left out.",
+        "name": "Chronological",
         "keys": [
           "first-class",
           "origins-wolverine",
@@ -7504,7 +7508,9 @@
           "deadpool-2",
           "new-mutants",
           "logan",
-          "deadpool-wolverine"
+          "deadpool-wolverine",
+          "x-men-97",
+          "x-men-97-s2"
         ]
       }
     }
@@ -7731,7 +7737,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Follows Death's design in timeline order, starting with the North Bay Bridge collapse that leads directly into Flight 180.",
         "keys": [
           "final-destination-5",
           "final-destination",
@@ -7999,12 +8004,11 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Follows the in-universe timeline across the main series, anthology, and Godolkin University spin-off, placing Diabolical's canon shorts around Season 3 and Gen V ahead of Seasons 4 and 5.",
         "keys": [
           "the-boys-s1",
           "the-boys-s2",
-          "the-boys-s3",
           "diabolical",
+          "the-boys-s3",
           "gen-v-s1",
           "the-boys-s4",
           "gen-v-s2",
@@ -8407,7 +8411,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Cybertron first with Transformers One, then Bumblebee's 1987 and the Maximals' 1994, then Sam Witwicky's war and the Yeager years.",
         "keys": [
           "transformers-one",
           "bumblebee",
@@ -9047,7 +9050,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Diana's 1918 and 1984 first, then Superman's arrival and the League, then the world after it. Uses the theatrical Justice League, the cut the later films follow; the Snyder cut is on its own route.",
         "keys": [
           "wonder-woman",
           "wonder-woman-1984",
@@ -9055,6 +9057,7 @@
           "batman-v-superman",
           "suicide-squad",
           "justice-league",
+          "zack-snyders-justice-league",
           "aquaman",
           "shazam",
           "birds-of-prey",
@@ -9273,7 +9276,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "In-universe story order, from the 10th Hunger Games and young Coriolanus Snow through Haymitch's Quarter Quell to the fall of the Capitol.",
         "keys": [
           "ballad-of-songbirds-and-snakes",
           "sunrise-on-the-reaping",
@@ -9835,7 +9837,6 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "One shared timeline: the Predators' hunts through history, their visits to modern Earth, then Weyland-Yutani's centuries of xenomorph trouble.",
         "keys": [
           "predator-killer-of-killers",
           "prey",
@@ -10372,16 +10373,15 @@
       },
       "chronological": {
         "name": "Chronological",
-        "description": "Gotham's early years and Metropolis first, then the League, then Neo-Gotham fifty years on with Terry McGinnis under the cowl.",
         "keys": [
           "btas",
           "mask-of-the-phantasm",
           "subzero",
           "stas",
           "tnba",
-          "mystery-of-the-batwoman",
           "static-shock",
           "justice-league",
+          "mystery-of-the-batwoman",
           "jlu",
           "fatal-five",
           "batman-beyond",
@@ -10668,6 +10668,29 @@
           "kanan-5"
         ]
       },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "ghost-2",
+          "force-1",
+          "ghost-3",
+          "force-2",
+          "ghost-4",
+          "force-3"
+        ]
+      },
       "series": {
         "name": "Series by series",
         "keys": [
@@ -10688,29 +10711,6 @@
           "kanan-5",
           "force-1",
           "force-2",
-          "force-3"
-        ]
-      },
-      "story": {
-        "name": "Story order",
-        "keys": [
-          "kanan-1",
-          "kanan-2",
-          "kanan-3",
-          "kanan-4",
-          "kanan-5",
-          "power-1",
-          "power-2",
-          "power-3",
-          "power-4",
-          "power-5",
-          "power-6",
-          "ghost-1",
-          "ghost-2",
-          "force-1",
-          "ghost-3",
-          "force-2",
-          "ghost-4",
           "force-3"
         ]
       }
@@ -10895,8 +10895,8 @@
           "resurrection-2"
         ]
       },
-      "story": {
-        "name": "Story order",
+      "chronological": {
+        "name": "Chronological",
         "keys": [
           "original-sin-1",
           "dexter-1",
@@ -11328,6 +11328,40 @@
           "daryl-2",
           "city-2",
           "daryl-3",
+          "city-3"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "fear-1",
+          "fear-2",
+          "fear-3",
+          "twd-1",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "twd-6",
+          "twd-7",
+          "twd-8",
+          "fear-4",
+          "tales-1",
+          "twd-9",
+          "fear-5",
+          "fear-6",
+          "fear-7",
+          "twd-10",
+          "beyond-1",
+          "beyond-2",
+          "twd-11",
+          "fear-8",
+          "ones-1",
+          "daryl-1",
+          "daryl-2",
+          "daryl-3",
+          "city-1",
+          "city-2",
           "city-3"
         ]
       },

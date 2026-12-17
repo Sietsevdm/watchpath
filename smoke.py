@@ -48,6 +48,15 @@ with tempfile.TemporaryDirectory() as d:
                 assert viewer.evaluate('b=>b.scrollWidth<=b.clientWidth')
             link('Plex')
             check_logos('Plex')
+            page.wait_for_selector('#current [data-id=mcu]')
+            page.wait_for_selector('#done [data-id=harry-potter]')
+            page.wait_for_selector('#homeStatus:empty',state='attached')
+            assert page.evaluate('document.documentElement.scrollWidth<=375')
+            assert page.locator('#home').is_visible()
+            assert page.locator('#top').is_hidden()
+            page.click('#all')
+            assert page.locator('#home [data-id]').count()==23
+            page.click('#current [data-id=mcu]')
             page.wait_for_selector('article.done')
             def sources(title):
                 row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
@@ -55,7 +64,7 @@ with tempfile.TemporaryDirectory() as d:
             assert sources('Iron Man')==['Watched on Plex']
             assert sources('The Incredible Hulk')==[]
             assert sources('WandaVision')==['Watched on Plex']
-            assert page.text_content('h1')=='The Incredible Hulk'
+            assert page.text_content('#top h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
             assert page.locator('article .service').count()==62
             assert page.locator('article .service',has_text='Silo').count()==0
@@ -69,7 +78,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#viewer')
             silo()
             page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
-            assert page.text_content('h1')=='Iron Man 2'
+            assert page.text_content('#top h1')=='Iron Man 2'
             assert page.locator('#open-title a').get_attribute('href')=='https://silo.example/item/movie%3Airon-man-2'
             assert sources('Iron Man 2')==[], sources('Iron Man 2')
             def targets(title):
@@ -166,11 +175,35 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('body.road #episode b:text-is("S02E02")')
             assert hero_links()==dex_links[::-1]
             assert not page.locator('#fallback').is_visible()
+            page.click('.brand')
+            page.wait_for_selector('#homeStatus:empty',state='attached')
+            page.wait_for_selector('#current [data-id=dexter]')
+            page.set_viewport_size(dict(width=1360,height=900))
+            page.click('#dots [aria-label="Dexter"]')
+            assert 'S02E02' in page.inner_text('.spotlight .episode')
+            assert page.locator('#home .actions a').evaluate_all("aa=>aa.map(a=>a.href)")==dex_links[::-1]
+            page.click('#next')
+            assert page.locator('#featureMeta').get_attribute('href')!='#watch/dexter'
+            page.click('#prev')
+            assert page.locator('#featureMeta').get_attribute('href')=='#watch/dexter'
+            page.click('#search')
+            page.fill('.content input','Walking')
+            page.click('#results a')
+            page.wait_for_selector('#top article')
+            page.click('[data-route=chronological]')
+            assert 'Fear the Walking Dead' in page.locator('#top article .nodeTitle').first.text_content()
+            page.click('.brand')
+            page.click('#current [data-id=dexter]')
+            page.wait_for_selector('#top article')
+            page.set_viewport_size(dict(width=375,height=812))
             themes={}
             for mode in ('map','grid'):
                 if mode=='grid':
                     toggle(mode)
                 for p in json.loads(Path('catalog.json').read_text()):
+                    order=p['routes']['chronological']
+                    assert order['name']=='Chronological'
+                    assert sorted(order['keys'])==sorted(n['key'] for n in p['nodes'])
                     page.select_option('#pack',p['id'])
                     page.wait_for_selector('article')
                     theme=page.evaluate('''() => {
@@ -191,7 +224,7 @@ with tempfile.TemporaryDirectory() as d:
                         assert page.locator('article').count()==len(r['keys'])
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
-                            assert page.text_content('h1')=='Harry Potter'
+                            assert page.text_content('#top h1')=='Harry Potter'
                             assert page.inner_text('#percent')=='100%'
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
@@ -219,6 +252,8 @@ with tempfile.TemporaryDirectory() as d:
             page.set_default_timeout(8000)
             page.goto(url)
             check_logos('Plex','Silo')
+            page.wait_for_selector('#homeStatus:text-matches("out of date")')
+            page.click('#current [data-id=mcu]')
             page.wait_for_selector('#error:text-matches("Showing saved")')
             assert page.locator('#shelf').get_attribute('aria-pressed')=='true'
             episodes()

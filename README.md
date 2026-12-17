@@ -1,6 +1,12 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 23 franchises, 56 routes and 383 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 23 franchises, 58 routes and 383 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+
+## Home
+
+After sign-in the homepage shows your combined Plex and Silo progress. **Continue watching** follows the saved watch order for each franchise. Use the arrows to switch titles, open a service directly, or select the featured title to see the full order. The Watchpath logo returns home.
+
+**Your franchises** includes partially watched seasons. **Explore** lists franchises you haven’t started, and **Completed** requires all catalog entries. Empty sections stay hidden. The progress bars count finished titles, so a partially watched first season can show zero finished titles. Search on Home finds franchises. Search within a franchise finds titles.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -124,7 +130,7 @@ Watchpath displays saved progress while refreshing. An unavailable provider keep
 
 ## Franchise orders
 
-The alphabetical picker includes Power Universe, Dexter and The Walking Dead Universe. These three cover released live-action TV seasons through December 2026. Release order uses season premiere dates. Story order places prequels first and can reveal spoilers. Series by series keeps each show together. The catalog excludes web shorts and unreleased seasons.
+The alphabetical picker includes Power Universe, Dexter and The Walking Dead Universe. These three cover released live-action TV seasons through December 2026. Release order uses season premiere dates. The **Chronological** tab covers every entry in each of the 23 franchises. Earlier Story order selections carry over automatically. Whole seasons stay together, so overlapping stories and anthologies have approximate placements. See the [timeline notes and sources](TIMELINES.md) for each franchise. Series by series keeps each show together. The catalog excludes web shorts and unreleased seasons.
 
 ## Progress rules
 
@@ -139,7 +145,7 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 
 ## Development
 
-Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed gzip/base64 source and expand it into temporary storage on startup.
+Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
 
 Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 

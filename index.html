@@ -3,7 +3,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
 <body class="road">
 <header><div class="wrap head">
-<a href="#top" class="brand"><svg width="35" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</a>
+<a href="#home" class="brand"><svg width="35" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</a>
+<nav id="homeNav" hidden><a href="#home">Home</a><a href="#current">My franchises</a><a href="#explore">Explore</a><a href="#done">Completed</a></nav>
 <div class="divider" hidden></div>
 <label id="pick" hidden><span></span><i data-icon="down"></i><select id="pack" aria-label="Franchise"></select></label>
 <div class="push"></div>
@@ -15,6 +16,28 @@
 <p>Choose one service or connect both to combine watched titles. Watchpath only reads playback history.</p>
 <div id="people"></div>
 <p id="notice" role="alert"></p></dialog>
+<section id="home" role="main" aria-label="Home" hidden>
+<section class="spotlight">
+<img id="scene" alt="">
+<div class="wrap">
+<div class="kicker"></div>
+<h1><a id="featureLink"><img id="featureLogo" alt=""><span></span></a></h1>
+<div class="episode"></div><a id="featureMeta" class="detail"></a>
+<div class="actions"></div>
+</div>
+<div class="pager"><div id="dots"></div><button id="prev" aria-label="Previous title" data-icon="prev"></button><button id="next" aria-label="Next title" data-icon="next"></button></div>
+</section>
+<div class="wrap" role="status" id="homeStatus"></div>
+<section class="wrap" id="current">
+<div class="title"><h2>Your franchises</h2><a href="#explore" class="headLink">Explore all <i data-icon="right"></i></a></div>
+<div class="tray"></div></section>
+<section class="wrap" id="explore">
+<div class="title"><h2>Explore</h2><button id="all" class="headLink"></button></div>
+<div id="library"></div></section>
+<section class="wrap" id="done">
+<div class="title"><h2>Completed</h2></div>
+<div class="tray"></div></section>
+</section>
 <main id="top" hidden>
 <div role="status" id="error">Loading watch orders…</div>
 <section class="hero"><img class="backdrop" alt=""><div class="wrap">
@@ -33,7 +56,7 @@
 <div id="chapters"></div></main>
 <section id="settings" role="main" aria-labelledby="settingsHeading" hidden>
 <div class="settingsWrap">
-<a href="#top" id="back"><i data-icon="back"></i> Back to watchlist</a>
+<a href="#home" id="back"><i data-icon="back"></i> Back to watchlist</a>
 <h1 id="settingsHeading" tabindex="-1">Settings</h1>
 <div class="settingBlock">
 <h2>Preferred streaming service</h2>

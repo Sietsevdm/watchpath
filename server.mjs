@@ -15,17 +15,25 @@ const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
 import {session,save,logout,connect,preferences,setPreference} from './sessions.mjs'
 
-function completed(s){
-  const ids=[]
+// Return only the next unplayed episode per entry for the home carousel.
+function summary({watched,counts,links,episodeList},failed=[]){
+  const episodes={}
+  for(const [key,list] of Object.entries(episodeList)){
+    episodes[key]=list.find(e=>!e.sources.length)
+  }
+  return {watched,counts,links,episodes,failed}
+}
+function library(s){
+  const data={}
   for(const pack of catalog){
     const results=[]
     for(const [provider,a] of s.accounts){
       const snapshot=a.snapshots?.[pack.id]
-      if(snapshot)results.push({provider,...snapshot})
+      if(snapshot)results.push({provider,machineIdentifier:a.machineIdentifier,...snapshot})
     }
-    if(results.length&&combine(pack.nodes,results,false).watched.length===pack.nodes.length)ids.push(pack.id)
+    if(results.length)data[pack.id]=summary(combine(pack.nodes,results))
   }
-  return ids
+  return data
 }
 
 async function handle(req,res){
@@ -41,7 +49,7 @@ async function handle(req,res){
   if(!s)return send(401)
   if(req.url==='/session'){
     const {view,service}=preferences(s)
-    return json({providers,view:view||'map',service:service||null,completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
+    return json({providers,view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name]=req.url.split('/')
@@ -76,8 +84,8 @@ async function handle(req,res){
       }
     }))
     if(updated)save(s)
-    const data=combine(pack.nodes,results,action!=='check')
-    if(action==='check')return json({complete:data.watched.length===pack.nodes.length,failed})
+    const data=combine(pack.nodes,results)
+    if(action==='check')return json({summary:summary(data,failed),available:results.length,failed})
     return json({...data,available:results.length,failed,stale})
   }
   if(!providers.includes(name))return send(400)

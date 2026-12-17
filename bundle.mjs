@@ -1,9 +1,9 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-import {gzipSync} from 'node:zlib'
+import {brotliCompressSync} from 'node:zlib'
 const files=['sessions.mjs','providers.mjs','server.mjs','catalog.json','index.html','app.js','style.css','plex.svg','silo.webp','favicon.svg','title.woff2','OFL.txt','portraits.json']
 const data=Object.fromEntries(files.map(f=>[f,['silo.webp','title.woff2'].includes(f)?readFileSync(f,'base64'):readFileSync(f,'utf8').replaceAll('\r\n','\n')]))
-const payload=gzipSync(JSON.stringify(data)).toString('base64')
-const boot="for(const [file,text] of Object.entries(JSON.parse(require('node:zlib').gunzipSync(Buffer.from(process.argv[1],'base64')))))require('node:fs').writeFileSync(file,text,['silo.webp','title.woff2'].includes(file)?'base64':'utf8');import('./server.mjs')"
+const payload=brotliCompressSync(JSON.stringify(data)).toString('base64')
+const boot="for(const [file,text] of Object.entries(JSON.parse(require('node:zlib').brotliDecompressSync(Buffer.from(process.argv[1],'base64')))))require('node:fs').writeFileSync(file,text,['silo.webp','title.woff2'].includes(file)?'base64':'utf8');import('./server.mjs')"
 if(payload.length>130000)throw Error('Bundle exceeds the Linux command argument budget')
 function stack(proxy){
   const connection=proxy ? `    networks:

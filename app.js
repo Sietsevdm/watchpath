@@ -36,7 +36,7 @@ function menu(){
     else button('Sign in with '+name,()=>connect(name),name)
   }
   if(session.connected.length){
-    button('Sign out of Watchpath',async()=>{await api('logout');changed()})
+    button('Sign out of Watchpath',async()=>{await api('logout');history.replaceState(null,'',location.pathname);changed()})
     button('Back to watchlist',()=>dialog.close())
   }
 }
@@ -104,8 +104,7 @@ try{
       label.textContent=name
       viewer.append(providerLogo(name),label)
     })
-    $('main').hidden=false
-    for(const selector of ['#pick','.divider','#search','#settingsLink','footer'])$(selector).hidden=false
+    $('#settingsLink').hidden=false
     await start()
   }else $('#viewer').click()
 }catch{
@@ -121,6 +120,7 @@ const [catalog,portraits]=await Promise.all(['/catalog.json','/portraits.json'].
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',right:'M4 12h16m-7-7 7 7-7 7',
  settings:'M9 4l1-2h4l1 2 2 1 2.3-.1 2 3.5L20 10.5v3l1.3 2.1-2 3.5L17 19l-2 1-1 2h-4l-1-2-2-1-2.3.1-2-3.5L4 13.5v-3L2.7 8.4l2-3.5L7 5z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  back:'M20 12H4m7-7-7 7 7 7',
  down:'M6 9l6 6 6-6',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',arrow:'M12 3v17m-6-6 6 6 6-6',filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',route:'M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 5h10a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h10M21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',x:'M5 5l14 14M5 19 19 5',check:'M4 12l5 5L20 6'}
@@ -188,12 +188,12 @@ document.addEventListener('error',e=>{
 },true)
 
 // Rank exact matches ahead of missing titles, and live results ahead of stale ones.
-function serviceOrder(links){
- const rank=name=>(links[name]?(progress.failed.includes(name)?2:0):4)+(name===preferred?0:1)
+function serviceOrder(links,failed=progress?.failed||[]){
+ const rank=name=>(links[name]?(failed.includes(name)?2:0):4)+(name===preferred?0:1)
  return services.toSorted((a,b)=>rank(a)-rank(b))
 }
-function serviceButtons(title,links={},sources=[],hero=false){
- return serviceOrder(links).map(name=>{
+function serviceButtons(title,links={},sources=[],hero=false,failed){
+ return serviceOrder(links,failed).map(name=>{
   const played=sources.includes(name)
   const href=links[name]
   const label=escape(`${title} · ${name}`)
@@ -230,23 +230,22 @@ function choose(){
  franchise=catalog.find(p=>p.id===pack.value)
  $('#pick span').textContent=pack.selectedOptions[0].text
  applyTheme()
- const saved=localStorage.getItem(prefix+franchise.id)
- route=Object.hasOwn(franchise.routes,saved)?franchise.routes[saved]:franchise.routes.release||Object.values(franchise.routes)[0]
+ route=selectedRoute(franchise)
  filter='All titles'
  ready=false
  progress=null
  $('#chapters').replaceChildren()
- $('main').classList.add('loading')
+ $('#top').classList.add('loading')
  $('#search').disabled=true
  sync()
 }
 function display(r){
  const before=progress
  progress=r
- markComplete(franchise,franchise.nodes.every(n=>r.watched.includes(n.key)))
+ saveSummary(franchise,r)
  if(ready&&['sources','links','watched','counts','episodeList','failed'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
  ready=true
- $('main').classList.remove('loading')
+ $('#top').classList.remove('loading')
  $('#search').disabled=false
  render()
 }
@@ -264,7 +263,7 @@ async function saveChoice(field,value){
    if(isView)mode=choice
    else preferred=choice
    updateSettings()
-   if(ready)render()
+   if(ready&&screenName!=='home')render()
  }
  const controls=$$('#settings .choices button,#road,#shelf')
  controls.forEach(b=>b.disabled=true)
@@ -296,22 +295,7 @@ function setupSettings(){
  $('#manage').onclick=()=>$('#viewer').click()
  $('#linked').textContent=services.join(' and ')+(services.length>1?' are':' is')+' connected. Watchpath only reads playback history.'
  updateSettings()
- let priorScroll=0
- function navigate(){
-   const settings=location.hash==='#settings'
-   const showingSettings=!$('#settings').hidden
-   if(settings===showingSettings)return
-   if(settings)priorScroll=window.scrollY
-   $('#settings').hidden=!settings
-   for(const selector of ['#top','#pick','.divider','#search','footer'])$(selector).hidden=settings
-   document.title=settings?'Settings · Watchpath':'Watchpath · Franchise tracker'
-   if(settings){
-     $('#settingsHeading').focus({preventScroll:true})
-   }else if(ready&&mode==='road')roads()
-   window.scrollTo({top:settings?0:priorScroll,behavior:'instant'})
- }
- window.addEventListener('hashchange',navigate)
- navigate()
+
 }
 function renderUpNext(){
  const ep=next?.episodes.find(e=>e.sources.length===0)
@@ -350,7 +334,7 @@ function render(){
  const bg=$('.backdrop')
  bg.style.opacity=1;bg.onerror=()=>bg.style.opacity=0
  bg.src=media(focus,'background')
- const logo=$('#wordmark'),title=$('h1 span')
+ const logo=$('#wordmark'),title=$('#top h1 span')
  title.textContent=next?focus.title:franchise.name;title.classList.remove("sr-only");logo.hidden=true
  if(next){
   logo.onload=()=>{title.classList.add('sr-only');logo.hidden=false}
@@ -358,7 +342,7 @@ function render(){
   logo.src=media(focus,'logo')
  }else{logo.onload=null;logo.removeAttribute('src')}
  renderUpNext()
- $('.eyebrow').hidden=!next;$('.actions').hidden=!next;$('#jump').hidden=!next
+ $('.eyebrow').hidden=!next;$('#open-title').hidden=!next;$('#jump').hidden=!next
  $('#number').innerHTML=num(focus.pos)+' <b>/</b> '+num(rows.length)
  $('.percent').innerHTML=`${Math.round(count/rows.length*100)}<span>%</span>`
  $('.watched').innerHTML=`<b>${count}</b> of ${rows.length} watched`
@@ -399,7 +383,7 @@ function chapter(block,index){
  </div><div class="trail">${visible.map(node).join('')}</div></div></div>`
 }
 function draw(){
- document.body.className=mode
+ if(screenName==='watch')document.body.className=mode
  for(const m of ['road','shelf']){$('#'+m).classList.toggle('selected',m===mode);$('#'+m).setAttribute('aria-pressed',String(m===mode))}
  $('#filter span').textContent=filter
  let blocks=[]
@@ -439,6 +423,7 @@ function jump(i){
 $('#jump').onclick=()=>jump(next.pos)
 $('#filter').onclick=()=>pop('Show titles',['All titles','Unwatched','Watched'].map(f=>`<button class="${filter===f?'active':''}" data-filter="${f}">${f}</button>`).join(''))
 $('#search').onclick=()=>{
+ if(screenName==='home')return searchHome()
  pop('Search this order','<input type="search" placeholder="Search titles…" aria-label="Title"><div id="results"></div>')
  const input=$('.content input')
  input.oninput=()=>$('#results').innerHTML=rows.filter(n=>n.title.toLowerCase().includes(input.value.toLowerCase())).map(n=>`<button data-jump="${n.pos}">${num(n.pos)} · ${escape(n.title)}</button>`).join('')||'<p>No results</p>'
@@ -474,6 +459,208 @@ document.addEventListener('click',e=>{
  if(d.cast)pop('Character debuts',people[+d.cast].map(c=>`<p><b>${escape(c.name)}</b> · ${escape(c.actor||'')}<br><small>${escape(c.film)}</small></p>`).join(''))
  if(d.details)details(rows[d.details-1])
 })
+const library=session.library
+let screenName,featured,lastActions,slides=[],expanded=false
+const byId=id=>catalog.find(p=>p.id===id)
+const selectedRoute=p=>{
+ const saved=localStorage.getItem(prefix+p.id)
+ const key=saved==='story'?'chronological':saved
+ return Object.hasOwn(p.routes,key)?p.routes[key]:p.routes.release
+}
+const watchURL=p=>'#watch/'+p.id
+function saveSummary(p,data){
+ const episodes={}
+ for(const [key,list] of Object.entries(data.episodeList))episodes[key]=list.find(e=>!e.sources.length)
+ const {watched,counts,links,failed}=data
+ library[p.id]={watched,counts,links,episodes,failed}
+ markComplete(p,watched.length===p.nodes.length)
+}
+function homeEntry(p){
+ const data=library[p.id]
+ const watched=data?.watched||[]
+ const complete=watched.length===p.nodes.length
+ const started=watched.length>0||Object.values(data?.counts||{}).some(([played])=>played>0)
+ const order=selectedRoute(p)
+ const key=order.keys.find(k=>!watched.includes(k))
+ const node=p.nodes.find(n=>n.key===key)
+ const links=data?.episodes[key]?.links||data?.links[key]||{}
+ const playable=services.some(name=>links[name]&&!data?.failed.includes(name))
+ return {p,data,complete,started,node,playable,count:watched.length,total:p.nodes.length}
+}
+function selectSlide(offset){
+ const i=slides.findIndex(s=>s.p.id===featured)
+ featured=slides[(i+offset+slides.length)%slides.length].p.id
+ renderSlide()
+}
+function renderSlide(){
+ const item=slides.find(s=>s.p.id===featured)||slides[0]
+ if(!item)return
+ const {p,data,node,started,complete,count,total}=item
+ featured=p.id
+ const [accent,,,imdb]=themes[p.id]
+ const ep=data?.episodes[node?.key]
+ const name=node?.title||p.name
+ const hero=$('.spotlight')
+ $('#home').style.setProperty('--accent',accent)
+ $('.kicker').textContent=complete?'Completed':started?'Continue watching':'Discover a franchise'
+ const scene=$('#scene')
+ const src=media(node||{imdb},'background')
+ if(scene.src!==src){
+   scene.hidden=false
+   scene.onerror=()=>{scene.hidden=true}
+   scene.src=src
+ }
+ const logo=$('#featureLogo'),label=$('#featureLink span')
+ $('#featureLink').href=watchURL(p)
+ const wordmark=node&&media(node,'logo')
+ if(!wordmark||logo.src!==wordmark){
+   label.textContent=name
+   label.classList.remove('sr-only')
+   logo.hidden=true
+   logo.onload=wordmark?()=>{label.classList.add('sr-only');logo.hidden=false}:null
+   if(wordmark)logo.src=wordmark
+   else logo.removeAttribute('src')
+ }
+ $('.episode').innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):
+   node?[node.year,tv(node),node.group].filter(Boolean).map(escape).join(' · '):''
+ const meta=$('#featureMeta')
+ meta.href=watchURL(p)
+ meta.innerHTML=escape(p.name)+'<i></i>'+(data?count+' of '+total+' titles watched':total+' titles')+svg('next',15)
+ const links=ep?ep.links:data?.links[node?.key]
+ const actions=links?serviceButtons(name+(ep?' '+episodeLabel(ep):''),links,[],true,data.failed):''
+ const actionRow=hero.querySelector('.actions')
+ const markup=actions||'<a href="'+watchURL(p)+'">View franchise '+svg('right')+'</a>'
+ if(lastActions!==markup){actionRow.innerHTML=markup;lastActions=markup}
+ $('.pager').hidden=slides.length<2
+ const dots=$('#dots')
+ if(dots.children.length!==slides.length){
+   dots.replaceChildren(...slides.map((_,i)=>{
+     const button=document.createElement('button')
+     button.onclick=()=>{featured=slides[i].p.id;renderSlide()}
+     return button
+   }))
+ }
+ for(const [i,s] of slides.entries()){
+   dots.children[i].setAttribute('aria-label',s.p.name)
+   dots.children[i].setAttribute('aria-pressed',String(s.p.id===featured))
+ }
+ for(const tile of $$('#current .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
+}
+function paintTray(selector,entries,poster=false){
+ const el=$(selector)
+ const key=entries.map(e=>[e.p.id,e.count,e.data?.episodes[e.node?.key]?.id].join(':')).join(',')
+ if(el.dataset.key===key)return
+ el.dataset.key=key
+ el.replaceChildren(...entries.map(({p,count,total,complete,node,data})=>{
+   const a=document.createElement('a')
+   a.href=watchURL(p)
+   a.dataset.id=p.id
+   a.className=poster?'poster':'tile'
+   const [accent,,,imdb]=themes[p.id]
+   a.style.setProperty('--c',accent)
+   const image=document.createElement('img')
+   image.loading='lazy'
+   image.alt=''
+   image.onerror=()=>{image.hidden=true}
+   image.src='https://images.metahub.space/'+(poster?'poster':'background')+'/medium/'+imdb+'/img'
+   if(poster){
+     a.innerHTML='<div class="art"></div><b>'+escape(p.name)+'</b><span>'+total+' titles</span>'
+   }else{
+     const percent=Math.round(count/total*100)
+     const ep=data?.episodes[node?.key]
+     const detail=ep?'Next '+escape(episodeCode(ep)):percent+'%'
+     a.innerHTML='<div class="land"><div class="tag">'+escape(p.name)+'</div>'+(complete?'<i class="badge">'+svg('check')+'</i>':'')+
+       '</div><div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
+     a.querySelector('.line div').style.width=percent+'%'
+   }
+   a.firstElementChild.prepend(image)
+   return a
+ }))
+}
+function renderHome(){
+ if(screenName!=='home')return
+ const entries=catalog.map(homeEntry)
+ const last=localStorage.getItem(prefix+'pack')
+ const rank=e=>(e.p.id===last?2:0)+(e.playable?1:0)
+ const active=entries.filter(e=>e.started&&!e.complete).sort((a,b)=>rank(b)-rank(a))
+ const done=entries.filter(e=>e.complete)
+ const explore=entries.filter(e=>!e.started).sort((a,b)=>a.p.name.localeCompare(b.p.name,'en'))
+ const continuing=active.filter(e=>e.node)
+ // A shorter, completed watch order must not silently switch to another order.
+ const candidates=continuing.length?continuing:entries.filter(e=>!e.started).sort((a,b)=>rank(b)-rank(a))
+ slides=(candidates.length?candidates:entries).slice(0,6)
+ $('#current .headLink').hidden=!explore.length
+ renderSlide()
+ for(const [id,data] of [['current',active],['done',done],['explore',explore]]){
+   $('#'+id).hidden=!data.length
+   $('#homeNav a[href="#'+id+'"]').hidden=!data.length
+ }
+ paintTray('#current .tray',active)
+ paintTray('#done .tray',done)
+ paintTray('#library',expanded?explore:explore.slice(0,6),true)
+ $('#all').hidden=explore.length<=6
+ $('#all').innerHTML=(expanded?'Show fewer':'View all '+explore.length)+' '+svg('right')
+ for(const tile of $$('#current .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
+}
+function searchHome(){
+ pop('Search franchises','<input type="search" placeholder="Find a franchise" aria-label="Franchise"><div id="results"></div>')
+ const input=$('.content input')
+ input.oninput=()=>{
+   const matches=catalog.filter(p=>p.name.toLowerCase().includes(input.value.toLowerCase().trim()))
+   $('#results').innerHTML=matches.map(p=>'<a href="'+watchURL(p)+'">'+escape(p.name)+'</a>').join('')||'<p>No matching franchises.</p>'
+ }
+ input.oninput()
+ input.focus()
+}
+$('#prev').onclick=()=>selectSlide(-1)
+$('#next').onclick=()=>selectSlide(1)
+$('#all').onclick=()=>{expanded=!expanded;renderHome()}
+
+function navigate(){
+ const id=location.hash.slice(7)
+ const requested=location.hash.startsWith('#watch/')&&byId(id)
+ const settings=location.hash==='#settings'||location.hash.startsWith('#settings/')
+ const watch=Boolean(requested)
+ const home=!watch&&!settings
+ if(dialog.open)dialog.close()
+ screenName=settings?'settings':watch?'watch':'home'
+ $('#settings').hidden=!settings
+ $('#home').hidden=!home
+ $('#homeNav').hidden=!home
+ for(const selector of ['#top','#pick','.divider','footer'])$(selector).hidden=!watch
+ $('#search').hidden=settings
+ $('#search').disabled=watch&&!ready
+ $('#search').setAttribute('aria-label',home?'Find a franchise':'Find a title')
+ document.title=(settings?'Settings':watch?requested.name:'Home')+' · Watchpath'
+ if(!settings){
+   $('#settingsLink').href=watch?'#settings/'+id:'#settings'
+ }else{
+   const from=byId(location.hash.slice(10))
+   $('#back').href=from?watchURL(from):'#home'
+   $('#back').lastChild.textContent=from?' Back to watchlist':' Back to home'
+ }
+ if(watch){
+   pack.value=id
+   localStorage.setItem(prefix+'pack',id)
+   featured=id
+   document.body.className=mode
+   choose()
+ }else if(home){
+   revision++
+   ready=false
+   document.body.className='landing'
+   for(const prop of ['--accent','--base','--scenery'])document.body.style.removeProperty(prop)
+   delete document.body.dataset.texture
+   renderHome()
+   refreshCompletion()
+ }else{
+   $('#settingsHeading').focus({preventScroll:true})
+ }
+ const section=['#current','#explore','#done'].includes(location.hash)&&$(location.hash)
+ if(section&&!section.hidden)section.scrollIntoView()
+ else window.scrollTo({top:0,behavior:'instant'})
+}
+
 const options=new Map()
 function markComplete(p,done){
   const option=options.get(p.id)
@@ -485,27 +672,38 @@ for(const p of catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en'))){
   const option=new Option(p.name,p.id)
   options.set(p.id,option)
   pack.add(option)
-  markComplete(p,session.completed.includes(p.id))
+  markComplete(p,library[p.id]?.watched.length===p.nodes.length)
 }
 let checking=false,lastCheck=0
 async function refreshCompletion(){
   if(checking||Date.now()-lastCheck<295000)return
   checking=true
+  const status=$('#homeStatus')
+  const offline=new Set()
+  status.textContent=Object.keys(library).length?'Refreshing progress…':'Loading watch history…'
   try{
     for(const p of catalog){
-      if(p===franchise)continue
-      const {complete,failed}=await api('check/'+p.id)
-      if(p!==franchise)markComplete(p,complete)
-      if(failed.length===session.connected.length)break
+      if(screenName==='watch'&&p===franchise)continue
+      const {summary,available,failed}=await api('check/'+p.id)
+      for(const name of failed)offline.add(name)
+      if(screenName!=='watch'||p!==franchise){
+        if(available)library[p.id]=summary
+        markComplete(p,library[p.id]?.watched.length===p.nodes.length)
+        renderHome()
+      }
+      if(failed.length===session.connected.length){
+        for(const entry of Object.values(library))entry.failed=failed
+        renderHome()
+        break
+      }
     }
     lastCheck=Date.now()
+    status.textContent=offline.size?'Some progress may be missing or out of date. Check '+[...offline].join(' and ')+'.':''
   }catch{
-    // Keep saved marks if a background refresh fails.
+    status.textContent='Could not refresh progress. Check server access or reconnect in Settings.'
   }finally{checking=false}
 }
-pack.value=catalog[0].id
-if(catalog.some(p=>p.id===localStorage[prefix+'pack']))pack.value=localStorage[prefix+'pack']
-pack.onchange=()=>{localStorage[prefix+'pack']=pack.value;choose()}
+pack.onchange=()=>{location.hash=watchURL(byId(pack.value))}
 let revision=0
 async function sync(){
   const token=++revision
@@ -532,7 +730,13 @@ async function sync(){
   }
 }
 setupSettings()
-choose()
-setInterval(()=>{if(!document.hidden)sync()},300000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+window.addEventListener('hashchange',navigate)
+navigate()
+function refresh(){
+ if(document.hidden)return
+ if(screenName==='home')refreshCompletion()
+ if(screenName==='watch')sync()
+}
+setInterval(refresh,300000)
+document.addEventListener('visibilitychange',refresh)
 }
