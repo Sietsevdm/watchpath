@@ -42,12 +42,14 @@ New franchises need a documented difference between release and story order. Kee
 ```sh
 node tests/test.mjs
 node tests/settings.test.mjs
+node tests/rating-lookup.test.mjs
 node bundle.mjs
 python tests/smoke.py
 ```
 
 - **Catalog and playback** tests validate the cast, orders, episode ranges, order comparison, queue, merged playback and remaining time.
 - **Settings** tests cover viewer statistics, deduplication, version comparisons, caching and update checks when offline.
+- **Ratings** tests use simulated responses to check movie and episode matches, attribution, provider failures, credentials and caching. The browser suite uses the Plex and Silo fixtures with external lookups disabled.
 - **Browser** tests require Python, Playwright for Python and Microsoft Edge. Rebuild the stacks first. The suite starts the generated app at `127.0.0.1:18099` using [mock provider responses](../tests/mock.cjs). Live-server compatibility still requires testing with actual accounts.
 
 The browser suite covers loading and motion preferences, artwork, title panels, favourite and hidden franchises, chapter state, zoom, focus, minimap navigation, order comparison, timelines and exact episode links. It checks every order in both layouts, the offline notice, viewer isolation, saved preferences, playback positions, fallback, read-only sync, disconnection, restart and outage handling.
@@ -67,5 +69,7 @@ Watchpath is available under the [GNU General Public License v3.0](../LICENSE). 
 Franchise logos identify their respective titles and belong to their owners. Most load from MetaHub. Watchpath bundles five marks from Wikimedia Commons for [Marvel](https://commons.wikimedia.org/wiki/File:Marvel_logo_%28version_2%29.svg), [DC](https://commons.wikimedia.org/wiki/File:DC_Comics_logo.svg), [MonsterVerse](https://commons.wikimedia.org/wiki/File:MonsterVerse_logo.svg), [The Lord of the Rings](https://commons.wikimedia.org/wiki/File:The_Lord_of_the_Rings_logo.svg) and [Wizarding World](https://commons.wikimedia.org/wiki/File:Wizarding_World_logo.svg). The MonsterVerse file contains the PNG extracted from the source SVG. Some marks use CSS colour adjustments for contrast on dark backgrounds.
 
 [TVmaze](https://www.tvmaze.com/) supplies series cast and character names, portraits, season artwork and episode metadata. Watchpath selects and reformats these records for `data/cast.json`, `data/portraits.json`, `data/episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie cast lists, supplemental series credits, movie runtime estimates and additional movie identifiers use [Cinemeta](https://v3-cinemeta.strem.io/).
+
+Watchpath reads source-labelled ratings from [Plex](https://developer.plex.tv/pms/) and [Silo](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json). Optional [TMDB](https://developer.themoviedb.org/reference/tv-episode-details) and [OMDb](https://www.omdbapi.com/) requests fill gaps for individual movies or episodes. The [TMDB](https://www.themoviedb.org/about/logos-attribution) and [IMDb](https://commons.wikimedia.org/wiki/File:IMDb_Logo_Rectangle.svg) marks identify the rating sources. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 The display fonts are bundled locally under the SIL Open Font License. See the licenses for [Big Shoulders Display](../public/assets/OFL.txt), [Cinzel](../public/assets/cinzel-OFL.txt), [Orbitron](../public/assets/orbitron-OFL.txt) and [Barlow Condensed](../public/assets/barlowcondensed-OFL.txt).

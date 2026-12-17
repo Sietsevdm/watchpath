@@ -1,5 +1,6 @@
 import {chapters,entry,enrich,steps} from './src/timing.mjs'
 import {statistics,releaseStatus,checkRelease} from './src/insights.mjs'
+import {ratingSources,lookupRatings} from './src/rating-lookup.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
@@ -30,6 +31,7 @@ const files=new Map(Object.entries({
   '/marvel.svg':['public/assets/marvel.svg','image/svg+xml'], '/dc.svg':['public/assets/dc.svg','image/svg+xml'],
   '/wizarding-world.svg':['public/assets/wizarding-world.svg','image/svg+xml'],
   '/lotr.svg':['public/assets/lotr.svg','image/svg+xml'], '/monsterverse.png':['public/assets/monsterverse.png','image/png'],
+  '/tmdb.svg':['public/assets/tmdb.svg','image/svg+xml'], '/imdb.svg':['public/assets/imdb.svg','image/svg+xml'],
   '/plex.svg':['public/assets/plex.svg','image/svg+xml'], '/silo.webp':['public/assets/silo.webp','image/webp'],
   '/app.js':['src/app.js','text/javascript'], '/catalog.json':['data/catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
@@ -140,10 +142,28 @@ async function handle(req,res){
   if(!s)return send(401)
   if(req.url==='/session'){
     const {view,service,order,hideDone,hidden,favourites,routes,collapsed}=preferences(s)
-    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),synced:synced(s),connected:[...s.accounts.keys()],version:s.version})
+    return json({providers,ratingSources,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),synced:synced(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name,route]=req.url.split('/')
+  if(action==='ratings'){
+    if(!s.accounts.size)return send(401)
+    const pack=catalog.find(p=>p.id===name)
+    const node=pack?.nodes.find(n=>n.key===route)
+    const parts=req.url.split('/')
+    const movie=node?.type==='movie'
+    const episodeId=movie?null:parts[4]
+    if(!node||parts.length!==(movie?4:5))return send(400)
+    // Resolve only catalog movies and actual episodes in this viewer's library.
+    // The browser cannot supply external IDs, API endpoints or arbitrary seasons.
+    const data=snapshot(s,pack)
+    const target=movie?data?.states[route]:data?.episodeList[route]?.find(e=>e.id===episodeId)
+    if(!target)return send(400)
+    const missing=ratingSources.filter(key=>!target.ratings?.[key])
+    const scores=await lookupRatings(node,episodeId,missing)
+    if(req.headers['x-version']!==s.version)return send(401)
+    return json({...scores,...target.ratings})
+  }
   if(action==='collapse'||action==='expand'){
     const keys=req.url.slice(action.length+2).split(',')
     if(!s.accounts.size||keys.some(key=>!sectionKeys.has(key)))return send(400)

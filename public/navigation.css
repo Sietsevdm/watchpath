@@ -8,6 +8,46 @@ header{
  header:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;backdrop-filter:blur(var(--nav-blur,16px))}
 }
 .head{background:none}
+/* A timeline belongs to this franchise, independent of the saved watch order.
+   Keep the link visible beside the horizontally scrolling order tabs. */
+#timelineLink{
+ display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;
+ font:800 19px/1 var(--big);text-transform:uppercase;letter-spacing:.55px;color:#c6cad1;
+ margin-left:6px;padding:0 6px 0 0
+}
+#timelineLink:before{content:"";width:1px;height:20px;margin-right:10px;background:#ffffff2e}
+#timelineLink i{display:flex;color:var(--accent)}
+#timelineLink:hover,#timelineLink:focus-visible{color:white}
+#routes{scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}
+@media(min-width:1121px) and (max-width:1340px){
+ .toolbar:has(#routes button:nth-child(3)) :is(#compare,#chaptersNav,.switch) span{display:none}
+}
+@media(min-width:761px) and (max-width:960px){
+ #routes:has(button:nth-child(3)) small{display:none}
+ #routes:has(button:nth-child(3))~#filter span{display:none}
+ #routes{gap:10px}
+ #timelineLink i{display:none}
+}
+@media(max-width:1120px){
+ #timelineLink{margin-left:3px;font-size:17px}
+ #timelineLink:before{margin-right:4px}
+}
+@media(max-width:760px){
+ #timelineLink{margin:0;font-size:16px;letter-spacing:.35px}
+}
+@media(max-width:470px){
+ #timelineLink i{display:none}
+ #timelineLink:before{margin:0;height:16px}
+}
+@media(max-width:400px){
+ #watchlist #mobileOptions{gap:4px;font-size:13px}
+ #watchlist #mobileOptions i:first-child{display:none}
+ #timelineLink{padding-right:2px;font-size:15px}
+}
+@media(max-width:350px){
+ #watchlist #mobileOptions{gap:2px;font-size:12px;letter-spacing:-.3px}
+ #mobileOptions i:last-child svg{width:13px}
+}
 .head .divider{height:32px;width:1px;border:0;background:linear-gradient(transparent,var(--accent),transparent);position:relative;flex:none}
 .head .divider:before{content:"";position:absolute;inset:5px -1px;background:var(--accent);filter:blur(5px);opacity:.6}
 #pick .franchiseLogo{transition:filter .25s,transform .25s}

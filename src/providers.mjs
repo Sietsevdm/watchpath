@@ -91,7 +91,7 @@ async function read(a,path){
 }
 async function plexPages(a,path,visit){
   for(let offset=0;;){
-    const page=await read(a,path+'?includeGuids=1&X-Plex-Container-Start='+offset+'&X-Plex-Container-Size=200')
+    const page=await read(a,path+'?includeGuids=1&includeOptionalElements=Rating&X-Plex-Container-Start='+offset+'&X-Plex-Container-Size=200')
     const rows=page.Metadata||[]
     rows.forEach(visit)
     offset+=rows.length
@@ -99,6 +99,36 @@ async function plexPages(a,path,visit){
     if(!rows.length)throw Error()
   }
 }
+// Only attributed community ratings belong on the banner. A Plex userRating,
+// an unlabelled critic score and a parent series rating are all different data.
+export function mediaRatings(provider,item){
+  const ratings={}
+  function add(name,value,scale=10){
+    if(name!=='tmdb'&&name!=='imdb')return
+    if(typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value))value=Number(value)
+    if(Number.isFinite(value)&&value>0&&value<=scale)ratings[name]=value/(scale/10)
+  }
+  if(provider==='Plex'){
+    function plexScore(image,value){
+      const source=typeof image==='string'&&image.split('://')[0]
+      add(source==='themoviedb'?'tmdb':source,value)
+    }
+    plexScore(item.ratingImage,item.rating)
+    plexScore(item.audienceRatingImage,item.audienceRating)
+    if(Array.isArray(item.Rating)){
+      for(const row of item.Rating)plexScore(row?.image,row?.value)
+    }
+  }else if(provider==='Silo'){
+    add('tmdb',item.rating_tmdb)
+    add('imdb',item.rating_imdb)
+    // Silo v2 uses a 100-point scale for structured episode ratings.
+    if(Array.isArray(item.ratings)){
+      for(const row of item.ratings)add(row?.source,row?.score,100)
+    }
+  }
+  if(Object.keys(ratings).length)return ratings
+}
+
 // Media positions are seconds inside Watchpath. Provider URLs and signed
 // artwork stay in the encrypted snapshot, never in the browser response.
 function playback(a,item){
@@ -106,7 +136,7 @@ function playback(a,item){
   const state=item.user_data||item
   const duration=Number(plex?item.duration/1000:state.duration_seconds||item.runtime*60)||0
   const position=Number(plex?item.viewOffset/1000:state.position_seconds)||0
-  return {duration,position:position>0&&(!duration||position<duration)?position:0,
+  return {duration,ratings:mediaRatings(a.provider,item),position:position>0&&(!duration||position<duration)?position:0,
     at:(plex?Number(item.lastViewedAt)*1000:Date.parse(item.progress_updated_at))||0}
 }
 function artwork(a,images,path){
@@ -134,8 +164,11 @@ export async function picture(a,id){
   }
   return {type,data:Buffer.concat(pieces)}
 }
-function mergeStream(item,provider,stream){
-  if(!stream)return
+function mergeStream(item,provider,source){
+  if(!source)return
+  const {ratings,...stream}=source
+  // Keep the first known value per source, independently of resume position.
+  if(ratings)item.ratings={...ratings,...item.ratings}
   item.streams??={}
   const existing=item.streams[provider]
   if(!existing||stream.position>existing.position)item.streams[provider]=stream
@@ -190,7 +223,10 @@ async function episodes(a,id,seasons,seasonLists){
     for(let i=0;i<span;i++){
       const duration=stream.duration/span
       const position=Math.max(0,Math.min(duration||Infinity,stream.position-i*duration))
-      rows.push([s+'.'+(Number(n)+i),done,key,title,{...stream,duration,position}])
+      // A file spanning multiple episodes has only one metadata record.
+      const part={...stream,duration,position}
+      if(span>1)delete part.ratings
+      rows.push([s+'.'+(Number(n)+i),done,key,title,part])
     }
   }
   if(a.provider==='Plex'){
@@ -240,8 +276,13 @@ export async function collect(a,nodes,cache){
     if(!tv){
       const versions=[...matches].sort((a,b)=>b[1].stream.position-a[1].stream.position)
       const played=versions.find(([,m])=>m.played)
-      movies[n.key]=(played||versions[0])[1].stream
-      links[n.key]=titleLink(a,(played||versions[0])[0])
+      const [key,chosen]=played||versions[0]
+      const movie=movies[n.key]={...chosen.stream}
+      // Different editions can carry complementary ratings for the same film.
+      for(const [,copy] of versions){
+        if(copy!==chosen&&copy.stream.ratings)movie.ratings={...copy.stream.ratings,...movie.ratings}
+      }
+      links[n.key]=titleLink(a,key)
       result[n.key]=Boolean(played)
       continue
     }

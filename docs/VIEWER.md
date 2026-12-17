@@ -8,7 +8,7 @@
 2. Return to Watchpath. If prompted, select your Silo household viewer and enter its PIN. Plex uses the authenticated account. Switching Plex Home managed users inside Watchpath is unavailable.
 3. To combine both services, select the connected service in the header and sign in to the second one. **Only connect accounts belonging to the same person.** A title watched on either service counts toward your progress.
 
-Use **Home**, **Franchises**, **Timeline** and **Settings** in the navigation bar. On phones the bar sits at the bottom of the screen. To install Watchpath on your device, follow the [installation steps](DEPLOYMENT.md#5-install-watchpath-on-a-phone-or-desktop).
+Use **Home**, **Franchises** and **Settings** in the navigation bar. Open a franchise to find **Timeline** beside its watch order. On phones the bar sits at the bottom of the screen. To install Watchpath on your device, follow the [installation steps](DEPLOYMENT.md#5-install-watchpath-on-a-phone-or-desktop).
 
 ## Find a franchise
 
@@ -18,12 +18,12 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the navigation ba
 
 **Franchises** lists the catalog alphabetically. Search by franchise, movie or show, including spin-offs. Both *Harry Potter* and *Fantastic Beasts* find **Wizarding World**. *Better Call Saul* finds **Breaking Bad**. Filter by progress or choose **Favourites** to see pinned franchises.
 
-- Hover briefly over a card or use the **…** button to preview the next movie or episode. The preview shows time remaining and direct playback links when available. Press Escape or use the close button to dismiss it. The progress line under each card combines the watched count and remaining time.
+- Hover briefly over a card or use the **…** button to preview the next movie or episode below the card. The page scrolls just enough to make room when needed. The preview shows time remaining and direct playback links when available. Press Escape or use the close button to dismiss it. The progress line under each card combines the watched count and remaining time.
 - Select the star on a card or watchlist banner to add a **Favourite**. Pinned franchises appear first on Home and in the **Favourites** filter. Select the star again to unpin one. Hidden and completed filters still apply. Restoring a hidden franchise preserves its star. Each viewer has their own favourites.
 - Select the crossed-out eye on a Home card, a Franchises card or a watchlist to hide that franchise for your viewer. On desktop, hover over the card or focus it to reveal the controls. The franchise disappears from Home, search and browsing. Use **Undo** immediately, or restore it later in **Franchises → Hidden** or **Settings → Franchises**. Your progress and favourite status stay saved. Direct links still work.
 - **Settings → Franchises → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
 
-Home and Franchises use the same backdrops and centred logo artwork. Arrowverse pairs the Arrow and The Flash logos. Alien & Predator uses the AVP logo. If no logo loads, the franchise name appears in its place. The logo in the top bar opens the franchise list or timeline picker. A checkmark beside it means the entire franchise is complete. The same logo heads the story timeline and completed watchlists. Up Next keeps the artwork for the next movie or series.
+Home and Franchises use the same backdrops and centred logo artwork. Arrowverse pairs the Arrow and The Flash logos. Alien & Predator uses the AVP logo. If no logo loads, the franchise name appears in its place. The logo in the top bar opens the franchise list. A checkmark beside it means the entire franchise is complete. The same logo heads the story timeline and completed watchlists. Up Next keeps the artwork for the next movie or series.
 
 Back and Forward restore your position, search, filters and map zoom while the tab stays open. Reloading or switching viewers clears this navigation history.
 
@@ -40,6 +40,8 @@ The catalog covers primarily English-language, live-action franchises. Animated 
 ## Pick up where you left off
 
 **Up Next** shows the first unwatched movie or series in the selected order. For a series, Watchpath checks the episodes available for that entry in season and episode order. It skips any episode watched on either service. The episode code and title appear beneath the series logo, and the buttons open that exact episode. If there are no episode records, a series link can still be available.
+
+**TMDB and IMDb ratings** appear beside the metadata in Up Next, each out of 10. On phones the logos and scores share a line below the title details. For TV, the ratings belong to the exact episode shown. Watchpath leaves out missing scores and never fills in a series average. [Optional rating settings](DEPLOYMENT.md#optional-up-next-ratings) can fill gaps in Plex or Silo metadata.
 
 **Next 5** shows the next five unwatched movies or episodes after Up Next, in your selected watch order. It follows episode crossovers and skips anything completed on either service. A season or series occupies one place if there are no episode records. Open a card for details or use its service buttons to go straight to playback. The row shortens as you reach the end of the order.
 
@@ -83,7 +85,7 @@ Watchpath saves these choices for each viewer on the existing `progress` volume.
 
 ## Story paths and credits
 
-Open **Timeline** from a watchlist to explore that franchise, or from Home to choose one. Search by story year, title or episode code such as `S02E09`. Expand an episode timeline to see where each episode fits. Library matches link to details and streaming services. Entries from the public guide alone have no streaming link.
+Choose a franchise and select **Timeline** beside the watch order. On phones the same button sits next to the watch order menu. Use **Watchlist** to return to your place. Exploring the story timeline leaves your saved watch order unchanged. Search by story year, title or episode code such as `S02E09`. Expand an episode timeline to see where each episode fits. Library matches link to details and streaming services. Entries from the public guide alone have no streaming link.
 
 The numbered points always follow **Chronological**, even on a release-order map. Select a point to open its title, a track name to focus on one story, or an event below the map to locate a crossover. Scroll horizontally or use the arrows. Dashed connectors show selected crossovers and branches. Separate tracks can represent alternate continuities. Dates can be approximate or cover a whole season. See [timeline sources](../TIMELINES.md).
 

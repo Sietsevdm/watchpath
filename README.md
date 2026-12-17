@@ -20,7 +20,7 @@ Both trailers are silent MP4s under 8 MB. The previews use demo accounts.
 
 - **Compare orders.** See which titles move between watch orders. Follow parallel stories and switch shows at the right episode for crossovers.
 - **Explore the map.** Jump between chapters with the minimap, highlight Up Next and the five entries that follow or switch to a poster grid.
-- **Resume on Plex or Silo.** Preview the next episode and time remaining. If your preferred service lacks a title, Watchpath offers the other when available.
+- **Resume on Plex or Silo.** Preview the next episode and time remaining. Up Next shows [TMDB and IMDb ratings](docs/DEPLOYMENT.md#optional-up-next-ratings) for the movie or episode when available. If your preferred service lacks a title, Watchpath offers the other when available.
 - **Make it yours.** Each viewer gets their own progress, favourites, hidden franchises and settings. [Install Watchpath](docs/DEPLOYMENT.md#5-install-watchpath-on-a-phone-or-desktop) on your phone or desktop.
 
 ## Deploy directly from GitHub with Portainer

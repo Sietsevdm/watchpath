@@ -2,9 +2,29 @@ import {period,credit,timelineRows,diagram,storyList} from '../src/atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {steps,entry,chapters,enrich,remaining,compareOrders,upcoming} from '../src/timing.mjs'
-import {collect,combine} from '../src/providers.mjs'
+import {collect,combine,mediaRatings} from '../src/providers.mjs'
 
+assert.deepEqual(mediaRatings('Plex',{
+  ratingImage:'rottentomatoes://image.rating.ripe',rating:9.1,userRating:2,
+  audienceRatingImage:'imdb://image.rating',audienceRating:'7.4',
+  Rating:[{value:6.7,image:'themoviedb://image.rating'}]
+}),{tmdb:6.7,imdb:7.4})
+assert.equal(mediaRatings('Plex',{rating:9,audienceRating:6.4,userRating:7}),undefined)
+assert.deepEqual(mediaRatings('Silo',{rating_tmdb:8.4,rating_imdb:7.9}),{tmdb:8.4,imdb:7.9})
+assert.deepEqual(mediaRatings('Silo',{ratings:[
+  {source:'imdb',score:83},{source:'tmdb',score:10},{source:'rt_critic',score:95}
+]}),{imdb:8.3,tmdb:1})
+assert.equal(mediaRatings('Silo',{rating_imdb:0,rating_tmdb:'N/A',ratings:[null,{source:'tmdb',score:110}]}),undefined)
 const catalog=JSON.parse(readFileSync('data/catalog.json'))
+const film=catalog[0].nodes.find(n=>n.type==='movie')
+const copies=new Map([[1,{stream:{position:90,ratings:{imdb:7.7}}}],
+  [2,{stream:{position:0,ratings:{imdb:7.4,tmdb:7.6}}}]])
+const editions=await collect({provider:'Plex',machineIdentifier:'server'},[film],{
+  index:new Map([['0imdb://'+film.imdb,copies]])
+})
+assert.deepEqual(editions.movies[film.key],{position:90,ratings:{imdb:7.7,tmdb:7.6}})
+assert.match(editions.links[film.key],/metadata%2F1$/)
+assert.deepEqual(copies.get(1).stream.ratings,{imdb:7.7})
 const cast=JSON.parse(readFileSync('data/cast.json'))
 assert.deepEqual(new Set(Object.keys(cast)),new Set(catalog.flatMap(p=>p.nodes.map(n=>n.imdb))))
 for(const [id,actors] of Object.entries(cast)){

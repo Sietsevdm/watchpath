@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as d:
     Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(''.join(cmd[3:]))+";"+cmd[2])
     def start():
         return subprocess.Popen(['node','--require',str(Path(__file__).with_name('mock.cjs').resolve()),'boot.cjs'],cwd=d,
-        env=dict(os.environ,SESSION_DIR=str(Path(d,'.watchpath-sessions')),SECURE_COOKIE='false',PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
+        env=dict(os.environ,TMDB_API_KEY='',OMDB_API_KEY='',SESSION_DIR=str(Path(d,'.watchpath-sessions')),SECURE_COOKIE='false',PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
     proc=start()
     try:
         time.sleep(.6)
@@ -299,7 +299,9 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#timeline .storyRow')
             check_mark('#pick','starwars')
             check_mark('#timeline h1','starwars')
-            assert page.locator('#pick').get_attribute('href')=='#timeline'
+            assert page.locator('#pick').get_attribute('href')=='#franchises'
+            assert page.locator('#homeNav [aria-current=page]').get_attribute('href')=='#franchises'
+            assert page.locator('#homeNav a').count()==3
             assert page.locator('.storyRow').count()==5
             page.fill('#findYear','S02E09')
             assert '2 BBY' in page.inner_text('#timeRows')
@@ -359,6 +361,15 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('.castPanel .castGrid')
             page.click('#close')
             assert page.text_content('#watchlist h1')=='Iron Man 2'
+            def check_ratings(scores):
+                marks=page.locator('#meta .ratingMark')
+                assert marks.evaluate_all("els=>els.map(el=>[el.querySelector('img').alt,el.textContent])")==scores
+                if scores:
+                    page.wait_for_function("() => Array.from(document.querySelectorAll('#meta .ratingMark img')).every(i=>i.naturalWidth>0)")
+                    assert page.locator('#meta .ratingPair').evaluate("el=>el.scrollWidth<=el.offsetWidth+1&&el.getBoundingClientRect().right<=innerWidth")
+                else:
+                    assert not page.locator('#meta .ratingPair').is_visible()
+            check_ratings([['TMDB','6.8/10'],['IMDb','6.9/10']])
             assert '30m' in page.inner_text('#resume')
             assert page.locator('#resume progress').get_attribute('value')=='24'
             assert 'Resume in Silo' in page.inner_text('#open-title')
@@ -376,7 +387,7 @@ with tempfile.TemporaryDirectory() as d:
                 page.click('.brand')
                 page.wait_for_selector('#current [data-id=mcu]')
                 reference=nav_bounds()
-                for target,selector in [('browse','#browse'),('timeline','#browse h1:text-is("Choose a timeline")'),('settings','#settings')]:
+                for target,selector in [('browse','#browse'),('settings','#settings')]:
                     page.click('#homeNav [data-page='+target+']')
                     page.wait_for_selector(selector)
                     assert nav_bounds()==reference,(width,target,reference,nav_bounds())
@@ -390,6 +401,8 @@ with tempfile.TemporaryDirectory() as d:
                 assert page.url.endswith('#franchises')
                 choose('mcu')
                 assert nav_bounds()==reference,(width,'watch',reference,nav_bounds())
+                assert page.locator('.toolbar #timelineLink').get_attribute('href')=='#timeline/mcu'
+                assert page.locator('#timelineLink').is_visible()
                 assert page.locator('.hero,.hero .backdrop').evaluate_all("""els=>els.length===2&&els.every(el=>{
                     const css=getComputedStyle(el)
                     return css.animationName==='none'&&css.transform==='none'
@@ -571,6 +584,16 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#back')
             page.wait_for_selector('body.shelf .trail')
             assert abs(page.evaluate('scrollY')-saved_y)<3
+            # Timeline is local to this franchise, including on the compact toolbar.
+            # Click the visible sticky link directly. Locator auto-scroll would
+            # move the document before the pointer even reaches the toolbar.
+            link_box=page.locator('#timelineLink').bounding_box()
+            page.mouse.click(link_box['x']+link_box['width']/2,link_box['y']+link_box['height']/2)
+            page.wait_for_selector('#timeline .storyRow')
+            assert page.url.endswith('#timeline/mcu')
+            page.click('#returnOrder')
+            page.wait_for_selector('body.shelf .trail')
+            assert abs(page.evaluate('scrollY')-saved_y)<3
             assert page.locator('article').count()==3
             page.click('#jump')
             assert page.locator('article').count()==mcu_size
@@ -594,12 +617,15 @@ with tempfile.TemporaryDirectory() as d:
             # The preferred provider has this series, but only Silo has the next episode.
             choose('walking-dead')
             page.wait_for_selector('#episode b:text-is("S01E03")')
+            check_ratings([])
             assert hero_links()==['https://silo.example/item/twd%3A1%3A3']
             assert 'Showing Silo' in page.inner_text('#fallback')
             choose('dexter')
             page.wait_for_selector('#episode b:text-is("S02E02")')
             dex_links=[plex+'52','https://silo.example/item/dex%3A2%3A2']
             assert hero_links()==dex_links
+            # This episode has TMDB from Silo and IMDb from Plex, independent of series scores.
+            check_ratings([['TMDB','7.8/10'],['IMDb','8.5/10']])
             first=page.locator('.queued').first
             assert 'S02E10' in first.inner_text()
             assert first.locator('a').get_attribute('href')==plex+'60'
@@ -666,7 +692,9 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#settings [data-service=Silo][aria-pressed=true]')
             page.wait_for_selector('#settings [data-view=shelf][aria-pressed=true]')
             page.click('#manage')
-            click('Back to watchlist')
+            click('Back to settings')
+            assert page.locator('#settings').is_visible() and not page.locator('#accounts').is_visible()
+            assert page.locator('#back').get_attribute('href')=='#watch/dexter'
             save_option('view','map','[data-view=road]')
             page.click('#back')
             page.wait_for_selector('body.road #episode b:text-is("S02E02")')
@@ -677,13 +705,29 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#current [data-id=dexter]')
             page.set_viewport_size(dict(width=1360,height=900))
             page.mouse.move(1,1)
-            page.locator('#current [data-id=dexter] .art').evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            # Leave too little room for an episode. Hover must reveal the entire
+            # preview below the card and keep it open when moving to a service.
+            page.locator('#current [data-id=dexter]').evaluate("el=>scrollBy({top:el.getBoundingClientRect().bottom-innerHeight+25,behavior:'instant'})")
             page.hover('#current [data-id=dexter] .art')
             page.wait_for_selector('#cardPreview .previewEpisode')
+            page.hover('#cardPreview .service:first-child')
+            assert page.locator('#cardPreview').evaluate('''p=>
+                p.getBoundingClientRect().top>=p.parentElement.getBoundingClientRect().bottom &&
+                p.getBoundingClientRect().bottom<=innerHeight''')
             assert 'S02E02' in page.inner_text('#cardPreview')
             assert set(page.locator('#cardPreview .service').evaluate_all("aa=>aa.map(a=>a.href)"))==set(dex_links)
             page.keyboard.press('Escape')
             assert not page.locator('#cardPreview').count()
+            # At the page end on mobile, the fixed navigation must stay clear.
+            page.set_viewport_size(dict(width=390,height=844))
+            page.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+            page.locator('#home .homeCard:visible .cardPeek').last.click()
+            page.wait_for_selector('#cardPreview')
+            assert page.locator('#cardPreview').evaluate('''p=>
+                p.getBoundingClientRect().top>=p.parentElement.getBoundingClientRect().bottom &&
+                p.getBoundingClientRect().bottom<=document.querySelector('#homeNav').getBoundingClientRect().top''')
+            page.click('#cardPreview .closePreview')
+            page.set_viewport_size(dict(width=1360,height=900))
             page.click('#dots [aria-label="Dexter"]')
             assert 'S02E02' in page.inner_text('.spotlight .episode')
             assert page.locator('#home .actions a').evaluate_all("aa=>aa.map(a=>a.href)")==dex_links[::-1]
@@ -744,6 +788,7 @@ with tempfile.TemporaryDirectory() as d:
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
+                            check_ratings([])
                             assert not page.locator('#queue').is_visible()
                             check_mark('#watchlist h1','harry-potter')
                             assert not page.locator('#wordmark').count()
@@ -861,6 +906,8 @@ with tempfile.TemporaryDirectory() as d:
                 assert post('session')['collapsed']==session['collapsed']
                 assert ctx.post('/favourite/unknown',headers={'X-Version':version}).status==400
                 assert ctx.post('/service/unknown',headers={'X-Version':version}).status==400
+                for path in ('ratings/unknown/movie','ratings/mcu/not-a-title','ratings/mcu/iron-man/1.1','ratings/dexter/dexter-2','ratings/dexter/dexter-2/999.99'):
+                    assert ctx.post('/'+path,headers={'X-Version':version}).status==400
                 assert ctx.post('/hide/invalid',headers={'X-Version':version}).status==400
                 assert ctx.post('/route/mcu/invalid',headers={'X-Version':version}).status==400
                 assert ctx.post('/order/invalid',headers={'X-Version':version}).status==400

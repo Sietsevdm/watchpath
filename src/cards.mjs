@@ -17,7 +17,7 @@ export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
  panel.id='cardPreview'
  panel.setAttribute('role','region')
  panel.setAttribute('popover','manual')
- let active,trigger,timer,hideTimer,pinned
+ let active,trigger,timer,hideTimer,pinned,placedAt,room
  function close(restore=false){
    clearTimeout(timer)
    dismiss(restore)
@@ -33,8 +33,15 @@ export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
    trigger.removeAttribute('aria-controls')
    pinned=false
  }
- // The top layer escapes scrolling trays and the logo's glow. Never cover
- // the artwork or displace the neighbouring cards when showing a preview.
+ // Don't shrink the last row back under a stationary pointer on dismissal.
+ // Wait until the user scrolls out of the extra space or changes pages.
+ function releaseRoom(){
+   if(!room)return
+   room.card.classList.remove('previewRoom')
+   document.body.style.removeProperty('--preview-end')
+   room=null
+ }
+ // Keep the preview below its card, even when an episode adds an extra line.
  function place(){
    if(!active)return
    if(!active.isConnected||!active.offsetWidth)return close()
@@ -46,8 +53,21 @@ export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
    panel.style.width=Math.max(0,Math.min(viewport-24,Math.max(306,r.width)))+'px'
    panel.style.maxHeight=Math.max(0,bottom-top)+'px'
    const {height,width}=panel.getBoundingClientRect()
-   const y=bottom-r.bottom>=height+5||bottom-r.bottom>r.top-top?r.bottom+5:r.top-height-5
-   panel.style.top=Math.max(top,Math.min(y,bottom-height))+'px'
+   const overflow=Math.ceil(r.bottom+5+height-bottom)
+   if(overflow>0){
+     const end=Math.ceil(scrollY+innerHeight+overflow)
+     const pageHeight=document.documentElement.scrollHeight
+     if(end>pageHeight){
+       const original=room?.card.isConnected?room.original:pageHeight
+       releaseRoom()
+       room={card:active,original}
+       document.body.style.setProperty('--preview-end',end+'px')
+       active.classList.add('previewRoom')
+     }
+     window.scrollBy({top:overflow,behavior:'instant'})
+   }
+   placedAt=scrollY
+   panel.style.top=active.getBoundingClientRect().bottom+5+'px'
    const x=viewport<500?(viewport-width)/2:r.left+(r.width-width)/2
    panel.style.left=Math.max(12,Math.min(x,viewport-width-12))+'px'
  }
@@ -127,7 +147,11 @@ export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
    }else if(e.target.closest('.closePreview'))close(true)
  })
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)})
- document.addEventListener('scroll',e=>{if(active&&e.target!==panel)close()},true)
- window.addEventListener('resize',place)
- window.addEventListener('hashchange',()=>close())
+ document.addEventListener('scroll',e=>{
+   // The instant adjustment in place() also dispatches a scroll event.
+   if(active&&e.target!==panel&&(e.target!==document||scrollY!==placedAt))close()
+   if(room&&e.target===document&&scrollY+innerHeight<=room.original)releaseRoom()
+ },true)
+ window.addEventListener('resize',()=>{releaseRoom();place()})
+ window.addEventListener('hashchange',()=>{releaseRoom();close()})
 }

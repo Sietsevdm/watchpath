@@ -69,9 +69,17 @@ Use server addresses **reachable from the Watchpath container**. Localhost point
 | `PLEX_URL` | `http://192.168.1.100:32400` | For Plex, use a claimed server accessible by the viewer’s Plex account. Omit `/web`. Watchpath also needs outbound access to plex.tv. |
 | `SILO_URL` | `https://silo.example.com` | For Silo, omit `/api/v2`. Configure Silo’s public URL so the browser can open the activation link. |
 | `SILO_WEB_URL` | `https://silo.example.com` | Optional browser address for Silo title links. Defaults to `SILO_URL`. Set this if Watchpath uses an internal hostname to reach Silo. |
+| `TMDB_API_KEY` | Leave blank by default | Optional [TMDB API key or API Read Access Token](https://developer.themoviedb.org/docs/authentication-application) for missing TMDB scores. Enter the value without a Bearer prefix. |
+| `OMDB_API_KEY` | Leave blank by default | Optional [OMDb key](https://www.omdbapi.com/apikey.aspx) for missing IMDb scores. |
 | `PROXY_NETWORK` | `proxy` | Proxy stack only. Defaults to `proxy`. Set this if the external network has a different name. |
 | `SECURE_COOKIE` | `true` | Set to `true` for HTTPS, including HTTPS terminated by NPM. Defaults to `true` in the proxy stack and `false` in the published stack. Use `false` only for direct trusted LAN HTTP. |
 | `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays `8098`. |
+
+### Optional Up Next ratings
+
+Watchpath reads ratings supplied by Plex and Silo during normal sync. No extra credentials are needed for those scores. After updating, use **Settings → Connections → Sync now** to refresh older saved data.
+
+If a score is missing, add either or both keys above in Portainer and redeploy. Keep the keys out of Git. Only configured services receive lookups for missing scores on the displayed movie or episode. The server sends public title identifiers and, for an episode, its season and number. It keeps viewer accounts and playback positions private. Successful lookups are cached in memory for a day. Missing results and errors are retried on demand after five minutes. Leave both variables empty to disable all external ratings lookups.
 
 ### Deploy and check health
 

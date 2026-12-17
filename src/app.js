@@ -71,7 +71,10 @@ function menu(){
   }
   if(session.connected.length){
     button('Sign out of Watchpath',async()=>{await api('logout');history.replaceState(null,'',location.pathname);changed()})
-    button('Back to watchlist',()=>dialog.close())
+    button('Back to settings',()=>{
+      dialog.close()
+      if($('#settings').hidden)location.hash=$('#settingsLink').hash
+    })
   }
 }
 async function connect(name){
@@ -139,6 +142,7 @@ try{
       viewer.append(providerLogo(name),label)
     })
     $('#settingsLink').hidden=false
+    $('#tmdbCredit').hidden=!session.ratingSources.includes('tmdb')
     await start()
   }else{loading.hidden=true;$('#viewer').click()}
 }catch{
@@ -163,6 +167,7 @@ const drawings={
  compare:'M3 6h17m-4-4 4 4-4 4M21 18H4m4 4-4-4 4-4',
  fit:'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5',
  minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ timeline:'M2 12h20M6 12V8m6 4v4m6-4V8M8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
  hide:'M3 3L21 21M10 5Q17 4 22 12L19 16M5 8L2 12Q8 22 17 18M10 10Q8 16 14 14',
  eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
@@ -471,6 +476,7 @@ function choose(p,saved){
  if(isTimeline)franchiseHeading($('#timeline h1'),p)
  $('#eraGuide').textContent=''
  $('#returnOrder').href=watchURL(p)
+ $('#timelineLink').href=timelineURL(p)
  $('#branchMap').replaceChildren()
  zoom=saved?.zoom??100
  applyTheme()
@@ -651,6 +657,33 @@ $('#upcoming').onclick=e=>{
  const {n,ep}=upcoming(rows)[button.dataset.queue]
  details(n,ep?.id)
 }
+function renderRatings(node,ep,play){
+ if(!node||(!ep&&node.type!=='movie'))return
+ const local=play?.ratings||{}
+ const pair=document.createElement('span')
+ pair.className='ratingPair'
+ pair.setAttribute('role','group')
+ pair.setAttribute('aria-label',(ep?episodeCode(ep):'Movie')+' ratings')
+ $('#meta').append(pair)
+ function paint(scores){
+   pair.innerHTML=['tmdb','imdb'].map(key=>{
+     const rating=scores[key]
+     if(!Number.isFinite(rating)||rating<=0||rating>10)return ''
+     const label=key==='tmdb'?'TMDB':'IMDb'
+     return '<span class="ratingMark '+key+'"><img src="/'+key+'.svg" alt="'+label+'">'+
+       '<span>'+rating.toFixed(1)+'<small>/10</small></span></span>'
+   }).join('')
+   pair.hidden=!pair.childElementCount
+ }
+ paint(local)
+ if(!session.ratingSources.some(key=>!local[key]))return
+ const path='ratings/'+franchise.id+'/'+(node.base||node.key)+(ep?'/'+ep.id:'')
+ // Render local ratings immediately. A newer banner replaces this element,
+ // so late responses from another episode can never overwrite its scores.
+ api(path).then(scores=>{
+   if(pair.isConnected)paint({...scores,...local})
+ }).catch(()=>{}) // A metadata outage must never interrupt playback or sync.
+}
 function renderUpNext(){
  const ep=next?.episodes.find(e=>e.sources.length===0)
  const target=ep||next
@@ -662,7 +695,8 @@ function renderUpNext(){
  const episode=$('#episode')
  episode.hidden=!ep
  episode.innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):''
- $('#meta').innerHTML=next?[next.year,tv(next),next.group].filter(Boolean).map(escape).join('<u></u>'):''
+ $('#meta').innerHTML=next?'<span class="basicInfo">'+[next.year,tv(next),next.group].filter(Boolean).map(escape).join('<u></u>')+'</span>':''
+ renderRatings(next,ep,play)
  const actions=$('#open-title')
  actions.innerHTML=target?serviceButtons(title,target.links,target.sources||target.services,true,progress.failed,play):''
  if(next?.episodes.length)actions.insertAdjacentHTML('beforeend',episodesButton(next))
@@ -1253,7 +1287,7 @@ const hidden=p=>session.hidden.includes(p.id)
 const complete=p=>library[p.id]?.watched.length===p.nodes.length
 const visible=p=>!hidden(p)&&!(session.hideDone&&complete(p))
 const timelineURL=p=>'#timeline/'+p.id
-let tab='all',browseTarget='watch',selected='',chronology=[]
+let tab='all',selected='',chronology=[]
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
 const matches=(p,q)=>[p.name,...p.nodes.map(n=>n.title)].some(t=>normalize(t).includes(q))
 function browse(){
@@ -1273,11 +1307,10 @@ function browse(){
    b.hidden=b.dataset.tab==='finished'&&session.hideDone
    b.setAttribute('aria-pressed',String(tab===b.dataset.tab))
  }
- $('#browse h1').textContent=browseTarget==='timeline'?'Choose a timeline':'Franchises'
  $('#matchCount').textContent=list.length+' franchise'+(list.length===1?'':'s')+(tab==='hidden'?' hidden':' · A–Z')
  const grid=$('#collection')
  const times=list.map(p=>library[p.id]?timeLabel(p.routes.release.keys,library[p.id].states):'')
- const key=[browseTarget,tab,...list.map(p=>p.id+':'+(library[p.id]?.watched.length||0))].join(',')
+ const key=[tab,...list.map(p=>p.id+':'+(library[p.id]?.watched.length||0))].join(',')
  if(grid.dataset.key===key){
    // During the initial scan individual runtimes arrive one by one. Keep
    // the artwork, keyboard focus and open controls in place.
@@ -1299,7 +1332,7 @@ function browse(){
    el.style.setProperty('--tone',themes[p.id][0])
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
-   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'">'+franchiseArt(p)+'<strong>'+title+(complete(p)?' ✓':'')+'</strong>'+cardStats(count,p.nodes.length,times[i])+'<progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+peekButton(p)+star(p)+visibilityButton(p)
+   el.innerHTML='<a href="'+watchURL(p)+'">'+franchiseArt(p)+'<strong>'+title+(complete(p)?' ✓':'')+'</strong>'+cardStats(count,p.nodes.length,times[i])+'<progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+peekButton(p)+star(p)+visibilityButton(p)
    return el
  }))
  if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'
@@ -1420,6 +1453,8 @@ $('#all').onclick=()=>{expanded=!expanded;renderHome()}
 let isTimeline=false
 const positions=scrollMemory(()=>({tab,query:$('#findPack').value,year:$('#findYear').value,selected,filter,zoom,expanded,featured,focusMode:navigation.focused()}))
 function navigate(){
+ // Keep old picker bookmarks useful. Per-franchise timeline links still open directly.
+ if(location.hash==='#timeline')history.replaceState(history.state,'','#franchises')
  const saved=positions.enter()
  const [page,id]=location.hash.slice(1).split('/')
  const requested=['watch','timeline'].includes(page)&&byId(id)
@@ -1438,12 +1473,10 @@ function navigate(){
  $('#watchlist').hidden=isTimeline
  $('footer').hidden=settings
  for(const selector of ['#top','#pick','.divider'])$(selector).hidden=!watch
- $('#pick').href=isTimeline?'#timeline':'#franchises'
  $('#search').hidden=settings||browsing||isTimeline
  $('#search').disabled=watch&&!ready
  $('#search').setAttribute('aria-label',home?'Find a franchise':'Find a title')
- $('#timelineLink').href=watch?timelineURL(requested):'#timeline'
- const active=page==='timeline'?'timeline':watch?'browse':screenName
+ const active=watch?'browse':screenName
  for(const a of $$('#homeNav a')){
    if(a.dataset.page===active)a.setAttribute('aria-current','page')
    else a.removeAttribute('aria-current')
@@ -1474,7 +1507,6 @@ function navigate(){
    if(home&&saved){expanded=saved.expanded;featured=saved.featured}
    if(home)renderHome()
    if(browsing){
-     browseTarget=page==='timeline'?'timeline':'watch'
      tab=saved?.tab??(id==='favourites'?'favourites':'all')
      if(tab==='finished'&&session.hideDone)tab='all'
      $('#findPack').value=saved?.query??''
