@@ -216,6 +216,57 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('article.done').filter(has_text='WandaVision').count()==1
             assert page.locator('#road').get_attribute('aria-pressed')=='true'
             assert page.locator('article .service').count()==2*mcu_size
+            # Pin from the watchlist, filter from the library, then restore from Home.
+            page.click('#savePack .star')
+            page.wait_for_selector('#savePack [aria-pressed=true]')
+            page.click('.brand')
+            page.wait_for_selector('#favourites [data-id=mcu]')
+            assert not page.locator('#current [data-id=mcu]').count()
+            page.click('#favourites .headLink')
+            page.wait_for_selector('#tabs [data-tab=favourites][aria-pressed=true]')
+            assert page.locator('#collection a').count()==1
+            page.click('#collection [data-favourite=mcu]')
+            page.wait_for_selector('#collection a',state='detached')
+            page.click('[data-tab=all]')
+            page.click('#collection [data-favourite=grease]')
+            page.wait_for_selector('#collection [data-favourite=grease][aria-pressed=true]')
+            page.reload()
+            page.wait_for_selector('#collection [data-favourite=grease][aria-pressed=true]')
+            choose('mcu')
+            assert page.locator('.queued').count()==5
+            assert 'Thor' in page.locator('.queueCard').first.inner_text()
+            page.locator('.queueCard').first.click()
+            assert page.locator('#heading').inner_text().lower()=='thor'
+            page.click('#close')
+            page.click('#compare')
+            assert page.locator('#positions button').count()==mcu_size
+            page.click('[data-rank="4"]')
+            page.click('[data-sort=chronological]')
+            assert 'Captain America' in page.locator('#positions button').first.inner_text()
+            assert page.locator('[data-rank="4"]').get_attribute('aria-expanded')=='true'
+            page.check('#comparison input')
+            assert 0<page.locator('#positions button').count()<mcu_size
+            page.click('#applyOrder')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            assert 'Captain America' in page.locator('article').first.text_content()
+            page.click('[data-route=release]')
+            page.wait_for_selector('[data-route=release][aria-pressed=true]')
+            for width in [375,1280]:
+                page.set_viewport_size(dict(width=width,height=825))
+                before=page.locator('article').first.bounding_box()['height']
+                page.click('[data-zoom=in]')
+                assert page.locator('article').first.bounding_box()['height']>before
+                page.click('[data-zoom=out]')
+                page.click('[data-zoom=out]')
+                assert page.locator('article').first.bounding_box()['height']<before
+                page.click('[data-zoom=fit]')
+                assert page.locator('.miniMap button').count()==mcu_size
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.click('#overview [data-jump="7"]')
+                page.wait_for_selector('article.jumpFocus[data-pos="7"]')
+                assert page.locator('[data-zoom=reset]').inner_text()=='100%'
+                assert not page.locator('#overview').is_visible()
+            page.set_viewport_size(dict(width=375,height=812))
             assert targets('Iron Man 2')==[['https://silo.example/item/movie%3Airon-man-2','_blank']]
             def episodes():
                 page.locator('article').filter(has_text='WandaVision').locator('.episodeButton').click()
@@ -267,6 +318,12 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#episode b:text-is("S02E02")')
             dex_links=[plex+'52','https://silo.example/item/dex%3A2%3A2']
             assert hero_links()==dex_links
+            first=page.locator('.queued').first
+            assert 'S02E10' in first.inner_text()
+            assert first.locator('a').get_attribute('href')==plex+'60'
+            first.locator('.queueCard').click()
+            page.wait_for_selector('#panel [data-episode="2.10"]')
+            page.click('#close')
             assert 'Waiting to Exhale' in page.inner_text('#episode')
             assert 'Plex · 15m' in page.inner_text('#resume')
             assert page.locator('#resume progress').get_attribute('value')=='25'
@@ -344,6 +401,7 @@ with tempfile.TemporaryDirectory() as d:
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
+                            assert not page.locator('#queue').is_visible()
                             assert page.text_content('#watchlist h1')=='Harry Potter'
                             assert page.inner_text('#percent')=='100%'
                         else:
@@ -406,7 +464,12 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#collection [data-id=harry-potter]')
             assert card('harry-potter').text_content()=='Harry Potter'
             page.click('#viewer')
-            click('Sign out of Watchpath')
+            # Plex is already disconnected, so its sign-in button is present
+            # even before logout. Wait for the response and the other button.
+            with page.expect_response(url+'/logout') as logout:
+                click('Sign out of Watchpath')
+            assert logout.value.ok
+            page.wait_for_selector('#people button:text-is("Sign in with Silo")')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
             assert not list(vault.glob('*.session'))
             # Each sign-in uses a fresh cookie jar, including for returning viewers.
@@ -428,6 +491,8 @@ with tempfile.TemporaryDirectory() as d:
                 version=session['version']
                 assert session['view']==expected,(provider,session['view'])
                 assert session['service']==service
+                assert session['favourites']==(['grease'] if provider=='Silo' and profile==1 else [])
+                assert ctx.post('/favourite/unknown',headers={'X-Version':version}).status==400
                 assert ctx.post('/service/unknown',headers={'X-Version':version}).status==400
                 assert ctx.post('/hide/invalid',headers={'X-Version':version}).status==400
                 assert ctx.post('/route/mcu/invalid',headers={'X-Version':version}).status==400
@@ -463,7 +528,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

@@ -67,12 +67,12 @@ async function handle(req,res){
   const s=session(req,res)
   if(!s)return send(401)
   if(req.url==='/session'){
-    const {view,service,order,hideDone,hidden,routes}=preferences(s)
-    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],routes:routes||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
+    const {view,service,order,hideDone,hidden,favourites,routes}=preferences(s)
+    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name,route]=req.url.split('/')
-  if(['view','service','order','hideDone','hide','show','route'].includes(action)){
+  if(['view','service','order','hideDone','hide','show','favourite','unfavourite','route'].includes(action)){
     const pack=catalog.find(p=>p.id===name)
     return setPreference(s,action,name,pack,route)?json({[action]:name}):send(400)
   }

@@ -17641,5 +17641,2085 @@
         ]
       }
     }
+  },
+  {
+    "id": "mummy",
+    "name": "The Mummy & The Scorpion King",
+    "theme": [
+      "#f5c46e",
+      "#171007",
+      "mist",
+      "tt0120616"
+    ],
+    "nodes": [
+      {
+        "key": "tt0120616",
+        "type": "movie",
+        "imdb": "tt0120616",
+        "title": "The Mummy",
+        "year": 1999,
+        "group": "The Mummy",
+        "minutes": 124,
+        "tmdb": 564
+      },
+      {
+        "key": "tt0209163",
+        "type": "movie",
+        "imdb": "tt0209163",
+        "title": "The Mummy Returns",
+        "year": 2001,
+        "group": "The Mummy",
+        "minutes": 130,
+        "tmdb": 1734
+      },
+      {
+        "key": "tt0277296",
+        "type": "movie",
+        "imdb": "tt0277296",
+        "title": "The Scorpion King",
+        "year": 2002,
+        "group": "The Scorpion King",
+        "minutes": 92,
+        "tmdb": 9334
+      },
+      {
+        "key": "tt0859163",
+        "type": "movie",
+        "imdb": "tt0859163",
+        "title": "The Mummy: Tomb of the Dragon Emperor",
+        "year": 2008,
+        "group": "The Mummy",
+        "minutes": 112,
+        "tmdb": 1735
+      },
+      {
+        "key": "tt1104123",
+        "type": "movie",
+        "imdb": "tt1104123",
+        "title": "The Scorpion King 2: Rise of a Warrior",
+        "year": 2008,
+        "group": "The Scorpion King",
+        "minutes": 109,
+        "tmdb": 13486
+      },
+      {
+        "key": "tt1781896",
+        "type": "movie",
+        "imdb": "tt1781896",
+        "title": "The Scorpion King 3: Battle for Redemption",
+        "year": 2012,
+        "group": "The Scorpion King",
+        "minutes": 106,
+        "tmdb": 78049
+      },
+      {
+        "key": "tt3086386",
+        "type": "movie",
+        "imdb": "tt3086386",
+        "title": "The Scorpion King 4: Quest for Power",
+        "year": 2015,
+        "group": "The Scorpion King",
+        "minutes": 105,
+        "tmdb": 297291
+      },
+      {
+        "key": "tt7338690",
+        "type": "movie",
+        "imdb": "tt7338690",
+        "title": "The Scorpion King: Book of Souls",
+        "year": 2018,
+        "group": "The Scorpion King",
+        "minutes": 102,
+        "tmdb": 522417
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0120616",
+          "tt0209163",
+          "tt0277296",
+          "tt0859163",
+          "tt1104123",
+          "tt1781896",
+          "tt3086386",
+          "tt7338690"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt1104123",
+          "tt0277296",
+          "tt1781896",
+          "tt3086386",
+          "tt7338690",
+          "tt0120616",
+          "tt0209163",
+          "tt0859163"
+        ]
+      },
+      "scorpion": {
+        "name": "The Scorpion King",
+        "keys": [
+          "tt1104123",
+          "tt0277296",
+          "tt1781896",
+          "tt3086386",
+          "tt7338690"
+        ]
+      },
+      "oconnell": {
+        "name": "The Mummy",
+        "keys": [
+          "tt0120616",
+          "tt0209163",
+          "tt0859163"
+        ]
+      }
+    }
+  },
+  {
+    "id": "death-race",
+    "name": "Death Race",
+    "theme": [
+      "#f99e53",
+      "#14100c",
+      "grid",
+      "tt0452608"
+    ],
+    "nodes": [
+      {
+        "key": "tt0072856",
+        "type": "movie",
+        "imdb": "tt0072856",
+        "title": "Death Race 2000",
+        "year": 1975,
+        "group": "Corman films",
+        "minutes": 80,
+        "tmdb": 13282
+      },
+      {
+        "key": "tt0452608",
+        "type": "movie",
+        "imdb": "tt0452608",
+        "title": "Death Race",
+        "year": 2008,
+        "group": "Prison races",
+        "minutes": 105,
+        "tmdb": 10483
+      },
+      {
+        "key": "tt1500491",
+        "type": "movie",
+        "imdb": "tt1500491",
+        "title": "Death Race 2",
+        "year": 2010,
+        "group": "Prison races",
+        "minutes": 100,
+        "tmdb": 51620
+      },
+      {
+        "key": "tt1988591",
+        "type": "movie",
+        "imdb": "tt1988591",
+        "title": "Death Race: Inferno",
+        "year": 2013,
+        "group": "Prison races",
+        "minutes": 104,
+        "tmdb": 156717
+      },
+      {
+        "key": "tt5493706",
+        "type": "movie",
+        "imdb": "tt5493706",
+        "title": "Death Race 2050",
+        "year": 2017,
+        "group": "Corman films",
+        "minutes": 93,
+        "tmdb": 401544
+      },
+      {
+        "key": "tt3807900",
+        "type": "movie",
+        "imdb": "tt3807900",
+        "title": "Death Race 4: Beyond Anarchy",
+        "year": 2018,
+        "group": "Prison races",
+        "minutes": 111,
+        "tmdb": 401478
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0072856",
+          "tt0452608",
+          "tt1500491",
+          "tt1988591",
+          "tt5493706",
+          "tt3807900"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt1500491",
+          "tt1988591",
+          "tt0452608",
+          "tt3807900",
+          "tt0072856",
+          "tt5493706"
+        ]
+      },
+      "prison": {
+        "name": "Prison races",
+        "keys": [
+          "tt1500491",
+          "tt1988591",
+          "tt0452608",
+          "tt3807900"
+        ]
+      },
+      "corman": {
+        "name": "Corman films",
+        "keys": [
+          "tt0072856",
+          "tt5493706"
+        ]
+      }
+    }
+  },
+  {
+    "id": "texas-chainsaw",
+    "name": "The Texas Chainsaw Massacre",
+    "theme": [
+      "#e58b50",
+      "#16100d",
+      "dots",
+      "tt0072271"
+    ],
+    "nodes": [
+      {
+        "key": "tt0072271",
+        "type": "movie",
+        "imdb": "tt0072271",
+        "title": "The Texas Chain Saw Massacre",
+        "year": 1974,
+        "group": "Original",
+        "minutes": 83,
+        "tmdb": 30497
+      },
+      {
+        "key": "tt0092076",
+        "type": "movie",
+        "imdb": "tt0092076",
+        "title": "The Texas Chainsaw Massacre 2",
+        "year": 1986,
+        "group": "Early sequels",
+        "minutes": 100,
+        "tmdb": 16337
+      },
+      {
+        "key": "tt0099994",
+        "type": "movie",
+        "imdb": "tt0099994",
+        "title": "Leatherface: Texas Chainsaw Massacre III",
+        "year": 1990,
+        "group": "Early sequels",
+        "minutes": 81,
+        "tmdb": 25018
+      },
+      {
+        "key": "tt0110978",
+        "type": "movie",
+        "imdb": "tt0110978",
+        "title": "Texas Chainsaw Massacre: The Next Generation",
+        "year": 1995,
+        "group": "Early sequels",
+        "minutes": 95,
+        "tmdb": 16780
+      },
+      {
+        "key": "tt0324216",
+        "type": "movie",
+        "imdb": "tt0324216",
+        "title": "The Texas Chainsaw Massacre",
+        "year": 2003,
+        "group": "Remake",
+        "minutes": 98,
+        "tmdb": 9373
+      },
+      {
+        "key": "tt0420294",
+        "type": "movie",
+        "imdb": "tt0420294",
+        "title": "The Texas Chainsaw Massacre: The Beginning",
+        "year": 2006,
+        "group": "Remake",
+        "minutes": 91,
+        "tmdb": 10781
+      },
+      {
+        "key": "tt1572315",
+        "type": "movie",
+        "imdb": "tt1572315",
+        "title": "Texas Chainsaw 3D",
+        "year": 2013,
+        "group": "3D trilogy",
+        "minutes": 92,
+        "tmdb": 76617
+      },
+      {
+        "key": "tt2620590",
+        "type": "movie",
+        "imdb": "tt2620590",
+        "title": "Leatherface",
+        "year": 2017,
+        "group": "3D trilogy",
+        "minutes": 88,
+        "tmdb": 300665
+      },
+      {
+        "key": "tt11755740",
+        "type": "movie",
+        "imdb": "tt11755740",
+        "title": "Texas Chainsaw Massacre",
+        "year": 2022,
+        "group": "2022 sequel",
+        "minutes": 83,
+        "tmdb": 632727
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0072271",
+          "tt0092076",
+          "tt0099994",
+          "tt0110978",
+          "tt0324216",
+          "tt0420294",
+          "tt1572315",
+          "tt2620590",
+          "tt11755740"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt2620590",
+          "tt0420294",
+          "tt0072271",
+          "tt0324216",
+          "tt0092076",
+          "tt0099994",
+          "tt0110978",
+          "tt1572315",
+          "tt11755740"
+        ]
+      },
+      "early": {
+        "name": "Early films",
+        "keys": [
+          "tt0072271",
+          "tt0092076",
+          "tt0099994",
+          "tt0110978"
+        ]
+      },
+      "remake": {
+        "name": "Remake",
+        "keys": [
+          "tt0420294",
+          "tt0324216"
+        ]
+      },
+      "trilogy": {
+        "name": "3D trilogy",
+        "keys": [
+          "tt2620590",
+          "tt0072271",
+          "tt1572315"
+        ]
+      },
+      "legacy": {
+        "name": "2022 sequel",
+        "keys": [
+          "tt0072271",
+          "tt11755740"
+        ]
+      }
+    }
+  },
+  {
+    "id": "exorcist",
+    "name": "The Exorcist",
+    "theme": [
+      "#addda4",
+      "#0a120e",
+      "mist",
+      "tt0070047"
+    ],
+    "nodes": [
+      {
+        "key": "tt0070047",
+        "type": "movie",
+        "imdb": "tt0070047",
+        "title": "The Exorcist",
+        "year": 1973,
+        "group": "Georgetown",
+        "minutes": 122,
+        "tmdb": 9552
+      },
+      {
+        "key": "tt0076009",
+        "type": "movie",
+        "imdb": "tt0076009",
+        "title": "Exorcist II: The Heretic",
+        "year": 1977,
+        "group": "The Heretic",
+        "minutes": 118,
+        "tmdb": 11586
+      },
+      {
+        "key": "tt0099528",
+        "type": "movie",
+        "imdb": "tt0099528",
+        "title": "The Exorcist III",
+        "year": 1990,
+        "group": "Georgetown",
+        "minutes": 110,
+        "tmdb": 11587
+      },
+      {
+        "key": "tt0204313",
+        "type": "movie",
+        "imdb": "tt0204313",
+        "title": "Exorcist: The Beginning",
+        "year": 2004,
+        "group": "The Beginning",
+        "minutes": 114,
+        "tmdb": 11026
+      },
+      {
+        "key": "tt0449086",
+        "type": "movie",
+        "imdb": "tt0449086",
+        "title": "Dominion: Prequel to the Exorcist",
+        "year": 2005,
+        "group": "Dominion",
+        "minutes": 116,
+        "tmdb": 12700
+      },
+      {
+        "key": "tt5368542-1",
+        "type": "tv",
+        "imdb": "tt5368542",
+        "title": "The Exorcist (Season 1)",
+        "year": 2016,
+        "group": "The Exorcist",
+        "seasons": [
+          1
+        ],
+        "minutes": 45,
+        "expected": 10,
+        "posters": {
+          "1": "120/300520.jpg"
+        },
+        "tvdb": 311816
+      },
+      {
+        "key": "tt5368542-2",
+        "type": "tv",
+        "imdb": "tt5368542",
+        "title": "The Exorcist (Season 2)",
+        "year": 2017,
+        "group": "The Exorcist",
+        "seasons": [
+          2
+        ],
+        "minutes": 45,
+        "expected": 10,
+        "posters": {
+          "2": "128/321816.jpg"
+        },
+        "tvdb": 311816
+      },
+      {
+        "key": "tt12921446",
+        "type": "movie",
+        "imdb": "tt12921446",
+        "title": "The Exorcist: Believer",
+        "year": 2023,
+        "group": "Believer",
+        "minutes": 111,
+        "tmdb": 807172
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0070047",
+          "tt0076009",
+          "tt0099528",
+          "tt0204313",
+          "tt0449086",
+          "tt5368542-1",
+          "tt5368542-2",
+          "tt12921446"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0449086",
+          "tt0204313",
+          "tt0070047",
+          "tt0076009",
+          "tt0099528",
+          "tt5368542-1",
+          "tt5368542-2",
+          "tt12921446"
+        ]
+      },
+      "films": {
+        "name": "Films",
+        "keys": [
+          "tt0449086",
+          "tt0204313",
+          "tt0070047",
+          "tt0076009",
+          "tt0099528",
+          "tt12921446"
+        ]
+      },
+      "tv": {
+        "name": "TV branch",
+        "keys": [
+          "tt0070047",
+          "tt5368542-1",
+          "tt5368542-2"
+        ]
+      },
+      "believer": {
+        "name": "Believer",
+        "keys": [
+          "tt0070047",
+          "tt12921446"
+        ]
+      }
+    }
+  },
+  {
+    "id": "army-of-the-dead",
+    "name": "Army of the Dead",
+    "theme": [
+      "#f693bb",
+      "#160d16",
+      "dots",
+      "tt0993840"
+    ],
+    "nodes": [
+      {
+        "key": "tt0993840",
+        "type": "movie",
+        "imdb": "tt0993840",
+        "title": "Army of the Dead",
+        "year": 2021,
+        "group": "Las Vegas",
+        "minutes": 148,
+        "tmdb": 503736
+      },
+      {
+        "key": "tt13024674",
+        "type": "movie",
+        "imdb": "tt13024674",
+        "title": "Army of Thieves",
+        "year": 2021,
+        "group": "Europe",
+        "minutes": 128,
+        "tmdb": 796499
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0993840",
+          "tt13024674"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt13024674",
+          "tt0993840"
+        ]
+      }
+    }
+  },
+  {
+    "id": "orphan",
+    "name": "Orphan",
+    "theme": [
+      "#b89ade",
+      "#100c14",
+      "mist",
+      "tt1148204"
+    ],
+    "nodes": [
+      {
+        "key": "tt1148204",
+        "type": "movie",
+        "imdb": "tt1148204",
+        "title": "Orphan",
+        "year": 2009,
+        "group": "Esther",
+        "minutes": 123,
+        "tmdb": 21208
+      },
+      {
+        "key": "tt11851548",
+        "type": "movie",
+        "imdb": "tt11851548",
+        "title": "Orphan: First Kill",
+        "year": 2022,
+        "group": "Esther",
+        "minutes": 99,
+        "tmdb": 760161
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt1148204",
+          "tt11851548"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt11851548",
+          "tt1148204"
+        ]
+      }
+    }
+  },
+  {
+    "id": "dumb-and-dumber",
+    "name": "Dumb and Dumber",
+    "theme": [
+      "#65d6f8",
+      "#09151c",
+      "lines",
+      "tt0109686"
+    ],
+    "nodes": [
+      {
+        "key": "tt0109686",
+        "type": "movie",
+        "imdb": "tt0109686",
+        "title": "Dumb and Dumber",
+        "year": 1994,
+        "group": "Harry & Lloyd",
+        "minutes": 107,
+        "tmdb": 8467
+      },
+      {
+        "key": "tt0329028",
+        "type": "movie",
+        "imdb": "tt0329028",
+        "title": "Dumb and Dumberer: When Harry Met Lloyd",
+        "year": 2003,
+        "group": "Harry & Lloyd",
+        "minutes": 85,
+        "tmdb": 10152
+      },
+      {
+        "key": "tt2096672",
+        "type": "movie",
+        "imdb": "tt2096672",
+        "title": "Dumb and Dumber To",
+        "year": 2014,
+        "group": "Harry & Lloyd",
+        "minutes": 110,
+        "tmdb": 100042
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0109686",
+          "tt0329028",
+          "tt2096672"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0329028",
+          "tt0109686",
+          "tt2096672"
+        ]
+      }
+    }
+  },
+  {
+    "id": "twin-peaks",
+    "name": "Twin Peaks",
+    "theme": [
+      "#ef7f91",
+      "#160b10",
+      "mist",
+      "tt0098936"
+    ],
+    "nodes": [
+      {
+        "key": "tt0098936-1",
+        "type": "tv",
+        "imdb": "tt0098936",
+        "title": "Twin Peaks (Season 1)",
+        "year": 1990,
+        "group": "Original series",
+        "seasons": [
+          1
+        ],
+        "minutes": 64,
+        "expected": 8,
+        "tvdb": 70533,
+        "posters": {
+          "1": "392/981447.jpg"
+        }
+      },
+      {
+        "key": "tt0098936-2",
+        "type": "tv",
+        "imdb": "tt0098936",
+        "title": "Twin Peaks (Season 2)",
+        "year": 1990,
+        "group": "Original series",
+        "seasons": [
+          2
+        ],
+        "minutes": 63,
+        "expected": 22,
+        "tvdb": 70533,
+        "posters": {
+          "2": "392/981448.jpg"
+        }
+      },
+      {
+        "key": "tt0105665",
+        "type": "movie",
+        "imdb": "tt0105665",
+        "title": "Twin Peaks: Fire Walk with Me",
+        "year": 1992,
+        "group": "Film",
+        "minutes": 135,
+        "tmdb": 1923
+      },
+      {
+        "key": "tt5334704",
+        "type": "movie",
+        "imdb": "tt5334704",
+        "title": "Twin Peaks: The Missing Pieces",
+        "year": 2014,
+        "group": "Film",
+        "minutes": 91,
+        "tmdb": 284457
+      },
+      {
+        "key": "tt4093826-1",
+        "type": "tv",
+        "imdb": "tt4093826",
+        "title": "Twin Peaks: The Return",
+        "year": 2017,
+        "group": "The Return",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 18,
+        "alternate": {
+          "imdb": "tt0098936",
+          "tvdb": 70533,
+          "tmdb": 1920,
+          "seasons": [
+            3
+          ],
+          "lastEpisode": 18
+        },
+        "posters": {
+          "1": "392/981449.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0098936-1",
+          "tt0098936-2",
+          "tt0105665",
+          "tt5334704",
+          "tt4093826-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0105665",
+          "tt0098936-1",
+          "tt0098936-2",
+          "tt5334704",
+          "tt4093826-1"
+        ]
+      },
+      "essential": {
+        "name": "Main story",
+        "keys": [
+          "tt0105665",
+          "tt0098936-1",
+          "tt0098936-2",
+          "tt4093826-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "wet-hot-american-summer",
+    "name": "Wet Hot American Summer",
+    "theme": [
+      "#fba662",
+      "#15120c",
+      "dots",
+      "tt0243655"
+    ],
+    "nodes": [
+      {
+        "key": "tt0243655",
+        "type": "movie",
+        "imdb": "tt0243655",
+        "title": "Wet Hot American Summer",
+        "year": 2001,
+        "group": "Camp Firewood",
+        "minutes": 97,
+        "tmdb": 2171
+      },
+      {
+        "key": "tt4341500-1",
+        "type": "tv",
+        "imdb": "tt4341500",
+        "title": "Wet Hot American Summer: First Day of Camp",
+        "year": 2015,
+        "group": "Camp Firewood",
+        "seasons": [
+          1
+        ],
+        "minutes": 29,
+        "expected": 8,
+        "tvdb": 294560,
+        "posters": {
+          "1": "24/61382.jpg"
+        }
+      },
+      {
+        "key": "tt5669272-1",
+        "type": "tv",
+        "imdb": "tt5669272",
+        "title": "Wet Hot American Summer: Ten Years Later",
+        "year": 2017,
+        "group": "Reunion",
+        "seasons": [
+          1
+        ],
+        "minutes": 27,
+        "expected": 8,
+        "alternate": {
+          "imdb": "tt4341500",
+          "tvdb": 294560,
+          "seasons": [
+            2
+          ],
+          "lastEpisode": 8
+        },
+        "posters": {
+          "1": "120/302410.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0243655",
+          "tt4341500-1",
+          "tt5669272-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt4341500-1",
+          "tt0243655",
+          "tt5669272-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tremors",
+    "name": "Tremors",
+    "theme": [
+      "#dcb161",
+      "#160f09",
+      "grid",
+      "tt0100814"
+    ],
+    "nodes": [
+      {
+        "key": "tt0100814",
+        "type": "movie",
+        "imdb": "tt0100814",
+        "title": "Tremors",
+        "year": 1990,
+        "group": "Perfection Valley",
+        "minutes": 96,
+        "tmdb": 9362
+      },
+      {
+        "key": "tt0114720",
+        "type": "movie",
+        "imdb": "tt0114720",
+        "title": "Tremors II: Aftershocks",
+        "year": 1996,
+        "group": "Perfection Valley",
+        "minutes": 100,
+        "tmdb": 11069
+      },
+      {
+        "key": "tt0259685",
+        "type": "movie",
+        "imdb": "tt0259685",
+        "title": "Tremors 3: Back to Perfection",
+        "year": 2001,
+        "group": "Perfection Valley",
+        "minutes": 104,
+        "tmdb": 10829
+      },
+      {
+        "key": "tt0327375-1",
+        "type": "tv",
+        "imdb": "tt0327375",
+        "title": "Tremors: The Series",
+        "year": 2003,
+        "group": "TV series",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 13,
+        "tvdb": 71262,
+        "posters": {
+          "1": "20/50618.jpg"
+        }
+      },
+      {
+        "key": "tt0334541",
+        "type": "movie",
+        "imdb": "tt0334541",
+        "title": "Tremors 4: The Legend Begins",
+        "year": 2004,
+        "group": "The frontier",
+        "minutes": 101,
+        "tmdb": 10891
+      },
+      {
+        "key": "tt4180514",
+        "type": "movie",
+        "imdb": "tt4180514",
+        "title": "Tremors 5: Bloodlines",
+        "year": 2015,
+        "group": "Burt abroad",
+        "minutes": 99,
+        "tmdb": 339530
+      },
+      {
+        "key": "tt6086082",
+        "type": "movie",
+        "imdb": "tt6086082",
+        "title": "Tremors: A Cold Day in Hell",
+        "year": 2018,
+        "group": "Burt abroad",
+        "minutes": 98,
+        "tmdb": 496704
+      },
+      {
+        "key": "tt8322060",
+        "type": "movie",
+        "imdb": "tt8322060",
+        "title": "Tremors: Shrieker Island",
+        "year": 2020,
+        "group": "Burt abroad",
+        "minutes": 102,
+        "tmdb": 670266
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0100814",
+          "tt0114720",
+          "tt0259685",
+          "tt0327375-1",
+          "tt0334541",
+          "tt4180514",
+          "tt6086082",
+          "tt8322060"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0334541",
+          "tt0100814",
+          "tt0114720",
+          "tt0259685",
+          "tt0327375-1",
+          "tt4180514",
+          "tt6086082",
+          "tt8322060"
+        ],
+        "steps": [
+          "tt0334541",
+          "tt0100814",
+          "tt0114720",
+          "tt0259685",
+          "tt0327375-1@101",
+          "tt0327375-1@113",
+          "tt0327375-1@104",
+          "tt0327375-1@106",
+          "tt0327375-1@108",
+          "tt0327375-1@102-103",
+          "tt0327375-1@107",
+          "tt0327375-1@105",
+          "tt0327375-1@109",
+          "tt0327375-1@112",
+          "tt0327375-1@110-111",
+          "tt4180514",
+          "tt6086082",
+          "tt8322060"
+        ]
+      },
+      "films": {
+        "name": "Films only",
+        "keys": [
+          "tt0334541",
+          "tt0100814",
+          "tt0114720",
+          "tt0259685",
+          "tt4180514",
+          "tt6086082",
+          "tt8322060"
+        ]
+      }
+    }
+  },
+  {
+    "id": "grease",
+    "name": "Grease",
+    "theme": [
+      "#ff91c9",
+      "#180e17",
+      "dots",
+      "tt0077631"
+    ],
+    "nodes": [
+      {
+        "key": "tt0077631",
+        "type": "movie",
+        "imdb": "tt0077631",
+        "title": "Grease",
+        "year": 1978,
+        "group": "Rydell High",
+        "minutes": 110,
+        "tmdb": 621
+      },
+      {
+        "key": "tt0084021",
+        "type": "movie",
+        "imdb": "tt0084021",
+        "title": "Grease 2",
+        "year": 1982,
+        "group": "Rydell High",
+        "minutes": 115,
+        "tmdb": 9037
+      },
+      {
+        "key": "tt11127388-1",
+        "type": "tv",
+        "imdb": "tt11127388",
+        "title": "Grease: Rise of the Pink Ladies",
+        "year": 2023,
+        "group": "Rydell High",
+        "seasons": [
+          1
+        ],
+        "minutes": 53,
+        "expected": 10,
+        "tvdb": 415488,
+        "posters": {
+          "1": "445/1114903.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0077631",
+          "tt0084021",
+          "tt11127388-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt11127388-1",
+          "tt0077631",
+          "tt0084021"
+        ]
+      }
+    }
+  },
+  {
+    "id": "american-horror-story",
+    "name": "American Horror Story",
+    "theme": [
+      "#ff6076",
+      "#15080e",
+      "mist",
+      "tt1844624"
+    ],
+    "nodes": [
+      {
+        "key": "tt1844624-1",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Murder House (Season 1)",
+        "year": 2011,
+        "group": "American Horror Story",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 12,
+        "tvdb": 250487,
+        "posters": {
+          "1": "24/60351.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-2",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Asylum (Season 2)",
+        "year": 2012,
+        "group": "American Horror Story",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 13,
+        "tvdb": 250487,
+        "posters": {
+          "2": "24/60353.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-3",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Coven (Season 3)",
+        "year": 2013,
+        "group": "American Horror Story",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 13,
+        "tvdb": 250487,
+        "posters": {
+          "3": "24/60354.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-4",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Freak Show (Season 4)",
+        "year": 2014,
+        "group": "American Horror Story",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 13,
+        "tvdb": 250487,
+        "posters": {
+          "4": "393/983561.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-5",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Hotel (Season 5)",
+        "year": 2015,
+        "group": "American Horror Story",
+        "seasons": [
+          5
+        ],
+        "minutes": 69,
+        "expected": 12,
+        "tvdb": 250487,
+        "posters": {
+          "5": "172/430877.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-6",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Roanoke (Season 6)",
+        "year": 2016,
+        "group": "American Horror Story",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "expected": 10,
+        "tvdb": 250487,
+        "posters": {
+          "6": "173/432891.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-7",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Cult (Season 7)",
+        "year": 2017,
+        "group": "American Horror Story",
+        "seasons": [
+          7
+        ],
+        "minutes": 61,
+        "expected": 11,
+        "tvdb": 250487,
+        "posters": {
+          "7": "393/983564.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-8",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Apocalypse (Season 8)",
+        "year": 2018,
+        "group": "American Horror Story",
+        "seasons": [
+          8
+        ],
+        "minutes": 62,
+        "expected": 10,
+        "tvdb": 250487,
+        "posters": {
+          "8": "393/983563.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-9",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: 1984 (Season 9)",
+        "year": 2019,
+        "group": "American Horror Story",
+        "seasons": [
+          9
+        ],
+        "minutes": 61,
+        "expected": 9,
+        "tvdb": 250487,
+        "posters": {
+          "9": "211/529821.jpg"
+        }
+      },
+      {
+        "key": "tt12306692-1",
+        "type": "tv",
+        "imdb": "tt12306692",
+        "title": "American Horror Stories (Season 1)",
+        "year": 2021,
+        "group": "American Horror Stories",
+        "seasons": [
+          1
+        ],
+        "minutes": 44,
+        "expected": 7,
+        "tvdb": 382187,
+        "posters": {
+          "1": "419/1048569.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-10",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Double Feature (Season 10)",
+        "year": 2021,
+        "group": "American Horror Story",
+        "seasons": [
+          10
+        ],
+        "minutes": 60,
+        "expected": 10,
+        "tvdb": 250487,
+        "posters": {
+          "10": "346/866963.jpg"
+        }
+      },
+      {
+        "key": "tt12306692-2",
+        "type": "tv",
+        "imdb": "tt12306692",
+        "title": "American Horror Stories (Season 2)",
+        "year": 2022,
+        "group": "American Horror Stories",
+        "seasons": [
+          2
+        ],
+        "minutes": 43,
+        "expected": 8,
+        "tvdb": 382187,
+        "posters": {
+          "2": "419/1048570.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-11",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: NYC (Season 11)",
+        "year": 2022,
+        "group": "American Horror Story",
+        "seasons": [
+          11
+        ],
+        "minutes": 59,
+        "expected": 10,
+        "tvdb": 250487,
+        "posters": {
+          "11": "427/1067807.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-12",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: Delicate (Season 12)",
+        "year": 2023,
+        "group": "American Horror Story",
+        "seasons": [
+          12
+        ],
+        "minutes": 59,
+        "expected": 9,
+        "tvdb": 250487,
+        "posters": {
+          "12": "473/1183641.jpg"
+        }
+      },
+      {
+        "key": "tt12306692-3",
+        "type": "tv",
+        "imdb": "tt12306692",
+        "title": "American Horror Stories (Season 3)",
+        "year": 2023,
+        "group": "American Horror Stories",
+        "seasons": [
+          3
+        ],
+        "minutes": 43,
+        "expected": 9,
+        "tvdb": 382187,
+        "posters": {
+          "3": "473/1183632.jpg"
+        }
+      },
+      {
+        "key": "tt1844624-13",
+        "type": "tv",
+        "imdb": "tt1844624",
+        "title": "American Horror Story: 13 (Season 13)",
+        "year": 2026,
+        "group": "American Horror Story",
+        "seasons": [
+          13
+        ],
+        "minutes": 37,
+        "expected": 13,
+        "tvdb": 250487,
+        "posters": {
+          "13": "636/1591620.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt1844624-1",
+          "tt1844624-2",
+          "tt1844624-3",
+          "tt1844624-4",
+          "tt1844624-5",
+          "tt1844624-6",
+          "tt1844624-7",
+          "tt1844624-8",
+          "tt1844624-9",
+          "tt12306692-1",
+          "tt1844624-10",
+          "tt12306692-2",
+          "tt1844624-11",
+          "tt1844624-12",
+          "tt12306692-3",
+          "tt1844624-13"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt12306692-2",
+          "tt1844624-4",
+          "tt1844624-10",
+          "tt1844624-2",
+          "tt1844624-11",
+          "tt1844624-9",
+          "tt1844624-1",
+          "tt1844624-3",
+          "tt1844624-6",
+          "tt1844624-5",
+          "tt1844624-7",
+          "tt1844624-8",
+          "tt12306692-1",
+          "tt1844624-12",
+          "tt12306692-3",
+          "tt1844624-13"
+        ],
+        "steps": [
+          "tt12306692-2@204",
+          "tt1844624-4",
+          "tt1844624-10@1007-1010",
+          "tt12306692-2@201",
+          "tt1844624-2",
+          "tt1844624-11",
+          "tt1844624-9",
+          "tt1844624-1",
+          "tt1844624-3",
+          "tt1844624-6",
+          "tt1844624-5",
+          "tt1844624-7",
+          "tt1844624-8",
+          "tt12306692-1",
+          "tt1844624-10@1001-1006",
+          "tt12306692-2@202-203",
+          "tt12306692-2@205-208",
+          "tt1844624-12",
+          "tt12306692-3",
+          "tt1844624-13"
+        ]
+      },
+      "main": {
+        "name": "Main series",
+        "keys": [
+          "tt1844624-1",
+          "tt1844624-2",
+          "tt1844624-3",
+          "tt1844624-4",
+          "tt1844624-5",
+          "tt1844624-6",
+          "tt1844624-7",
+          "tt1844624-8",
+          "tt1844624-9",
+          "tt1844624-10",
+          "tt1844624-11",
+          "tt1844624-12",
+          "tt1844624-13"
+        ]
+      },
+      "stories": {
+        "name": "American Horror Stories",
+        "keys": [
+          "tt12306692-1",
+          "tt12306692-2",
+          "tt12306692-3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "outlander",
+    "name": "Outlander",
+    "theme": [
+      "#84d2ae",
+      "#081714",
+      "mist",
+      "tt3006802"
+    ],
+    "nodes": [
+      {
+        "key": "tt3006802-1",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 1)",
+        "year": 2014,
+        "group": "Outlander",
+        "seasons": [
+          1
+        ],
+        "minutes": 61,
+        "expected": 16,
+        "tvdb": 270408,
+        "posters": {
+          "1": "10/26525.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-2",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 2)",
+        "year": 2016,
+        "group": "Outlander",
+        "seasons": [
+          2
+        ],
+        "minutes": 62,
+        "expected": 13,
+        "tvdb": 270408,
+        "posters": {
+          "2": "223/558329.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-3",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 3)",
+        "year": 2017,
+        "group": "Outlander",
+        "seasons": [
+          3
+        ],
+        "minutes": 61,
+        "expected": 13,
+        "tvdb": 270408,
+        "posters": {
+          "3": "223/558330.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-4",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 4)",
+        "year": 2018,
+        "group": "Outlander",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 13,
+        "tvdb": 270408,
+        "posters": {
+          "4": "223/558331.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-5",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 5)",
+        "year": 2020,
+        "group": "Outlander",
+        "seasons": [
+          5
+        ],
+        "minutes": 61,
+        "expected": 12,
+        "tvdb": 270408,
+        "posters": {
+          "5": "256/640176.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-6",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 6)",
+        "year": 2022,
+        "group": "Outlander",
+        "seasons": [
+          6
+        ],
+        "minutes": 61,
+        "expected": 8,
+        "tvdb": 270408,
+        "posters": {
+          "6": "398/996801.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-7",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 7)",
+        "year": 2023,
+        "group": "Outlander",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "expected": 16,
+        "tvdb": 270408,
+        "posters": {
+          "7": "436/1091442.jpg"
+        }
+      },
+      {
+        "key": "tt18332852-1",
+        "type": "tv",
+        "imdb": "tt18332852",
+        "title": "Outlander: Blood of My Blood (Season 1)",
+        "year": 2025,
+        "group": "Blood of My Blood",
+        "seasons": [
+          1
+        ],
+        "minutes": 66,
+        "expected": 10,
+        "tvdb": 429964,
+        "posters": {
+          "1": "591/1479497.jpg"
+        }
+      },
+      {
+        "key": "tt3006802-8",
+        "type": "tv",
+        "imdb": "tt3006802",
+        "title": "Outlander (Season 8)",
+        "year": 2026,
+        "group": "Outlander",
+        "seasons": [
+          8
+        ],
+        "minutes": 62,
+        "expected": 10,
+        "tvdb": 270408,
+        "posters": {
+          "8": "597/1493740.jpg"
+        }
+      },
+      {
+        "key": "tt18332852-2",
+        "type": "tv",
+        "imdb": "tt18332852",
+        "title": "Outlander: Blood of My Blood (Season 2)",
+        "year": 2026,
+        "group": "Blood of My Blood",
+        "seasons": [
+          2
+        ],
+        "minutes": 61,
+        "expected": 10,
+        "tvdb": 429964,
+        "posters": {
+          "2": "638/1597324.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt3006802-1",
+          "tt3006802-2",
+          "tt3006802-3",
+          "tt3006802-4",
+          "tt3006802-5",
+          "tt3006802-6",
+          "tt3006802-7",
+          "tt18332852-1",
+          "tt3006802-8",
+          "tt18332852-2"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt18332852-1",
+          "tt18332852-2",
+          "tt3006802-1",
+          "tt3006802-2",
+          "tt3006802-3",
+          "tt3006802-4",
+          "tt3006802-5",
+          "tt3006802-6",
+          "tt3006802-7",
+          "tt3006802-8"
+        ]
+      }
+    }
+  },
+  {
+    "id": "prime-suspect",
+    "name": "Prime Suspect",
+    "theme": [
+      "#9fcbff",
+      "#0a1120",
+      "grid",
+      "tt0098898"
+    ],
+    "nodes": [
+      {
+        "key": "tt0098898-1",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 1)",
+        "year": 1991,
+        "group": "Prime Suspect",
+        "seasons": [
+          1
+        ],
+        "minutes": 107,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-2",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 2)",
+        "year": 1992,
+        "group": "Prime Suspect",
+        "seasons": [
+          2
+        ],
+        "minutes": 107,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-3",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 3)",
+        "year": 1993,
+        "group": "Prime Suspect",
+        "seasons": [
+          3
+        ],
+        "minutes": 108,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-4",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 4)",
+        "year": 1995,
+        "group": "Prime Suspect",
+        "seasons": [
+          4
+        ],
+        "minutes": 107,
+        "expected": 3,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-5",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 5)",
+        "year": 1996,
+        "group": "Prime Suspect",
+        "seasons": [
+          5
+        ],
+        "minutes": 106,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-6",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 6)",
+        "year": 2003,
+        "group": "Prime Suspect",
+        "seasons": [
+          6
+        ],
+        "minutes": 103,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt0098898-7",
+        "type": "tv",
+        "imdb": "tt0098898",
+        "title": "Prime Suspect (Season 7)",
+        "year": 2006,
+        "group": "Prime Suspect",
+        "seasons": [
+          7
+        ],
+        "minutes": 96,
+        "expected": 2,
+        "tvdb": 76329
+      },
+      {
+        "key": "tt5936838-1",
+        "type": "tv",
+        "imdb": "tt5936838",
+        "title": "Prime Suspect 1973",
+        "year": 2017,
+        "group": "Tennison",
+        "seasons": [
+          1
+        ],
+        "minutes": 44,
+        "expected": 6,
+        "tvdb": 324151,
+        "posters": {
+          "1": "98/245677.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0098898-1",
+          "tt0098898-2",
+          "tt0098898-3",
+          "tt0098898-4",
+          "tt0098898-5",
+          "tt0098898-6",
+          "tt0098898-7",
+          "tt5936838-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt5936838-1",
+          "tt0098898-1",
+          "tt0098898-2",
+          "tt0098898-3",
+          "tt0098898-4",
+          "tt0098898-5",
+          "tt0098898-6",
+          "tt0098898-7"
+        ]
+      }
+    }
+  },
+  {
+    "id": "lonesome-dove",
+    "name": "Lonesome Dove",
+    "theme": [
+      "#f0bf78",
+      "#17110b",
+      "lines",
+      "tt0096639"
+    ],
+    "nodes": [
+      {
+        "key": "tt0096639-1",
+        "type": "tv",
+        "imdb": "tt0096639",
+        "title": "Lonesome Dove",
+        "year": 1989,
+        "group": "Texas Rangers",
+        "seasons": [
+          1
+        ],
+        "minutes": 94,
+        "expected": 4,
+        "tvdb": 80305,
+        "posters": {
+          "1": "28/72029.jpg"
+        }
+      },
+      {
+        "key": "tt0106112-1",
+        "type": "tv",
+        "imdb": "tt0106112",
+        "title": "Return to Lonesome Dove",
+        "year": 1993,
+        "group": "Newt Call",
+        "seasons": [
+          1
+        ],
+        "minutes": 87,
+        "expected": 4,
+        "tvdb": 80306,
+        "posters": {
+          "1": "30/75316.jpg"
+        }
+      },
+      {
+        "key": "tt0108839-1",
+        "type": "tv",
+        "imdb": "tt0108839",
+        "title": "Lonesome Dove: The Series",
+        "year": 1994,
+        "group": "Newt Call",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 21,
+        "tvdb": 78618,
+        "posters": {
+          "1": "31/78695.jpg"
+        }
+      },
+      {
+        "key": "tt0131176-1",
+        "type": "tv",
+        "imdb": "tt0131176",
+        "title": "Lonesome Dove: The Outlaw Years",
+        "year": 1995,
+        "group": "Newt Call",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "tvdb": 72494,
+        "posters": {
+          "1": "31/78447.jpg"
+        }
+      },
+      {
+        "key": "tt0112041-1",
+        "type": "tv",
+        "imdb": "tt0112041",
+        "title": "Streets of Laredo",
+        "year": 1995,
+        "group": "Woodrow Call",
+        "seasons": [
+          1
+        ],
+        "minutes": 88,
+        "expected": 3,
+        "tvdb": 80308,
+        "posters": {
+          "1": "49/123246.jpg"
+        }
+      },
+      {
+        "key": "tt0115238-1",
+        "type": "tv",
+        "imdb": "tt0115238",
+        "title": "Dead Man's Walk",
+        "year": 1996,
+        "group": "Texas Rangers",
+        "seasons": [
+          1
+        ],
+        "minutes": 90,
+        "expected": 3,
+        "tvdb": 80307,
+        "posters": {
+          "1": "124/310940.jpg"
+        }
+      },
+      {
+        "key": "tt0783328-1",
+        "type": "tv",
+        "imdb": "tt0783328",
+        "title": "Comanche Moon",
+        "year": 2008,
+        "group": "Texas Rangers",
+        "seasons": [
+          1
+        ],
+        "minutes": 95,
+        "expected": 3,
+        "tvdb": 81165,
+        "posters": {
+          "1": "30/75318.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0096639-1",
+          "tt0106112-1",
+          "tt0108839-1",
+          "tt0131176-1",
+          "tt0112041-1",
+          "tt0115238-1",
+          "tt0783328-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0115238-1",
+          "tt0783328-1",
+          "tt0096639-1",
+          "tt0106112-1",
+          "tt0108839-1",
+          "tt0131176-1",
+          "tt0112041-1"
+        ]
+      },
+      "novels": {
+        "name": "Novel adaptations",
+        "keys": [
+          "tt0115238-1",
+          "tt0783328-1",
+          "tt0096639-1",
+          "tt0112041-1"
+        ]
+      },
+      "newt": {
+        "name": "Newt Call",
+        "keys": [
+          "tt0115238-1",
+          "tt0783328-1",
+          "tt0096639-1",
+          "tt0106112-1",
+          "tt0108839-1",
+          "tt0131176-1"
+        ]
+      }
+    }
   }
 ]

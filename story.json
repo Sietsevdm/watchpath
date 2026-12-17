@@ -3879,5 +3879,765 @@
         ]
       ]
     }
+  },
+  "mummy": {
+    "font": "classic",
+    "dates": {
+      "tt0120616": "1926",
+      "tt0209163": "1933",
+      "tt0277296": "Ancient world · Mathayus’ rise",
+      "tt0859163": "1947",
+      "tt1104123": "Ancient world · Young Mathayus",
+      "tt1781896": "Ancient world · After the reign",
+      "tt3086386": "Ancient world · Quest for Power",
+      "tt7338690": "Ancient world · Book of Souls"
+    },
+    "tracks": {
+      "tt0120616": "The Mummy",
+      "tt0209163": "The Mummy",
+      "tt0277296": "The Scorpion King",
+      "tt0859163": "The Mummy",
+      "tt1104123": "The Scorpion King",
+      "tt1781896": "The Scorpion King",
+      "tt3086386": "The Scorpion King",
+      "tt7338690": "The Scorpion King"
+    },
+    "credits": {
+      "tt0120616": "none",
+      "tt0209163": "none",
+      "tt0277296": "none",
+      "tt0859163": "none",
+      "tt1781896": "none",
+      "tt3086386": "none",
+      "tt7338690": "none"
+    },
+    "events": [
+      [
+        "tt0277296",
+        "tt0209163",
+        "The Scorpion King legend"
+      ]
+    ]
+  },
+  "death-race": {
+    "font": "future",
+    "dates": {
+      "tt0072856": "2000",
+      "tt0452608": "After the 2012 collapse",
+      "tt1500491": "The first prison race",
+      "tt1988591": "After Death Race 2",
+      "tt5493706": "2050",
+      "tt3807900": "After Death Race"
+    },
+    "tracks": {
+      "tt0072856": "Corman films",
+      "tt0452608": "Prison races",
+      "tt1500491": "Prison races",
+      "tt1988591": "Prison races",
+      "tt5493706": "Corman films",
+      "tt3807900": "Prison races"
+    },
+    "credits": {
+      "tt0072856": "mid",
+      "tt0452608": "audio",
+      "tt1500491": "none",
+      "tt1988591": "none",
+      "tt5493706": "none",
+      "tt3807900": "none"
+    }
+  },
+  "texas-chainsaw": {
+    "font": "bold",
+    "dates": {
+      "tt0072271": "1973",
+      "tt0092076": "1986",
+      "tt0099994": "Around 1990",
+      "tt0110978": "1990s",
+      "tt0324216": "1973",
+      "tt0420294": "1969",
+      "tt1572315": "Decades after 1973",
+      "tt2620590": "1950s–60s",
+      "tt11755740": "48 years after 1973"
+    },
+    "tracks": {
+      "tt0072271": "Original",
+      "tt0092076": "Early sequels",
+      "tt0099994": "Early sequels",
+      "tt0110978": "Early sequels",
+      "tt0324216": "Remake",
+      "tt0420294": "Remake",
+      "tt1572315": "3D trilogy",
+      "tt2620590": "3D trilogy",
+      "tt11755740": "2022 sequel"
+    },
+    "credits": {
+      "tt0072271": "none",
+      "tt0092076": "none",
+      "tt0099994": "none",
+      "tt0324216": "none",
+      "tt0420294": "none",
+      "tt1572315": "after",
+      "tt2620590": "none",
+      "tt11755740": "after"
+    },
+    "events": [
+      [
+        "tt2620590",
+        "tt0072271",
+        "Leatherface’s origins"
+      ],
+      [
+        "tt0072271",
+        "tt0092076",
+        "The 1986 sequel"
+      ],
+      [
+        "tt0072271",
+        "tt1572315",
+        "The 3D sequel"
+      ],
+      [
+        "tt0072271",
+        "tt11755740",
+        "The Harlow story"
+      ]
+    ]
+  },
+  "exorcist": {
+    "font": "classic",
+    "dates": {
+      "tt0070047": "1973",
+      "tt0076009": "Four years after Georgetown",
+      "tt0099528": "15 years after Georgetown",
+      "tt0204313": "1949",
+      "tt0449086": "1947",
+      "tt5368542-1": "2010s",
+      "tt5368542-2": "2010s",
+      "tt12921446": "50 years after Georgetown"
+    },
+    "tracks": {
+      "tt0070047": "Georgetown",
+      "tt0076009": "The Heretic",
+      "tt0099528": "Georgetown",
+      "tt0204313": "The Beginning",
+      "tt0449086": "Dominion",
+      "tt5368542-1": "TV series",
+      "tt5368542-2": "TV series",
+      "tt12921446": "Believer"
+    },
+    "credits": {
+      "tt0070047": "none",
+      "tt0076009": "none",
+      "tt0099528": "none",
+      "tt0204313": "none",
+      "tt0449086": "none",
+      "tt12921446": "none"
+    },
+    "seasons": {
+      "tt5368542-1": {
+        "1": 10
+      },
+      "tt5368542-2": {
+        "2": 10
+      }
+    },
+    "events": [
+      [
+        "tt0449086",
+        "tt0070047",
+        "Merrin in Dominion"
+      ],
+      [
+        "tt0204313",
+        "tt0070047",
+        "Alternate origin"
+      ],
+      [
+        "tt0070047",
+        "tt0076009",
+        "The Heretic"
+      ],
+      [
+        "tt0070047",
+        "tt5368542-1",
+        "TV continuation"
+      ],
+      [
+        "tt0070047",
+        "tt12921446",
+        "Believer"
+      ]
+    ]
+  },
+  "army-of-the-dead": {
+    "font": "adventure",
+    "dates": {
+      "tt0993840": "Las Vegas quarantine",
+      "tt13024674": "Start of the outbreak"
+    },
+    "tracks": {
+      "tt0993840": "Las Vegas",
+      "tt13024674": "Europe"
+    },
+    "credits": {
+      "tt0993840": "none",
+      "tt13024674": "none"
+    },
+    "events": [
+      [
+        "tt13024674",
+        "tt0993840",
+        "Dieter’s next job"
+      ]
+    ]
+  },
+  "orphan": {
+    "font": "classic",
+    "dates": {
+      "tt1148204": "2009",
+      "tt11851548": "2007"
+    },
+    "credits": {
+      "tt1148204": "both",
+      "tt11851548": "none"
+    }
+  },
+  "dumb-and-dumber": {
+    "font": "adventure",
+    "dates": {
+      "tt0109686": "1994",
+      "tt0329028": "1986",
+      "tt2096672": "2014"
+    },
+    "credits": {
+      "tt0109686": "none",
+      "tt0329028": "none",
+      "tt2096672": "both"
+    }
+  },
+  "twin-peaks": {
+    "font": "classic",
+    "dates": {
+      "tt0105665": "1988–89",
+      "tt0098936-1": "February–March 1989",
+      "tt0098936-2": "March 1989",
+      "tt5334704": "1988–89",
+      "tt4093826-1": "About 25 years later"
+    },
+    "tracks": {
+      "tt0105665": "Film",
+      "tt0098936-1": "Original series",
+      "tt0098936-2": "Original series",
+      "tt5334704": "Film",
+      "tt4093826-1": "The Return"
+    },
+    "events": [
+      [
+        "tt0105665",
+        "tt0098936-1",
+        "Laura Palmer"
+      ],
+      [
+        "tt0098936-2",
+        "tt5334704",
+        "Extended scenes"
+      ],
+      [
+        "tt0098936-2",
+        "tt4093826-1",
+        "Return to Twin Peaks"
+      ]
+    ],
+    "seasons": {
+      "tt0098936-1": {
+        "1": 8
+      },
+      "tt0098936-2": {
+        "2": 22
+      },
+      "tt4093826-1": {
+        "1": 18
+      }
+    },
+    "credits": {
+      "tt0105665": "none"
+    }
+  },
+  "wet-hot-american-summer": {
+    "font": "adventure",
+    "dates": {
+      "tt4341500-1": "Summer 1981 · First day",
+      "tt0243655": "Summer 1981 · Last day",
+      "tt5669272-1": "1991"
+    },
+    "tracks": {
+      "tt4341500-1": "Camp Firewood",
+      "tt0243655": "Camp Firewood",
+      "tt5669272-1": "Reunion"
+    },
+    "events": [
+      [
+        "tt0243655",
+        "tt5669272-1",
+        "Ten-year reunion"
+      ]
+    ],
+    "seasons": {
+      "tt4341500-1": {
+        "1": 8
+      },
+      "tt5669272-1": {
+        "1": 8
+      }
+    },
+    "credits": {
+      "tt0243655": "after"
+    }
+  },
+  "tremors": {
+    "font": "bold",
+    "dates": {
+      "tt0334541": "1889",
+      "tt0100814": "c. 1990",
+      "tt0114720": "Six years later",
+      "tt0259685": "c. 2001",
+      "tt0327375-1": "After Back to Perfection",
+      "tt4180514": "c. 2015",
+      "tt6086082": "c. 2018",
+      "tt8322060": "c. 2020"
+    },
+    "tracks": {
+      "tt0334541": "The frontier",
+      "tt0100814": "Perfection Valley",
+      "tt0114720": "Perfection Valley",
+      "tt0259685": "Perfection Valley",
+      "tt0327375-1": "TV series",
+      "tt4180514": "Burt abroad",
+      "tt6086082": "Burt abroad",
+      "tt8322060": "Burt abroad"
+    },
+    "events": [
+      [
+        "tt0334541",
+        "tt0100814",
+        "Perfection Valley"
+      ],
+      [
+        "tt0259685",
+        "tt0327375-1@101",
+        "Back in Perfection"
+      ],
+      [
+        "tt0327375-1@110-111",
+        "tt4180514",
+        "South Africa"
+      ]
+    ],
+    "seasons": {
+      "tt0327375-1": {
+        "1": 13
+      }
+    },
+    "credits": {
+      "tt0100814": "none",
+      "tt0114720": "none",
+      "tt0259685": "none",
+      "tt4180514": "mid",
+      "tt6086082": "none",
+      "tt8322060": "mid"
+    }
+  },
+  "grease": {
+    "font": "adventure",
+    "dates": {
+      "tt11127388-1": "1954–55",
+      "tt0077631": "1958–59",
+      "tt0084021": "1961"
+    },
+    "seasons": {
+      "tt11127388-1": {
+        "1": 10
+      }
+    },
+    "credits": {
+      "tt0077631": "none",
+      "tt0084021": "none"
+    }
+  },
+  "american-horror-story": {
+    "font": "classic",
+    "dates": {
+      "tt12306692-2": "1757 · 1961 · 2022",
+      "tt1844624-4": "1952",
+      "tt1844624-10": "1954–79 · 2021",
+      "tt1844624-2": "1964",
+      "tt1844624-11": "1981",
+      "tt1844624-9": "1984",
+      "tt1844624-1": "2011",
+      "tt1844624-3": "2013",
+      "tt1844624-6": "2014–16",
+      "tt1844624-5": "2015",
+      "tt1844624-7": "2016–17",
+      "tt1844624-8": "2018–21",
+      "tt12306692-1": "c. 2021",
+      "tt1844624-12": "2023–24",
+      "tt12306692-3": "c. 2023–24",
+      "tt1844624-13": "c. 2026"
+    },
+    "tracks": {
+      "tt12306692-2": "American Horror Stories",
+      "tt1844624-4": "American Horror Story",
+      "tt1844624-10": "American Horror Story",
+      "tt1844624-2": "American Horror Story",
+      "tt1844624-11": "American Horror Story",
+      "tt1844624-9": "American Horror Story",
+      "tt1844624-1": "American Horror Story",
+      "tt1844624-3": "American Horror Story",
+      "tt1844624-6": "American Horror Story",
+      "tt1844624-5": "American Horror Story",
+      "tt1844624-7": "American Horror Story",
+      "tt1844624-8": "American Horror Story",
+      "tt12306692-1": "American Horror Stories",
+      "tt1844624-12": "American Horror Story",
+      "tt12306692-3": "American Horror Stories",
+      "tt1844624-13": "American Horror Story"
+    },
+    "events": [
+      [
+        "tt1844624-4",
+        "tt1844624-2",
+        "Pepper’s story"
+      ],
+      [
+        "tt12306692-2@201",
+        "tt1844624-3",
+        "The academy"
+      ],
+      [
+        "tt1844624-1",
+        "tt1844624-8",
+        "Murder House returns"
+      ],
+      [
+        "tt1844624-3",
+        "tt1844624-8",
+        "Coven crossover"
+      ],
+      [
+        "tt1844624-1",
+        "tt12306692-1",
+        "The house in Los Angeles"
+      ],
+      [
+        "tt1844624-5",
+        "tt1844624-13",
+        "Devil’s Night"
+      ]
+    ],
+    "seasons": {
+      "tt12306692-2": {
+        "2": 8
+      },
+      "tt1844624-4": {
+        "4": 13
+      },
+      "tt1844624-10": {
+        "10": 10
+      },
+      "tt1844624-2": {
+        "2": 13
+      },
+      "tt1844624-11": {
+        "11": 10
+      },
+      "tt1844624-9": {
+        "9": 9
+      },
+      "tt1844624-1": {
+        "1": 12
+      },
+      "tt1844624-3": {
+        "3": 13
+      },
+      "tt1844624-6": {
+        "6": 10
+      },
+      "tt1844624-5": {
+        "5": 12
+      },
+      "tt1844624-7": {
+        "7": 11
+      },
+      "tt1844624-8": {
+        "8": 10
+      },
+      "tt12306692-1": {
+        "1": 7
+      },
+      "tt1844624-12": {
+        "12": 9
+      },
+      "tt12306692-3": {
+        "3": 9
+      },
+      "tt1844624-13": {
+        "13": 13
+      }
+    },
+    "episodes": {
+      "tt12306692-2": [
+        [
+          201,
+          201,
+          "1961"
+        ],
+        [
+          202,
+          203,
+          "c. 2022"
+        ],
+        [
+          204,
+          204,
+          "1757"
+        ],
+        [
+          205,
+          208,
+          "c. 2022"
+        ]
+      ],
+      "tt1844624-10": [
+        [
+          1001,
+          1006,
+          "2021 · Red Tide"
+        ],
+        [
+          1007,
+          1010,
+          "1954–79 & 2021 · Death Valley"
+        ]
+      ]
+    }
+  },
+  "outlander": {
+    "font": "classic",
+    "dates": {
+      "tt18332852-1": "1714–15 · 1910s–20s",
+      "tt18332852-2": "c. 1715–16",
+      "tt3006802-1": "1743–44 · 1945",
+      "tt3006802-2": "1744–46 · 1940s–60s",
+      "tt3006802-3": "1746–67 · 1940s–60s",
+      "tt3006802-4": "1767–70 · 1969–71",
+      "tt3006802-5": "1770–72",
+      "tt3006802-6": "1773–76",
+      "tt3006802-7": "1776–78 · 1978–80",
+      "tt3006802-8": "1779–80"
+    },
+    "tracks": {
+      "tt18332852-1": "Blood of My Blood",
+      "tt18332852-2": "Blood of My Blood",
+      "tt3006802-1": "Outlander",
+      "tt3006802-2": "Outlander",
+      "tt3006802-3": "Outlander",
+      "tt3006802-4": "Outlander",
+      "tt3006802-5": "Outlander",
+      "tt3006802-6": "Outlander",
+      "tt3006802-7": "Outlander",
+      "tt3006802-8": "Outlander"
+    },
+    "events": [
+      [
+        "tt18332852-2",
+        "tt3006802-1",
+        "The next generation"
+      ]
+    ],
+    "seasons": {
+      "tt18332852-1": {
+        "1": 10
+      },
+      "tt18332852-2": {
+        "2": 10
+      },
+      "tt3006802-1": {
+        "1": 16
+      },
+      "tt3006802-2": {
+        "2": 13
+      },
+      "tt3006802-3": {
+        "3": 13
+      },
+      "tt3006802-4": {
+        "4": 13
+      },
+      "tt3006802-5": {
+        "5": 12
+      },
+      "tt3006802-6": {
+        "6": 8
+      },
+      "tt3006802-7": {
+        "7": 16
+      },
+      "tt3006802-8": {
+        "8": 10
+      }
+    },
+    "episodes": {
+      "tt3006802-6": [
+        [
+          601,
+          602,
+          "1773"
+        ],
+        [
+          603,
+          604,
+          "1774"
+        ],
+        [
+          605,
+          606,
+          "1775"
+        ],
+        [
+          607,
+          608,
+          "1776"
+        ]
+      ],
+      "tt3006802-7": [
+        [
+          701,
+          704,
+          "1776 · 1970s"
+        ],
+        [
+          705,
+          708,
+          "1777 · 1980"
+        ],
+        [
+          709,
+          716,
+          "1739 · 1778 · 1980"
+        ]
+      ]
+    }
+  },
+  "prime-suspect": {
+    "font": "bold",
+    "dates": {
+      "tt5936838-1": "1973",
+      "tt0098898-1": "c. 1991",
+      "tt0098898-2": "c. 1992",
+      "tt0098898-3": "c. 1993",
+      "tt0098898-4": "c. 1995",
+      "tt0098898-5": "c. 1996",
+      "tt0098898-6": "c. 2003",
+      "tt0098898-7": "c. 2006"
+    },
+    "tracks": {
+      "tt5936838-1": "Tennison",
+      "tt0098898-1": "Prime Suspect",
+      "tt0098898-2": "Prime Suspect",
+      "tt0098898-3": "Prime Suspect",
+      "tt0098898-4": "Prime Suspect",
+      "tt0098898-5": "Prime Suspect",
+      "tt0098898-6": "Prime Suspect",
+      "tt0098898-7": "Prime Suspect"
+    },
+    "events": [
+      [
+        "tt5936838-1",
+        "tt0098898-1",
+        "Tennison becomes a DCI"
+      ]
+    ],
+    "seasons": {
+      "tt5936838-1": {
+        "1": 6
+      },
+      "tt0098898-1": {
+        "1": 2
+      },
+      "tt0098898-2": {
+        "2": 2
+      },
+      "tt0098898-3": {
+        "3": 2
+      },
+      "tt0098898-4": {
+        "4": 3
+      },
+      "tt0098898-5": {
+        "5": 2
+      },
+      "tt0098898-6": {
+        "6": 2
+      },
+      "tt0098898-7": {
+        "7": 2
+      }
+    }
+  },
+  "lonesome-dove": {
+    "font": "adventure",
+    "dates": {
+      "tt0115238-1": "Early 1840s",
+      "tt0783328-1": "1850s–60s",
+      "tt0096639-1": "Late 1870s",
+      "tt0106112-1": "After the cattle drive",
+      "tt0108839-1": "Curtis Wells",
+      "tt0131176-1": "Two years later",
+      "tt0112041-1": "Early 1890s"
+    },
+    "tracks": {
+      "tt0115238-1": "Texas Rangers",
+      "tt0783328-1": "Texas Rangers",
+      "tt0096639-1": "Texas Rangers",
+      "tt0106112-1": "Newt Call",
+      "tt0108839-1": "Newt Call",
+      "tt0131176-1": "Newt Call",
+      "tt0112041-1": "Woodrow Call"
+    },
+    "events": [
+      [
+        "tt0096639-1",
+        "tt0106112-1",
+        "Television sequel"
+      ],
+      [
+        "tt0096639-1",
+        "tt0112041-1",
+        "Novel sequel"
+      ]
+    ],
+    "seasons": {
+      "tt0115238-1": {
+        "1": 3
+      },
+      "tt0783328-1": {
+        "1": 3
+      },
+      "tt0096639-1": {
+        "1": 4
+      },
+      "tt0106112-1": {
+        "1": 4
+      },
+      "tt0108839-1": {
+        "1": 21
+      },
+      "tt0131176-1": {
+        "1": 22
+      },
+      "tt0112041-1": {
+        "1": 3
+      }
+    }
   }
 }

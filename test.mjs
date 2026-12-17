@@ -1,7 +1,7 @@
 import {period,timelineRows,diagram,storyList} from './atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {steps,entry,enrich,remaining} from './timing.mjs'
+import {steps,entry,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
 import {collect,combine} from './providers.mjs'
 
 const catalog=JSON.parse(readFileSync('catalog.json'))
@@ -13,6 +13,11 @@ for(const p of catalog){
   const {chronological,release}=p.routes
   const keys=p.nodes.map(n=>n.key)
   assert.equal(new Set(keys).size,keys.length,p.name)
+  const comparison=compareOrders(p)
+  assert.deepEqual(comparison.map(i=>i.node.key),release.keys,p.name)
+  assert.deepEqual(comparison.toSorted((a,b)=>a.chronological-b.chronological).map(i=>i.node.key),chronological.keys,p.name)
+  assert.deepEqual(comparison.flatMap(i=>i.parts).sort((a,b)=>a.pos-b.pos).map(part=>part.item.key),steps(chronological),p.name)
+  assert.deepEqual([...new Set(steps(chronological).map(k=>k.split('@')[0]))],chronological.keys,p.name)
   for(const order of [chronological,release])assert.deepEqual([...order.keys].sort(),[...keys].sort(),p.name)
   if(!sameOrder.has(p.id))assert.notDeepEqual(chronological.keys,release.keys,p.name)
   for(const r of Object.values(p.routes)){
@@ -61,6 +66,16 @@ plex.items.show[1][1]=true
 assert.equal(remaining(order.keys,read().states).time,0)
 assert.equal(read().states.film.resume,null)
 console.log('Playback positions, cross-service completion and watch time passed')
+
+// The banner owns the first unwatched item. The queue skips completed items,
+// including episodes finished on the other provider, and respects split steps.
+const storyRows=timelineRows(pack,data)
+assert.deepEqual(upcoming(storyRows).map(({n,ep})=>[n.key,ep?.id]),[['show@102-103','1.2']])
+const queueRows=Array.from({length:10},(_,i)=>({key:i,episodes:[],seen:i===2}))
+assert.deepEqual(upcoming(queueRows).map(({n})=>n.key),[1,3,4,5,6])
+assert.deepEqual(upcoming(queueRows.slice(0,1)),[])
+assert.deepEqual(upcoming([]),[])
+console.log('Order comparison and upcoming episodes passed')
 
 const stories=JSON.parse(readFileSync('story.json'))
 assert.deepEqual(new Set(Object.keys(stories)),new Set(catalog.map(p=>p.id)))
@@ -117,6 +132,13 @@ assert.match(linked.episodeList[prequel.key][0].links.Silo,/play-1\.1$/)
 const pilot=findNode('inspector-morse','tt2701582-0')
 const pilotRows=await cachedShow('Silo',pilot,pilot,['0.1','0.2','1.1'])
 assert.deepEqual(pilotRows.items[pilot.key].map(row=>row[0]),['0.1'])
+for(const p of catalog){
+  for(const n of p.nodes.filter(n=>n.alternate)){
+    const [season]=n.alternate.seasons
+    const fallback=await cachedShow('Silo',n,n.alternate,[season+'.1',season+'.'+(n.alternate.lastEpisode+1)])
+    assert.deepEqual(fallback.items[n.key].map(row=>row[0]),[n.seasons[0]+'.1'],n.title)
+  }
+}
 const shorts=findNode('startrek','short-treks')
 const ids=['1.1','1.2','1.3','1.4','2.1','2.2','2.3','2.6']
 const recent=await cachedShow('Plex',shorts,shorts,[...ids,'2.4','2.5'])

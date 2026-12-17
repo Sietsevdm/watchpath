@@ -1,5 +1,5 @@
 import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
-import {steps,entry,remaining,poster} from './timing.mjs'
+import {steps,entry,remaining,poster,upcoming,compareOrders} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
 let version,session,attempt=0
@@ -141,6 +141,10 @@ const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.j
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ star:'M12 2l3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z',
+ compare:'M3 6h17m-4-4 4 4-4 4M21 18H4m4 4-4-4 4-4',
+ fit:'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',
  home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
  hide:'M3 3L21 21M10 5Q17 4 22 12L19 16M5 8L2 12Q8 22 17 18M10 10Q8 16 14 14',
  eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
@@ -327,10 +331,13 @@ function choose(p){
  markComplete(p,complete(p))
  $('#timeRows').replaceChildren()
  $('#timelineGraph').replaceChildren()
+ $('#savePack').innerHTML=star(p)
+ $('#overview').replaceChildren()
  $('#timeline h1').textContent=p.name
  $('#eraGuide').textContent=''
  $('#returnOrder').href=watchURL(p)
  $('#branchMap').replaceChildren()
+ zoom=100
  applyTheme()
  route=selectedRoute(franchise)
  filter='All titles'
@@ -404,6 +411,50 @@ function setupSettings(){
  updateSettings()
 
 }
+function queueNav(){
+ const row=$('#upcoming'),arrows=$('#queueArrows')
+ const end=row.scrollWidth-row.clientWidth
+ arrows.hidden=end<2
+ arrows.firstElementChild.disabled=row.scrollLeft<2
+ arrows.lastElementChild.disabled=row.scrollLeft>=end-2
+}
+$('#upcoming').onscroll=queueNav
+$('#queueArrows').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const row=$('#upcoming')
+ const dist=row.children[1].offsetLeft-row.children[0].offsetLeft
+ row.scrollBy({left:Number(b.dataset.scroll)*dist})
+}
+function renderQueue(){
+ const list=upcoming(rows)
+ $('#queue').hidden=!list.length
+ const rail=$('#upcoming')
+ $('#queueHeading').textContent=list.length===1?'Next title':'Next '+list.length
+ const current=next?.episodes.find(ep=>!ep.sources.length)
+ $('.queueHead>span').textContent=list.length?'After '+(current?episodeCode(current):next.title):''
+ rail.innerHTML=list.map(({n,ep},index)=>{
+   const play=ep||n.state
+   const label=ep?episodeLabel(ep):[n.year,tv(n)].join(' · ')
+   const title=ep?n.title.split(' · S')[0].replace(/ \(Seasons? [^)]+\)$/,''):n.title
+   const img=artTag([ep?.still,ep?.fallback,...backdrop(n,n.state,ep),n.state.cover,media(n,'poster')])
+   const links=ep?ep.links:n.links
+   const actions=serviceButtons(title+' · '+label,links,[],false,progress.failed,play)
+   const runtime=play.duration?(play.estimated?'≈ ':'')+clock(play.left||play.duration)+(play.elapsed?' left':''):''
+   return '<div class="queued"><button class="queueCard" data-queue="'+index+'" title="'+escape(title+' · '+label)+'">'+
+     '<span class="still">'+img+'<b>'+num(index+1)+'</b>'+(runtime?'<small>'+escape(runtime)+'</small>':'')+resumeInfo(play,true)+'</span>'+
+     '<strong>'+escape(title)+'</strong><span>'+escape(label)+'</span></button><div class="providers">'+actions+'</div></div>'
+ }).join('')
+ rail.scrollLeft=0
+ queueNav()
+}
+$('#upcoming').onclick=e=>{
+ const button=e.target.closest('[data-queue]')
+ if(!button)return
+ const {n,ep}=upcoming(rows)[button.dataset.queue]
+ details(n)
+ if(ep)content.querySelector('[data-episode="'+CSS.escape(ep.id)+'"]')?.scrollIntoView({block:'center',behavior:'instant'})
+}
 function renderUpNext(){
  const ep=next?.episodes.find(e=>e.sources.length===0)
  const target=ep||next
@@ -456,6 +507,7 @@ function render(){
   logo.src=media(focus,'logo')
  }else{logo.onload=null;logo.removeAttribute('src')}
  renderUpNext()
+ renderQueue()
  $('.eyebrow').hidden=!next;$('#open-title').hidden=!next;$('#jump').hidden=!next
  $('#number').innerHTML=num(focus.pos)+' <b>/</b> '+num(rows.length)
  $('.percent').innerHTML=`${Math.round(count/rows.length*100)}<span>%</span>`
@@ -512,12 +564,92 @@ function draw(){
  }
  people=[]
  $('#chapters').innerHTML=blocks.map(chapter).join('')||'<p class="wrap empty">No titles in this filter.</p>'
+ mapSize()
  if(mode==='road'&&!isTimeline&&!$('#top').hidden)roads()
 }
+let zoom=100
+function mapNode(){
+ const list=$$('#chapters .node')
+ const mid=innerHeight/2
+ return list.find(el=>el.getBoundingClientRect().bottom>=mid)||list.at(-1)
+}
+function mapSize(){
+ const fit=zoom===0
+ $('#mapSummary').hidden=!fit
+ $('#mapDock').hidden=mode!=='road'||!$('#chapters .node')
+ $('#chapters').hidden=mode==='road'&&fit&&!$('#mapDock').hidden
+ $('#overview').hidden=!$('#chapters').hidden
+ $('[data-zoom=reset]').textContent=fit?'Fit':zoom+'%'
+ $('[data-zoom=fit]').setAttribute('aria-pressed',String(fit))
+ $('[data-zoom=out]').disabled=fit
+ $('[data-zoom=in]').disabled=zoom>=140
+ $('#chapters').style.setProperty('--map-scale',zoom/100||1)
+}
+$('#mapTools').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const action=b.dataset.zoom
+ const anchor=zoom?mapNode():null
+ const top=anchor?.getBoundingClientRect().top
+ if(action==='fit')zoom=zoom?0:100
+ if(action==='reset')zoom=100
+ if(action==='in')zoom=zoom?Math.min(140,zoom+20):60
+ if(action==='out')zoom=zoom<=60?0:zoom-20
+ mapSize()
+ roads()
+ if(zoom&&anchor){
+   const delta=anchor.getBoundingClientRect().top-top
+   scrollBy({top:delta,behavior:'instant'})
+ }else $('#mapStage').scrollIntoView({block:'start',behavior:'instant'})
+}
+function overview(){
+ const box=$('#overview')
+ const list=$$('#chapters .node').map(el=>rows[el.dataset.pos-1])
+ if(!list.length||box.hidden||!box.clientWidth)return
+ // Serpentine rows keep the exit of each row next to the following entry.
+ $('#mapSummary').textContent=route.name+' · '+list.length+(list.length===1?' title':' titles')
+ const availableHeight=Math.max(320,innerHeight-270)
+ const needed=Math.ceil(Math.sqrt(list.length*1.14*box.clientWidth/availableHeight))
+ const target=Math.max(Math.floor(box.clientWidth/86),needed)
+ // Balance the last row without making posters too small to tap.
+ const rowCount=Math.max(1,Math.floor(list.length/target))
+ const cols=Math.min(list.length,Math.max(3,Math.min(Math.floor(box.clientWidth/41),Math.ceil(list.length/rowCount))))
+ const gap=Math.min(108,box.clientWidth/cols)
+ const height=Math.max(43,Math.round(gap*1.14))
+ const width=cols*gap
+ const center=i=>[(Math.floor(i/cols)%2?cols-i%cols-.5:i%cols+.5)*gap,(Math.floor(i/cols)+.5)*height]
+ const extent=Math.ceil(list.length/cols)*height
+ let lines='',cards=''
+ for(const [i,n] of list.entries()){
+   const [x,y]=center(i)
+   const label=num(n.pos)+' · '+n.title
+   if(i){
+     const [a,b]=center(i-1)
+     lines+='<path d="M'+a+' '+b+'L'+x+' '+y+'" stroke="'+(list[i-1].seen?'var(--accent)':'#ffffff40')+'"/>'
+   }
+   cards+='<button data-jump="'+n.pos+'" title="'+escape(label)+'" aria-label="'+escape(label+(n.seen?' · Watched':n===next?' · Up next':''))+'" class="'+(n.seen?'seen':n===next?'next':'')+'">'+
+     artTag([n.state.cover,n.state.poster,media(n,'poster')])+'<span>'+(n.seen?'✓ ':'')+num(n.pos)+'</span></button>'
+ }
+ box.innerHTML='<div class="overviewLabel" aria-live="polite"></div><div class="miniMap"><svg aria-hidden="true" viewBox="0 0 '+width+' '+extent+'">'+lines+'</svg>'+cards+'</div>'
+ const board=box.querySelector('.miniMap')
+ board.style.width=width+'px'
+ board.style.height=extent+'px'
+ board.querySelectorAll('button').forEach((b,i)=>{
+   const [x,y]=center(i)
+   b.style.left=x+'px'
+   b.style.top=y+'px'
+   b.style.width=Math.max(27,gap*.64)+'px'
+ })
+ const preview=b=>box.firstChild.textContent=b?.title||'Select a poster to jump to it'
+ board.onpointerover=board.onfocusin=e=>preview(e.target.closest('button'))
+ board.onpointerleave=()=>preview()
+ preview(board.querySelector('.next'))
+}
 function roads(){
+ if(!zoom)return overview()
  for(const el of $$('.trail')){
   el.querySelector('svg.track')?.remove()
-  const list=[...el.querySelectorAll('article')],W=el.offsetWidth,H=el.offsetHeight,step=list[0].offsetHeight
+  const list=[...el.querySelectorAll('article')],W=el.offsetWidth,H=el.offsetHeight,step=list[0].getBoundingClientRect().height
   const x=i=>W*(i%2?.73:.27),y=i=>48+(i+.5)*step
   const parts=list.map((n,i)=>{
    const a=x(i),b=x(i+1),t=y(i),mid=t+step/2
@@ -535,6 +667,7 @@ window.onresize=()=>{
  clearTimeout(timer)
  timer=setTimeout(()=>{
    if(screenName!=='watch'||!ready)return
+   if(!isTimeline)queueNav()
    if(mode==='road'&&!isTimeline)roads()
    const diagram=$(isTimeline?'#timelineGraph .diagram':'#branchMap .diagram')
    if(diagram){
@@ -546,9 +679,12 @@ window.onresize=()=>{
  },60)
 }
 function jump(i){
+ const fromOverview=mode==='road'&&!zoom
+ if(fromOverview){zoom=100;mapSize();roads()}
  if(!$('#n'+i)){filter='All titles';draw()}
  const el=$('#n'+i)
- el?.scrollIntoView({block:'center'})
+ if(fromOverview)el?.querySelector('.cover')?.focus({preventScroll:true})
+ el?.scrollIntoView({block:'center',behavior:fromOverview?'instant':'auto'})
  el?.classList.add('jumpFocus')
  setTimeout(()=>el?.classList.remove('jumpFocus'),1800)
 }
@@ -560,6 +696,76 @@ $('#search').onclick=()=>{
  const input=$('.content input')
  input.oninput=()=>$('#results').innerHTML=rows.filter(n=>n.title.toLowerCase().includes(input.value.toLowerCase())).map(n=>`<button data-jump="${n.pos}">${num(n.pos)} · ${escape(n.title)}</button>`).join('')||'<p>No results</p>'
  input.focus();input.oninput()
+}
+$('#compare').onclick=()=>{
+ const items=compareOrders(franchise)
+ const moved=items.filter(i=>i.chronological!==i.release).length
+ const split=items.some(i=>i.parts.length>1)
+ let order=route===franchise.routes.chronological?'chronological':'release'
+ const lead=moved?moved+' of '+items.length+' titles change position.':'Both orders have the same title sequence.'
+ pop('Compare orders','<section id="comparison"><p>'+escape(franchise.name)+' · '+lead+'</p>'+
+   '<div class="compareControls"><div class="switch"><button data-sort="release">Release</button><button data-sort="chronological">Chronological</button></div>'+
+   (moved?'<label><input type="checkbox"> Moved only</label>':'')+'</div>'+
+   '<div class="compareHeader"><span>Title</span><span>Release</span><span>Story</span><span>Shift</span></div>'+
+   '<div id="positions"></div><div class="compareFoot"><small>'+(split?'Seasons rank by first appearance. Select one to see its steps.':'Select a title to see its dates and follow its position.')+
+   '</small><button id="applyOrder"></button></div></section>')
+ const list=$('#positions'),apply=$('#applyOrder'),only=$('#comparison input')
+ const parts=new Map()
+ for(const {node:n,release,chronological,parts:ranges} of items){
+   const el=document.createElement('div')
+   const delta=release-chronological
+   const change=delta?(delta>0?'↑ ':'↓ ')+Math.abs(delta):'–'
+   el.className='orderItem'
+   const info='Released '+n.year+' · Story '+escape(period(story[franchise.id],n))
+   const blocks=ranges.length>1?ranges.map(({pos,item})=>'<span>Step '+num(pos)+' · '+escape(item.title.split(' · ').at(-1))+'</span>').join(''):''
+   el.innerHTML='<button data-rank="'+release+'" aria-expanded="false"><span>'+artTag([n.posters?poster(n,n.seasons?.[0]??1):null,media(n,'poster')])+
+     '<strong>'+escape(n.title)+(ranges.length>1?' <small> · '+ranges.length+' parts</small>':'')+'</strong></span>'+
+     '<b>'+num(release)+'</b><b>'+num(chronological)+'</b><span class="'+(delta?'moved':'')+'" aria-label="'+
+     (delta?Math.abs(delta)+(delta>0?' earlier':' later'):'Unchanged')+'">'+change+'</span></button>'+
+     '<div hidden>'+info+blocks+'</div>'
+   parts.set(release,el)
+ }
+ const show=(animate=false)=>{
+   const boxes=new Map([...list.children].map(el=>[el,el.getBoundingClientRect().top]))
+   const selected=list.querySelector('[aria-expanded=true]')?.parentElement
+   const ordered=items.filter(i=>!only?.checked||i.release!==i.chronological).sort((a,b)=>a[order]-b[order])
+   list.dataset.sort=order
+   list.replaceChildren(...ordered.map(i=>parts.get(i.release)))
+   for(const b of $$('#comparison [data-sort]')){
+     b.classList.toggle('selected',b.dataset.sort===order)
+     b.setAttribute('aria-pressed',String(b.dataset.sort===order))
+   }
+   apply.disabled=route===franchise.routes[order]
+   apply.textContent=apply.disabled?'Current order':order==='release'?'Use release order':'Use chronological order'
+   if(selected?.isConnected)selected.scrollIntoView({block:'nearest',behavior:'instant'})
+   else list.scrollTop=0
+   if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     for(const el of list.children){
+       const offset=boxes.get(el)-el.getBoundingClientRect().top
+       if(offset)el.animate([{transform:'translateY('+offset+'px)'},{transform:'none'}],{duration:380,easing:'ease-out'})
+     }
+   }
+ }
+ $('#comparison').onclick=e=>{
+   const b=e.target.closest('button')
+   if(b?.dataset.sort){order=b.dataset.sort;show(true)}
+   if(b?.dataset.rank){
+     const open=b.getAttribute('aria-expanded')!=='true'
+     for(const button of $$('#positions [aria-expanded=true]')){
+       button.setAttribute('aria-expanded','false')
+       button.nextElementSibling.hidden=true
+     }
+     b.setAttribute('aria-expanded',String(open))
+     b.nextElementSibling.hidden=!open
+     b.parentElement.scrollIntoView({block:'nearest'})
+   }
+ }
+ if(only)only.onchange=()=>show()
+ apply.onclick=()=>{
+   dialog.close()
+   $('#routes [data-route="'+order+'"]').click()
+ }
+ show()
 }
 $('#road').onclick=()=>saveChoice('view','road')
 $('#shelf').onclick=()=>saveChoice('view','shelf')
@@ -587,6 +793,7 @@ document.addEventListener('click',e=>{
  if(d.start!==undefined)focusEvent(b)
  if(d.tab){tab=d.tab;browse()}
  if(d.visibility)setVisibility(d.visibility)
+ if(d.favourite)toggleFavourite(d.favourite)
  if(d.order&&session.order!==d.order)preference('order/'+d.order,()=>{session.order=d.order;session.routes={}})
  if(d.story!==undefined){
    const item=chronology[Number(d.story)]
@@ -700,7 +907,25 @@ function renderSlide(){
    dots.children[i].setAttribute('aria-label',s.p.name)
    dots.children[i].setAttribute('aria-pressed',String(s.p.id===featured))
  }
- for(const tile of $$('#current .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
+ for(const tile of $$('#current .tile,#favourites .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
+}
+function favourite(p){return session.favourites.includes(p.id)}
+function star(p){
+ const on=favourite(p)
+ const label=escape((on?'Remove '+p.name+' from':'Add '+p.name+' to')+' favourites')
+ return '<button class="star" data-favourite="'+p.id+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+on+'">'+svg('star',18)+'</button>'
+}
+function toggleFavourite(id){
+ const p=byId(id),remove=favourite(p)
+ preference((remove?'unfavourite/':'favourite/')+id,()=>{
+   session.favourites=remove?session.favourites.filter(k=>k!==id):[...session.favourites,id]
+   for(const b of $$('[data-favourite="'+id+'"]'))b.outerHTML=star(p)
+   renderHome()
+   browse()
+   notice(p.name+(remove?' removed from favourites.':' added to favourites.'))
+   const saved=$$('[data-favourite="'+id+'"]').find(el=>el.offsetWidth)
+   saved?.focus({preventScroll:true})
+ })
 }
 function paintTray(selector,entries,poster=false){
  const el=$(selector)
@@ -736,7 +961,11 @@ function paintTray(selector,entries,poster=false){
      time.textContent=timeLabel(p.routes.release.keys,data.states)
      a.append(time)
    }
-   return a
+   const card=document.createElement('div')
+   card.className='homeCard'
+   card.append(a)
+   card.insertAdjacentHTML('beforeend',star(p))
+   return card
  }))
 }
 function renderHome(){
@@ -753,18 +982,22 @@ function renderHome(){
  // A shorter, completed watch order must not silently switch to another order.
  const candidates=continuing.length?continuing:entries.filter(e=>!e.started).sort((a,b)=>rank(b)-rank(a))
  slides=(candidates.length?candidates:entries).slice(0,6)
- $('#current .headLink').hidden=!explore.length
+ const pinned=entries.filter(e=>favourite(e.p)).sort((a,b)=>a.p.name.localeCompare(b.p.name,'en'))
+ const unpinned=e=>!favourite(e.p)
+ const rest=explore.filter(unpinned)
+ $('#current .headLink').hidden=!rest.length
  renderSlide()
- for(const [id,data] of [['current',active],['done',done],['explore',explore]]){
+ for(const [id,data] of [['favourites',pinned],['current',active.filter(unpinned)],['done',done.filter(unpinned)],['explore',rest]]){
    $('#'+id).hidden=!data.length
 
  }
- paintTray('#current .tray',active)
- paintTray('#done .tray',done)
- paintTray('#library',expanded?explore:explore.slice(0,6),true)
- $('#all').hidden=explore.length<=6
- $('#all').innerHTML=(expanded?'Show fewer':'View all '+explore.length)+' '+svg('right')
- for(const tile of $$('#current .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
+ paintTray('#favourites .tray',pinned)
+ paintTray('#current .tray',active.filter(unpinned))
+ paintTray('#done .tray',done.filter(unpinned))
+ paintTray('#library',expanded?rest:rest.slice(0,6),true)
+ $('#all').hidden=rest.length<=6
+ $('#all').innerHTML=(expanded?'Show fewer':'View all '+rest.length)+' '+svg('right')
+ for(const tile of $$('#current .tile,#favourites .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
 }
 const sorted=catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en'))
 const hidden=p=>session.hidden.includes(p.id)
@@ -782,6 +1015,7 @@ function browse(){
    if(tab==='hidden')return hidden(p)
    if(!visible(p))return false
    if(tab==='all')return true
+   if(tab==='favourites')return favourite(p)
    if(tab==='finished')return complete(p)
    if(complete(p))return false
    return homeEntry(p).started===(tab==='started')
@@ -805,11 +1039,11 @@ function browse(){
    el.style.setProperty('--tone',c)
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
-   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+
+   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+
      '<button data-visibility="'+p.id+'" aria-label="'+(hidden(p)?'Restore ':'Hide ')+title+'" title="'+(hidden(p)?'Restore':'Hide')+'">'+svg(hidden(p)?'eye':'hide',17)+'</button>'
    return el
  }))
- if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':'No matches. Try another search or check your visibility settings.')+'</p>'
+ if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'
  if(focus)grid.querySelector('[data-id="'+focus+'"] a')?.focus({preventScroll:true})
 }
 $('#findPack').oninput=browse
@@ -817,7 +1051,7 @@ async function preference(path,apply){
  if(saving)return
  saving=true
  const status=$('#settings .saved')
- const controls=$$('#settings button,#hideDone,[data-visibility],#routes button')
+ const controls=$$('#settings button,#hideDone,[data-visibility],[data-favourite],#routes button,#compare')
  controls.forEach(b=>b.disabled=true)
  status.textContent='Saving…'
  try{
@@ -969,7 +1203,7 @@ function navigate(){
    if(home)renderHome()
    if(browsing){
      browseTarget=page==='timeline'?'timeline':'watch'
-     tab='all'
+     tab=id==='favourites'?'favourites':'all'
      $('#findPack').value=''
      browse()
    }

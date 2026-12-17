@@ -75,8 +75,8 @@ export function preferences(s){
     const text=readFileSync(file,'utf8')
     // Earlier installations stored only the layout as plain text.
     if(text==='map'||text==='grid')return {view:text}
-    const {view,service,order,hideDone,hidden,routes}=JSON.parse(text)
-    return {view,service,order,hideDone,hidden,routes}
+    const {view,service,order,hideDone,hidden,favourites,routes}=JSON.parse(text)
+    return {view,service,order,hideDone,hidden,favourites,routes}
   }catch(e){
     if(e.code==='ENOENT'||e instanceof SyntaxError)return {}
     throw e
@@ -99,6 +99,12 @@ export function setPreference(s,field,value,pack,route){
   }
   if(field==='route'&&pack&&Object.hasOwn(pack.routes,route)){
     return writePreferences(s,{...prefs,routes:{...prefs.routes,[pack.id]:route}})
+  }
+  if((field==='favourite'||field==='unfavourite')&&pack){
+    const favourites=new Set(prefs.favourites)
+    if(field==='favourite')favourites.add(pack.id)
+    else favourites.delete(pack.id)
+    return writePreferences(s,{...prefs,favourites:[...favourites]})
   }
   if((field==='hide'||field==='show')&&pack){
     const hidden=new Set(prefs.hidden)
@@ -123,7 +129,10 @@ export function connect(s,a,res){
   s.version=randomUUID()
   const previous=preferences(s)
   s.accounts.set(a.provider,a)
-  if(Object.keys(previous).length&&!Object.keys(preferences(s)).length)writePreferences(s,previous)
+  if(Object.keys(previous).length&&!Object.keys(preferences(s)).length){
+    // A newly selected household member starts with their own favourites.
+    writePreferences(s,{...previous,favourites:[]})
+  }
   s.pending=null
   save(s)
   res.setHeader('Set-Cookie','watchpath='+s.key+'; Max-Age='+lifetime+cookieFlags)

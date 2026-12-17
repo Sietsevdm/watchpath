@@ -36,6 +36,9 @@
 <div class="pager"><div id="dots"></div><button id="prev" aria-label="Previous title" data-icon="prev"></button><button id="next" aria-label="Next title" data-icon="next"></button></div>
 </section>
 <div class="wrap" role="status" id="homeStatus"></div>
+<section class="wrap" id="favourites" hidden>
+<div class="title"><h2>Favourites</h2><a href="#franchises/favourites" class="headLink">Manage <i data-icon="right"></i></a></div>
+<div class="tray"></div></section>
 <section class="wrap" id="current">
 <div class="title"><h2>Your franchises</h2><a href="#explore" class="headLink">Explore all <i data-icon="right"></i></a></div>
 <div class="tray"></div></section>
@@ -49,7 +52,7 @@
 <section id="browse" class="wrap" role="main" hidden>
 <div class="catalogHead"><div><div class="kicker">Watchpath library</div><h1>Franchises</h1></div>
 <label class="finder"><i data-icon="search"></i><input id="findPack" type="search" aria-label="Search franchises and titles" placeholder="Search franchises or titles"></label></div>
-<div id="tabs" class="pills"><button data-tab="all">All</button><button data-tab="started">In progress</button><button data-tab="new">Unstarted</button><button data-tab="finished">Completed</button><button data-tab="hidden">Hidden</button></div>
+<div id="tabs" class="pills"><button data-tab="all">All</button><button data-tab="favourites"><i data-icon="star"></i>Favourites</button><button data-tab="started">In progress</button><button data-tab="new">Unstarted</button><button data-tab="finished">Completed</button><button data-tab="hidden">Hidden</button></div>
 <p role="status" id="matchCount"></p>
 <div id="collection"></div>
 </section>
@@ -64,7 +67,7 @@
 <div id="timeRows"></div>
 </section>
 <div id="watchlist"><section class="hero"><img class="backdrop" alt=""><div class="wrap">
-<div class="focus"><a href="#franchises" id="mobilePick"><span></span><i data-icon="right"></i></a><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
+<div id="savePack"></div><div class="focus"><a href="#franchises" id="mobilePick"><span></span><i data-icon="right"></i></a><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
 <h1><span></span><img id="wordmark" alt=""></h1>
 <div id="episode" hidden></div>
 <div id="meta"></div><div id="storyMeta"></div>
@@ -74,9 +77,25 @@
 <div class="segments"></div>
 </div></section>
 <div class="bar"><div class="wrap toolbar"><div id="routes"></div><div class="push"></div>
+<button id="compare" aria-label="Compare watch orders" title="Compare watch orders"><i data-icon="compare"></i><span>Compare</span></button>
 <button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
 <div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
-<div class="wrap" id="branchMap"></div><div id="chapters"></div></div></main>
+<section class="wrap" id="queue" aria-labelledby="queueHeading" hidden>
+<div class="queueHead"><h2 id="queueHeading"></h2><span></span>
+<div class="push"></div><div id="queueArrows" hidden><button data-scroll="-1" aria-label="Previous titles"><i data-icon="prev"></i></button><button data-scroll="1" aria-label="More titles"><i data-icon="next"></i></button></div></div>
+<div id="upcoming"></div></section>
+<div class="wrap" id="branchMap"></div>
+<div id="mapStage">
+<div class="wrap" id="mapDock" hidden>
+<div id="mapSummary" hidden></div>
+<div id="mapTools" role="group" aria-label="Map zoom">
+<button data-zoom="fit" title="Full map" aria-label="Full map"><i data-icon="fit"></i><span>Full map</span></button>
+<button data-zoom="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+<button data-zoom="reset" title="Reset zoom" aria-label="Reset zoom">100%</button>
+<button data-zoom="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+</div></div>
+<div id="overview" class="wrap" hidden></div>
+<div id="chapters"></div></div></div></main>
 <section id="settings" role="main" aria-labelledby="settingsHeading" hidden>
 <div class="settingsWrap">
 <a href="#home" id="back"><i data-icon="back"></i> Back to watchlist</a>

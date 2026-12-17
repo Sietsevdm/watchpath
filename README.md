@@ -1,12 +1,13 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 60 franchises, 143 routes and 704 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 75 franchises, 190 routes and 802 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
 ## Find a franchise
 
 Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent navigation bar. On phones the bar sits at the bottom of the screen.
 
 - **Franchises** replaces the dropdown. Search by franchise, movie or show, including spin-offs. For example, searching for *Better Call Saul* finds Breaking Bad. Filter by progress or open **Hidden** to restore a franchise.
+- Select the star on a card or watchlist banner to add a **Favourite**. Pinned franchises appear first on Home and in the **Favourites** filter. Select the star again to unpin one. Hidden and completed filters still apply. Restoring a hidden franchise preserves its star. Each viewer has their own favourites.
 - Select the eye on a card to hide it from Home, search and browsing. The **Hidden** tab and **Settings → Franchise visibility** let you restore it. Hidden titles keep all progress. Saved links still work.
 - **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
 - **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
@@ -148,6 +149,12 @@ Open **Settings** in the navigation bar to choose a preferred streaming service,
 
 **Up Next** shows the first unwatched movie or series in the selected order. For a series, Watchpath checks the episodes available for that entry in season and episode order. It skips any episode watched on either service. The episode code and title appear beneath the series logo, and the buttons open that exact episode. If there are no episode records, a series link can still be available.
 
+**Next 5** shows the next five unwatched movies or episodes after Up Next, in your selected watch order. It follows episode crossovers and skips anything completed on either service. A season or series occupies one place if there are no episode records. Open a card for details or use its service buttons to go straight to playback. The row shortens as you reach the end of the order.
+
+**Compare** shows release and story position side by side. Switch between the two without changing your watchlist, filter to **Moved only**, or select a title to follow it between orders. Arrows indicate how many places earlier or later it appears in the story. A split season ranks at its first appearance. Expand it to see each step. Use the button at the bottom to apply a different order.
+
+**Map zoom** changes the size of the poster path from 60% to 140%. Select the percentage to reset. **Full map** fits the current selection into a compact poster overview. Follow the numbered rows back and forth and select a poster to jump to that title. The Grid view and your browser zoom are unaffected.
+
 **Preferred streaming service** puts your choice first and highlights it in Up Next. When both services are connected, the initial choice is Plex. If the preferred service lacks the movie or episode, or its latest refresh failed, a matching link from the other service takes priority. This leaves your saved choice intact. A player sign-in or playback error after opening a link cannot trigger a fallback.
 
 Watchpath saves viewer preferences on the existing `progress` volume and keeps your previous layout when upgrading. With Silo connected, the selected household viewer owns the preferences. With Plex alone, they follow the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
@@ -166,7 +173,7 @@ Watchpath displays saved progress while refreshing. An unavailable provider keep
 
 **Release order** is the default. **Chronological** follows the story timeline. **Series by series**, where available, keeps each show together. The franchise browser is alphabetical.
 
-Eight timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Vampire Diaries, Arrowverse, NCIS and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
+Ten timelines split seasons around key events or story periods. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Vampire Diaries, Arrowverse, NCIS, Stargate, American Horror Story and Tremors. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
 
 The catalog covers primarily English-language, live-action franchises. Animated films, shows and episodes are excluded. Live-action productions using visual effects or puppets remain. Newly added franchises require a documented difference between story and release order. Some existing franchises now have the same order in both views. See [timeline notes and sources](TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
 
@@ -177,7 +184,7 @@ The catalog covers primarily English-language, live-action franchises. Animated 
 - The large check on a poster reflects combined completion. Both service buttons can show ticks on a partially watched season if each service reports at least one watched episode. Synced history can appear on both services even if you only played the title once.
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
-- For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. Watchpath skips specials unless the guide lists them, such as the Endeavour pilot. It recognizes Spartacus: Gods of the Arena as a standalone show or as Spartacus specials 1–6. Short Treks supports both single-season and two-season numbering. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
+- For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. Watchpath skips specials unless the guide lists them, such as the Endeavour pilot. It recognizes Spartacus: Gods of the Arena as a standalone show or as Spartacus specials 1–6. Short Treks supports both single-season and two-season numbering. Twin Peaks: The Return and Wet Hot American Summer: Ten Years Later can match standalone series or seasons 3 and 2 of their respective originals. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
 - Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
 - All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Public artwork loads from images.metahub.space and static.tvmaze.com. Provider artwork is fetched through Watchpath for the connected session. Provider credentials and signed image URLs stay on the server.
 
@@ -185,7 +192,7 @@ The catalog covers primarily English-language, live-action franchises. Animated 
 
 Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
 
-Run `node test.mjs` to validate route coverage, episode ranges, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `node test.mjs` to validate route coverage, episode ranges, order comparison, the queue, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers favourites, map zoom, order comparison, episode links in Next 5, the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 
@@ -193,6 +200,6 @@ References include [Plex authentication](https://forums.plex.tv/t/authenticating
 
 GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.
 
-[TVmaze](https://www.tvmaze.com/) supplies cast photos, season artwork and episode metadata. TVmaze data was filtered and reformatted into episode numbers, runtimes and artwork references in `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie runtime estimates use [Cinemeta](https://v3-cinemeta.strem.io/).
+[TVmaze](https://www.tvmaze.com/) supplies cast photos, season artwork and episode metadata. TVmaze data was filtered and reformatted into episode numbers, runtimes and artwork references in `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie runtime estimates and additional movie identifiers use [Cinemeta](https://v3-cinemeta.strem.io/).
 
 The display fonts are bundled locally under the SIL Open Font License. See the licenses for [Big Shoulders Display](OFL.txt), [Cinzel](cinzel-OFL.txt), [Orbitron](orbitron-OFL.txt) and [Barlow Condensed](barlowcondensed-OFL.txt).

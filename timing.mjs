@@ -105,3 +105,34 @@ export function remaining(keys,states){
   }
   return {time,estimated,unknown}
 }
+
+// The first playable unit belongs to the Up Next banner. When a provider has
+// no episodes for a show, keep its catalog entry in the order as a fallback.
+export function upcoming(rows){
+  const queue=[]
+  for(const n of rows){
+    if(n.seen)continue
+    for(const ep of n.episodes.length?n.episodes:[null]){
+      if(ep?.sources.length)continue
+      queue.push({n,ep})
+      if(queue.length===6)return queue.slice(1)
+    }
+  }
+  return queue.slice(1)
+}
+
+// Compare each catalog title once. Keep the actual chronological step
+// numbers as well, so interleaved episode ranges can be inspected.
+export function compareOrders(pack){
+  const {release,chronological}=pack.routes
+  const positions=new Map()
+  for(const [i,key] of steps(chronological).entries()){
+    const item=entry(pack,key),base=item.base||key
+    if(!positions.has(base))positions.set(base,[])
+    positions.get(base).push({pos:i+1,item})
+  }
+  return release.keys.map((key,i)=>({
+    node:entry(pack,key),release:i+1,chronological:chronological.keys.indexOf(key)+1,
+    parts:positions.get(key)
+  }))
+}
