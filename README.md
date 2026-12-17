@@ -12,6 +12,14 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent nav
 - **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
 - **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
 
+## Title details and page controls
+
+Select a poster or title in Map or Grid to open its details. The panel combines artwork, playback links, story dates, available credit indicators and a selection of cast members. Select the expand icon for a larger panel. Series cast lists cover the show as a whole and can include actors from other seasons. Portraits use initials when a photo is unavailable. Opening an episode from Next 5 or the timeline highlights the selected row.
+
+Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** control the chapters in either layout. Choices last until the page reloads. Jumping to a title reopens its chapter. The compact map still shows every title matching your filter.
+
+Loading placeholders reserve space for artwork and progress. Saved progress stays visible during refreshes. The glow around each poster uses the displayed artwork. The device’s reduced motion setting turns off the shimmer, transitions and animations.
+
 ## Story paths and credits
 
 Open **Timeline** from a watchlist to explore that franchise, or from Home to choose one. Search by story year, title or episode code such as `S02E09`. Expand an episode timeline to see where each episode fits. Library matches link to details and streaming services. Entries from the public guide alone have no streaming link.
@@ -192,7 +200,7 @@ The catalog covers primarily English-language, live-action franchises. Animated 
 
 Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
 
-Run `node test.mjs` to validate route coverage, episode ranges, order comparison, the queue, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers favourites, map zoom, order comparison, episode links in Next 5, the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `node test.mjs` to validate cast coverage, route coverage, episode ranges, order comparison, the queue, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers loading placeholders, title panels, reduced motion, collapsible chapters, favourites, map zoom, order comparison, episode links in Next 5, the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 
@@ -200,6 +208,6 @@ References include [Plex authentication](https://forums.plex.tv/t/authenticating
 
 GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.
 
-[TVmaze](https://www.tvmaze.com/) supplies cast photos, season artwork and episode metadata. TVmaze data was filtered and reformatted into episode numbers, runtimes and artwork references in `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie runtime estimates and additional movie identifiers use [Cinemeta](https://v3-cinemeta.strem.io/).
+[TVmaze](https://www.tvmaze.com/) supplies series cast and character names, portraits, season artwork and episode metadata. Watchpath selects and reformats these records for `cast.json`, `portraits.json`, `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie cast lists, supplemental series credits, movie runtime estimates and additional movie identifiers use [Cinemeta](https://v3-cinemeta.strem.io/).
 
 The display fonts are bundled locally under the SIL Open Font License. See the licenses for [Big Shoulders Display](OFL.txt), [Cinzel](cinzel-OFL.txt), [Orbitron](orbitron-OFL.txt) and [Barlow Condensed](barlowcondensed-OFL.txt).

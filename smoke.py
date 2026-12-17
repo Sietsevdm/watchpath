@@ -65,8 +65,55 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#top').is_hidden()
             page.click('#all')
             assert page.locator('#home [data-id]').count()==size
+            # Keep the first progress request pending to exercise the loading state.
+            waiting=[]
+            page.route('**/cached/mcu',lambda route:waiting.append(route),times=1)
+            page.route('https://images.metahub.space/poster/medium/tt0371746/img',
+                       lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
             page.click('#current [data-id=mcu]')
+            page.wait_for_selector('#loading .ghostHero')
+            assert page.locator('#watchlist').is_hidden()
+            assert waiting
+            waiting[0].continue_()
             page.wait_for_selector('article.done')
+            assert page.locator('#loading').is_hidden()
+            page.wait_for_selector('#n1 .cover img.readyArt',state='attached')
+            assert page.locator('#n1 .cover').evaluate("e=>getComputedStyle(e,'::after').backgroundImage.includes('tt0371746')")
+            page.click('#queueHeading')
+            assert page.locator('#upcoming').is_hidden()
+            page.click('#queueHeading')
+            assert page.locator('#upcoming').is_visible()
+            page.click('#branchMap [data-fold]')
+            assert page.locator('#branchContents').is_hidden()
+            page.click('#branchMap [data-fold]')
+            assert page.locator('#branchContents').is_visible()
+            page.click('#foldChapters')
+            assert page.locator('article:visible').count()==0
+            page.click('#jump')
+            page.wait_for_selector('#n2.jumpFocus')
+            assert page.locator('#n2').is_visible()
+            assert page.locator('.phase.folded').count()>0
+            page.click('#foldChapters')
+            page.click('#foldChapters')
+            assert page.locator('article:visible').count()==mcu_size
+            page.locator('.phaseName button').first.click()
+            assert not page.locator('#n1').is_visible()
+            page.locator('.phaseName button').first.click()
+            page.click('#n1 .cover')
+            page.wait_for_selector('#panel .castPanel .performer')
+            assert 'Robert Downey Jr.' in page.locator('#panel .castPanel').inner_text()
+            assert page.locator('.detailHeader>img').count()==1
+            page.click('#expandPanel')
+            assert page.locator('#panel.wide').is_visible()
+            assert page.locator('#panel').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            page.click('#panel .castPanel summary')
+            assert not page.locator('.castPanel .castGrid').is_visible()
+            page.click('#expandPanel')
+            page.click('#close')
+            page.emulate_media(reduced_motion='reduce')
+            assert page.locator('#watchlist').evaluate("e=>getComputedStyle(e).animationName==='none'")
+            assert page.locator('#n1 .cover').evaluate("e=>getComputedStyle(e).transitionDuration==='0s'")
+            page.emulate_media(reduced_motion='no-preference')
             def sources(title):
                 row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
                 return row.locator('.sources img[alt^=Watched]').evaluate_all('imgs=>imgs.map(i=>i.alt).sort()')
@@ -283,6 +330,11 @@ with tempfile.TemporaryDirectory() as d:
                     page.click('#road' if mode=='map' else '#shelf')
                 assert event.value.ok
             toggle('grid')
+            page.wait_for_selector('body.shelf .trail')
+            page.locator('.phaseName button').first.click()
+            assert page.locator('#n1').is_hidden()
+            page.locator('.phaseName button').first.click()
+            assert page.locator('#n1 .cover').bounding_box()['height']==page.locator('#n2 .cover').bounding_box()['height']
             episodes()
             page.reload()
             page.wait_for_selector('body.shelf article.done')
@@ -322,13 +374,15 @@ with tempfile.TemporaryDirectory() as d:
             assert 'S02E10' in first.inner_text()
             assert first.locator('a').get_attribute('href')==plex+'60'
             first.locator('.queueCard').click()
-            page.wait_for_selector('#panel [data-episode="2.10"]')
+            page.wait_for_selector('#panel [data-episode="2.10"].targetEpisode[aria-current="true"]')
             page.click('#close')
             assert 'Waiting to Exhale' in page.inner_text('#episode')
             assert 'Plex · 15m' in page.inner_text('#resume')
             assert page.locator('#resume progress').get_attribute('value')=='25'
             assert page.locator('article .cover img').nth(0).get_attribute('src')!=page.locator('article .cover img').nth(1).get_attribute('src')
             page.click('#open-title .episodeButton')
+            page.wait_for_selector('#panel .castPanel .performer',state='attached')
+            assert 'Series cast' in page.locator('#panel .castPanel summary').text_content()
             thumb=page.locator('.episodeLine img').first.get_attribute('src')
             assert thumb.startswith('/art/Silo/') and 'sig=' not in thumb
             assert page.request.get(url+thumb).headers['content-type']=='image/webp'
@@ -528,7 +582,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed loading state, poster lighting, collapsible chapters, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

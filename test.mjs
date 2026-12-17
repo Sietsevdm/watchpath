@@ -5,6 +5,12 @@ import {steps,entry,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
 import {collect,combine} from './providers.mjs'
 
 const catalog=JSON.parse(readFileSync('catalog.json'))
+const cast=JSON.parse(readFileSync('cast.json'))
+assert.deepEqual(new Set(Object.keys(cast)),new Set(catalog.flatMap(p=>p.nodes.map(n=>n.imdb))))
+for(const [id,actors] of Object.entries(cast)){
+  assert(actors.length>=3&&actors.length<=6,id)
+  assert(actors.every(c=>c.actor?.trim()&&(!c.photo||c.photo.startsWith('https://static.tvmaze.com/'))),id)
+}
 const guide=JSON.parse(readFileSync('episodes.json'))
 // These existing franchises have the same order with only live-action titles.
 const sameOrder=new Set(['james-bond','jurassic-park','avatar-last-airbender','mission-impossible','the-boys','matrix','resident-evil'])

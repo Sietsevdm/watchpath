@@ -23,6 +23,12 @@
 <p>Choose one service or connect both to combine watched titles. Watchpath only reads playback history.</p>
 <div id="people"></div>
 <p id="notice" role="alert"></p></dialog>
+<div id="loading" role="status" aria-label="Loading Watchpath">
+<div class="wrap" aria-hidden="true">
+<div class="ghostHero"><span></span><b></b><span></span><span></span><div></div></div>
+<div class="ghostLine"></div>
+<div class="ghostRow"><i></i><i></i><i></i><i></i></div>
+</div></div>
 <section id="home" role="main" aria-label="Home" hidden>
 <div class="wrap emptyState" id="allHidden" hidden><h1>No franchises to show</h1><a href="#settings">Manage visibility in Settings</a></div>
 <section class="spotlight">
@@ -81,12 +87,13 @@
 <button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
 <div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
 <section class="wrap" id="queue" aria-labelledby="queueHeading" hidden>
-<div class="queueHead"><h2 id="queueHeading"></h2><span></span>
+<div class="queueHead"><h2><button id="queueHeading" data-fold="queue" aria-controls="upcoming" aria-expanded="true"></button></h2><span></span>
 <div class="push"></div><div id="queueArrows" hidden><button data-scroll="-1" aria-label="Previous titles"><i data-icon="prev"></i></button><button data-scroll="1" aria-label="More titles"><i data-icon="next"></i></button></div></div>
 <div id="upcoming"></div></section>
 <div class="wrap" id="branchMap"></div>
 <div id="mapStage">
 <div class="wrap" id="mapDock" hidden>
+<button id="foldChapters" aria-controls="chapters"></button>
 <div id="mapSummary" hidden></div>
 <div id="mapTools" role="group" aria-label="Map zoom">
 <button data-zoom="fit" title="Full map" aria-label="Full map"><i data-icon="fit"></i><span>Full map</span></button>
@@ -136,7 +143,7 @@
 <p class="saved" role="status">Changes save automatically for this viewer.</p>
 </div></section>
 <footer hidden class="wrap">Episode data, season artwork and cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
-<dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
+<dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button id="expandPanel" aria-label="Expand details" title="Expand details" aria-pressed="false" hidden><i data-icon="fit"></i></button><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 </body></html>

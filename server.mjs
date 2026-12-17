@@ -16,6 +16,7 @@ const files=new Map(Object.entries({
   '/barlowcondensed.woff2':['barlowcondensed.woff2','font/woff2'],
   '/timing.mjs':['timing.mjs','text/javascript'],
   '/title.woff2':['title.woff2','font/woff2'], '/OFL.txt':['OFL.txt','text/plain'],
+  '/cast.json':['cast.json','application/json'],
   '/portraits.json':['portraits.json','application/json'],
   '/favicon.svg':['favicon.svg','image/svg+xml'],
   '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],

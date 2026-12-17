@@ -2,6 +2,7 @@ import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
 import {steps,entry,remaining,poster,upcoming,compareOrders} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
+const loading=$('#loading')
 let version,session,attempt=0
 let installPrompt
 if(!window.isSecureContext)$('#installHelp').textContent='Open Watchpath over HTTPS to install it.'
@@ -128,8 +129,9 @@ try{
     })
     $('#settingsLink').hidden=false
     await start()
-  }else $('#viewer').click()
+  }else{loading.hidden=true;$('#viewer').click()}
 }catch{
+  loading.hidden=true
   notice.textContent='Unable to load Watchpath. Reload to retry.'
   dialog.showModal()
 }
@@ -158,7 +160,24 @@ const media=(n,t)=>`https://images.metahub.space/${t}/${t==='background'?'large'
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const num=i=>String(i).padStart(2,'0')
 const dialog=$('#panel'),content=$('.content')
-const pop=(t,html)=>{ $('#heading').textContent=t;content.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0 }
+function expandPanel(wide){
+ dialog.classList.toggle('wide',wide)
+ const toggle=$('#expandPanel')
+ toggle.title=wide?'Restore details':'Expand details'
+ toggle.setAttribute('aria-label',toggle.title)
+ toggle.setAttribute('aria-pressed',String(wide))
+}
+$('#expandPanel').onclick=()=>expandPanel(!dialog.classList.contains('wide'))
+function pop(t,html,titlePanel=false){
+ $('#heading').textContent=t
+ $('#heading').classList.toggle('sr-only',titlePanel)
+ $('#expandPanel').hidden=!titlePanel
+ dialog.classList.toggle('titlePanel',titlePanel)
+ expandPanel(false)
+ content.innerHTML=html
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{
  if(e.target!==dialog)return
@@ -175,7 +194,6 @@ function notice(t){
  noticeId=setTimeout(()=>{b.hidden=true},2600)
 }
 const tv=n=>n.type==='movie'?'Movie':'Series'
-const desc=n=>[n.year,tv(n),n.group,n.counts?n.counts.join(' / ')+' episodes':''].filter(Boolean)
 // Accent, dark background, texture and signature backdrop for each franchise.
 const themes={
  'alien-predator':['#a6e843','#080f0a','grid','tt0078748'],
@@ -212,6 +230,16 @@ function applyTheme(){
  body.style.setProperty('--scenery','url("'+media({imdb},'background')+'")')
 }
 
+// The visible image also supplies the light behind it. This works with
+// cross-origin artwork without reading pixels or requesting a palette service.
+document.addEventListener('load',e=>{
+ const image=e.target
+ if(!image.matches?.('img[data-fallback]'))return
+ image.classList.add('readyArt')
+ if(!image.matches('.cover>img,.art>img,.land>img,.detailPoster>img,.still>img'))return
+ const target=image.closest('.cover,.homeCard,.collectionCard,.detailPoster,.queued')
+ if(target&&image.currentSrc)target.style.setProperty('--artwork','url("'+image.currentSrc+'")')
+},true)
 document.addEventListener('error',e=>{
  const image=e.target
  if(!image.matches?.('img'))return
@@ -253,6 +281,7 @@ function setArtwork(image,sources){
    image.addEventListener('load',retire,{once:true})
    setTimeout(retire,2700)
  }
+ image.classList.remove('readyArt')
  image.dataset.art=paths.join(' ')
  image.hidden=false
  image.dataset.fallback=paths.slice(1).join(' ')
@@ -306,7 +335,39 @@ function episodeCode(ep){
 function episodeLabel(ep){
  return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
 }
-function details(n){
+let castRequest
+function creditFaces(list){
+ return list.map(({name,actor,photo})=>{
+   const label=actor||name
+   const initials=label.split(' ').map(part=>part[0]).join('').slice(0,2)
+   return '<div class="performer"><span class="portrait" aria-hidden="true">'+escape(initials)+
+     artTag([photo,portraits[actor]])+'</span><div><strong>'+escape(label)+'</strong>'+
+     (actor&&name?'<small>'+escape(name)+'</small>':'')+'</div></div>'
+ }).join('')
+}
+function section(label,body,open=true){
+ return '<details class="detailGroup"'+(open?' open':'')+'><summary>'+escape(label)+svg('down',17)+'</summary>'+body+'</details>'
+}
+async function loadCast(n,target,open){
+ try{
+   castRequest??=fetch('/cast.json').then(r=>{
+     if(!r.ok)throw Error()
+     return r.json()
+   })
+   const credits=(await castRequest)[n.imdb]||[]
+   if(!target.isConnected)return
+   const list=credits.map(c=>{
+     const debut=n.introduces?.find(x=>x.actor===c.actor)
+     return {...c,name:c.name||debut?.name}
+   })
+   if(!list.length){target.remove();return}
+   target.innerHTML=section(n.type==='movie'?'Cast':'Series cast','<div class="castGrid">'+creditFaces(list)+'</div>',open)
+ }catch{
+   castRequest=null
+   target.remove()
+ }
+}
+function details(n,episodeId,episodeFocus=false){
  const d=story[franchise.id]
  const grouped=new Set(n.episodes.map(ep=>ep.id.split('.')[0])).size>1
  let lastSeason
@@ -318,13 +379,30 @@ function details(n){
    const title=episodeLabel(ep)
    return heading+`<li data-episode="${escape(ep.id)}"><div class="episodeLine">${artTag([ep.still,ep.fallback,media(n,'background')])}<div>${ep.sources.length?'✓ ':''}${escape(title)}<small class="episodeDate">${escape(period(d,n,ep.id))} ${credit(d,n,ep.id)}</small>${resumeInfo(ep)}</div></div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources,false,undefined,ep)}</div></li>`
  }).join('')
- const cast=(n.introduces||[]).map(c=>`<li>${escape(c.name)}${c.actor?' · '+escape(c.actor):''}</li>`).join('')
- const state=n.seen?'✓ Watched':n===next?'Up next':'Unwatched'
- pop(n.title,`<p>${[state,...desc(n)].map(escape).join(' · ')}</p>
-   <div class="storyInfo">Story · ${escape(period(d,n))} ${credit(d,n,null,true)}</div><p>${escape(events(d,n).join(" · "))}</p>
-   ${resumeInfo(n.state)}<div class="providers">${serviceButtons(n.title,n.links,n.services,false,undefined,n.state)}</div>
-   ${episodes?`<h3>Episodes</h3><ol class="episodes">${episodes}</ol>`:''}
-   ${cast?`<h3>Character debuts</h3><ul>${cast}</ul>`:''}`)
+ const state=n.seen?'Watched':n===next?'Up next':'Unwatched'
+ const info=[n.year,tv(n),n.group,n.counts?n.counts.join(' / ')+' episodes watched':null]
+ if(n.type==='movie'&&n.state.duration)info.push((n.state.estimated?'≈ ':'')+clock(n.state.duration))
+ const links=events(d,n)
+ const art=[media(n,'background'),...backdrop(n,n.state,n.episodes.find(e=>!e.done))]
+ const cover=artTag([n.state.cover,n.state.poster,n.state.fallback,media(n,'poster')],false)
+ const summary='<div class="detailHeader">'+artTag(art,false)+
+   '<div class="detailPoster">'+cover+'</div><div class="detailCopy">'+
+   '<div class="detailState">'+(n.seen?svg('check',15):'')+state+'</div>'+
+   '<h2>'+escape(n.title)+'</h2><div class="detailMeta">'+info.filter(Boolean).map(escape).join(' · ')+'</div>'+
+   '<div class="storyInfo">Story · '+escape(period(d,n))+' '+credit(d,n,null,true)+'</div>'+
+   (links.length?'<div class="connections">'+escape(links.join(' · '))+'</div>':'')+
+   resumeInfo(n.state)+'<div class="providers">'+serviceButtons(n.title,n.links,n.services,false,undefined,n.state)+'</div></div></div>'
+ const epPanel=episodes?section('Episodes','<ol class="episodes">'+episodes+'</ol>'):''
+ const castPanel='<div class="castPanel"><div class="ghostCast" aria-label="Loading cast"></div></div>'
+ const debuts=n.introduces?.length?section('Character debuts','<div class="castGrid">'+creditFaces(n.introduces)+'</div>',false):''
+ pop(n.title,summary+'<div class="detailBody">'+castPanel+epPanel+debuts+'</div>',true)
+ loadCast(n,content.querySelector('.castPanel'),!episodeId&&!episodeFocus)
+ if(episodeId){
+   const selected=content.querySelector('[data-episode="'+CSS.escape(episodeId)+'"]')
+   selected?.classList.add('targetEpisode')
+   selected?.setAttribute('aria-current','true')
+   selected?.scrollIntoView({block:'center',behavior:'instant'})
+ }
 }
 function choose(p){
  franchise=p
@@ -347,6 +425,8 @@ function choose(p){
  $('#top').classList.remove('arrive')
  $('#top').classList.add('loading')
  $('#search').disabled=true
+ loading.setAttribute('aria-label','Loading '+p.name)
+ loading.hidden=false
  sync()
 }
 function display(r){
@@ -355,6 +435,7 @@ function display(r){
  saveSummary(franchise,r)
  if(ready&&['sources','links','watched','counts','episodeList','failed','states'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
  ready=true
+ loading.hidden=true
  $('#top').classList.remove('loading')
  $('#top').classList.add('arrive')
  $('#search').disabled=false
@@ -411,10 +492,62 @@ function setupSettings(){
  updateSettings()
 
 }
+// Keep section choices within this tab. Chapters use the route as well as
+// the franchise because interleaved orders can repeat the same chapter name.
+const folded=new Set()
+function foldKey(id){
+ const order=Object.keys(franchise.routes).find(k=>franchise.routes[k]===route)
+ return [franchise.id,id,id.startsWith('phase-')?order:''].join('/')
+}
+function fold(button,closed=folded.has(foldKey(button.dataset.fold))){
+ const key=foldKey(button.dataset.fold)
+ if(closed)folded.add(key)
+ else folded.delete(key)
+ const part=document.getElementById(button.getAttribute('aria-controls'))
+ part.hidden=closed
+ button.setAttribute('aria-expanded',String(!closed))
+ const phase=button.closest('.phase')
+ if(phase)phase.classList.toggle('folded',closed)
+ if(button.id==='queueHeading')queueNav()
+ if(button.dataset.fold==='branches'){
+   const diagram=button.closest('.diagram')
+   const rail=diagram.querySelector('.railWindow')
+   diagram.querySelector('.pan').hidden=closed||rail.scrollWidth<=rail.clientWidth
+   diagram.classList.toggle('folded',closed)
+ }
+}
+function chapterControls(){
+ const anyOpen=$('#chapters [data-fold][aria-expanded=true]')
+ const toggle=$('#foldChapters')
+ toggle.textContent=anyOpen?'Collapse all':'Expand all'
+ toggle.setAttribute('aria-label',toggle.textContent+' chapters')
+ toggle.insertAdjacentHTML('afterbegin',svg('down',16))
+ toggle.classList.toggle('isClosed',!anyOpen)
+}
+$('#foldChapters').onclick=()=>{
+ const close=!!$('#chapters [data-fold][aria-expanded=true]')
+ for(const b of $$('#chapters [data-fold]'))fold(b,close)
+ chapterControls()
+ if(mode==='road')roads()
+ $('#mapStage').scrollIntoView({block:'start',behavior:'instant'})
+}
+function toggleSection(button){
+ const chapter=button.closest('.phase')
+ const sticky=chapter&&chapter.getBoundingClientRect().top<40
+ fold(button,button.getAttribute('aria-expanded')==='true')
+ if(chapter){
+   chapterControls()
+   if(mode==='road')roads()
+   if(sticky)chapter.scrollIntoView({block:'start',behavior:'instant'})
+ }else if(button.dataset.fold==='branches'&&button.getAttribute('aria-expanded')==='true'){
+   const event=$('#branchMap .milestones [aria-pressed=true]')
+   if(event)focusEvent(event)
+ }
+}
 function queueNav(){
  const row=$('#upcoming'),arrows=$('#queueArrows')
  const end=row.scrollWidth-row.clientWidth
- arrows.hidden=end<2
+ arrows.hidden=row.hidden||end<2||row.childElementCount<2
  arrows.firstElementChild.disabled=row.scrollLeft<2
  arrows.lastElementChild.disabled=row.scrollLeft>=end-2
 }
@@ -430,7 +563,7 @@ function renderQueue(){
  const list=upcoming(rows)
  $('#queue').hidden=!list.length
  const rail=$('#upcoming')
- $('#queueHeading').textContent=list.length===1?'Next title':'Next '+list.length
+ $('#queueHeading').innerHTML=(list.length===1?'Next title':'Next '+list.length)+svg('down',17)
  const current=next?.episodes.find(ep=>!ep.sources.length)
  $('.queueHead>span').textContent=list.length?'After '+(current?episodeCode(current):next.title):''
  rail.innerHTML=list.map(({n,ep},index)=>{
@@ -446,14 +579,13 @@ function renderQueue(){
      '<strong>'+escape(title)+'</strong><span>'+escape(label)+'</span></button><div class="providers">'+actions+'</div></div>'
  }).join('')
  rail.scrollLeft=0
- queueNav()
+ fold($('#queueHeading'))
 }
 $('#upcoming').onclick=e=>{
  const button=e.target.closest('[data-queue]')
  if(!button)return
  const {n,ep}=upcoming(rows)[button.dataset.queue]
- details(n)
- if(ep)content.querySelector('[data-episode="'+CSS.escape(ep.id)+'"]')?.scrollIntoView({block:'center',behavior:'instant'})
+ details(n,ep?.id)
 }
 function renderUpNext(){
  const ep=next?.episodes.find(e=>e.sources.length===0)
@@ -528,7 +660,7 @@ function node(n){
  ${resumeInfo(n.state.partial||n.state,true)}
  <span class="index">${num(n.pos)}</span>${n.seen?`<i class="tick">${svg('check',16)}</i>`:isNext?'<span class="ribbon">Up next</span>':''}</button>
  <div class="nodeText"><div class="nodeLabel"><b>${num(n.pos)}</b> / <span class="${isNext?'on':''}">${n.seen?'Watched':isNext?'Up next':'Unwatched'}</span></div>
- <button class="nodeTitle" data-details="${n.pos}">${escape(n.title)}</button>
+ <button class="nodeTitle" data-details="${n.pos}" title="${escape(n.title)}"><span>${escape(n.title)}</span></button>
  <div class="credits">${n.year}<span class="sep"></span>${n.episodes.length?episodesButton(n):tv(n)}</div>
  ${credit(story[franchise.id],n)}
  <div class="providers sources">${serviceButtons(n.title,n.links,n.services)}</div></div></article>`
@@ -546,10 +678,10 @@ function chapter(block,index){
  people[index]=cast
  return `<div class="phase"><div class="wrap"><div class="phaseHead">
  ${mode==='road'?`<div class="chapterBg">${artTag(backdrop(ns[0],ns[0].state))}</div>`:''}
- <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName">${escape(block.name)}</h3>
+ <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName"><button data-fold="phase-${index}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
  <div class="phaseMeta">${start}${end!==start?' – '+end:''}<u></u>${ns.length} ${ns.length===1?'title':'titles'}<u></u>${seen} watched</div>
  ${cast.length&&mode==='road'?`<div class="miniLabel">Character debuts</div><div class="cast">${castMarkup}${badge}</div>`:''}
- </div><div class="trail">${visible.map(node).join('')}</div></div></div>`
+ </div><div class="trail" id="trail-${index}">${visible.map(node).join('')}</div></div></div>`
 }
 function draw(){
  if(mode==='road')showDiagram('#branchMap',false)
@@ -564,20 +696,24 @@ function draw(){
  }
  people=[]
  $('#chapters').innerHTML=blocks.map(chapter).join('')||'<p class="wrap empty">No titles in this filter.</p>'
+ for(const button of $$('#chapters [data-fold]'))fold(button)
+ chapterControls()
  mapSize()
  if(mode==='road'&&!isTimeline&&!$('#top').hidden)roads()
 }
 let zoom=100
 function mapNode(){
- const list=$$('#chapters .node')
+ const list=$$('#chapters .trail:not([hidden]) .node')
  const mid=innerHeight/2
  return list.find(el=>el.getBoundingClientRect().bottom>=mid)||list.at(-1)
 }
 function mapSize(){
- const fit=zoom===0
+ const fit=mode==='road'&&zoom===0
  $('#mapSummary').hidden=!fit
- $('#mapDock').hidden=mode!=='road'||!$('#chapters .node')
- $('#chapters').hidden=mode==='road'&&fit&&!$('#mapDock').hidden
+ $('#mapTools').hidden=mode!=='road'
+ $('#foldChapters').hidden=fit
+ $('#mapDock').hidden=!$('#chapters .node')
+ $('#chapters').hidden=fit&&!$('#mapDock').hidden
  $('#overview').hidden=!$('#chapters').hidden
  $('[data-zoom=reset]').textContent=fit?'Fit':zoom+'%'
  $('[data-zoom=fit]').setAttribute('aria-pressed',String(fit))
@@ -647,7 +783,7 @@ function overview(){
 }
 function roads(){
  if(!zoom)return overview()
- for(const el of $$('.trail')){
+ for(const el of $$('.trail:not([hidden])')){
   el.querySelector('svg.track')?.remove()
   const list=[...el.querySelectorAll('article')],W=el.offsetWidth,H=el.offsetHeight,step=list[0].getBoundingClientRect().height
   const x=i=>W*(i%2?.73:.27),y=i=>48+(i+.5)*step
@@ -672,7 +808,7 @@ window.onresize=()=>{
    const diagram=$(isTimeline?'#timelineGraph .diagram':'#branchMap .diagram')
    if(diagram){
      const rail=diagram.querySelector('.railWindow')
-     diagram.querySelector('.pan').hidden=rail.scrollWidth<=rail.clientWidth
+     diagram.querySelector('.pan').hidden=diagram.classList.contains('folded')||rail.scrollWidth<=rail.clientWidth
      const event=diagram.querySelector('.milestones [aria-pressed=true]')
      if(event)focusEvent(event)
    }
@@ -683,6 +819,12 @@ function jump(i){
  if(fromOverview){zoom=100;mapSize();roads()}
  if(!$('#n'+i)){filter='All titles';draw()}
  const el=$('#n'+i)
+ const closed=el?.closest('.folded')
+ if(closed){
+   fold(closed.querySelector('[data-fold]'),false)
+   chapterControls()
+   if(mode==='road')roads()
+ }
  if(fromOverview)el?.querySelector('.cover')?.focus({preventScroll:true})
  el?.scrollIntoView({block:'center',behavior:fromOverview?'instant':'auto'})
  el?.classList.add('jumpFocus')
@@ -773,6 +915,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.fold)toggleSection(b)
  if(d.missing){
    const msg='No matching item was found in '+d.missing+'.'
    if(dialog.open){
@@ -797,8 +940,7 @@ document.addEventListener('click',e=>{
  if(d.order&&session.order!==d.order)preference('order/'+d.order,()=>{session.order=d.order;session.routes={}})
  if(d.story!==undefined){
    const item=chronology[Number(d.story)]
-   details(item)
-   if(d.ep)content.querySelector('[data-episode="'+CSS.escape(d.ep)+'"]')?.scrollIntoView({block:'center'})
+   details(item,d.ep)
  }
  if(d.timeline!==undefined)location.hash=timelineURL(franchise)
  if(d.lane!==undefined){
@@ -822,7 +964,7 @@ document.addEventListener('click',e=>{
  if(d.filter){dialog.close();filter=d.filter;draw()}
  if(d.jump){dialog.close();jump(d.jump)}
  if(d.cast)pop('Character debuts',people[+d.cast].map(c=>`<p><b>${escape(c.name)}</b> · ${escape(c.actor||'')}<br><small>${escape(c.film)}</small></p>`).join(''))
- if(d.details)details(rows[d.details-1])
+ if(d.details)details(rows[d.details-1],null,b.classList.contains('episodeButton'))
 })
 const library=session.library
 let screenName,featured,lastActions,slides=[],expanded=false
@@ -937,12 +1079,13 @@ function paintTray(selector,entries,poster=false){
    a.href=watchURL(p)
    a.dataset.id=p.id
    a.className=poster?'poster':'tile'
+   if(!data)a.classList.add('pendingProgress')
    const [accent,,,imdb]=themes[p.id]
    a.style.setProperty('--c',accent)
    const image=document.createElement('img')
    image.loading='lazy'
    image.alt=''
-   image.onerror=()=>{image.hidden=true}
+   image.dataset.fallback=''
    image.src='https://images.metahub.space/'+(poster?'poster':'background')+'/medium/'+imdb+'/img'
    if(poster){
      a.innerHTML='<div class="art"></div><b>'+escape(p.name)+'</b><span>'+total+' titles</span>'
@@ -1034,7 +1177,7 @@ function browse(){
  grid.replaceChildren(...list.map(p=>{
    const el=document.createElement('div')
    const [c,,,imdb]=themes[p.id]
-   el.className='collectionCard'
+   el.className='collectionCard'+(library[p.id]?'':' pendingProgress')
    el.dataset.id=p.id
    el.style.setProperty('--tone',c)
    const count=library[p.id]?.watched.length||0
@@ -1102,6 +1245,17 @@ function showDiagram(target,full){
  }
  const rail=box.querySelector('.railWindow')
  if(!rail)return
+ if(!full){
+   const head=box.querySelector('.diagramHead')
+   const name=head.querySelector('b')
+   const contents=document.createElement('div')
+   contents.id='branchContents'
+   while(head.nextElementSibling)contents.append(head.nextElementSibling)
+   head.after(contents)
+   name.innerHTML='<button data-fold="branches" aria-controls="branchContents">Story paths'+svg('down',17)+'</button>'
+   fold(name.firstChild)
+   if(contents.hidden)return
+ }
  box.querySelector('.pan').hidden=rail.scrollWidth<=rail.clientWidth
  const marker=box.querySelector('.milestones button')
  if(selected){
@@ -1194,6 +1348,7 @@ function navigate(){
    $('#findYear').value=''
    choose(requested)
  }else{
+   loading.hidden=true
    revision++
    ready=false
    document.body.className=home?'landing':browsing?'browsing':'preferences'
@@ -1225,6 +1380,8 @@ let checking=false,lastCheck=0
 async function refreshCompletion(){
   if(checking||Date.now()-lastCheck<295000)return
   checking=true
+  $('#home').classList.add('syncing')
+  $('#browse').classList.add('syncing')
   const status=$('#homeStatus')
   const offline=new Set()
   status.textContent=Object.keys(library).length?'Refreshing progress…':'Loading watch history…'
@@ -1235,6 +1392,7 @@ async function refreshCompletion(){
       for(const name of failed)offline.add(name)
       if(screenName!=='watch'||p!==franchise){
         if(available)library[p.id]=summary
+        for(const card of $$('[data-id="'+p.id+'"].pendingProgress'))card.classList.remove('pendingProgress')
         markComplete(p,library[p.id]?.watched.length===p.nodes.length)
         renderHome()
         browse()
@@ -1249,7 +1407,11 @@ async function refreshCompletion(){
     status.textContent=offline.size?'Some progress may be missing or out of date. Check '+[...offline].join(' and ')+'.':''
   }catch{
     status.textContent='Could not refresh progress. Check server access or reconnect in Settings.'
-  }finally{checking=false}
+  }finally{
+    checking=false
+    $('#home').classList.remove('syncing')
+    $('#browse').classList.remove('syncing')
+  }
 }
 
 let revision=0
@@ -1274,6 +1436,7 @@ async function sync(){
     if(!r.failed.length)refreshCompletion()
   }catch{
     if(token!==revision)return
+    loading.hidden=true
     error.textContent=(ready?'Showing saved progress. ':'')+'Refresh failed. Check server access or reconnect via the account menu.'
   }
 }
