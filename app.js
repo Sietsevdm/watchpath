@@ -200,34 +200,35 @@ let mode=session.view==='grid'?'shelf':'road'
 let preferred=session.providers.includes(session.service)?session.service:services[0]
 let franchise=catalog[0],route,rows,next,filter='All titles',people=[]
 let noticeId
-function notice(text,warning=false){
+function notice(text,warning=false,undoId){
  const toast=$('#toast')
  clearTimeout(noticeId)
  toast.classList.toggle('warning',warning)
  toast.innerHTML=svg(warning?'info':'check',17)+'<span>'+escape(text)+'</span>'
+ if(undoId){
+   const undo=document.createElement('button')
+   undo.textContent='Undo'
+   undo.onclick=()=>setVisibility(undoId)
+   toast.append(undo)
+ }
  toast.hidden=false
- noticeId=setTimeout(()=>{toast.hidden=true},warning?4200:2200)
+ noticeId=setTimeout(()=>{toast.hidden=true},undoId?6500:warning?4200:2200)
 }
 const tv=n=>n.type==='movie'?'Movie':'Series'
 // Accent, dark background, texture and signature backdrop for each franchise.
 const themes={
  'alien-predator':['#a6e843','#080f0a','grid','tt0078748'],
- 'avatar-last-airbender':['#ffc16b','#101420','mist','tt9018736'],
  'conjuring':['#a0c2cf','#081114','mist','tt1457767'],
  'dceu':['#edc77f','#100f0e','grid','tt12361974'],
  'fast-and-furious':['#46ebd8','#051318','lines','tt1596343'],
  'final-destination':['#86bafc','#080d19','mist','tt0195714'],
  'harry-potter':['#edc37c','#0a1019','stars','tt0304141'],
  'hunger-games':['#ff9c59','#150d0b','stars','tt1951264'],
- 'james-bond':['#d7dcde','#0c1015','lines','tt1074638'],
  'john-wick':['#ff73b8','#100920','lines','tt10366206'],
- 'jurassic-park':['#ff8d60','#0c120d','mist','tt0107290'],
  'mcu':['#ff4e54','#0f090c','dots','tt4154796'],
  'middle-earth':['#dfbf7b','#0e130f','mist','tt0120737'],
- 'mission-impossible':['#ff7049','#100d10','lines','tt4912910'],
  'startrek':['#74c8ff','#07101f','stars','tt0796366'],
  'starwars':['#ffdb4f','#060a15','stars','tt0080684'],
- 'the-boys':['#ff6969','#130e0d','dots','tt1190634'],
  'transformers':['#59d8fa','#071219','grid','tt0418279'],
  'xmen':['#b8a5ff','#0c0b1a','grid','tt1877832'],
  'dexter':['#ff5b58','#15080b','mist','tt0773262'],
@@ -306,7 +307,7 @@ function brandMark(p){
  const main={
   mcu:'Marvel',starwars:'Star Wars',dceu:'DC', 'alien-predator':'Alien × Predator',
   'middle-earth':'Middle-earth',monsterverse:'MonsterVerse',arrowverse:'Arrowverse',
-  'james-bond':'007', 'power-universe':'Power', 'walking-dead':'The Walking Dead'
+  'power-universe':'Power', 'walking-dead':'The Walking Dead'
  }[p.id]
  if(main)return '<span class="emblem '+p.id+'">'+main+'</span>'
  const n=p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0]
@@ -424,7 +425,7 @@ function choose(p,saved){
  markComplete(p,complete(p))
  $('#timeRows').replaceChildren()
  $('#timelineGraph').replaceChildren()
- $('#savePack').innerHTML=star(p)
+ $('#savePack').innerHTML=visibilityButton(p)+star(p)
  $('#overview').replaceChildren()
  $('#timeline h1').textContent=p.name
  $('#eraGuide').textContent=''
@@ -1116,6 +1117,11 @@ function star(p){
  const label=escape((on?'Remove '+p.name+' from':'Add '+p.name+' to')+' favourites')
  return '<button class="star" data-favourite="'+p.id+'" aria-label="'+label+'" data-tip="'+label+'" aria-pressed="'+on+'">'+svg('star',18)+'</button>'
 }
+function visibilityButton(p){
+ const restore=hidden(p)
+ const label=escape((restore?'Restore ':'Hide ')+p.name)
+ return '<button class="visibility" data-visibility="'+p.id+'" aria-label="'+label+'" data-tip="'+label+'">'+svg(restore?'eye':'hide',17)+'</button>'
+}
 function toggleFavourite(id){
  const p=byId(id),remove=favourite(p)
  preference((remove?'unfavourite/':'favourite/')+id,()=>{
@@ -1137,6 +1143,7 @@ function paintTray(selector,entries,poster=false){
    const a=document.createElement('a')
    a.href=watchURL(p)
    a.dataset.id=p.id
+   a.dataset.tip=p.name
    a.className=poster?'poster':'tile'
    if(!data)a.classList.add('pendingProgress')
    const [accent,,,imdb]=themes[p.id]
@@ -1147,16 +1154,17 @@ function paintTray(selector,entries,poster=false){
    image.dataset.fallback=''
    image.src='https://images.metahub.space/'+(poster?'poster':'background')+'/medium/'+imdb+'/img'
    if(poster){
-     a.innerHTML='<div class="art"></div><b>'+escape(p.name)+'</b><span>'+total+' titles</span>'
+     a.innerHTML='<div class="art"></div><span class="titleCount">'+total+' titles</span>'
    }else{
      const percent=Math.round(count/total*100)
      const detail=ep?'Next '+escape(episodeCode(ep)):percent+'%'
-     a.innerHTML='<div class="land"><div class="tag">'+escape(p.name)+'</div>'+(complete?'<i class="badge">'+svg('check')+'</i>':'')+
+     a.innerHTML='<div class="land">'+(complete?'<i class="badge">'+svg('check')+'</i>':'')+
        '</div><div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
      a.querySelector('.line div').style.width=percent+'%'
    }
    a.firstElementChild.prepend(image)
-   a.firstElementChild.insertAdjacentHTML('beforeend',brandMark(p))
+   // A screen reader always has the name. Show it only if the artwork fails.
+   a.firstElementChild.insertAdjacentHTML('beforeend','<span class="sr-only posterName">'+escape(p.name)+'</span>')
    if(data&&!complete){
      const time=document.createElement('small')
      time.className='duration'
@@ -1166,7 +1174,7 @@ function paintTray(selector,entries,poster=false){
    const card=document.createElement('div')
    card.className='homeCard'
    card.append(a)
-   card.insertAdjacentHTML('beforeend',star(p))
+   card.insertAdjacentHTML('beforeend',star(p)+visibilityButton(p))
    return card
  }))
 }
@@ -1241,8 +1249,7 @@ function browse(){
    el.style.setProperty('--tone',c)
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
-   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+
-     '<button data-visibility="'+p.id+'" aria-label="'+(hidden(p)?'Restore ':'Hide ')+title+'" data-tip="'+(hidden(p)?'Restore':'Hide')+'">'+svg(hidden(p)?'eye':'hide',17)+'</button>'
+   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+visibilityButton(p)
    return el
  }))
  if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'
@@ -1279,7 +1286,9 @@ function setVisibility(id){
  const p=byId(id),restore=hidden(p)
  preference((restore?'show/':'hide/')+id,()=>{
    session.hidden=restore?session.hidden.filter(k=>k!==id):[...session.hidden,id]
-   notice(p.name+(restore?' restored.':' hidden. Restore it in Settings.'))
+   if(franchise===p)$('#savePack').innerHTML=visibilityButton(p)+star(p)
+   renderHome()
+   notice(p.name+(restore?' restored.':' hidden.'),false,restore?null:id)
  })
 }
 function focusEvent(b){
@@ -1340,7 +1349,6 @@ function renderStory(){
    'walking-dead':'Dates are approximate, especially around the time jumps.',
    'power-universe':'Where the shows overlap without clear dates, the timeline follows crossover events.',
    'game-of-thrones':'AC counts years after Aegon’s Conquest.',
-   'avatar-last-airbender':'The film and the series tell separate versions of Aang’s story.',
    godfather:'Part II begins earliest and also continues Michael’s story after the first film.'
  }
  $('#eraGuide').textContent=(notes[franchise.id]||'')+' Story settings are approximate. Episodes share a season or era when exact dates are unknown.'

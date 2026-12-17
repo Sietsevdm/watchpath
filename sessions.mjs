@@ -136,8 +136,8 @@ export function connect(s,a,res){
   const previous=preferences(s)
   s.accounts.set(a.provider,a)
   if(Object.keys(previous).length&&!Object.keys(preferences(s)).length){
-    // Do not inherit another viewer's favourites or section choices.
-    writePreferences(s,{...previous,favourites:[],collapsed:{}})
+    // Keep each viewer's hidden franchises, favourites and section choices separate.
+    writePreferences(s,{...previous,hidden:[],favourites:[],collapsed:{}})
   }
   s.pending=null
   save(s)

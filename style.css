@@ -389,7 +389,6 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .episode b{flex:none}
 #home .detail{flex-wrap:wrap}
 #home .detail i{flex:none}
-#home .poster b{overflow-wrap:anywhere}
 #home .detail i{display:inline-block}
 #home .tray a:hover .land,#home .poster:hover .art{outline:2px solid var(--c)}
 #home .tile,#home .poster{color:inherit;text-decoration:none}
@@ -447,18 +446,15 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .land,#home .art{position:relative;border-radius:10px;overflow:hidden;isolation:isolate;aspect-ratio:1.87;background:#22242b;box-shadow:0 4px 14px #0004}
 #home .land:before,#home .art:before{position:absolute;inset:0;content:"";border:1px solid #ffffff18;border-radius:inherit;z-index:3;pointer-events:none}
 #home .land img,#home .art img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .35s}
-#home .land:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06070aef,transparent 62%),linear-gradient(45deg,#0004,transparent 55%)}
 #home .tile:hover img,#home .poster:hover img{transform:scale(1.045)}
 #home .tile.highlight .land{outline:2px solid var(--c);outline-offset:3px}
-#home .tag{position:absolute;bottom:15px;left:16px;z-index:1;right:12px;font:800 clamp(22px,1.9vw,33px)/1.05 var(--big);letter-spacing:.55px;text-transform:uppercase;text-shadow:0 1px 6px #000a}
 #home .stats{font-size:13px;color:#b8bbc4;justify-content:space-between;margin-top:12px}
 #home .stats b{font-weight:600;color:#f2f3f5}
 #home .line{height:4px;border-radius:3px;background:#ffffff21;margin:9px 0 0;overflow:hidden}
 #home .line div{background:var(--c);height:100%;border-radius:inherit}
 #home #library{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px}
 #home .art{aspect-ratio:2/3}
-#home .poster b{font-size:16px;font-weight:650;display:block;margin:11px 0 4px}
-#home .poster span{font-size:13px;color:#afb4bb}
+#home .poster .titleCount{display:block;margin-top:10px;font-size:13px;color:#afb4bb}
 #home #done .tray{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:980px){
 #homeNav{gap:18px}
@@ -466,7 +462,6 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .spotlight{padding:130px 0 68px}
 #home h1{max-width:49vw}
 #home #library{grid-template-columns:repeat(4,minmax(0,1fr))}
-#home .tag{font-size:20px;left:11px}
 #home .stats{font-size:12px}
 #home .tray{grid-template-columns:repeat(3,minmax(0,1fr))}
 #home .pager{right:4.5%;bottom:74px}
@@ -488,10 +483,8 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .pager>button{width:32px;height:32px}
 #home #dots{display:none}
 #home .tray,#home #done .tray{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:5px 4% 6px;margin:0 -4%}
-#home .tag{font-size:23px;left:14px}
 #home #library{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 12px}
-#home .poster b{font-size:14px}
-#home .poster span{font-size:12px}
+#home .poster .titleCount{font-size:12px}
 #home .title{margin-bottom:11px}
 #home h2{font-size:27px}
 #home .headLink{font-size:13px;gap:3px}
@@ -506,19 +499,6 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 /* Background artwork, route progress and playback details */
 #timeLeft{font-size:14px;color:#e0e3e7;padding-left:16px;border-left:1px solid #ffffff47}
 #home .duration{display:block;color:#bbc1cc;font-size:12px;margin-top:8px}
-#home .land .franchiseLogo,#home .land .emblem,#home .art .emblem,#home .art .franchiseLogo{display:grid;place-items:center;position:absolute;z-index:2;filter:drop-shadow(0 2px 6px #000b);pointer-events:none}
-#home .land .franchiseLogo,#home .land .emblem{top:9%;left:5%;width:40%;height:34%;justify-items:start}
-#home .art .franchiseLogo,#home .art .emblem{inset:auto 0 0;width:100%;height:30%;padding:12% 9% 5%;background:linear-gradient(transparent,#03050bea)}
-#home .art,#home .land{container-type:inline-size}
-#home .franchiseLogo img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:left center;filter:drop-shadow(0 1px 5px #000)}
-#home .art .franchiseLogo img{object-position:center;width:82%;height:63%;top:26%;left:9%}
-#home .emblem{font:800 min(10cqw,38px)/.93 var(--big);letter-spacing:-.03em;color:white;text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000}
-#home .land .emblem{font-size:min(7cqw,38px);text-align:left}
-#home .starwars{color:#ffdc55;letter-spacing:-.06em;font-family:Impact,sans-serif}
-#home .emblem.mcu{letter-spacing:-.045em;font-size:min(11cqw,38px)}
-#home .land .mcu{width:auto;height:auto;background:#d9222a;padding:3px 6px;font-size:min(6cqw,32px)}
-#home .land .dceu{border:3px solid white;padding:4px;aspect-ratio:1;border-radius:50%;width:auto;height:auto}
-#home .land .james-bond{font-style:italic;font-size:min(10cqw,42px)}
 .seasonTag{position:absolute;bottom:7px;left:6px;border-radius:4px;background:#090a0cdc;padding:3px 6px;font:800 14px/1.2 var(--big);letter-spacing:1px;color:#fff}
 .next .seasonTag{bottom:15px}
 #home .detail{max-width:570px}
@@ -731,21 +711,29 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 
 /* Keep the same action placement on library cards, Home and the watchlist. */
 .homeCard,.hero>.wrap{position:relative;min-width:0}
-.star,.collectionCard>button{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff25;background:#080b10cc;color:#f5f6fa;backdrop-filter:blur(8px)}
-.star:hover,.collectionCard>button:hover{background:#242934;color:white;border-color:#ffffff66}
+.star,.visibility{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff25;background:#080b10cc;color:#f5f6fa;backdrop-filter:blur(8px)}
+.star:hover,.visibility:hover{background:#242934;color:white;border-color:#ffffff66}
 .star[aria-pressed=true]{color:#ffce64}
 .star[aria-pressed=true] svg{fill:currentColor}
-.homeCard>.star{position:absolute;right:9px;top:9px;z-index:2}
+.homeCard>.star,.homeCard>.visibility{position:absolute;top:9px;z-index:2}
+.homeCard>.star{right:9px}
+.homeCard>.visibility{left:9px}
+#home img[hidden]~.posterName{
+ position:absolute;inset:0;display:grid;place-items:center;clip-path:none;white-space:normal;
+ width:auto;height:auto;text-align:center;padding:36px 10px 20px;overflow-wrap:anywhere;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,#171a20),#101219);
+ color:#eef0f6;font:800 clamp(16px,1.8vw,28px)/1.1 var(--big)
+}
 .collectionCard>.star{left:8px;top:8px;right:auto;z-index:2}
-#savePack{position:absolute;right:0;top:0;z-index:1}
-#savePack .star{width:40px;height:40px}
+#savePack{position:absolute;right:0;top:0;z-index:1;display:flex;gap:8px}
+#savePack button{width:40px;height:40px}
 #home .tray .badge{position:absolute;top:12px;right:52px;background:var(--c);color:#101219;border-radius:50%;padding:5px;z-index:2}
 #home #favourites:not([hidden])+#current{margin-top:0}
 #home .homeCard a:focus-visible{outline-offset:4px;border-radius:9px}
 #collection>p{grid-column:1/-1;color:#c0c6d0}
 @media(hover:hover) and (pointer:fine){
- .homeCard>.star[aria-pressed=false],.collectionCard>button[data-visibility]{opacity:0}
- .homeCard:is(:hover,:focus-within)>.star,.collectionCard:is(:hover,:focus-within)>button[data-visibility]{opacity:1}
+ .homeCard>.star[aria-pressed=false],.homeCard>.visibility,.collectionCard>.visibility{opacity:0}
+ .homeCard:is(:hover,:focus-within)>:is(.visibility,.star),.collectionCard:is(:hover,:focus-within)>.visibility{opacity:1}
 }
 .toolbar{gap:16px;min-height:74px;padding-top:0}
 #routes{gap:clamp(14px,2vw,28px)}
@@ -845,12 +833,13 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 @media(max-width:760px){
  #home .tray .homeCard{flex:0 0 65vw;scroll-snap-align:center}
  #home .tray .tile{scroll-snap-align:none}
- .homeCard>.star,.collectionCard>.star{width:30px;height:30px;top:5px}
+ .homeCard>button,.collectionCard>.star{width:30px;height:30px;top:5px}
  .collectionCard>.star{left:5px}
  .homeCard>.star{right:5px}
+ .homeCard>.visibility{left:5px}
  #home .tray .badge{top:6px;right:40px}
  #savePack{top:-105px}
- #savePack .star{width:36px;height:36px}
+ #savePack button{width:36px;height:36px}
  .toolbar{grid-template-columns:auto minmax(0,1fr) auto;padding:13px 0;gap:9px}
  #compare{grid-row:2;grid-column:2;justify-self:start}
  #filter,#compare{padding:8px 4px;gap:5px;font-size:13px}
@@ -954,12 +943,11 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 }
 
 /* Shared type scales and aligned metadata across rows. */
-#home .poster b,.collectionCard strong,.shelf .nodeTitle{
+.collectionCard strong,.shelf .nodeTitle{
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
  font-size:clamp(14px,1.08vw,16px);font-weight:600;line-height:1.31;letter-spacing:-.01em;overflow-wrap:anywhere
 }
-#home .poster b,.collectionCard strong{min-height:2.62em;margin:12px 0 4px}
-#home .tag{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.collectionCard strong{min-height:2.62em;margin:12px 0 4px}
 #home .stats,#number,#percent,.nodeLabel,.phaseMeta,.credits,.resumeBar,.detailMeta,.detailState,.storyInfo{font-variant-numeric:tabular-nums}
 .shelf .trail{align-items:stretch}
 .shelf .node{display:flex;flex-direction:column;min-width:0}
@@ -1113,7 +1101,7 @@ body:has(dialog[open]){overflow:hidden}
  .queueHead{gap:9px}
  .diagramHead b [data-fold]{font-size:18px;gap:5px}
  #queue .queueHead>span{padding-left:9px}
- .shelf .nodeTitle,#home .poster b,.collectionCard strong{font-size:14px}
+ .shelf .nodeTitle,.collectionCard strong{font-size:14px}
 }
 @media(max-width:380px){
  #mapTools button{width:30px}
@@ -1291,6 +1279,8 @@ body:has(dialog[open]){overflow:hidden}
 }
 #toast svg{color:var(--accent);flex:none}
 #toast.warning svg{color:#ffd693}
+#toast button{pointer-events:auto;color:var(--accent);padding:7px;min-height:36px}
+#toast:has(button){padding:6px 10px 6px 14px}
 .syncHead,#syncTimes>div{display:flex;align-items:center;gap:10px}
 .syncHead{justify-content:space-between;margin-bottom:12px}
 #syncNow{flex:none;padding:10px 15px;border-radius:8px;background:var(--accent);color:var(--contrast);font-weight:650;font-size:14px}

@@ -1,6 +1,6 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 75 franchises, 190 routes and 802 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 68 franchises, 173 routes and 739 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
 ## Find a franchise
 
@@ -8,7 +8,8 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent nav
 
 - **Franchises** replaces the dropdown. Search by franchise, movie or show, including spin-offs. For example, searching for *Better Call Saul* finds Breaking Bad. Filter by progress or open **Hidden** to restore a franchise.
 - Select the star on a card or watchlist banner to add a **Favourite**. Pinned franchises appear first on Home and in the **Favourites** filter. Select the star again to unpin one. Hidden and completed filters still apply. Restoring a hidden franchise preserves its star. Each viewer has their own favourites.
-- Select the eye on a card to hide it from Home, search and browsing. The **Hidden** tab and **Settings → Franchise visibility** let you restore it. Hidden titles keep all progress. Saved links still work.
+- Home shows the artwork without an extra title or logo. Hover over a card or focus it with the keyboard to see the franchise name. If an image cannot load, the name appears in its place.
+- Select the crossed-out eye on a Home card, a Franchises card or a watchlist to hide that franchise for your viewer. On desktop, hover over the card or focus it to reveal the controls. The franchise disappears from Home, search and browsing. Use **Undo** immediately, or restore it later in **Franchises → Hidden** or **Settings → Franchise visibility**. Your progress and favourite status stay saved. Direct links still work.
 - **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
 - **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
 

@@ -2,7 +2,7 @@
 
 The app shows spoiler-free timing information. Some sources linked below reveal plot details. A bonus can be a story scene, an audio cue, outtakes, footage or a teaser. Different cuts can have different extras. The Endgame label is for the original theatrical release.
 
-Watchpath stores these labels in `story.json` and makes no live requests to a credit database. A missing label means no decision has been recorded. The app displays **Credits unverified** for these films in their details.
+Watchpath stores these labels in `story.json` and makes no live requests to a credit database. The app only shows labels for confirmed extras. A missing label can mean that no bonus was reported or that the title has not been verified.
 
 ## Selected episodes
 
@@ -32,7 +32,6 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Alien & Predator | The Predator (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/09/predator-the-2018/) |
 | Army of the Dead | Army of the Dead (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/05/army-of-the-dead-2021/) |
 | Army of the Dead | Army of Thieves (2021) | No bonus reported | [www.whatsafterthemovie.com](https://www.whatsafterthemovie.com/movies/army-of-thieves) |
-| Avatar: The Last Airbender | The Last Airbender (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/07/last-airbender-the-2010/) |
 | Breaking Bad | El Camino: A Breaking Bad Movie (2019) | No bonus reported | [thewrap.com](https://www.thewrap.com/does-el-camino-a-breaking-bad-movie-have-a-post-credits-scene/) |
 | DC Extended Universe | Aquaman (2018) | During | [aftercredits.com](https://aftercredits.com/2018/12/aquaman-2018/) |
 | DC Extended Universe | Aquaman and the Lost Kingdom (2023) | During | [aftercredits.com](https://aftercredits.com/2023/12/aquaman-and-the-lost-kingdom-2023/) |
@@ -111,43 +110,11 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Insidious | Insidious: The Red Door (2023) | After | [aftercredits.com](https://aftercredits.com/2023/07/insidious-the-red-door-2023/) |
 | IT | It (2017) | Audio after | [mediastinger.com](https://mediastinger.com/it-2017-after-the-credits/) |
 | IT | It: Chapter Two (2019) | No bonus reported | [aftercredits.com](https://aftercredits.com/2019/09/it-chapter-two-2019/) |
-| James Bond | A View to a Kill (1985) | After | [aftercredits.com](https://aftercredits.com/2012/09/view-to-a-kill-a-1985/) |
-| James Bond | Diamonds Are Forever (1971) | After | [aftercredits.com](https://aftercredits.com/2011/06/diamonds-are-forever-1971/) |
-| James Bond | Die Another Day (2002) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/james-bond/die-another-day/) |
-| James Bond | Dr. No (1962) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/06/dr-no-1962/) |
-| James Bond | For Your Eyes Only (1981) | After | [aftercredits.com](https://aftercredits.com/2012/09/for-your-eyes-only-1981/) |
-| James Bond | From Russia with Love (1963) | During | [aftercredits.com](https://aftercredits.com/2011/07/from-russia-with-love-1963/) |
-| James Bond | GoldenEye (1995) | After | [aftercredits.com](https://aftercredits.com/2013/06/goldeneye-1995/) |
-| James Bond | Goldfinger (1964) | During | [aftercredits.com](https://aftercredits.com/2011/07/goldfinger-1964/) |
-| James Bond | Licence to Kill (1989) | After | [aftercredits.com](https://aftercredits.com/2013/06/licence-to-kill-1989/) |
-| James Bond | Live and Let Die (1973) | After | [aftercredits.com](https://aftercredits.com/2011/09/live-and-let-die-1973/) |
-| James Bond | Moonraker (1979) | After | [aftercredits.com](https://aftercredits.com/2012/09/moonraker-1979/) |
-| James Bond | No Time to Die (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/10/no-time-to-die-2021/) |
-| James Bond | Octopussy (1983) | After | [aftercredits.com](https://aftercredits.com/2012/09/octopussy-1983/) |
-| James Bond | On Her Majesty's Secret Service (1969) | After | [aftercredits.com](https://aftercredits.com/2011/10/on-her-majestys-secret-service-1969/) |
-| James Bond | Quantum of Solace (2008) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/quantum-of-solace-2008/) |
-| James Bond | Skyfall (2012) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/11/skyfall-2012/) |
-| James Bond | Spectre (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/11/spectre-2015/) |
-| James Bond | The Living Daylights (1987) | After | [aftercredits.com](https://aftercredits.com/2013/06/living-daylights-the-1987/) |
-| James Bond | The Man with the Golden Gun (1974) | After | [aftercredits.com](https://aftercredits.com/2011/05/man-with-the-golden-gun-the-1974/) |
-| James Bond | The Spy Who Loved Me (1977) | After | [aftercredits.com](https://aftercredits.com/2012/09/spy-who-loved-me-the-1977/) |
-| James Bond | The World Is Not Enough (1999) | No bonus reported | [aftercredits.com](https://aftercredits.com/2013/07/world-is-not-enough-the-1999/) |
-| James Bond | Thunderball (1965) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/thunderball-1965/) |
-| James Bond | Tomorrow Never Dies (1997) | After | [aftercredits.com](https://aftercredits.com/2013/06/tomorrow-never-dies-1997/) |
-| James Bond | You Only Live Twice (1967) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/you-only-live-twice-1967/) |
 | John Wick | Ballerina (2025) | No bonus reported | [aftercredits.com](https://aftercredits.com/2025/06/from-the-world-of-john-wick-ballerina-2025/) |
 | John Wick | John Wick (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/11/john-wick-2014/) |
 | John Wick | John Wick: Chapter 2 (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/02/john-wick-chapter-2-2017/) |
 | John Wick | John Wick: Chapter 3 - Parabellum (2019) | No bonus reported | [aftercredits.com](https://aftercredits.com/2019/05/john-wick-chapter-3-parabellum-2019/) |
 | John Wick | John Wick: Chapter 4 (2023) | After | [aftercredits.com](https://aftercredits.com/2023/03/john-wick-chapter-4-2023/) |
-| Jurassic Park | Battle at Big Rock (2019) | During | [digitalspy.com](https://www.digitalspy.com/movies/a29063491/jurassic-world-3-plot-battle-at-big-rock-watch-online/) |
-| Jurassic Park | Jurassic Park (1993) | Audio after | [aftercredits.com](https://aftercredits.com/2013/04/jurassic-park-1993/) |
-| Jurassic Park | Jurassic Park III (2001) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/09/jurassic-park-iii-2001/) |
-| Jurassic Park | Jurassic World (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/06/jurassic-world-2015/) |
-| Jurassic Park | Jurassic World Dominion (2022) | No bonus reported | [aftercredits.com](https://aftercredits.com/2022/06/jurassic-world-dominion-2022/) |
-| Jurassic Park | Jurassic World Rebirth (2025) | No bonus reported | [aftercredits.com](https://aftercredits.com/2025/06/jurassic-world-rebirth-2025/) |
-| Jurassic Park | Jurassic World: Fallen Kingdom (2018) | After | [aftercredits.com](https://aftercredits.com/2018/06/jurassic-world-fallen-kingdom-2018/) |
-| Jurassic Park | The Lost World: Jurassic Park (1997) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/05/lost-world-jurassic-park-the-1997/) |
 | Kingsman | Kingsman: The Golden Circle (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/09/kingsman-golden-circle-2017/) |
 | Kingsman | Kingsman: The Secret Service (2014) | During | [aftercredits.com](https://aftercredits.com/2015/02/kingsman-secret-service-2014/) |
 | Kingsman | The King's Man (2021) | During | [aftercredits.com](https://aftercredits.com/2021/12/kings-man-the-2021/) |
@@ -202,14 +169,6 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Middle-earth | The Lord of the Rings: The Fellowship of the Ring (2001) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
 | Middle-earth | The Lord of the Rings: The Return of the King (2003) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
 | Middle-earth | The Lord of the Rings: The Two Towers (2002) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
-| Mission: Impossible | Mission: Impossible (1996) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/mission-impossible-recap/) |
-| Mission: Impossible | Mission: Impossible - Dead Reckoning Part One (2023) | After | [aftercredits.com](https://aftercredits.com/2023/07/mission-impossible-dead-reckoning-part-one-2023/) |
-| Mission: Impossible | Mission: Impossible - Fallout (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/07/mission-impossible-fallout-2018/) |
-| Mission: Impossible | Mission: Impossible - Ghost Protocol (2011) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/12/mission-impossible-ghost-protocol-2011/) |
-| Mission: Impossible | Mission: Impossible - Rogue Nation (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/07/mission-impossible-rogue-nation-2015/) |
-| Mission: Impossible | Mission: Impossible - The Final Reckoning (2025) | No bonus reported | [aftercredits.com](https://aftercredits.com/2025/05/mission-impossible-the-final-reckoning-2025/) |
-| Mission: Impossible | Mission: Impossible II (2000) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/mission-impossible-ii-2000/) |
-| Mission: Impossible | Mission: Impossible III (2006) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/08/mission-impossible-iii-2006/) |
 | MonsterVerse | Godzilla (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/05/godzilla-2014/) |
 | MonsterVerse | Godzilla vs. Kong (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/03/godzilla-vs-kong-2021/) |
 | MonsterVerse | Godzilla X Kong: The New Empire (2024) | No bonus reported | [aftercredits.com](https://aftercredits.com/2024/03/godzilla-x-kong-the-new-empire-2024/) |
@@ -233,12 +192,6 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Planet of the Apes | Planet of the Apes (2001) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/planet-of-the-apes/planet-of-the-apes-2001/) |
 | Planet of the Apes | Rise of the Planet of the Apes (2011) | During | [aftercredits.com](https://aftercredits.com/2011/08/rise-of-the-planet-of-the-apes-2011/) |
 | Planet of the Apes | War for the Planet of the Apes (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/07/war-planet-apes-2017/) |
-| Resident Evil | Resident Evil (2002) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/resident-evil/resident-evil-2002/) |
-| Resident Evil | Resident Evil: Afterlife (2010) | During | [aftercredits.com](https://aftercredits.com/2011/08/resident-evil-afterlife-2010/) |
-| Resident Evil | Resident Evil: Apocalypse (2004) | During | [ordertowatch.com](https://ordertowatch.com/guides/resident-evil-recap/) |
-| Resident Evil | Resident Evil: Extinction (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/resident-evil-extinction-2007/) |
-| Resident Evil | Resident Evil: Retribution (2012) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/09/resident-evil-retribution-2012/) |
-| Resident Evil | Resident Evil: The Final Chapter (2016) | After | [aftercredits.com](https://aftercredits.com/2017/01/resident-evil-final-chapter-2016/) |
 | Saw | Jigsaw (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/10/jigsaw-2017/) |
 | Saw | Saw (2004) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/saw-2004/) |
 | Saw | Saw 3D (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/saw-3d-2010/) |
@@ -311,10 +264,6 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | The Hunger Games | The Hunger Games: Mockingjay - Part 2 (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/11/hunger-games-mockingjay-part-2-the-2015/) |
 | The Hunger Games | The Hunger Games: Sunrise on the Reaping (2026) | No bonus reported | [aftercredits.com](https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/) |
 | The Hunger Games | The Hunger Games: The Ballad of Songbirds & Snakes (2023) | No bonus reported | [aftercredits.com](https://aftercredits.com/2023/11/hunger-games-the-ballad-of-songbirds-snakes-the-2023/) |
-| The Matrix | The Matrix (1999) | After | [aftercredits.com](https://aftercredits.com/2019/09/matrix-the-1999/) |
-| The Matrix | The Matrix Reloaded (2003) | After | [aftercredits.com](https://aftercredits.com/2013/03/matrix-reloaded-the-2003/) |
-| The Matrix | The Matrix Resurrections (2021) | After | [aftercredits.com](https://aftercredits.com/2021/12/matrix-resurrections-the-2021/) |
-| The Matrix | The Matrix Revolutions (2003) | After | [aftercredits.com](https://aftercredits.com/2013/03/matrix-reloaded-the-2003/) |
 | The Mummy & The Scorpion King | The Mummy (1999) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/mummy-the-1999/) |
 | The Mummy & The Scorpion King | The Mummy Returns (2001) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/mummy-returns-the-2001/) |
 | The Mummy & The Scorpion King | The Mummy: Tomb of the Dragon Emperor (2008) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/mummy-tomb-of-the-dragon-emperor-the-2008/) |

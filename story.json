@@ -1196,136 +1196,6 @@
       "last-rites": "both"
     }
   },
-  "james-bond": {
-    "font": "classic",
-    "dates": {
-      "dr-no": "1960s",
-      "from-russia-with-love": "1960s",
-      "goldfinger": "1960s",
-      "thunderball": "1960s",
-      "you-only-live-twice": "1960s",
-      "on-her-majestys-secret-service": "1960s",
-      "diamonds-are-forever": "1970s",
-      "live-and-let-die": "1970s",
-      "the-man-with-the-golden-gun": "1970s",
-      "the-spy-who-loved-me": "1970s",
-      "moonraker": "1970s",
-      "for-your-eyes-only": "1980s",
-      "octopussy": "1980s",
-      "a-view-to-a-kill": "1980s",
-      "the-living-daylights": "1980s",
-      "licence-to-kill": "1980s",
-      "goldeneye": "1990s",
-      "tomorrow-never-dies": "1990s",
-      "the-world-is-not-enough": "1990s",
-      "die-another-day": "Early 2000s",
-      "casino-royale": "2006",
-      "quantum-of-solace": "After Casino Royale",
-      "skyfall": "2010s",
-      "spectre": "2010s",
-      "no-time-to-die": "Five years later"
-    },
-    "tracks": {
-      "dr-no": "Original run",
-      "from-russia-with-love": "Original run",
-      "goldfinger": "Original run",
-      "thunderball": "Original run",
-      "you-only-live-twice": "Original run",
-      "on-her-majestys-secret-service": "Original run",
-      "diamonds-are-forever": "Original run",
-      "live-and-let-die": "Original run",
-      "the-man-with-the-golden-gun": "Original run",
-      "the-spy-who-loved-me": "Original run",
-      "moonraker": "Original run",
-      "for-your-eyes-only": "Original run",
-      "octopussy": "Original run",
-      "a-view-to-a-kill": "Original run",
-      "the-living-daylights": "Original run",
-      "licence-to-kill": "Original run",
-      "goldeneye": "Original run",
-      "tomorrow-never-dies": "Original run",
-      "the-world-is-not-enough": "Original run",
-      "die-another-day": "Original run",
-      "casino-royale": "Craig reboot",
-      "quantum-of-solace": "Craig reboot",
-      "skyfall": "Craig reboot",
-      "spectre": "Craig reboot",
-      "no-time-to-die": "Craig reboot"
-    },
-    "credits": {
-      "dr-no": "none",
-      "from-russia-with-love": "mid",
-      "goldfinger": "mid",
-      "thunderball": "none",
-      "you-only-live-twice": "none",
-      "on-her-majestys-secret-service": "after",
-      "diamonds-are-forever": "after",
-      "live-and-let-die": "after",
-      "the-man-with-the-golden-gun": "after",
-      "the-spy-who-loved-me": "after",
-      "moonraker": "after",
-      "for-your-eyes-only": "after",
-      "octopussy": "after",
-      "a-view-to-a-kill": "after",
-      "the-living-daylights": "after",
-      "licence-to-kill": "after",
-      "goldeneye": "after",
-      "tomorrow-never-dies": "after",
-      "the-world-is-not-enough": "none",
-      "quantum-of-solace": "none",
-      "skyfall": "none",
-      "spectre": "none",
-      "no-time-to-die": "none",
-      "die-another-day": "none"
-    }
-  },
-  "jurassic-park": {
-    "font": "adventure",
-    "dates": {
-      "jurassic-park": "1993",
-      "the-lost-world-jurassic-park": "1997",
-      "jurassic-park-iii": "2001",
-      "jurassic-world": "2015",
-      "jurassic-world-fallen-kingdom": "2018",
-      "jurassic-world-dominion": "2022",
-      "jurassic-world-rebirth": "2027",
-      "battle-at-big-rock": "2019"
-    },
-    "credits": {
-      "jurassic-park": "audio",
-      "the-lost-world-jurassic-park": "none",
-      "jurassic-park-iii": "none",
-      "jurassic-world": "none",
-      "jurassic-world-fallen-kingdom": "after",
-      "jurassic-world-dominion": "none",
-      "jurassic-world-rebirth": "none",
-      "battle-at-big-rock": "mid"
-    }
-  },
-  "avatar-last-airbender": {
-    "font": "classic",
-    "dates": {
-      "the-last-airbender": "Aang era",
-      "live-action-s1": "Aang era",
-      "live-action-s2": "Aang era"
-    },
-    "seasons": {
-      "live-action-s1": {
-        "1": 8
-      },
-      "live-action-s2": {
-        "2": 7
-      }
-    },
-    "credits": {
-      "the-last-airbender": "none"
-    },
-    "tracks": {
-      "the-last-airbender": "Film",
-      "live-action-s1": "Series",
-      "live-action-s2": "Series"
-    }
-  },
   "startrek": {
     "font": "future",
     "dates": {
@@ -1486,46 +1356,6 @@
       "first-contact": "none",
       "insurrection": "none",
       "nemesis": "none"
-    }
-  },
-  "mission-impossible": {
-    "font": "adventure",
-    "dates": {
-      "mi-1966": "1960s–70s",
-      "mi-1988": "Late 1980s",
-      "mission-impossible": "1990s",
-      "mission-impossible-2": "Early 2000s",
-      "mission-impossible-3": "2000s",
-      "ghost-protocol": "2010s",
-      "rogue-nation": "2010s",
-      "fallout": "After Rogue Nation",
-      "dead-reckoning": "2020s",
-      "final-reckoning": "After Dead Reckoning"
-    },
-    "seasons": {
-      "mi-1966": {
-        "1": 28,
-        "2": 25,
-        "3": 25,
-        "4": 26,
-        "5": 23,
-        "6": 22,
-        "7": 22
-      },
-      "mi-1988": {
-        "1": 19,
-        "2": 16
-      }
-    },
-    "credits": {
-      "mission-impossible-2": "none",
-      "mission-impossible-3": "none",
-      "ghost-protocol": "none",
-      "rogue-nation": "none",
-      "fallout": "none",
-      "dead-reckoning": "after",
-      "final-reckoning": "none",
-      "mission-impossible": "none"
     }
   },
   "fast-and-furious": {
@@ -1693,67 +1523,6 @@
       "the-final-destination": "none",
       "final-destination-5": "mid",
       "final-destination-bloodlines": "none"
-    }
-  },
-  "the-boys": {
-    "font": "bold",
-    "dates": {
-      "the-boys-s1": "Late 2010s",
-      "the-boys-s2": "After season 1",
-      "the-boys-s3": "After season 2",
-      "gen-v-s1": "After season 3",
-      "the-boys-s4": "After Gen V",
-      "gen-v-s2": "After season 4",
-      "the-boys-s5": "After Gen V S2"
-    },
-    "tracks": {
-      "the-boys-s1": "The Boys",
-      "the-boys-s2": "The Boys",
-      "the-boys-s3": "The Boys",
-      "the-boys-s4": "The Boys",
-      "the-boys-s5": "The Boys",
-      "gen-v-s1": "Gen V",
-      "gen-v-s2": "Gen V"
-    },
-    "events": [
-      [
-        "the-boys-s3",
-        "gen-v-s1",
-        "Godolkin"
-      ],
-      [
-        "gen-v-s1",
-        "the-boys-s4",
-        "The aftermath"
-      ],
-      [
-        "the-boys-s4",
-        "gen-v-s2",
-        "Return to Godolkin"
-      ]
-    ],
-    "seasons": {
-      "the-boys-s1": {
-        "1": 8
-      },
-      "the-boys-s2": {
-        "2": 8
-      },
-      "the-boys-s3": {
-        "3": 8
-      },
-      "gen-v-s1": {
-        "1": 8
-      },
-      "the-boys-s4": {
-        "4": 8
-      },
-      "gen-v-s2": {
-        "2": 8
-      },
-      "the-boys-s5": {
-        "5": 8
-      }
     }
   },
   "transformers": {
@@ -2475,21 +2244,6 @@
       "tt14539740": "none"
     }
   },
-  "matrix": {
-    "font": "future",
-    "dates": {
-      "tt0133093": "Simulated 1999",
-      "tt0234215": "Six months later",
-      "tt0242653": "After Reloaded",
-      "tt10838180": "Decades later"
-    },
-    "credits": {
-      "tt0133093": "after",
-      "tt0234215": "after",
-      "tt0242653": "after",
-      "tt10838180": "after"
-    }
-  },
   "terminator": {
     "font": "future",
     "dates": {
@@ -2987,25 +2741,6 @@
       "tt0314979-1": {
         "1": 2
       }
-    }
-  },
-  "resident-evil": {
-    "font": "bold",
-    "dates": {
-      "tt0120804": "Outbreak",
-      "tt0318627": "Raccoon City",
-      "tt0432021": "Years later",
-      "tt1220634": "After Extinction",
-      "tt1855325": "After Afterlife",
-      "tt2592614": "After Retribution"
-    },
-    "credits": {
-      "tt0432021": "none",
-      "tt1220634": "mid",
-      "tt1855325": "none",
-      "tt2592614": "after",
-      "tt0120804": "none",
-      "tt0318627": "mid"
     }
   },
   "vampire-diaries": {

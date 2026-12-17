@@ -12,8 +12,6 @@ for(const [id,actors] of Object.entries(cast)){
   assert(actors.every(c=>c.actor?.trim()&&(!c.photo||c.photo.startsWith('https://static.tvmaze.com/'))),id)
 }
 const guide=JSON.parse(readFileSync('episodes.json'))
-// These existing franchises have the same order with only live-action titles.
-const sameOrder=new Set(['james-bond','jurassic-park','avatar-last-airbender','mission-impossible','the-boys','matrix','resident-evil'])
 let split=0,covered=0
 for(const p of catalog){
   const {chronological,release}=p.routes
@@ -25,7 +23,7 @@ for(const p of catalog){
   assert.deepEqual(comparison.flatMap(i=>i.parts).sort((a,b)=>a.pos-b.pos).map(part=>part.item.key),steps(chronological),p.name)
   assert.deepEqual([...new Set(steps(chronological).map(k=>k.split('@')[0]))],chronological.keys,p.name)
   for(const order of [chronological,release])assert.deepEqual([...order.keys].sort(),[...keys].sort(),p.name)
-  if(!sameOrder.has(p.id))assert.notDeepEqual(chronological.keys,release.keys,p.name)
+  assert.notDeepEqual(chronological.keys,release.keys,p.name)
   for(const r of Object.values(p.routes)){
     assert.equal(new Set(r.keys).size,r.keys.length,p.name)
     assert(r.keys.every(k=>keys.includes(k)),p.name)

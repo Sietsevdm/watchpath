@@ -31,6 +31,8 @@ with tempfile.TemporaryDirectory() as d:
             page.route('https://images.metahub.space/background/large/**',
                 lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
                 body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
+            page.route('https://images.metahub.space/poster/medium/tt6644200/img',
+                       lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
             page.goto(url)
             page.wait_for_function('''() => {
                 const logos = [...document.querySelectorAll('#people .provider img')]
@@ -60,7 +62,27 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#homeStatus:empty',state='attached')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#home').is_visible()
-            assert page.locator('#home .emblem').count()>0
+            assert not page.locator('#home .emblem,#home .tag,#home .franchiseLogo,#home .poster b').count()
+            poster=page.locator('#library [data-id=quiet-place]')
+            poster.scroll_into_view_if_needed()
+            poster.locator('img.readyArt').wait_for()
+            poster.hover()
+            page.wait_for_function("""() => ['favourite','visibility'].every(attr=>{
+                const button=document.querySelector('#library [data-'+attr+'=quiet-place]')
+                return button && getComputedStyle(button).opacity==='1'
+            })""")
+            assert poster.get_attribute('data-tip')=='A Quiet Place'
+            assert poster.locator('.posterName').evaluate('el=>getComputedStyle(el).clipPath!=="none"')
+            assert page.get_by_role('link',name='A Quiet Place').count()==1
+            fallback=page.locator('#library [data-id=alien-predator] .posterName')
+            fallback.wait_for(state='attached')
+            page.locator('#library [data-id=alien-predator] img').evaluate("""image=>{
+                image.hidden=false
+                image.loading='eager'
+                image.src='/missing-poster.jpg'
+            }""")
+            page.wait_for_function("() => document.querySelector('#library [data-id=alien-predator] img').hidden")
+            assert fallback.bounding_box()['width']>40
             page.wait_for_function("""() => {
                 const css=getComputedStyle(document.querySelector('#scene'))
                 return css.animationName==='none' && css.transform==='none' && css.getPropertyValue('--copy-opacity')==='0.38'
@@ -73,6 +95,11 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#top').is_hidden()
             page.click('#all')
             assert page.locator('#home [data-id]').count()==size
+            assert page.locator('#home [data-visibility]').count()==size
+            page.click('#library [data-visibility=quiet-place]')
+            page.wait_for_selector('#library [data-id=quiet-place]',state='detached')
+            page.click('#toast button:text-is("Undo")')
+            page.wait_for_selector('#library [data-id=quiet-place]')
             # Keep the first progress request pending to exercise the loading state.
             waiting=[]
             page.route('**/cached/mcu',lambda route:waiting.append(route),times=1)
@@ -182,7 +209,7 @@ with tempfile.TemporaryDirectory() as d:
             page.fill('#findPack','Better Call Saul')
             assert page.locator('#collection a').count()==1
             assert card('breaking-bad').text_content()=='Breaking Bad'
-            page.click('button[data-visibility=breaking-bad]')
+            page.click('#collection button[data-visibility=breaking-bad]')
             page.wait_for_selector('#collection a',state='detached')
             page.click('[data-tab=hidden]')
             page.wait_for_selector('#collection [data-id=breaking-bad]')
@@ -243,10 +270,13 @@ with tempfile.TemporaryDirectory() as d:
                 check_logos('Plex','Silo')
             page.click('#queueHeading')
             page.click('#branchMap [data-fold]')
+            page.click('#savePack [aria-label="Hide Marvel Cinematic Universe"]')
+            page.wait_for_selector('#savePack [aria-label="Restore Marvel Cinematic Universe"]')
             page.click('#viewer')
             silo()
             page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
             # A first-time Silo viewer must not inherit the Plex viewer's choices.
+            assert page.locator('#savePack [aria-label="Hide Marvel Cinematic Universe"]').is_visible()
             assert page.locator('#upcoming').is_visible() and page.locator('#branchContents').is_visible()
             page.click('#n1 .cover')
             page.wait_for_selector('.castPanel .castGrid')
@@ -334,6 +364,23 @@ with tempfile.TemporaryDirectory() as d:
             page.click('.brand')
             page.wait_for_selector('#favourites [data-id=mcu]')
             assert not page.locator('#current [data-id=mcu]').count()
+            page.click('#favourites [data-visibility=mcu]')
+            page.wait_for_selector('#home [data-id=mcu]',state='detached')
+            assert page.locator('#featureMeta').get_attribute('href')!='#watch/mcu'
+            page.reload()
+            page.wait_for_selector('#current [data-id=dexter]')
+            assert not page.locator('#home [data-id=mcu]').count()
+            page.click('#search')
+            page.fill('#panel input','Marvel')
+            assert not page.locator('#results [href="#watch/mcu"]').count()
+            page.click('#close')
+            page.click('[data-page=browse]')
+            page.click('#tabs [data-tab=hidden]')
+            page.click('#collection [data-visibility=mcu]')
+            page.wait_for_selector('#collection [data-id=mcu]',state='detached')
+            page.click('.brand')
+            page.wait_for_selector('#favourites [data-favourite=mcu][aria-pressed=true]')
+            assert '3 of ' in page.locator('#favourites [data-id=mcu] .stats').inner_text()
             page.click('#favourites .headLink')
             page.wait_for_selector('#tabs [data-tab=favourites][aria-pressed=true]')
             assert page.locator('#collection a').count()==1
@@ -625,6 +672,8 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('article.done').count()==1
             assert page.locator('#upcoming').is_hidden() and page.locator('#branchContents').is_hidden()
             assert page.locator('#n7').is_visible()
+            page.click('#savePack [aria-label="Restore Marvel Cinematic Universe"]')
+            page.wait_for_selector('#savePack [aria-label="Hide Marvel Cinematic Universe"]')
             Path(d,'offline').touch()
             page.click('#viewer')
             silo()
@@ -713,7 +762,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed artwork-only Home cards, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()
