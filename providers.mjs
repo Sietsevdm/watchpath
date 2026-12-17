@@ -20,9 +20,9 @@ function titleLink(a,key){
 }
 const plex='https://plex.tv/api/v2'
 const silo=bases.Silo+'/api/v2'
-async function request(url,headers={},body){
+async function request(url,headers={},body,timeout=20000){
   const res=await fetch(url,{headers:{Accept:'application/json',...headers,...(body?{'Content-Type':'application/json'}:{})},
-    method:body===undefined?'GET':'POST',body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(20000)})
+    method:body===undefined?'GET':'POST',body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(timeout)})
   if(!res.ok)throw Error('Provider HTTP '+res.status)
   return res.json()
 }
@@ -145,6 +145,7 @@ function mergeStream(item,provider,stream){
 }
 async function library(a){
   const index=new Map()
+  let libraries=[]
   function put(tv,ids,key,played,m){
     const record={played,stream:playback(a,m)}
     for(const id of ids){
@@ -158,6 +159,7 @@ async function library(a){
     const sections=await read(a,'/library/sections')
     for(const dir of sections.Directory||[]){
       if(!['movie','show'].includes(dir.type))continue
+      libraries.push(dir.title||(dir.type==='show'?'TV shows':'Movies'))
       await plexPages(a,'/library/sections/'+encodeURIComponent(dir.key)+'/all',m=>{
         put(dir.type==='show',[m.guid,...(m.Guid||[]).map(g=>g.id)],m.ratingKey,m.viewCount>0,m)
       })
@@ -171,8 +173,13 @@ async function library(a){
       if(page.page?.has_more&&(!next||next===cursor))throw Error()
       cursor=next
     }while(cursor)
+    // Only the signed-in viewer's library list. Discovery is optional on older servers.
+    try{
+      const data=await request(silo+'/user/libraries',{...a.headers,Authorization:'Bearer '+a.tokens.access_token},undefined,3500)
+      libraries=data.items.map(item=>item.name)
+    }catch{libraries=null}
   }
-  return index
+  return {index,libraries:libraries?.filter(label=>typeof label==='string'&&label.trim())??null}
 }
 async function episodes(a,id,seasons,seasonLists){
   const rows=[]
@@ -209,9 +216,9 @@ function catalogEpisode(n,id){
   return n.excludeEpisodes?.includes(canonical)?null:canonical
 }
 export async function freshCache(a){
-  const index=await library(a)
+  const {index,libraries}=await library(a)
   const at=Date.now()
-  return {at,until:at+300000,index,shows:new Map(),seasonLists:new Map()}
+  return {at,until:at+300000,index,libraries,shows:new Map(),seasonLists:new Map()}
 }
 export async function collect(a,nodes,cache){
   if(!cache){

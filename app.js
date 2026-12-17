@@ -1,3 +1,6 @@
+import {setupNavigation} from './navigation.mjs'
+import {setupCards,cardStats,peekButton} from './cards.mjs'
+import {refreshSettings} from './settings.mjs'
 import {setupTips,setupSheet} from './interactions.mjs'
 import {setupContrast} from './contrast.mjs'
 import {scrollMemory} from './scroll.mjs'
@@ -151,6 +154,7 @@ const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.j
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ focus:'M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5M9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0',
  info:'M12 8v.1M12 11v5m10-4a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
  chapters:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
  sync:'M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16-2l1 3M3 14l1 3a8.5 8.5 0 0 0 16-2',
@@ -187,6 +191,7 @@ function pop(t,html,titlePanel=false){
  dialog.classList.toggle('titlePanel',titlePanel)
  expandPanel(false)
  content.innerHTML=html
+ dialog.classList.toggle('toolsSheet',!!content.querySelector('#watchOptions,#chapterList,#miniChapters,#comparison'))
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
@@ -450,6 +455,10 @@ function details(n,episodeId,episodeFocus=false){
 function choose(p,saved){
  franchise=p
  franchiseHeading($('#pick'),p)
+ const brand=$('#loadBrand')
+ brand.hidden=false
+ franchiseHeading(brand,p)
+ navigation.restore(saved?.focusMode)
  markComplete(p,complete(p))
  $('#timeRows').replaceChildren()
  $('#timelineGraph').replaceChildren()
@@ -724,9 +733,13 @@ function chapter(block,index,order){
  const faces=(f.length>=4?[...f,...cast.filter(c=>!portraits[c.actor])]:cast).slice(0,5)
  const badge=cast.length>5?`<button data-cast="${index}"><span class="portrait">+${cast.length-5}</span><span>More</span></button>`:''
  const castMarkup=faces.map(c=>`<button data-cast="${index}" data-tip="${escape(c.actor)}" class="${c.seen?'seen':''}"><span class="portrait">${escape(c.name.split(' ').map(q=>q[0]).join('').slice(0,2))}${portraits[c.actor]?`<img alt="" loading="lazy" src="${portraits[c.actor]}">`:''}</span><span>${escape(c.name)}</span></button>`).join('')
+ // Use a still from the opening episode of this chapter before series-wide art.
+ const lead=ns[0],opening=lead.episodes[0]
+ const still=opening?.fallback||lead.state.fallback
+ const images=[opening?.still,still?.replace('/medium_landscape/','/original_untouched/'),...backdrop(lead,lead.state,opening)]
  people[index]=cast
  return `<div class="phase${done?' complete':''}" data-chapter="${index}"><div class="wrap"><div class="phaseHead">
- ${mode==='road'?`<div class="chapterBg">${artTag(backdrop(ns[0],ns[0].state))}</div>`:''}
+ <div class="chapterBg" aria-hidden="true">${artTag(images)}</div>
  <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName">${done?'<i class="finishedMark" data-tip="Chapter complete">'+svg('check',16)+'</i>':''}<button data-fold="${escape(order+'/'+block.key)}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
  <div class="phaseMeta">${start}${end!==start?' – '+end:''}<u></u>${ns.length} ${ns.length===1?'title':'titles'}<u></u>${seen} watched</div>
  <progress class="chapterProgress" value="${seen}" max="${ns.length}" aria-label="${escape(block.name)} · ${seen} of ${ns.length} watched"></progress>
@@ -789,6 +802,7 @@ function mapSize(){
  $('[data-zoom=out]').disabled=fit
  $('[data-zoom=in]').disabled=zoom>=140
  $('#chapters').style.setProperty('--map-scale',zoom/100||1)
+ navigation.render()
 }
 $('#mapTools').onclick=e=>{
  const b=e.target.closest('button')
@@ -830,7 +844,7 @@ function overview(){
    const label=num(n.pos)+' · '+n.title
    if(i){
      const [a,b]=center(i-1)
-     lines+='<path d="M'+a+' '+b+'L'+x+' '+y+'" stroke="'+(list[i-1].seen?'var(--accent)':'#ffffff40')+'"/>'
+     lines+='<path class="connection" data-from="'+list[i-1].pos+'" data-to="'+n.pos+'" d="M'+a+' '+b+'L'+x+' '+y+'" stroke="'+(list[i-1].seen?'var(--accent)':'#ffffff40')+'"/>'
    }
    cards+='<button data-jump="'+n.pos+'" data-tip="'+escape(label)+'" aria-label="'+escape(label+(n.seen?' · Watched':n===next?' · Up next':''))+'" class="'+(n.seen?'seen':n===next?'next':'')+'">'+
      artTag([n.state.cover,n.state.poster,media(n,'poster')])+'<span>'+(n.seen?'✓ ':'')+num(n.pos)+'</span></button>'
@@ -845,11 +859,25 @@ function overview(){
    b.style.top=y+'px'
    b.style.width=Math.max(27,gap*.64)+'px'
  })
+ navigation.highlight()
  const preview=b=>box.firstChild.textContent=b?.dataset.tip||'Select a poster to jump to it'
  board.onpointerover=board.onfocusin=e=>preview(e.target.closest('button'))
  board.onpointerleave=()=>preview()
  preview(board.querySelector('.next'))
 }
+// Both the chapter trail and Fit view use watch-order positions, including after filtering.
+function lightConnections(e){
+ if(mode!=='road'||e.pointerType==='touch')return
+ const item=e.target.closest('.trail .node,.miniMap button')
+ if(!item||item.contains(e.relatedTarget))return
+ const board=item.closest('.trail,.miniMap')
+ const pos=item.dataset.pos||item.dataset.jump
+ const on=e.type==='pointerover'||e.type==='focusin'
+ for(const path of board.querySelectorAll('.connection[data-from="'+pos+'"],.connection[data-to="'+pos+'"]')){
+   path.classList.toggle('highlight',on)
+ }
+}
+for(const type of ['pointerover','pointerout','focusin','focusout'])$('#mapStage').addEventListener(type,lightConnections)
 function roads(){
  if(!zoom)return overview()
  for(const el of $$('.trail:not([hidden])')){
@@ -862,6 +890,7 @@ function roads(){
   })
   const head=`M${W/2} 24 Q${x(0)} 24 ${x(0)} ${y(0)}`
   const route=head+parts.join(' ')
+  const edges=[head,...parts].map((d,i)=>`<path class="connection" data-from="${list[i-1]?.dataset.pos||''}" data-to="${list[i]?.dataset.pos||''}" d="${d}"/>`).join('')
   const fill=(list[0].classList.contains('seen')?head:'')+parts.filter((_,i)=>list[i].classList.contains('seen')).join(' ')
   const width=W<460?8:11
   const ends=list.at(-1).classList.contains('seen')
@@ -871,6 +900,7 @@ function roads(){
     <path d="${route}" stroke="#b6bfce" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 9"/>
     <path d="${fill}" stroke="var(--accent)" stroke-opacity=".21" stroke-width="${width}"/>
     <path class="lit" pathLength="1" d="${fill}" stroke="var(--accent)" stroke-width="3"/>
+    ${edges}
     <circle cx="${W/2}" cy="24" r="6" fill="var(--base)" stroke="var(--accent)" stroke-width="3"/>
     <circle cx="${W/2}" cy="${H-24}" r="6" fill="var(--base)" stroke="${ends?'var(--accent)':'#858791'}" stroke-width="3"/>
   </svg>`)
@@ -1050,6 +1080,10 @@ let screenName,featured,lastActions,slides=[],expanded=false
 const byId=id=>catalog.find(p=>p.id===id)
 const selectedRoute=p=>p.routes[session.routes[p.id]]||p.routes[session.order]||p.routes.release
 const watchURL=p=>'#watch/'+p.id
+setupCards({get:id=>homeEntry(byId(id),true),timeLabel,episodeLabel,serviceButtons})
+const navigation=setupNavigation({
+ read:()=>({rows,next,mode,route,filter,zoom}),jump,pop,svg,escape
+})
 function saveSummary(p,data){
  const episodes={}
  for(const [key,list] of Object.entries(data.episodeList))episodes[key]=list.find(e=>!e.sources.length)
@@ -1057,18 +1091,20 @@ function saveSummary(p,data){
  library[p.id]={watched,counts,links,episodes,failed,states}
  markComplete(p,watched.length===p.nodes.length)
 }
-function homeEntry(p){
+function homeEntry(p,preview=false){
  const data=library[p.id]
  const watched=data?.watched||[]
  const complete=watched.length===p.nodes.length
  const started=watched.length>0||Object.values(data?.states||{}).some(s=>s.elapsed||s.partial)||Object.values(data?.counts||{}).some(([played])=>played>0)
  const order=selectedRoute(p)
  const keys=steps(order)
- const partial=keys.find(k=>data?.states[k]?.elapsed||data?.states[k]?.partial)
+ // A preview follows Up Next in the selected order. The Home banner
+ // prioritises a partially watched title, even if it is later in that order.
+ const partial=preview===true?null:keys.find(k=>data?.states[k]?.elapsed||data?.states[k]?.partial)
  const key=partial||keys.find(k=>!data?.states[k]?.done)
  const node=key&&entry(p,key)
  const state=data?.states[key]
- const ep=state?.partial||data?.episodes[key]
+ const ep=(preview===true?null:state?.partial)||data?.episodes[key]
  const links=ep?.links||data?.links[key]||{}
  const playable=services.some(name=>links[name]&&!data?.failed.includes(name))
  return {p,data,complete,started,node,playable,state,ep,partial,count:watched.length,total:p.nodes.length}
@@ -1166,24 +1202,14 @@ function paintTray(selector,entries,explore=false){
    if(!data)a.classList.add('pendingProgress')
    a.style.setProperty('--tone',themes[p.id][0])
    const art='<span class="sr-only">'+escape(p.name)+'</span>'+franchiseArt(p,complete)
-   if(explore){
-     a.innerHTML=art+'<span class="titleCount">'+total+' titles</span>'
-   }else{
-     const percent=Math.round(count/total*100)
-     const detail=ep?'Next '+escape(episodeCode(ep)):percent+'%'
-     a.innerHTML=art+'<div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
-     a.querySelector('.line div').style.width=percent+'%'
-   }
-   if(data&&!complete){
-     const time=document.createElement('small')
-     time.className='duration'
-     time.textContent=timeLabel(p.routes.release.keys,data.states)
-     a.append(time)
-   }
+   const time=data?timeLabel(p.routes.release.keys,data.states):''
+   const percent=Math.round(count/total*100)
+   a.innerHTML=art+cardStats(count,total,time)+(explore?'':'<div class="line"><div></div></div>')
+   if(!explore)a.querySelector('.line div').style.width=percent+'%'
    const card=document.createElement('div')
    card.className='homeCard'
    card.append(a)
-   card.insertAdjacentHTML('beforeend',star(p)+visibilityButton(p))
+   card.insertAdjacentHTML('beforeend',peekButton(p)+star(p)+visibilityButton(p))
    return card
  }))
 }
@@ -1246,18 +1272,30 @@ function browse(){
  $('#browse h1').textContent=browseTarget==='timeline'?'Choose a timeline':'Franchises'
  $('#matchCount').textContent=list.length+' franchise'+(list.length===1?'':'s')+(tab==='hidden'?' hidden':' · A–Z')
  const grid=$('#collection')
+ const times=list.map(p=>library[p.id]?timeLabel(p.routes.release.keys,library[p.id].states):'')
  const key=[browseTarget,tab,...list.map(p=>p.id+':'+(library[p.id]?.watched.length||0))].join(',')
- if(grid.dataset.key===key)return
+ if(grid.dataset.key===key){
+   // During the initial scan individual runtimes arrive one by one. Keep
+   // the artwork, keyboard focus and open controls in place.
+   list.forEach((p,i)=>{
+     const card=grid.children[i]
+     if(card.dataset.time===times[i])return
+     card.dataset.time=times[i]
+     card.querySelector('.stats').outerHTML=cardStats(library[p.id]?.watched.length||0,p.nodes.length,times[i])
+   })
+   return
+ }
  grid.dataset.key=key
  const focus=document.activeElement?.closest('[data-id]')?.dataset.id
- grid.replaceChildren(...list.map(p=>{
+ grid.replaceChildren(...list.map((p,i)=>{
    const el=document.createElement('div')
    el.className='collectionCard'+(library[p.id]?'':' pendingProgress')
    el.dataset.id=p.id
+   el.dataset.time=times[i]
    el.style.setProperty('--tone',themes[p.id][0])
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
-   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'">'+franchiseArt(p)+'<strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+visibilityButton(p)
+   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'">'+franchiseArt(p)+'<strong>'+title+(complete(p)?' ✓':'')+'</strong>'+cardStats(count,p.nodes.length,times[i])+'<progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+peekButton(p)+star(p)+visibilityButton(p)
    return el
  }))
  if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'
@@ -1377,7 +1415,7 @@ $('#next').onclick=()=>selectSlide(1)
 $('#all').onclick=()=>{expanded=!expanded;renderHome()}
 
 let isTimeline=false
-const positions=scrollMemory(()=>({tab,query:$('#findPack').value,year:$('#findYear').value,selected,filter,zoom,expanded,featured}))
+const positions=scrollMemory(()=>({tab,query:$('#findPack').value,year:$('#findYear').value,selected,filter,zoom,expanded,featured,focusMode:navigation.focused()}))
 function navigate(){
  const saved=positions.enter()
  const [page,id]=location.hash.slice(1).split('/')
@@ -1440,9 +1478,13 @@ function navigate(){
      $('#findPack').value=saved?.query??''
      browse()
    }
-   if(settings)$('#settingsHeading').focus({preventScroll:true})
+   if(settings){
+     $('#settingsHeading').focus({preventScroll:true})
+     refreshSettings(api)
+   }
    refreshCompletion()
  }
+ navigation.enter()
  if(!watch)positions.restore()
 }
 let pendingLane=''
@@ -1470,6 +1512,7 @@ function syncTimes(times,failed=unavailable){
    '<div class="'+(stale?'stale':'')+'"><img alt="" src="'+icons[name]+'"><strong>'+name+'</strong><span>'+escape(status)+'</span></div>'
  ).join('')
  $('#viewer').dataset.tip='Last successful sync\n'+info.map(s=>s.name+' · '+s.status).join('\n')
+ if(screenName==='settings')refreshSettings(api)
 }
 function staleMessage(names){
  return names.length?'Some progress may be missing or out of date. Check '+names.join(' and ')+'.':''

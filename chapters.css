@@ -1,0 +1,93 @@
+/* Keep the map heading sticky while extending its backdrop across the trail. */
+#chapters .phase>.wrap{container-type:inline-size}
+#chapters .phase .chapterBg{
+ display:block;pointer-events:none;inset:0 auto 0 -3cqw;width:106cqw;opacity:1;
+ background:radial-gradient(ellipse at 60% 48%,var(--glow),transparent 74%);
+ mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent),linear-gradient(0deg,transparent,#000 12% 88%,transparent);mask-composite:intersect
+}
+#chapters .chapterBg img{
+ display:block;object-position:55% 34%;mask-image:none;
+ opacity:0;transition:opacity .45s ease-out
+}
+#chapters .chapterBg img.readyArt{opacity:.82}
+#chapters .chapterBg:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,var(--base),color-mix(in srgb,var(--base) 82%,transparent) 25%,transparent 68%),
+            linear-gradient(0deg,var(--base),transparent 45%,transparent 72%,var(--base))
+}
+#chapters .phaseHead{text-shadow:0 2px 6px #000b}
+#chapters .phaseMeta{color:#d5d7df}
+#chapters .phaseName button{text-shadow:inherit}
+#chapters .phase.folded .phaseHead{position:relative;top:0}
+#chapters .phase.folded .chapterBg{opacity:.32}
+#chapters .finishedMark{flex:none}
+@media(min-width:761px){
+ .road #chapters .phase:not(.folded) .chapterBg img{width:80%;object-position:center 25%}
+ .road #chapters .phase:not(.folded) .chapterBg:after{
+  background:linear-gradient(90deg,var(--base),color-mix(in srgb,var(--base) 75%,transparent) 17%,transparent 40%,var(--base) 80%),
+             linear-gradient(0deg,var(--base),transparent 64%,var(--base))
+ }
+ .road #chapters .phase:not(.folded) .chapterBg{mask-image:linear-gradient(90deg,transparent,#000 8% 50%,transparent 87%),linear-gradient(0deg,transparent,#000 15% 92%,transparent)}
+}
+.shelf .phase:not(.folded)>.wrap{padding-top:0;padding-bottom:10px}
+.shelf .phase:not(.folded) .phaseHead{
+ display:block;padding:clamp(25px,3vw,42px) 0 0;margin-bottom:26px
+}
+.shelf .phase:not(.folded) .chapterNo{display:flex;font-size:13px}
+.shelf .phase:not(.folded) .phaseName{
+ font-size:clamp(28px,3vw,45px);max-width:72%;margin:7px 0 11px
+}
+.shelf .phaseName:before{display:none}
+.shelf .phase:not(.folded) .chapterProgress{margin-top:clamp(18px,2vw,30px)}
+.shelf #chapters .phase:not(.folded) .chapterBg img{width:74%;margin-left:auto;mask-image:linear-gradient(90deg,transparent,#000 22%);object-position:center 21%}
+@media(max-width:760px){
+ #chapters .phase .chapterBg{inset-inline-start:-4cqw;width:108cqw}
+ #chapters .phase .chapterBg img.readyArt{opacity:.65}
+ #chapters .phase .chapterBg:after{
+  background:linear-gradient(90deg,var(--base),var(--shade) 32%,transparent 87%),
+             linear-gradient(0deg,var(--base),transparent 67%,var(--base))
+ }
+ .shelf .phase:not(.folded) .phaseName{max-width:96%;font-size:clamp(23px,6.6vw,32px)}
+ .shelf .phase:not(.folded) .phaseHead{margin-bottom:20px}
+}
+
+/* Grazing light on the spine and a softer reflection across the jacket. */
+#chapters .cover{
+ --light-angle:123deg;--rim:color-mix(in srgb,var(--accent) 26%,#fff);
+ --spill:color-mix(in srgb,var(--accent) 13%,transparent)
+}
+.road #chapters .node:nth-of-type(even) .cover{--light-angle:237deg}
+#chapters .cover:before{
+ background:linear-gradient(var(--light-angle),var(--spill),#fff1 15%,transparent 33% 70%,#0002);
+ border-color:#ffffff21;box-shadow:inset 0 1px 0 #ffffff35,inset 0 -3px 6px #0003;
+ transition:border-color .22s,box-shadow .22s
+}
+#chapters .cover:is(:hover,:focus-visible):before{
+ border-color:color-mix(in srgb,var(--rim) 72%,transparent);
+ box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 #0005,inset 0 0 22px var(--spill)
+}
+#chapters .cover:is(:hover,:focus-visible):after{opacity:.68}
+#chapters .track .connection{
+ stroke:var(--accent);stroke-width:4;opacity:0;transition:opacity .18s ease-out
+}
+#chapters .track .connection.highlight,.miniMap .connection.highlight{
+ opacity:1;stroke:color-mix(in srgb,var(--accent) 68%,white);stroke-dasharray:none;
+ filter:drop-shadow(0 0 4px var(--accent))
+}
+
+/* Share poster, title, metadata, credits and action rows across each shelf. */
+@supports(grid-template-rows:subgrid){
+ .shelf .trail{row-gap:0}
+ .shelf .node{
+  display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+  align-items:start;margin-bottom:clamp(24px,2.4vw,36px)
+ }
+ .shelf .nodeText{
+  display:grid;grid-row:2/-1;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+  margin:0;container-type:normal
+ }
+ .shelf .nodeTitle{grid-row:1;min-height:0;margin:13px 0 6px}
+ .shelf .node .credits{grid-row:2;flex-wrap:wrap}
+ .shelf .nodeText .extra{grid-row:3}
+ .shelf .nodeText .providers{grid-row:4;margin:0;padding-top:11px}
+}

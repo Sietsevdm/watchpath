@@ -40,6 +40,12 @@ with tempfile.TemporaryDirectory() as d:
             }''')
             if os.environ.get('WATCHPATH_SCREENSHOT'):
                 page.locator('#accounts').screenshot(path=os.environ['WATCHPATH_SCREENSHOT'])
+            def choose_order(key):
+                if page.locator('#mobileOptions').is_visible():
+                    page.click('#mobileOptions')
+                    page.click('[data-pick-route="'+key+'"]')
+                else:
+                    page.click('#routes [data-route="'+key+'"]')
             def click(label):
                 page.get_by_role('button',name=label,exact=True).click()
             def link(name):
@@ -144,6 +150,8 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#current [data-id=mcu]')
             page.wait_for_selector('#loading .ghostHero')
             assert page.locator('#watchlist').is_hidden()
+            check_mark('#loadBrand','mcu')
+            assert page.locator('#loading .loadPulse').is_visible()
             assert waiting
             waiting[0].continue_()
             page.wait_for_selector('article.done')
@@ -266,7 +274,7 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#collection [data-id=mcu]')
             assert card('harry-potter').count()==card('breaking-bad').count()==0
             card('starwars').click()
-            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]',state='attached')
             assert page.locator('#branchMap .fork').count()>0
             page.click('#branchMap [data-lane=Andor]')
             page.wait_for_selector('#timeline .storyRow')
@@ -366,12 +374,14 @@ with tempfile.TemporaryDirectory() as d:
                     const css=getComputedStyle(el)
                     return css.animationName==='none'&&css.transform==='none'
                 })""")
+            assert page.locator('.road .chapterBg img').count()==page.locator('.road .phase').count()
             covers=page.locator('.road .trail').first.locator('.cover')
             for i,sign in enumerate([-1,1]):
                 cover=covers.nth(i)
                 page.mouse.move(0,0)
                 page.wait_for_function("(args)=>new DOMMatrix(getComputedStyle(args.el).transform).b*args.sign>0.06",arg=dict(el=cover.element_handle(),sign=sign))
                 cover.hover()
+                assert page.locator('svg.track .connection.highlight').count()==2
                 page.wait_for_function("""el=>{
                     const m=new DOMMatrix(getComputedStyle(el).transform)
                     return m.a>1.029&&Math.abs(m.b)<0.001
@@ -448,6 +458,25 @@ with tempfile.TemporaryDirectory() as d:
             page.locator('.queueCard').first.click()
             assert page.locator('#heading').inner_text().lower()=='thor'
             page.click('#close')
+            page.click('#mobileOptions')
+            page.wait_for_selector('#watchOptions')
+            page.locator('#panel').evaluate('el=>Promise.all(el.getAnimations().map(a=>a.finished))')
+            sheet=page.locator('#panel').bounding_box()
+            assert abs(sheet['y']+sheet['height']-812)<2 and sheet['width']>=360,sheet
+            page.click('#sheetFocus')
+            page.wait_for_selector('#mapStage.focusMode')
+            assert page.locator('#chapters .inFocus').count()==6
+            assert page.locator('#chapters article.next.inFocus').count()==1
+            page.click('#mobileOptions')
+            page.click('#sheetFocus')
+            page.wait_for_selector('#mapStage:not(.focusMode)')
+            assert page.locator('#miniStrip i').count()==mcu_size
+            page.click('#miniList')
+            page.locator('#miniChapters [data-jump="16"]').click()
+            page.wait_for_selector('#n16.jumpFocus')
+            page.wait_for_selector('#backCurrent')
+            page.click('#backCurrent')
+            page.wait_for_selector('#chapters article.next.jumpFocus')
             page.click('#compare')
             assert page.locator('#positions button').count()==mcu_size
             page.click('[data-rank="4"]')
@@ -457,10 +486,10 @@ with tempfile.TemporaryDirectory() as d:
             page.check('#comparison input')
             assert 0<page.locator('#positions button').count()<mcu_size
             page.click('#applyOrder')
-            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]',state='attached')
             assert 'Captain America' in page.locator('article').first.text_content()
-            page.click('[data-route=release]')
-            page.wait_for_selector('[data-route=release][aria-pressed=true]')
+            choose_order('release')
+            page.wait_for_selector('[data-route=release][aria-pressed=true]',state='attached')
             for width in [375,1280]:
                 page.set_viewport_size(dict(width=width,height=825))
                 before=page.locator('article').first.bounding_box()['height']
@@ -498,10 +527,10 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#n1').is_hidden()
             toggle('map')
             page.wait_for_selector('body.road .phase.folded')
-            page.click('[data-route=chronological]')
-            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            choose_order('chronological')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]',state='attached')
             assert page.locator('#n1').is_visible()
-            page.click('[data-route=release]')
+            choose_order('release')
             page.wait_for_selector('#trail-0[hidden]',state='attached')
             toggle('grid')
             page.reload()
@@ -513,7 +542,7 @@ with tempfile.TemporaryDirectory() as d:
             page.reload()
             page.wait_for_selector('body.shelf article.done')
             assert page.locator('article .service').count()==2*mcu_size
-            page.click('#filter')
+            page.click('#mobileOptions')
             page.click('[data-filter=Watched]')
             assert page.locator('article').count()==3
             page.evaluate("window.scrollTo({top:900,behavior:'instant'})")
@@ -582,6 +611,15 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#settingsHeading')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#syncTimes strong').all_text_contents()==['Plex','Silo']
+            page.wait_for_selector('#syncTimes .libraryNames')
+            libraries=page.locator('#syncTimes .libraryNames').all_text_contents()
+            assert any('Movies' in x for x in libraries) and any('Cinema' in x for x in libraries),libraries
+            assert page.inner_text('#installedVersion').startswith('v')
+            assert int(page.inner_text('#statComplete'))==1
+            assert int(page.inner_text('#statMovies'))>0 and 'h' in page.inner_text('#statHours')
+            page.click('#checkVersion')
+            page.wait_for_selector('#versionStatus.updateAvailable')
+            assert 'Portainer' in page.inner_text('#versionStatus')
             def force_sync():
                 with page.expect_response(url+'/sync') as pending:
                     page.click('#syncNow')
@@ -618,6 +656,14 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#homeStatus:empty',state='attached')
             page.wait_for_selector('#current [data-id=dexter]')
             page.set_viewport_size(dict(width=1360,height=900))
+            page.mouse.move(1,1)
+            page.locator('#current [data-id=dexter] .art').evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            page.hover('#current [data-id=dexter] .art')
+            page.wait_for_selector('#cardPreview .previewEpisode')
+            assert 'S02E02' in page.inner_text('#cardPreview')
+            assert set(page.locator('#cardPreview .service').evaluate_all("aa=>aa.map(a=>a.href)"))==set(dex_links)
+            page.keyboard.press('Escape')
+            assert not page.locator('#cardPreview').count()
             page.click('#dots [aria-label="Dexter"]')
             assert 'S02E02' in page.inner_text('.spotlight .episode')
             assert page.locator('#home .actions a').evaluate_all("aa=>aa.map(a=>a.href)")==dex_links[::-1]
@@ -632,13 +678,14 @@ with tempfile.TemporaryDirectory() as d:
             page.fill('.content input','Walking')
             page.click('#results a')
             page.wait_for_selector('#top article')
-            page.click('[data-route=chronological]')
-            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            choose_order('chronological')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]',state='attached')
             assert 'Fear the Walking Dead' in page.locator('#top article .nodeTitle').first.text_content()
             page.click('.brand')
             page.click('#current [data-id=dexter]')
             page.wait_for_selector('#top article')
             page.set_viewport_size(dict(width=375,height=812))
+            page.emulate_media(reduced_motion='reduce')
             themes={}
             for mode in ('map','grid'):
                 if mode=='grid':
@@ -665,8 +712,8 @@ with tempfile.TemporaryDirectory() as d:
                         assert sources('Dexter (Season 1)')==['Watched on Plex']
                         assert sources('Dexter (Season 2)')==['Watched on Silo']
                     for key,r in p['routes'].items():
-                        page.locator('[data-route="'+key+'"]').click()
-                        page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]')
+                        choose_order(key)
+                        page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]',state='attached')
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
@@ -682,9 +729,9 @@ with tempfile.TemporaryDirectory() as d:
             assert len({t[0] for t in themes.values()})==size
             assert len({t[2] for t in themes.values()})==size
             choose('mcu')
-            page.wait_for_selector('[data-route=essentials][aria-pressed=true]')
-            page.click('[data-route=release]')
-            page.wait_for_selector('[data-route=release][aria-pressed=true]')
+            page.wait_for_selector('[data-route=essentials][aria-pressed=true]',state='attached')
+            choose_order('release')
+            page.wait_for_selector('[data-route=release][aria-pressed=true]',state='attached')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
             with page.expect_response(url+'/collapse/mcu/release/iron-man-3') as saved:
@@ -820,7 +867,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed matching card, header and timeline artwork, franchise logo assets and fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed compact watch options, focus, minimap, back to Up Next, statistics, update check, service health, chapter art, hover preview, matching card, header and timeline artwork, franchise logo assets and fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

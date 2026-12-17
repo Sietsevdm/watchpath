@@ -7,6 +7,10 @@ global.fetch=async (url,{method,headers,body})=>{
   const respond=data=>Response.json(data)
   const media=data=>respond({MediaContainer:data})
   fs.appendFileSync('calls',method+' '+path+'\n')
+  if(u.origin==='https://raw.githubusercontent.com'&&path==='/Sietsevdm/watchpath/main/version.json'){
+    if(method!=='GET'||headers?.Authorization||headers?.['X-Plex-Token']||headers?.['X-Profile-Id'])throw Error()
+    return respond({version:'2.1.0'})
+  }
   if(path==='/artwork/dex'&&u.searchParams.get('sig')==='silo-image-secret'){
     if(headers.Authorization||headers['X-Plex-Token'])throw Error('Unexpected artwork credentials')
     return new Response(fs.readFileSync('silo.webp'),{headers:{'Content-Type':'image/webp'}})
@@ -31,6 +35,7 @@ global.fetch=async (url,{method,headers,body})=>{
   if(['Bearer silo-secret','Bearer renewed-token'].includes(headers.Authorization)){
     if(path==='/profiles')return respond({items:[{name:'One',id:'1'},{name:'Two',id:'2',has_pin:true}]})
     if(headers['X-Profile-Id']!=='2'||headers['X-Profile-Token']!=='viewer')throw Error()
+    if(path==='/user/libraries')return respond({items:[{name:'Cinema'},{name:'Series'}]})
     if(path==='/catalog'){
       if(fs.existsSync('offline'))throw Error()
       if(!u.searchParams.get('cursor'))return respond({items:[{type:'movie',content_id:'im',tmdb_id:'1726',user_state:{played:true}}],page:{has_more:true,next_cursor:'a'}})
@@ -50,7 +55,7 @@ global.fetch=async (url,{method,headers,body})=>{
     if(path.endsWith('/episodes'))return respond({items:[1,2].map(n=>({episode_number:n,content_id:'episode:wv-'+n,title:'Wanda '+n,user_data:{played:n===2}}))})
   }
   if(headers['X-Plex-Token']!=='server-token')throw Error()
-  if(path==='/library/sections')return media({Directory:[{key:1,type:'movie'},{key:2,type:'show'}]})
+  if(path==='/library/sections')return media({Directory:[{key:1,type:'movie',title:'Movies'},{key:2,type:'show',title:'TV shows'}]})
   if(path==='/library/sections/1/all'){
     const pack=JSON.parse(fs.readFileSync('catalog.json')).find(p=>p.id==='harry-potter')
     const Metadata=['tt0371746',...pack.nodes.map(n=>n.imdb)].map((id,i)=>({

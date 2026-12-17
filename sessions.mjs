@@ -31,8 +31,8 @@ export function save(s){
   if(active.get(s.key)!==s)return
   const path=filename(s.key)
   if(!s.accounts.size){rmSync(path,{force:true});return}
-  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots,synced,viewerId})=>({
-    provider,base:bases[provider],headers,machineIdentifier,snapshots,synced,viewerId,
+  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots,synced,libraries,viewerId})=>({
+    provider,base:bases[provider],headers,machineIdentifier,snapshots,synced,libraries,viewerId,
     tokens:tokens&&{access_token:tokens.access_token,refresh_token:tokens.refresh_token}
   }))
   const iv=randomBytes(12)

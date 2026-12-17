@@ -9,10 +9,11 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent nav
 - **Franchises** replaces the dropdown. Search by franchise, movie or show, including spin-offs. Both *Harry Potter* and *Fantastic Beasts* find **Wizarding World**. For example, searching for *Better Call Saul* finds Breaking Bad. Filter by progress or open **Hidden** to restore a franchise.
 - Select the star on a card or watchlist banner to add a **Favourite**. Pinned franchises appear first on Home and in the **Favourites** filter. Select the star again to unpin one. Hidden and completed filters still apply. Restoring a hidden franchise preserves its star. Each viewer has their own favourites.
 - Home and Franchises use the same backdrops and centered logo artwork. Arrowverse pairs the Arrow and The Flash logos. Alien & Predator uses the AVP logo. If no logo loads, the franchise name appears in its place.
+- Hover briefly over a card or use the **…** button to preview the next movie or episode. The preview shows time remaining and direct playback links when available. Press Escape or use the close button to dismiss it. The progress line under each card combines the watched count and remaining time.
 - The logo in the top bar opens the franchise list or timeline picker. A checkmark beside it means the entire franchise is complete. The same logo heads the story timeline and completed watchlists. Up Next keeps the artwork for the next movie or series.
-- Select the crossed-out eye on a Home card, a Franchises card or a watchlist to hide that franchise for your viewer. On desktop, hover over the card or focus it to reveal the controls. The franchise disappears from Home, search and browsing. Use **Undo** immediately, or restore it later in **Franchises → Hidden** or **Settings → Franchise visibility**. Your progress and favourite status stay saved. Direct links still work.
-- **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
-- **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
+- Select the crossed-out eye on a Home card, a Franchises card or a watchlist to hide that franchise for your viewer. On desktop, hover over the card or focus it to reveal the controls. The franchise disappears from Home, search and browsing. Use **Undo** immediately, or restore it later in **Franchises → Hidden** or **Settings → Franchises**. Your progress and favourite status stay saved. Direct links still work.
+- **Settings → Franchises → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
+- **Settings → Playback → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
 
 Back and Forward restore your position, search, filters and map zoom while the tab stays open. Reloading or switching viewers clears this navigation history.
 
@@ -22,13 +23,17 @@ Select a poster or title in Map or Grid to open its details. The panel combines 
 
 Use the sticky toolbar to change watch order, switch between Map and Grid, or filter titles. **Chapters** jumps to a chapter in the current filter and shows progress for the full chapter. Completed chapters have a checkmark. The progress bar is visible even when the chapter is collapsed.
 
+On phones, tap the current order in the toolbar to open **Watchlist options**. Choose an order, filter, layout or **Focus mode**. Focus highlights Up Next and the next five unwatched entries in either layout. Scroll away from Up Next and a floating button will take you back.
+
+In Map view, the minimap tracks your position in the filtered order. White marks your location, colour marks watched titles and a taller coloured bar marks Up Next. Click or drag along the strip, use the arrow keys, or open **Map overview** to jump to a specific title. The overview marks completed chapters. Hovering over a poster or focusing it highlights the connecting paths.
+
 A play badge marks Up Next. A pause badge identifies other titles in progress, and a checkmark marks watched titles. Hover over a service logo or focus it with the keyboard for its action and status. A grey logo with a dashed border means there is no direct link. A small check on a logo means that service reports the title as watched.
 
 Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** apply to the chapters in the current filter. The compact map still shows every title matching your filter.
 
 Watchpath saves these choices for each viewer on the existing `progress` volume. They return after a refresh, a restart or signing back in with the same viewer. Map and Grid share your choices. Next 5 and Story paths are saved per franchise, chapters per watch order, and Cast, Episodes and Character debuts per title. Jumping to a title or opening a specific episode temporarily reveals it without changing your saved choices.
 
-Loading placeholders reserve space for artwork and progress. Saved progress stays visible during refreshes. The glow around each poster uses the displayed artwork. The device’s reduced motion setting turns off the shimmer, transitions and animations.
+While Watchpath retrieves your progress, the loading screen shows the selected franchise logo. Saved progress stays visible during refreshes. The glow around each poster uses the displayed artwork. The device’s reduced motion setting turns off the shimmer, transitions and animations.
 
 ## Story paths and credits
 
@@ -139,7 +144,7 @@ Use provider addresses reachable **from the Watchpath container**. Localhost poi
 
 Open your HTTPS Watchpath address in a browser. The same Portainer stack serves the app, icons and manifest. There are no additional environment variables or proxy rules.
 
-1. Open **Settings → Install Watchpath**. Choose **Install on this device** if shown, or use the browser’s **Install app** command. On iPhone or iPad, use **Share → Add to Home Screen** in Safari.
+1. Open **Settings → Data → Install Watchpath**. Choose **Install on this device** if shown, or use the browser’s **Install app** command. On iPhone or iPad, use **Share → Add to Home Screen** in Safari.
 2. Launch Watchpath from the new icon. Sign in if your device keeps installed apps in a separate browser session.
 3. If installation is missing, verify the certificate and HTTPS address. An ordinary HTTP LAN address does not support installation. See [browser installation requirements](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
@@ -147,6 +152,7 @@ Watchpath needs a connection to your server. Its service worker caches only a se
 
 ### Update and troubleshoot
 
+- **Check for updates** in **Settings → Data** compares the installed version with [version.json on the main branch](https://raw.githubusercontent.com/Sietsevdm/watchpath/main/version.json). The server contacts GitHub only when asked and sends no provider credentials or watch history. It caches successful checks for five minutes. Checking never deploys an update.
 - **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Keep the same stack name and its progress volume when redeploying. The first upgrade from memory-only sessions requires signing in again once. Keep the stack Git-connected for future updates.
 - **Repository not found or authentication failed** — Check the repository URL, disable Git authentication and verify Portainer can reach github.com. Test the source again. A missing Compose file usually means the branch or root-relative filename is wrong.
 - **External network not found or 502** — Compare the exact network name and both container memberships in Portainer. Recheck the upstream scheme and port. In the NPM container, localhost refers to NPM itself.
@@ -161,7 +167,9 @@ Choose Sign in, open the approval link and approve in Plex or Silo. Return to Wa
 
 ### Settings and Up Next
 
-Open **Settings** in the navigation bar to choose a preferred streaming service, change the watchlist view or manage your connections. Preferences save automatically. No new Portainer variables are required.
+Use **Appearance** to choose Map or Grid and **Playback** to choose your preferred service and default order. **Franchises** manages visibility. **Connections** shows Plex and Silo status, last successful sync and visible library names. Some servers do not expose library names. **Data** shows the installed version, update check and app installation options. Preferences save automatically. No new Portainer variables are required.
+
+The four totals at the top of Settings use the viewer’s synced franchises, including hidden ones. Estimated watch time uses runtimes for completed movies and episodes and saved positions for unfinished ones. Each movie or episode counts once across providers and orders. Replays do not add hours. Episodes remaining counts unwatched episodes available in linked libraries. The sync count indicates how much of the catalog is included.
 
 **Map** is the default. Switch to **Grid** for a compact poster view. Both use the same dark theme, accent colour and background artwork for each franchise. Use **Jump to next** to find the first unwatched title in the current order.
 
@@ -183,7 +191,7 @@ Watchpath saves viewer preferences on the existing `progress` volume and keeps y
 
 ### Refresh watch progress
 
-Under **Settings → Watch progress**, **Sync now** reads the latest watch history from all connected services immediately, bypassing the five-minute cache. It never writes to Plex or Silo. The time beside each service is its last successful full library sync for this session, shown in your device’s local time. You can leave Settings while a sync runs.
+Under **Settings → Connections**, **Sync now** reads the latest watch history from all connected services immediately, bypassing the five-minute cache. It never writes to Plex or Silo. The time beside each service is its last successful full library sync for this session, shown in your device’s local time. You can leave Settings while a sync runs.
 
 If one service fails, Watchpath keeps its previous progress and timestamp, updates any service that responded, and shows a warning. Check the connection and select **Sync now** again to retry. The account button also shows the timestamps on hover or keyboard focus.
 
@@ -214,9 +222,9 @@ The catalog covers primarily English-language, live-action franchises. Animated 
 
 ## Development
 
-Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
+Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. For a release, update the numeric major.minor.patch in `version.json`. Run `node bundle.mjs` after source changes and commit both generated stacks. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
 
-Run `node test.mjs` to validate cast coverage, route coverage, episode ranges, order comparison, the queue, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers loading placeholders, title panels, reduced motion, collapsible chapters, favourites, map zoom, order comparison, episode links in Next 5, the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `node test.mjs` to validate cast coverage, route coverage, episode ranges, order comparison, the queue, merged playback and remaining time. Run `node settings.test.mjs` to check viewer statistics, deduplication and update checks. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers loading placeholders, title panels, reduced motion, collapsible chapters, favourites, map zoom, order comparison, episode links in Next 5, the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 

@@ -63,8 +63,9 @@ export function setupSheet(panel){
   }
   panel.addEventListener('touchstart',e=>{
     release()
-    if(!panel.matches('.titlePanel:not(.wide)')||!matchMedia('(max-width:680px)').matches||e.touches.length!==1)return
-    if(e.target.closest('button,a,summary')||panel.scrollTop>0&&!e.target.closest('.sheetGrip'))return
+    if(!((panel.matches('.titlePanel:not(.wide)')&&matchMedia('(max-width:680px)').matches)||
+      (panel.matches('.toolsSheet')&&matchMedia('(max-width:760px)').matches))||e.touches.length!==1)return
+    if(e.target.closest('button,a,summary,input,select')||panel.scrollTop>0&&!e.target.closest('.sheetGrip'))return
     const {clientX:x,clientY:y}=e.touches[0]
     start={x,y}
   },{passive:true})

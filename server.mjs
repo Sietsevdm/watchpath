@@ -1,4 +1,5 @@
 import {chapters,entry,enrich,steps} from './timing.mjs'
+import {statistics,releaseStatus,checkRelease} from './insights.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
@@ -9,6 +10,10 @@ const files=new Map(Object.entries({
   '/watchpath.webmanifest':['watchpath.webmanifest','application/manifest+json'],
   '/watchpath-192.png':['watchpath-192.png','image/png'], '/watchpath-512.png':['watchpath-512.png','image/png'],
   '/sw.js':['sw.js','text/javascript'], '/offline.html':['offline.html','text/html'],
+  '/settings.css':['settings.css','text/css'], '/settings.mjs':['settings.mjs','text/javascript'],
+  '/cards.css':['cards.css','text/css'], '/cards.mjs':['cards.mjs','text/javascript'],
+  '/chapters.css':['chapters.css','text/css'], '/navigation.css':['navigation.css','text/css'],
+  '/navigation.mjs':['navigation.mjs','text/javascript'],
   '/atlas.mjs':['atlas.mjs','text/javascript'],
   '/interactions.mjs':['interactions.mjs','text/javascript'],
   '/contrast.mjs':['contrast.mjs','text/javascript'],
@@ -58,15 +63,19 @@ function summary({watched,counts,links,episodeList,states},failed=[]){
   }
   return {watched,counts,links,episodes,failed,states}
 }
+function snapshot(s,pack){
+  const results=[]
+  for(const [provider,a] of s.accounts){
+    const data=a.snapshots?.[pack.id]
+    if(data)results.push({provider,machineIdentifier:a.machineIdentifier,...data})
+  }
+  if(results.length)return enrich(pack,combine(pack.nodes,results),guide)
+}
 function library(s,failed=[]){
   const data={}
   for(const pack of catalog){
-    const results=[]
-    for(const [provider,a] of s.accounts){
-      const snapshot=a.snapshots?.[pack.id]
-      if(snapshot)results.push({provider,machineIdentifier:a.machineIdentifier,...snapshot})
-    }
-    if(results.length)data[pack.id]=summary(enrich(pack,combine(pack.nodes,results),guide),failed)
+    const result=snapshot(s,pack)
+    if(result)data[pack.id]=summary(result,failed)
   }
   return data
 }
@@ -101,6 +110,7 @@ async function syncAll(s){
         if(s.version!==version)return
         a.snapshots=snapshots
         a.cache=cache
+        a.libraries=cache.libraries
         a.synced=Date.now()
       })
     }catch{return name}
@@ -144,6 +154,18 @@ async function handle(req,res){
     return setPreference(s,action,name,pack,route)?json({[action]:name}):send(400)
   }
   if(action==='logout'){logout(s,res);return json({})}
+  if(req.url==='/dashboard'){
+    if(!s.accounts.size)return send(401)
+    const connections=Object.fromEntries(providers.map(name=>{
+      const a=s.accounts.get(name)
+      return [name,a?{synced:a.synced??null,libraries:a.libraries??null}:null]
+    }))
+    return json({connections,stats:statistics(catalog,pack=>snapshot(s,pack)),release:releaseStatus()})
+  }
+  if(req.url==='/updates'){
+    if(!s.accounts.size)return send(401)
+    return json(await checkRelease())
+  }
   if(req.url==='/sync'){
     if(!s.accounts.size)return send(400)
     // A second tab requesting a refresh can join the in-flight scan.
@@ -168,6 +190,7 @@ async function handle(req,res){
             if(req.headers['x-version']!==s.version)return
             if(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.at)return
             const data=await collect(a,pack.nodes)
+            a.libraries=a.cache.libraries
             const at=a.cache.at
             a.snapshots[name]={...data,at}
             if(catalog.every(p=>a.snapshots[p.id]?.at===at))a.synced=Date.now()

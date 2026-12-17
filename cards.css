@@ -1,0 +1,138 @@
+/* Tune by visible ink rather than file dimensions. MetaHub marks share
+   a canvas even when the padding and shape of each logo differ. */
+[data-id="quiet-place"] .art{--mark:1.16}
+[data-id="alien-predator"] .art{--mark:1}
+[data-id="american-horror-story"] .art{--mark:0.98}
+[data-id="army-of-the-dead"] .art{--mark:1.06}
+[data-id="arrowverse"] .art{--mark:1.04}
+[data-id="battlestar"] .art{--mark:1.03}
+[data-id="breaking-bad"] .art{--mark:1.13}
+[data-id="bridgerton"] .art{--mark:1.05}
+[data-id="dceu"] .art{--mark:0.94}
+[data-id="death-race"] .art{--mark:0.86}
+[data-id="dexter"] .art{--mark:1.07}
+[data-id="dumb-and-dumber"] .art{--mark:0.95}
+[data-id="dune"] .art{--mark:1.05}
+[data-id="fargo"] .art{--mark:1.11}
+[data-id="fast-and-furious"] .art{--mark:0.94}
+[data-id="final-destination"] .art{--mark:1.05}
+[data-id="game-of-thrones"] .art{--mark:1.04}
+[data-id="grease"] .art{--mark:0.95}
+[data-id="hannibal"] .art{--mark:0.96}
+[data-id="indiana-jones"] .art{--mark:1}
+[data-id="insidious"] .art{--mark:1.01}
+[data-id="inspector-morse"] .art{--mark:1.12}
+[data-id="it"] .art{--mark:1.32}
+[data-id="john-wick"] .art{--mark:1.01}
+[data-id="kingsman"] .art{--mark:1.01}
+[data-id="lonesome-dove"] .art{--mark:1.21}
+[data-id="mad-max"] .art{--mark:1.15}
+[data-id="mcu"] .art{--mark:0.77}
+[data-id="middle-earth"] .art{--mark:1.04}
+[data-id="monsterverse"] .art{--mark:0.95}
+[data-id="ncis"] .art{--mark:0.98}
+[data-id="orphan"] .art{--mark:0.97}
+[data-id="outlander"] .art{--mark:1.14}
+[data-id="paranormal-activity"] .art{--mark:1.16}
+[data-id="apes"] .art{--mark:1.03}
+[data-id="power-universe"] .art{--mark:0.94}
+[data-id="prime-suspect"] .art{--mark:1.08}
+[data-id="saw"] .art{--mark:1.54}
+[data-id="spartacus"] .art{--mark:0.99}
+[data-id="startrek"] .art{--mark:0.95}
+[data-id="starwars"] .art{--mark:0.9}
+[data-id="stargate"] .art{--mark:1.15}
+[data-id="ted"] .art{--mark:0.88}
+[data-id="terminator"] .art{--mark:1.16}
+[data-id="big-bang"] .art{--mark:1.11}
+[data-id="conjuring"] .art{--mark:1.04}
+[data-id="dark-crystal"] .art{--mark:1.14}
+[data-id="exorcist"] .art{--mark:0.96}
+[data-id="godfather"] .art{--mark:1.28}
+[data-id="hunger-games"] .art{--mark:1.09}
+[data-id="mummy"] .art{--mark:1.12}
+[data-id="the-omen"] .art{--mark:0.99}
+[data-id="purge"] .art{--mark:1.16}
+[data-id="sopranos"] .art{--mark:0.96}
+[data-id="texas-chainsaw"] .art{--mark:1.03}
+[data-id="the-thing"] .art{--mark:0.93}
+[data-id="vampire-diaries"] .art{--mark:1.05}
+[data-id="walking-dead"] .art{--mark:1.02}
+[data-id="witcher"] .art{--mark:1.16}
+[data-id="transformers"] .art{--mark:1.1}
+[data-id="tremors"] .art{--mark:1.06}
+[data-id="twin-peaks"] .art{--mark:1.06}
+[data-id="underworld"] .art{--mark:1.13}
+[data-id="wet-hot-american-summer"] .art{--mark:0.99}
+[data-id="harry-potter"] .art{--mark:0.93}
+[data-id="x-trilogy"] .art{--mark:1.61}
+[data-id="xmen"] .art{--mark:1.05}
+[data-id="yellowstone"] .art{--mark:1.17}
+.art .franchiseLogo{scale:var(--mark,1)}
+:is([data-id=witcher],[data-id=underworld],[data-id=it],[data-id=transformers],[data-id=twin-peaks],[data-id=terminator]) .art .franchiseLogo img{filter:brightness(1.65)}
+:is([data-id=prime-suspect],[data-id=paranormal-activity],[data-id=american-horror-story]) .art .franchiseLogo img{filter:brightness(2)}
+[data-id=saw] .art .franchiseLogo img{filter:brightness(3.5) contrast(.8)}
+.homeCard,.collectionCard{container-type:inline-size}
+.homeCard .art,.collectionCard .art{transition:box-shadow .3s ease}
+.art>img{transition:transform .65s cubic-bezier(.22,.7,.25,1)}
+:is(.homeCard,.collectionCard)>a:hover>.art>img{transform:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ :is(.homeCard,.collectionCard):is(:hover,:focus-within)>a .art>img{transform:scale(1.062)}
+}
+:is(.homeCard,.collectionCard):is(:hover,:focus-within)>a:before{opacity:.23}
+:is(#home .homeCard,.collectionCard):is(:hover,:focus-within)>a .art{
+ box-shadow:0 6px 26px color-mix(in srgb,var(--tone) 21%,transparent),0 0 0 1px color-mix(in srgb,var(--tone) 64%,transparent)
+}
+#home .homeCard .stats,.collectionCard .stats{
+ display:flex;align-items:center;justify-content:space-between;margin-top:8px;
+ line-height:22px;gap:4px;padding-right:35px;font-size:13px;font-variant-numeric:tabular-nums;
+ color:#ced2da;white-space:nowrap;min-width:0
+}
+.collectionCard .stats{margin-top:0}
+.collectionCard strong{margin-bottom:0}
+.stats .timeRemaining{color:#b4bac4;overflow:hidden;text-overflow:ellipsis}
+#home .homeCard>.cardPeek,.collectionCard>.cardPeek{
+ position:absolute;z-index:2;right:0;top:auto;bottom:7px;min-width:30px;width:30px;height:32px;
+ color:#b8bdc6;background:transparent;border-radius:8px
+}
+#home #library .cardPeek{bottom:-5px}
+#home .homeCard>.cardPeek:is(:hover,:focus-visible,[aria-expanded=true]),
+.collectionCard>.cardPeek:is(:hover,:focus-visible,[aria-expanded=true]){
+ color:white;background:#ffffff16
+}
+@container(max-width:230px){
+ #home .homeCard .stats,.collectionCard .stats{font-size:12px;padding-right:30px}
+ .stats>span>span{display:none}
+}
+@container(max-width:151px){
+ #home .homeCard .stats,.collectionCard .stats{font-size:10.5px;letter-spacing:-.25px}
+}
+#cardPreview{
+ position:fixed;inset:auto;z-index:18;margin:0;padding:16px;box-sizing:border-box;
+ border:1px solid color-mix(in srgb,var(--tone) 30%,#272a30);border-radius:13px;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 10%,#111319),#101219 84%);
+ color:#f8f8fa;box-shadow:0 14px 42px #000b;font:400 14px/1.4 system-ui;
+ text-align:left;overflow-wrap:anywhere;overscroll-behavior:contain
+}
+@media(prefers-reduced-motion:no-preference){
+ #cardPreview:popover-open{animation:revealPreview .16s ease-out}
+ @keyframes revealPreview{from{opacity:0;transform:translateY(3px)}}
+}
+#cardPreview .closePreview{
+ position:absolute;right:5px;top:5px;min-height:36px;width:36px;border-radius:50%;
+ color:#bcc2cb;font:400 22px/1 system-ui
+}
+#cardPreview .closePreview:hover{background:#ffffff12;color:white}
+.previewMeta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;color:#c0c6ce;font-size:12px;padding-right:24px}
+.previewMeta b{color:color-mix(in srgb,var(--tone) 64%,white);font:800 15px/1.1 var(--big);letter-spacing:1.35px;text-transform:uppercase}
+.previewTitle{font-size:17px;font-weight:650;line-height:1.25;margin-top:9px}
+.previewEpisode{font-size:13px;color:#cdd3db;margin-top:5px}
+.previewActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.previewActions>span{color:#afb6c0;font-size:12px}
+#cardPreview .previewActions a.service{
+ min-height:38px;flex:auto;min-width:0;gap:6px;border-radius:7px;border:1px solid #ffffff24;
+ font-size:12px;color:white;background:#ffffff0b;padding:5px 8px;white-space:nowrap
+}
+#cardPreview .previewActions a:first-child{border-color:color-mix(in srgb,var(--tone) 55%,#343941);background:color-mix(in srgb,var(--tone) 14%,#16191d)}
+#cardPreview .previewActions a:is(:hover,:focus-visible){border-color:var(--tone);background:color-mix(in srgb,var(--tone) 26%,#191a20)}
+#cardPreview .previewActions img{width:17px;height:17px;border-radius:4px}
