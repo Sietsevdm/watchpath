@@ -303,15 +303,19 @@ function backdrop(n,state,episode){
  const still=episode?.fallback||state?.fallback
  return [state?.background,episode?.still,still?.replace('/medium_landscape/','/original_untouched/'),media(n,'background')]
 }
+// The first title in a watch order is not always the franchise's best-known logo.
+const titleLogo=imdb=>media({imdb},'logo')
+const franchiseLogos={
+ mcu:['/marvel.svg'],dceu:['/dc.svg'],monsterverse:['/monsterverse.png'],
+ 'middle-earth':['/lotr.svg'],starwars:[titleLogo('tt0076759')],
+ 'alien-predator':[titleLogo('tt0370263')],
+ arrowverse:[titleLogo('tt2193021'),titleLogo('tt3107288')],
+ 'power-universe':[titleLogo('tt3281796')],
+ 'walking-dead':[titleLogo('tt1520211')]
+}
 function brandMark(p){
- const main={
-  mcu:'Marvel',starwars:'Star Wars',dceu:'DC', 'alien-predator':'Alien × Predator',
-  'middle-earth':'Middle-earth',monsterverse:'MonsterVerse',arrowverse:'Arrowverse',
-  'power-universe':'Power', 'walking-dead':'The Walking Dead'
- }[p.id]
- if(main)return '<span class="emblem '+p.id+'">'+main+'</span>'
- const n=p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0]
- return '<span class="franchiseLogo">'+artTag([media(n,'logo')])+'</span><span class="emblem fallback">'+escape(p.name)+'</span>'
+ const logos=franchiseLogos[p.id]||[media(p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0],'logo')]
+ return '<span class="franchiseLogo">'+logos.map(src=>artTag([src])).join('')+'</span><span class="fallback">'+escape(p.name)+'</span>'
 }
 function franchiseArt(p,checked=false){
  const background=media({imdb:themes[p.id][3]},'background')

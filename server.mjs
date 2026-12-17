@@ -22,6 +22,8 @@ const files=new Map(Object.entries({
   '/cast.json':['cast.json','application/json'],
   '/portraits.json':['portraits.json','application/json'],
   '/favicon.svg':['favicon.svg','image/svg+xml'],
+  '/marvel.svg':['marvel.svg','image/svg+xml'], '/dc.svg':['dc.svg','image/svg+xml'],
+  '/lotr.svg':['lotr.svg','image/svg+xml'], '/monsterverse.png':['monsterverse.png','image/png'],
   '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
   '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))

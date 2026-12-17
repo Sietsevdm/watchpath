@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as d:
             page.route('https://images.metahub.space/background/large/**',
                 lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
                 body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
-            page.route('https://images.metahub.space/logo/medium/tt6644200/img',
+            page.route('https://images.metahub.space/logo/medium/{tt6644200,tt2193021,tt3107288}/img',
                        lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
             page.goto(url)
             page.wait_for_function('''() => {
@@ -62,7 +62,8 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#homeStatus:empty',state='attached')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#home').is_visible()
-            assert page.locator('#current [data-id=mcu] .emblem.mcu').is_visible()
+            page.wait_for_selector('#current [data-id=mcu] .franchiseLogo img.readyArt')
+            assert page.locator('#current [data-id=mcu] .fallback').is_hidden()
             assert page.locator('#done [data-id=harry-potter] .art .badge').is_visible()
             tile=page.locator('#library [data-id=quiet-place]')
             tile.scroll_into_view_if_needed()
@@ -104,11 +105,27 @@ with tempfile.TemporaryDirectory() as d:
             def artwork(section):
                 return page.locator(section+' [data-id]').evaluate_all("""cards=>Object.fromEntries(cards.map(card=>{
                     const art=card.querySelector('.art')
-                    const logo=art.querySelector('.franchiseLogo img')
-                    return [card.dataset.id,[art.querySelector(':scope>img').src,logo?.src||art.querySelector('.emblem').textContent]]
+                    const logos=[...art.querySelectorAll('.franchiseLogo img')].map(img=>img.src)
+                    return [card.dataset.id,[art.querySelector(':scope>img').src,...logos]]
                 }))""")
             home_art=artwork('#home')
-            assert len(home_art)==size
+            assert len(home_art)==size and all(len(paths)>=2 for paths in home_art.values())
+            for pack,file in {'mcu':'marvel.svg','dceu':'dc.svg','monsterverse':'monsterverse.png','middle-earth':'lotr.svg'}.items():
+                assert home_art[pack][1]==url+'/'+file
+                assert page.request.get(url+'/'+file).headers['content-type'].startswith('image/')
+            for pack,ids in {'walking-dead':['tt1520211'],'alien-predator':['tt0370263'],'arrowverse':['tt2193021','tt3107288'],
+                             'starwars':['tt0076759'],'power-universe':['tt3281796']}.items():
+                assert home_art[pack][1:]==['https://images.metahub.space/logo/medium/'+i+'/img' for i in ids]
+            pair=page.locator('#library [data-id=arrowverse]')
+            pair.scroll_into_view_if_needed()
+            pair.locator('.franchiseLogo img.readyArt').nth(1).wait_for()
+            first,second=pair.locator('.franchiseLogo img').all()
+            assert first.bounding_box()['y']+first.bounding_box()['height']<=second.bounding_box()['y']+1
+            first.evaluate("i=>i.src='/missing-first.png'")
+            first.wait_for(state='hidden')
+            assert second.is_visible() and pair.locator('.fallback').is_hidden()
+            second.evaluate("i=>i.src='/missing-second.png'")
+            pair.locator('.fallback').wait_for()
             page.click('#library [data-visibility=quiet-place]')
             page.wait_for_selector('#library [data-id=quiet-place]',state='detached')
             page.click('#toast button:text-is("Undo")')
@@ -376,7 +393,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#savePack .star')
             page.wait_for_selector('#savePack [aria-pressed=true]')
             page.click('.brand')
-            page.wait_for_selector('#favourites [data-id=mcu] .emblem.mcu')
+            page.wait_for_selector('#favourites [data-id=mcu] .franchiseLogo img.readyArt')
             assert not page.locator('#current [data-id=mcu]').count()
             page.click('#favourites [data-visibility=mcu]')
             page.wait_for_selector('#home [data-id=mcu]',state='detached')
@@ -776,7 +793,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed matching Home and Franchises artwork, logo fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed matching Home and Franchises artwork, franchise logo assets and fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

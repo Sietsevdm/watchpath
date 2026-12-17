@@ -586,13 +586,17 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 .art>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2;transition:transform .35s}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#070911ad,#10121c40 65%,#0a0c11af);z-index:-1}
 a:hover>.art>img{transform:scale(1.055)}
-.art .franchiseLogo{width:69%;height:61%;position:absolute;filter:drop-shadow(0 3px 6px black)}
+.art .franchiseLogo{width:69%;height:61%;position:absolute;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);filter:drop-shadow(0 3px 6px black)}
 .art .franchiseLogo img{width:100%;height:100%;object-fit:contain}
-.art .emblem{font:800 11cqw/1 var(--big);text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000}
 .art .franchiseLogo:has(img:not([hidden]))+.fallback{display:none}
-.art .fallback{font-size:9cqw;max-width:90%;overflow-wrap:anywhere;text-wrap:balance}
-.art .emblem.starwars{font:700 8cqw Orbitron;color:#ffdd62}
-.art .emblem.mcu{background:#ce1e26;padding:2px 6px}
+.art .fallback{font:800 9cqw/1 var(--big);text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000;max-width:90%;overflow-wrap:anywhere;text-wrap:balance}
+/* Keep the original silhouettes legible on dark backdrops. */
+[data-id=monsterverse] .franchiseLogo img{filter:invert(1)}
+[data-id=middle-earth] .franchiseLogo img{filter:invert(.88) sepia(1) saturate(1.7)}
+[data-id=starwars] .franchiseLogo img{filter:brightness(.86) sepia(1) saturate(4)}
+[data-id=dceu] .franchiseLogo img{filter:brightness(1.4)}
+[data-id=arrowverse] .franchiseLogo{width:62%;height:66%;gap:3%}
+[data-id=arrowverse] .franchiseLogo img:first-child{filter:brightness(1.45)}
 .collectionCard strong{display:block;font-size:16px;margin:11px 0 1px}
 .collectionCard small{font-size:13px}
 .collectionCard progress{height:4px;width:100%;display:block;accent-color:var(--tone);margin-top:8px;border:0;background:#292c35}
