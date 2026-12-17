@@ -1,27 +1,33 @@
+import {enrich} from './timing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
-import {bases,begin,poll,select,collect,combine} from './providers.mjs'
+import {bases,begin,poll,select,collect,combine,picture} from './providers.mjs'
 
 const files=new Map(Object.entries({
   '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
+  '/watchpath.webmanifest':['watchpath.webmanifest','application/manifest+json'],
+  '/watchpath-192.png':['watchpath-192.png','image/png'], '/watchpath-512.png':['watchpath-512.png','image/png'],
+  '/sw.js':['sw.js','text/javascript'], '/offline.html':['offline.html','text/html'],
+  '/timing.mjs':['timing.mjs','text/javascript'],
   '/title.woff2':['title.woff2','font/woff2'], '/OFL.txt':['OFL.txt','text/plain'],
   '/portraits.json':['portraits.json','application/json'],
   '/favicon.svg':['favicon.svg','image/svg+xml'],
   '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
   '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
+const guide=JSON.parse(readFileSync('episodes.json','utf8'))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
 import {session,save,logout,connect,preferences,setPreference} from './sessions.mjs'
 
 // Return only the next unplayed episode per entry for the home carousel.
-function summary({watched,counts,links,episodeList},failed=[]){
+function summary({watched,counts,links,episodeList,states},failed=[]){
   const episodes={}
   for(const [key,list] of Object.entries(episodeList)){
     episodes[key]=list.find(e=>!e.sources.length)
   }
-  return {watched,counts,links,episodes,failed}
+  return {watched,counts,links,episodes,failed,states}
 }
 function library(s){
   const data={}
@@ -31,19 +37,27 @@ function library(s){
       const snapshot=a.snapshots?.[pack.id]
       if(snapshot)results.push({provider,machineIdentifier:a.machineIdentifier,...snapshot})
     }
-    if(results.length)data[pack.id]=summary(combine(pack.nodes,results))
+    if(results.length)data[pack.id]=summary(enrich(pack,combine(pack.nodes,results),guide))
   }
   return data
 }
 
 async function handle(req,res){
   res.setHeader('Cache-Control','no-store')
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' https:; frame-ancestors 'none'; base-uri 'none'")
+  if(req.url!=='/offline.html')res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' https:; frame-ancestors 'none'; base-uri 'none'")
   res.setHeader('Referrer-Policy','no-referrer')
   const send=(code,body='',type='text/plain')=>res.writeHead(code,{'Content-Type':type+'; charset=utf-8'}).end(body)
   const json=value=>send(200,JSON.stringify(value),'application/json')
   if(req.method==='GET'&&files.has(req.url))return send(200,...files.get(req.url))
   if(req.method==='GET'&&req.url==='/health')return send(200,'ok')
+  const image=req.method==='GET'&&req.url.match(/^\/art\/(Plex|Silo)\/([a-f0-9]{32})$/)
+  if(image){
+    const a=session(req,res)?.accounts.get(image[1])
+    if(!a)return send(401)
+    const result=await picture(a,image[2]).catch(()=>null)
+    if(!result)return send(404)
+    return res.writeHead(200,{'Content-Type':result.type,'X-Content-Type-Options':'nosniff'}).end(result.data)
+  }
   if(req.method!=='POST'||req.headers['x-watchpath']!=='1'||req.headers['sec-fetch-site']==='cross-site')return send(403)
   const s=session(req,res)
   if(!s)return send(401)
@@ -84,7 +98,7 @@ async function handle(req,res){
       }
     }))
     if(updated)save(s)
-    const data=combine(pack.nodes,results)
+    const data=enrich(pack,combine(pack.nodes,results),guide)
     if(action==='check')return json({summary:summary(data,failed),available:results.length,failed})
     return json({...data,available:results.length,failed,stale})
   }

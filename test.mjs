@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {steps,entry,enrich,remaining} from './timing.mjs'
+import {combine} from './providers.mjs'
+
+const catalog=JSON.parse(readFileSync('catalog.json'))
+const guide=JSON.parse(readFileSync('episodes.json'))
+let split=0,covered=0
+for(const p of catalog){
+  const {chronological,release}=p.routes
+  const keys=p.nodes.map(n=>n.key)
+  assert.equal(new Set(keys).size,keys.length,p.name)
+  for(const order of [chronological,release])assert.deepEqual([...order.keys].sort(),[...keys].sort(),p.name)
+  // Older packs may have identical release and story orders.
+  if(p.theme)assert.notDeepEqual(chronological.keys,release.keys,p.name)
+  for(const r of Object.values(p.routes)){
+    assert.equal(new Set(r.keys).size,r.keys.length,p.name)
+    assert(r.keys.every(k=>keys.includes(k)),p.name)
+  }
+  if(!chronological.steps)continue
+  split++
+  const parts=steps(chronological).map(k=>entry(p,k))
+  for(const part of parts)assert(keys.includes(part.base||part.key),part.key)
+  for(const n of p.nodes){
+    const ranges=parts.filter(s=>(s.base||s.key)===n.key)
+    if(ranges.length===1&&!ranges[0].base)continue
+    assert(ranges.length&&ranges.every(r=>r.base&&r.from<=r.to),n.key)
+    const numbers=Object.keys(guide[n.imdb]||{}).map(id=>id.split('.').map(Number))
+      .filter(([s])=>!n.seasons?.length||n.seasons.includes(s)).map(([s,e])=>s*100+e)
+    for(const ep of numbers){
+      assert.equal(ranges.filter(r=>ep>=r.from&&ep<=r.to).length,1,n.key+' '+ep)
+      covered++
+    }
+    for(const r of ranges)assert(numbers.some(ep=>ep>=r.from&&ep<=r.to),r.key)
+  }
+}
+console.log(catalog.length+' franchises, '+split+' split timelines, '+covered+' episodes covered exactly once')
+
+const nodes=[{key:'film',type:'movie'},{key:'show',title:'Show',type:'tv',seasons:[1]}]
+const order={keys:['film','show'],steps:['show@101','film','show@102-103']}
+const pack={nodes,routes:{chronological:order}}
+const streams=(position)=>({duration:3600,position})
+function result(provider,position,watched){
+  const show=[1,2,3].map(e=>['1.'+e,watched===e,e,'Episode '+e,streams(position)])
+  return {provider,machineIdentifier:'test',links:{},items:{film:false,show},movies:{film:streams(position)}}
+}
+const plex=result('Plex',900,1),silo=result('Silo',600,3)
+const read=()=>enrich(pack,combine(nodes,[plex,silo]))
+const data=read()
+assert.deepEqual(data.counts.show,[2,3])
+assert.equal(data.states['show@101'].done,true)
+assert.equal(data.states['show@102-103'].partial.id,'1.2')
+assert.equal(data.states.show.partial.resume,'Plex')
+assert.equal(data.states.film.left,2700)
+assert.deepEqual(remaining(order.keys,data.states),{time:5400,estimated:false,unknown:false})
+assert.deepEqual(remaining(steps(order),data.states),remaining(order.keys,data.states))
+silo.items.film=true
+plex.items.show[1][1]=true
+assert.equal(remaining(order.keys,read().states).time,0)
+assert.equal(read().states.film.resume,null)
+console.log('Playback positions, cross-service completion and watch time passed')

@@ -1,18 +1,22 @@
 # Chronological watch orders
 
-Every **Chronological** tab includes each catalog entry once. The unit is a movie, a season or a whole series, depending on how the catalog splits the story. Watchpath never moves individual episodes between entries. Flashbacks and anthology episodes can take place outside the main period of an entry.
+Each **Chronological** order covers the entire franchise catalog. Most steps are movies, seasons or series. Eight orders also divide seasons into consecutive episode ranges so you can switch shows during a crossover. The entry counts below count each original catalog item once.
 
-The guides linked below inform the order. When there are parallel continuities, alternate cuts or overlapping seasons, the table explains Watchpath’s choices. Some prequels reveal later events. Choose **Release order** to avoid those spoilers.
+The sources document the story periods and crossover events. Watchpath chooses practical stopping points for parallel stories, anthologies and alternate timelines. Some prequels reveal later events. Choose **Release order** to avoid those spoilers. A new franchise needs a documented reason to watch in a different order from release. Earlier entries remain available.
 
 | Franchise | Entries | Placement notes and reference |
 | --- | ---: | --- |
 | Alien & Predator | 17 | Anchor Killer of Killers to its earliest period. Alien Romulus fits between Alien and Aliens. Badlands is treated as a far-future story. [AvP Central](https://www.avpcentral.com/alien-vs-predator-timeline) |
+| Arrowverse | 39 | Vixen fits into Arrow season three and The Flash season one. Multi-part events follow their crossover order. [The Mary Sue](https://www.themarysue.com/heres-a-detailed-guide-to-watching-the-arrowverse-crossovers-in-order/) [Vixen discussion](https://scifi.stackexchange.com/questions/106258/where-does-vixen-sit-within-the-arrow-verse-timeline/106259) |
 | Avatar: The Last Airbender | 12 | The animated continuity runs from Aang to Korra and Seven Havens. The live-action film and television adaptations form a separate group at the end. [Paramount+](https://www.paramountplus.com/sneak-peak/avatar-the-last-airbender-animated-viewing-order-guide/) |
+| Battlestar Galactica | 9 | In the reimagined continuity, Caprica and Blood & Chrome precede the miniseries. Razor and The Plan cover several periods. [Radio Times](https://www.radiotimes.com/tv/sci-fi/battlestar-galactica-watch-order/) |
+| Breaking Bad | 12 | Watch Better Call Saul through S06E09, then Breaking Bad and El Camino. Return for S06E10–13. Some flashbacks overlap earlier material. [GamesRadar+](https://www.gamesradar.com/better-call-saul-breaking-bad-watch-order-chronological/) |
 | DC Animated Universe | 13 | Static Shock and Justice League precede Mystery of the Batwoman. The Batman Beyond era comes last. [Popverse](https://www.thepopverse.com/tv-dc-animated-universe-dcau-batman-the-animated-series-superman-the-animated-series-batman-beyond-how-to-watch-release-order-chronological-order) |
 | DC Extended Universe | 17 | Start with both Wonder Woman films. Both cuts of Justice League share the same story position and appear next to one another. [Rotten Tomatoes](https://editorial.rottentomatoes.com/guide/dc-movies-in-order/) |
 | Dexter | 12 | Original Sin comes first by its main story. Its framing scenes can spoil parts of New Blood. [Paramount+](https://www.paramountplus.com/sneak-peak/where-to-watch-dexter-shows/) |
 | Fast & Furious | 11 | Tokyo Drift goes between Fast & Furious 6 and Furious 7. [Rotten Tomatoes](https://editorial.rottentomatoes.com/guide/fast-furious-movies-in-order/) |
 | Final Destination | 6 | Start with Final Destination 5 and place Bloodlines by its main story. [TheWrap](https://www.thewrap.com/final-destination-movies-in-chronological-order/) |
+| Game of Thrones | 12 | House of the Dragon precedes A Knight of the Seven Kingdoms, which precedes Game of Thrones. [GamesRadar+](https://www.gamesradar.com/entertainment/fantasy-shows/a-knight-of-the-seven-kingdoms-timeline-game-of-thrones/) |
 | Harry Potter | 11 | Start with the three Fantastic Beasts films before Harry’s first year. [Rotten Tomatoes](https://editorial.rottentomatoes.com/guide/harry-potter-movies-in-order/) |
 | James Bond | 25 | Keep the original run together, followed by the separate Daniel Craig reboot starting with Casino Royale. [Rotten Tomatoes](https://editorial.rottentomatoes.com/guide/james-bond-movies-in-order/) |
 | John Wick | 6 | Start with The Continental and slot Ballerina between Chapters 3 and 4. [TechRadar](https://www.techradar.com/features/how-to-watch-the-john-wick-movies-in-order-chronological-where-to-stream-and-more) |
@@ -20,46 +24,48 @@ The guides linked below inform the order. When there are parallel continuities, 
 | Marvel Cinematic Universe | 62 | Place both Loki seasons together outside the main timeline. Ironheart follows Wakanda Forever. The alternate-universe Fantastic Four remains a separate coda. [GamesRadar+](https://www.gamesradar.com/mcu-timeline-marvel-movies-tv-shows/) |
 | Middle-earth | 10 | The Rings of Power comes before The War of the Rohirrim, then the Hobbit and Lord of the Rings trilogies. [GamesRadar+](https://www.gamesradar.com/how-to-watch-lord-of-the-rings-in-order-movies-shows/) |
 | Mission: Impossible | 10 | The two TV series precede the films. Within this catalog, chronology matches release order. [Popverse](https://www.thepopverse.com/mission-impossible-in-order-movies-watch-tom-cruise-chronological-release) |
-| Power Universe | 18 | Raising Kanan comes before Power. Ghost and Force overlap, so seasons of those two shows alternate around their crossovers. [Showbiz Cheat Sheet](https://www.cheatsheet.com/news/power-shows-order-watch-chronologically.html/) |
+| MonsterVerse | 8 | Start with Kong on Skull Island, then the animated Skull Island before Godzilla. Place Monarch by its modern storyline. [Parade](https://parade.com/movies/every-monsterverse-movie-in-order) |
+| Planet of the Apes | 10 | The original time-travel branch starts with Escape, Conquest and Battle by their setting. The remake and modern reboot have separate continuities. [Dexerto](https://www.dexerto.com/tv-movies/planet-of-the-apes-timeline-explained-2549440/) |
+| Power Universe | 18 | Raising Kanan comes before Power. Ghost and Force switch at the episode breaks below. [Showbiz Cheat Sheet](https://www.cheatsheet.com/news/power-shows-order-watch-chronologically.html/) |
+| Resident Evil | 11 | Keep the live-action series separate from the CG continuity. In the latter, Infinite Darkness precedes Damnation. [Capcom](https://game.capcom.com/residentevil/en/re-history.html) |
+| Saw | 10 | Saw X takes place between the first two films. Later flashbacks stay with their films. [CineSort](https://cinesort.com/watch-orders/saw/story-timeline) |
 | Star Trek | 28 | Enterprise opens the prime timeline. The Kelvin films form a side trip before Picard. The later Discovery seasons and Starfleet Academy come last. [Paramount+](https://www.paramountplus.com/sneak-peak/star-trek-viewing-order-guide/) |
-| Star Wars | 31 | Keep The Clone Wars together around Episode III. Andor and Rebels overlap, so Andor comes first as a single entry. [StarWars.com](https://www.starwars.com/news/star-wars-movies-and-series-guide) |
+| Star Wars | 31 | Follow the Clone Wars episode order and switch between Andor and Rebels as described below. [StarWars.com](https://www.starwars.com/news/star-wars-movies-and-series-guide) |
+| Stargate | 21 | Origins comes before the film. Watch Continuum after the Atlantis season five premiere. [GateWorld](https://www.gateworld.net/news/2024/09/optimized-stargate-watch-order/) [SlashFilm](https://www.slashfilm.com/2004662/stargate-movies-tv-shows-in-order/) |
+| Terminator | 6 | Follow the main action by year. The 2017 events of Genisys precede Salvation in 2018. These films occupy different branches. [iTechGuides](https://www.itechguides.com/terminator-movies-in-order-how-to-watch-chronologically-and-by-release-date/) |
 | The Boys | 8 | Keep Diabolical together after season 2. Interleave Gen V with the later seasons of The Boys. [Radio Times](https://www.radiotimes.com/tv/sci-fi/the-boys-spin-offs-in-order/) |
 | The Conjuring Universe | 10 | The Nun opens the order. The Nun II falls between Annabelle’s origin and the first Annabelle film. [What to Watch](https://www.whattowatch.com/watching-guides/how-to-watch-the-conjuring-movies-in-order) |
 | The Hunger Games | 6 | Start with The Ballad of Songbirds & Snakes, then Sunrise on the Reaping, then Katniss’s story. [Rotten Tomatoes](https://editorial.rottentomatoes.com/guide/hunger-games-movies-in-order) |
-| The Walking Dead Universe | 29 | Start with Fear seasons 1–3. Seasons 5–7 of Fear are grouped around the original show’s season 9 time jump. See the detailed route below. [GamesRadar+](https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/) |
+| The Matrix | 5 | The Second Renaissance predates the first film. Keep The Animatrix together as one playable anthology, even though its other shorts span later events. [Popverse](https://www.thepopverse.com/movies-the-matrix-how-to-watch-release-chronological-order) |
+| The Purge | 7 | The First Purge opens the timeline. Both TV seasons fall between Anarchy and Election Year. [ComicBook](https://comicbook.com/movies/news/the-purge-movies-tv-show-timeline-explained-how-watch-order/) |
+| The Vampire Diaries | 17 | Follow S04E20 with The Originals pilot, which covers overlapping events. Later, follow S07E14 with The Originals S03E14. [Grand Grimoire](https://grandgrimoirevault.com/vampire-diaries-universe-watch-order/) |
+| The Walking Dead Universe | 29 | Start with Fear through S03E10. Seasons 5–7 of Fear are grouped around the original show’s season 9 time jump. See the detailed route below. [GamesRadar+](https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/) |
+| The Witcher | 7 | Blood Origin and Nightmare of the Wolf precede the series. Insert Sirens of the Deep between S01E05 and S01E06. [Netflix](https://www.netflix.com/tudum/articles/witcher-sirens-of-the-deep-release-date-photos) |
 | Transformers | 8 | Start with the animated origin and group Bumblebee and Rise of the Beasts before the original film run. These continuities diverge. [Transformers](https://transformers.tv/movies/in-order/) |
 | X-Men | 16 | Follow the original film continuity through Days of Future Past and then the revised branch. The two animated X-Men ’97 seasons have their own continuity at the end. [TheWrap](https://www.thewrap.com/x-men-movies-in-chronological-order-how-to-watch/) |
+| Yellowstone | 10 | Follow the Dutton family from 1883 to 1923 and then Yellowstone. [Paramount+](https://www.paramountplus.com/sneak-peak/dutton-story-viewing-order-guide/) |
 
-## The Walking Dead Universe
+## Where to switch series
 
-This is a season-level order. The original show and Fear overlap, and Tales is an anthology. Watchpath places Tales before season 9 for its connection to the Whisperers. It keeps Fear seasons 5–7 together after season 9 instead of interrupting the main show mid-season. The Ones Who Live follows the original finale to preserve the payoff. The [GamesRadar+ timeline](https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/) and [Radio Times guide](https://www.radiotimes.com/tv/sci-fi/the-walking-dead-spin-offs-in-order/) cover these overlaps.
+### The Walking Dead Universe
 
-1. Fear the Walking Dead (Season 1)
-2. Fear the Walking Dead (Season 2)
-3. Fear the Walking Dead (Season 3)
-4. The Walking Dead (Season 1)
-5. The Walking Dead (Season 2)
-6. The Walking Dead (Season 3)
-7. The Walking Dead (Season 4)
-8. The Walking Dead (Season 5)
-9. The Walking Dead (Season 6)
-10. The Walking Dead (Season 7)
-11. The Walking Dead (Season 8)
-12. Fear the Walking Dead (Season 4)
-13. Tales of the Walking Dead (Season 1)
-14. The Walking Dead (Season 9)
-15. Fear the Walking Dead (Season 5)
-16. Fear the Walking Dead (Season 6)
-17. Fear the Walking Dead (Season 7)
-18. The Walking Dead (Season 10)
-19. The Walking Dead: World Beyond (Season 1)
-20. The Walking Dead: World Beyond (Season 2)
-21. The Walking Dead (Season 11)
-22. Fear the Walking Dead (Season 8)
-23. The Walking Dead: The Ones Who Live (Season 1)
-24. The Walking Dead: Daryl Dixon (Season 1)
-25. The Walking Dead: Daryl Dixon (Season 2)
-26. The Walking Dead: Daryl Dixon (Season 3)
-27. The Walking Dead: Dead City (Season 1)
-28. The Walking Dead: Dead City (Season 2)
-29. The Walking Dead: Dead City (Season 3)
+1. Start with Fear through S03E10. Watch the original pilot, finish Fear season three, then continue The Walking Dead from S01E02 through season eight.
+2. Watch Fear season four and Tales. Follow The Walking Dead through S09E05, watch Fear seasons five through seven during the time jump, then finish the original season nine.
+3. Watch The Walking Dead through S10E16. Watch both seasons of World Beyond before returning for S10E17 through the series finale.
+4. Finish Fear, then watch The Ones Who Live, Daryl Dixon and Dead City. The Ones Who Live overlaps earlier material, but this placement preserves the original finale.
+
+The outbreak and the anthology have overlapping dates. These switches are viewing choices based on the [GamesRadar+ timeline](https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/) and [Radio Times guide](https://www.radiotimes.com/tv/sci-fi/the-walking-dead-spin-offs-in-order/).
+
+### Power Universe
+
+After Raising Kanan and Power, follow Ghost through S03E08. Watch Force season one before Ghost S03E09–10, then Force season two. Watch Ghost S04E01–09 and Force S03E01–09, then the Ghost finale and finally the Force finale.
+
+The switches are approximate. [Digital Spy](https://www.digitalspy.com/tv/ustv/a43986684/power-ghost-season-3-joseph-sikora-return/) describes Tommy’s return in Ghost and [TV Insider](https://www.tvinsider.com/1239663/power-force-series-finale-tommy-tariq-spinoff-ending-joseph-sikora-interview/) covers the Force finale. These establish connections between the shows without dating every intervening episode.
+
+### Star Wars
+
+The Clone Wars follows the [Lucasfilm episode sequence](https://www.starwars.com/news/star-wars-the-clone-wars-chronological-episodeorder), starting with S02E16 and S01E16 before the theatrical film. Watchpath groups consecutive runs and places the overlapping final arc after Revenge of the Sith. The Andor and Rebels blocks meet around [Mon Mothma’s escape](https://www.gamesradar.com/entertainment/star-wars-tv-shows/how-does-that-huge-mon-mothma-moment-in-andor-season-2-episode-9-match-with-star-wars-rebels-the-similarities-and-differences-explained/), with Andor S02E09 before Rebels S03E18. The switch points outside shared events are approximate. Resistance pauses after S01E19 for The Force Awakens and The Last Jedi.
+
+### Arrowverse
+
+The route brings together the regular-season episodes of Flash vs. Arrow, Heroes Join Forces, Invasion!, Crisis on Earth-X, Elseworlds and Crisis on Infinite Earths. For Crisis on Infinite Earths, follow Supergirl S05E09, Batwoman S01E09, The Flash S06E09 and Arrow S08E08. Watch the Legends of Tomorrow concluding episode next. Some libraries classify it [as a special](https://thedirect.com/article/arrowverse-crossover-episodes-watch-order) and omit it from season five. In that case, open the special directly in your player.

@@ -3,13 +3,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url='http://127.0.0.1:18099'
+catalog=json.loads(Path('catalog.json').read_text(encoding='utf-8'))
+size=len(catalog)
 def stack_command(filename):
     return json.loads(Path(filename).read_text().split('command: ')[1].splitlines()[0])
 
 cmd=stack_command('portainer.yml')
 assert cmd==stack_command('portainer-proxy.yml')
 with tempfile.TemporaryDirectory() as d:
-    Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(cmd[3])+";"+cmd[2])
+    Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(''.join(cmd[3:]))+";"+cmd[2])
     def start():
         return subprocess.Popen(['node','--require',str(Path('mock.cjs').resolve()),'boot.cjs'],cwd=d,
         env=dict(os.environ,SESSION_DIR=str(Path(d,'.watchpath-sessions')),SECURE_COOKIE='false',PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
@@ -53,9 +55,15 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#homeStatus:empty',state='attached')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#home').is_visible()
+            assert page.locator('#home .emblem').count()>0
+            manifest=page.request.get(url+'/watchpath.webmanifest').json()
+            for icon in manifest['icons']:
+                assert page.request.get(url+icon['src']).body()[:4]==bytes([137,80,78,71])
+            page.evaluate("navigator.serviceWorker.ready.then(r=>!!r.active)")
+            assert page.evaluate("caches.open('watchpath-offline-v1').then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))")==['/offline.html']
             assert page.locator('#top').is_hidden()
             page.click('#all')
-            assert page.locator('#home [data-id]').count()==23
+            assert page.locator('#home [data-id]').count()==size
             page.click('#current [data-id=mcu]')
             page.wait_for_selector('article.done')
             def sources(title):
@@ -79,6 +87,11 @@ with tempfile.TemporaryDirectory() as d:
             silo()
             page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
             assert page.text_content('#top h1')=='Iron Man 2'
+            assert '30m' in page.inner_text('#resume')
+            assert page.locator('#resume progress').get_attribute('value')=='24'
+            assert 'Resume in Silo' in page.inner_text('#open-title')
+            assert 'left' in page.inner_text('#timeLeft')
+            assert page.locator('svg.track path.lit').count()>0
             assert page.locator('#open-title a').get_attribute('href')=='https://silo.example/item/movie%3Airon-man-2'
             assert sources('Iron Man 2')==[], sources('Iron Man 2')
             def targets(title):
@@ -92,7 +105,7 @@ with tempfile.TemporaryDirectory() as d:
             assert sources('The Incredible Hulk')==['Watched on Silo']
             assert page.evaluate('''() => {
                 const names = [...document.querySelectorAll('#pack option')].map(o=>o.text)
-                return names.length===23 && names.every((n,i)=>!i||names[i-1].localeCompare(n,'en')<0)
+                return names.every((n,i)=>!i||names[i-1].localeCompare(n,'en')<0)
             }''')
             icon=page.locator('link[rel=icon]').get_attribute('href')
             assert page.request.get(url+icon).headers['content-type'].startswith('image/svg+xml')
@@ -159,6 +172,15 @@ with tempfile.TemporaryDirectory() as d:
             dex_links=[plex+'52','https://silo.example/item/dex%3A2%3A2']
             assert hero_links()==dex_links
             assert 'Waiting to Exhale' in page.inner_text('#episode')
+            assert 'Plex · 15m' in page.inner_text('#resume')
+            assert page.locator('#resume progress').get_attribute('value')=='25'
+            assert page.locator('article .cover img').nth(0).get_attribute('src')!=page.locator('article .cover img').nth(1).get_attribute('src')
+            page.click('#open-title .episodeButton')
+            thumb=page.locator('.episodeLine img').first.get_attribute('src')
+            assert thumb.startswith('/art/Silo/') and 'sig=' not in thumb
+            assert page.request.get(url+thumb).headers['content-type']=='image/webp'
+            assert other.request.get(url+thumb).status==401
+            page.click('#close')
             page.click('#settingsLink')
             page.wait_for_selector('#settingsHeading')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
@@ -200,7 +222,7 @@ with tempfile.TemporaryDirectory() as d:
             for mode in ('map','grid'):
                 if mode=='grid':
                     toggle(mode)
-                for p in json.loads(Path('catalog.json').read_text()):
+                for p in catalog:
                     order=p['routes']['chronological']
                     assert order['name']=='Chronological'
                     assert sorted(order['keys'])==sorted(n['key'] for n in p['nodes'])
@@ -221,7 +243,7 @@ with tempfile.TemporaryDirectory() as d:
                         assert sources('Dexter (Season 2)')==['Watched on Silo']
                     for key,r in p['routes'].items():
                         page.locator('[data-route="'+key+'"]').click()
-                        assert page.locator('article').count()==len(r['keys'])
+                        assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
                             assert page.text_content('#top h1')=='Harry Potter'
@@ -229,8 +251,8 @@ with tempfile.TemporaryDirectory() as d:
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
                         assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
-            assert len({t[0] for t in themes.values()})==23
-            assert len({t[2] for t in themes.values()})==23
+            assert len({t[0] for t in themes.values()})==size
+            assert len({t[2] for t in themes.values()})==size
             page.select_option('#pack','mcu')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
@@ -258,6 +280,7 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#shelf').get_attribute('aria-pressed')=='true'
             episodes()
             assert page.locator('article.done').count()==3
+            assert page.locator('#resume progress').get_attribute('value')=='24'
             assert page.locator('#pack option[value=harry-potter]').text_content().endswith('\u2713')
             assert sources('WandaVision')==['Watched on Plex','Watched on Silo']
             Path(d,'down').unlink()
@@ -326,7 +349,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

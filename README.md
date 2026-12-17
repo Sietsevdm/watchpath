@@ -1,12 +1,19 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 23 franchises, 58 routes and 383 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 38 franchises, 88 routes and 567 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
 ## Home
 
-After sign-in the homepage shows your combined Plex and Silo progress. **Continue watching** follows the saved watch order for each franchise. Use the arrows to switch titles, open a service directly, or select the featured title to see the full order. The Watchpath logo returns home.
+After sign-in the homepage shows your combined Plex and Silo progress. **Continue watching** prioritizes partially watched movies and episodes in your saved watch order. When there is no saved playback position, it looks for the next unwatched entry. Use the arrows to switch titles, open a service directly, or select the featured title to see the full order. The Watchpath logo returns home.
 
 **Your franchises** includes partially watched seasons. **Explore** lists franchises you haven’t started, and **Completed** requires all catalog entries. Empty sections stay hidden. The progress bars count finished titles, so a partially watched first season can show zero finished titles. Search on Home finds franchises. Search within a franchise finds titles.
+
+### Playback and time remaining
+
+- A progress bar and **Resume in Plex** or **Resume in Silo** show where a player stopped. Select the service with the saved position to open that movie or episode. The player controls resuming and may ask you to press Play. Watchpath never copies positions between services.
+- When both players report a position, the summary uses the furthest one. Completion on either service takes precedence. Partial playback reduces the time left without adding a checkmark.
+- Home shows time left for the full franchise after its first sync. Inside a franchise the total follows the chosen order. It counts each movie or episode once, even when a season is split into several steps. **≈** means some runtimes come from the catalog. **At least** means some runtimes are missing. **Time unavailable** means there is no usable total.
+- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Franchise transitions and path animations respect the device’s reduced motion setting.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -92,6 +99,16 @@ Use provider addresses reachable **from the Watchpath container**. Localhost poi
 3. Under **SSL**, select an existing certificate covering the hostname or request a Let's Encrypt certificate. For a private hostname under a domain you control, use **DNS Challenge** and configure your DNS provider. HTTP validation requires public reachability on port 80. Enable **Force SSL**, optionally enable **HTTP/2**, accept the certificate terms if prompted, and save. No custom location or path rewrite is needed.
 4. Open `https://watch.example.com/health` and check for `ok`. Open the site root, connect one provider, then add the second from the header. Check a movie you know is watched. The health endpoint verifies the web server only.
 
+### 5. Install Watchpath on a phone or desktop
+
+Open your HTTPS Watchpath address in a browser. The same Portainer stack serves the app, icons and manifest. There are no additional environment variables or proxy rules.
+
+1. Open **Settings → Install Watchpath**. Choose **Install on this device** if shown, or use the browser’s **Install app** command. On iPhone or iPad, use **Share → Add to Home Screen** in Safari.
+2. Launch Watchpath from the new icon. Sign in if your device keeps installed apps in a separate browser session.
+3. If installation is missing, verify the certificate and HTTPS address. An ordinary HTTP LAN address does not support installation. See [browser installation requirements](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+
+Watchpath needs a connection to your server. Its service worker caches only a self-contained offline notice. It leaves accounts, artwork and progress out of the offline cache.
+
 ### Update and troubleshoot
 
 - **Updates** — Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Alternatively enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off. Keep the same stack name and its progress volume when redeploying. The first upgrade from memory-only sessions requires signing in again once. Keep the stack Git-connected for future updates.
@@ -130,7 +147,11 @@ Watchpath displays saved progress while refreshing. An unavailable provider keep
 
 ## Franchise orders
 
-The alphabetical picker includes Power Universe, Dexter and The Walking Dead Universe. These three cover released live-action TV seasons through December 2026. Release order uses season premiere dates. The **Chronological** tab covers every entry in each of the 23 franchises. Earlier Story order selections carry over automatically. Whole seasons stay together, so overlapping stories and anthologies have approximate placements. See the [timeline notes and sources](TIMELINES.md) for each franchise. Series by series keeps each show together. The catalog excludes web shorts and unreleased seasons.
+**Release order** is the default. **Chronological** follows the story timeline. **Series by series**, where available, keeps each show together. The picker is alphabetical. Earlier Story order selections carry over automatically.
+
+Eight timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Witcher, The Vampire Diaries, Arrowverse and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
+
+New franchises require a documented story-order difference from release order. Older franchises remain available. See [timeline notes and sources](TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
 
 ## Progress rules
 
@@ -141,13 +162,13 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
 - For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
 - Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
-- All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Posters, logos and backgrounds load from images.metahub.space by IMDb ID. Selected cast photos load from TVmaze.
+- All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Public artwork loads from images.metahub.space and static.tvmaze.com. Provider artwork is fetched through Watchpath for the connected session. Provider credentials and signed image URLs stay on the server.
 
 ## Development
 
 Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed Brotli/base64 source and expand it into temporary storage on startup.
 
-Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `node test.mjs` to validate route coverage, episode ranges, merged playback and remaining time. Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers the PWA assets and offline cache, artwork isolation, playback positions, matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 
@@ -155,4 +176,6 @@ References include [Plex authentication](https://forums.plex.tv/t/authenticating
 
 GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.
 
-Cast photos come from [TVmaze](https://www.tvmaze.com/). The bundled Big Shoulders Display font is distributed under the [SIL Open Font License](OFL.txt).
+[TVmaze](https://www.tvmaze.com/) supplies cast photos, season artwork and episode metadata. TVmaze data was filtered and reformatted into episode numbers, runtimes and artwork references in `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie runtime estimates use [Cinemeta](https://v3-cinemeta.strem.io/).
+
+The bundled Big Shoulders Display font is distributed under the [SIL Open Font License](OFL.txt).

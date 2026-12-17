@@ -28,7 +28,8 @@
             "name": "Agent Coulson",
             "actor": "Clark Gregg"
           }
-        ]
+        ],
+        "minutes": 126
       },
       {
         "key": "incredible-hulk",
@@ -51,7 +52,8 @@
             "name": "Thunderbolt Ross",
             "actor": "William Hurt"
           }
-        ]
+        ],
+        "minutes": 114
       },
       {
         "key": "iron-man-2",
@@ -74,7 +76,8 @@
             "name": "Whiplash",
             "actor": "Mickey Rourke"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "thor",
@@ -101,7 +104,8 @@
             "name": "Hawkeye",
             "actor": "Jeremy Renner"
           }
-        ]
+        ],
+        "minutes": 115
       },
       {
         "key": "captain-america-first-avenger",
@@ -128,7 +132,8 @@
             "name": "Red Skull",
             "actor": "Hugo Weaving"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "avengers",
@@ -143,7 +148,8 @@
             "name": "Maria Hill",
             "actor": "Cobie Smulders"
           }
-        ]
+        ],
+        "minutes": 143
       },
       {
         "key": "iron-man-3",
@@ -158,7 +164,8 @@
             "name": "Aldrich Killian",
             "actor": "Guy Pearce"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "thor-dark-world",
@@ -177,7 +184,8 @@
             "name": "The Collector",
             "actor": "Benicio del Toro"
           }
-        ]
+        ],
+        "minutes": 112
       },
       {
         "key": "winter-soldier",
@@ -196,7 +204,8 @@
             "name": "Sharon Carter",
             "actor": "Emily VanCamp"
           }
-        ]
+        ],
+        "minutes": 136
       },
       {
         "key": "guardians",
@@ -239,7 +248,8 @@
             "name": "Thanos",
             "actor": "Josh Brolin"
           }
-        ]
+        ],
+        "minutes": 121
       },
       {
         "key": "age-of-ultron",
@@ -266,7 +276,8 @@
             "name": "Quicksilver",
             "actor": "Aaron Taylor-Johnson"
           }
-        ]
+        ],
+        "minutes": 141
       },
       {
         "key": "ant-man",
@@ -289,7 +300,8 @@
             "name": "The Wasp",
             "actor": "Evangeline Lilly"
           }
-        ]
+        ],
+        "minutes": 117
       },
       {
         "key": "civil-war",
@@ -312,7 +324,8 @@
             "name": "Zemo",
             "actor": "Daniel Brühl"
           }
-        ]
+        ],
+        "minutes": 147
       },
       {
         "key": "doctor-strange",
@@ -339,7 +352,8 @@
             "name": "Mordo",
             "actor": "Chiwetel Ejiofor"
           }
-        ]
+        ],
+        "minutes": 115
       },
       {
         "key": "guardians-2",
@@ -358,7 +372,8 @@
             "name": "Ego",
             "actor": "Kurt Russell"
           }
-        ]
+        ],
+        "minutes": 137
       },
       {
         "key": "spider-man-homecoming",
@@ -381,7 +396,8 @@
             "name": "MJ",
             "actor": "Zendaya"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "thor-ragnarok",
@@ -408,7 +424,8 @@
             "name": "Grandmaster",
             "actor": "Jeff Goldblum"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "black-panther",
@@ -435,7 +452,8 @@
             "name": "M'Baku",
             "actor": "Winston Duke"
           }
-        ]
+        ],
+        "minutes": 135
       },
       {
         "key": "infinity-war",
@@ -450,7 +468,8 @@
             "name": "Ebony Maw",
             "actor": "Tom Vaughan-Lawlor"
           }
-        ]
+        ],
+        "minutes": 149
       },
       {
         "key": "ant-man-wasp",
@@ -469,7 +488,8 @@
             "name": "Janet van Dyne",
             "actor": "Michelle Pfeiffer"
           }
-        ]
+        ],
+        "minutes": 119
       },
       {
         "key": "captain-marvel",
@@ -492,7 +512,8 @@
             "name": "Maria Rambeau",
             "actor": "Lashana Lynch"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "endgame",
@@ -501,7 +522,8 @@
         "type": "movie",
         "title": "Avengers: Endgame",
         "year": 2019,
-        "group": "Phase Three"
+        "group": "Phase Three",
+        "minutes": 181
       },
       {
         "key": "far-from-home",
@@ -516,7 +538,8 @@
             "name": "Mysterio",
             "actor": "Jake Gyllenhaal"
           }
-        ]
+        ],
+        "minutes": 129
       },
       {
         "key": "wandavision",
@@ -539,7 +562,12 @@
             "name": "Monica Rambeau",
             "actor": "Teyonah Parris"
           }
-        ]
+        ],
+        "minutes": 36,
+        "posters": {
+          "1": "394/985739.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "falcon-winter-soldier",
@@ -562,7 +590,9 @@
             "name": "Valentina",
             "actor": "Julia Louis-Dreyfus"
           }
-        ]
+        ],
+        "minutes": 50,
+        "expected": 6
       },
       {
         "key": "loki-s1",
@@ -589,7 +619,12 @@
             "name": "He Who Remains",
             "actor": "Jonathan Majors"
           }
-        ]
+        ],
+        "minutes": 50,
+        "posters": {
+          "1": "363/909018.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "black-widow",
@@ -608,7 +643,8 @@
             "name": "Red Guardian",
             "actor": "David Harbour"
           }
-        ]
+        ],
+        "minutes": 134
       },
       {
         "key": "what-if-s1",
@@ -627,7 +663,12 @@
             "name": "The Watcher",
             "actor": "Jeffrey Wright"
           }
-        ]
+        ],
+        "minutes": 31,
+        "posters": {
+          "1": "363/909034.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "shang-chi",
@@ -650,7 +691,8 @@
             "name": "Wenwu",
             "actor": "Tony Leung"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "eternals",
@@ -673,7 +715,8 @@
             "name": "Thena",
             "actor": "Angelina Jolie"
           }
-        ]
+        ],
+        "minutes": 156
       },
       {
         "key": "hawkeye",
@@ -700,7 +743,12 @@
             "name": "Kingpin",
             "actor": "Vincent D'Onofrio"
           }
-        ]
+        ],
+        "minutes": 48,
+        "posters": {
+          "1": "369/922967.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "no-way-home",
@@ -715,7 +763,8 @@
             "name": "Daredevil",
             "actor": "Charlie Cox"
           }
-        ]
+        ],
+        "minutes": 148
       },
       {
         "key": "moon-knight",
@@ -738,7 +787,12 @@
             "name": "Scarlet Scarab",
             "actor": "May Calamawy"
           }
-        ]
+        ],
+        "minutes": 50,
+        "posters": {
+          "1": "396/990441.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "multiverse-of-madness",
@@ -757,7 +811,8 @@
             "name": "Clea",
             "actor": "Charlize Theron"
           }
-        ]
+        ],
+        "minutes": 126
       },
       {
         "key": "ms-marvel",
@@ -776,7 +831,12 @@
             "name": "Ms. Marvel",
             "actor": "Iman Vellani"
           }
-        ]
+        ],
+        "minutes": 46,
+        "posters": {
+          "1": "412/1030958.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "love-and-thunder",
@@ -795,7 +855,8 @@
             "name": "Zeus",
             "actor": "Russell Crowe"
           }
-        ]
+        ],
+        "minutes": 119
       },
       {
         "key": "she-hulk",
@@ -814,7 +875,12 @@
             "name": "She-Hulk",
             "actor": "Tatiana Maslany"
           }
-        ]
+        ],
+        "minutes": 33,
+        "posters": {
+          "1": "416/1042189.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "werewolf-by-night",
@@ -833,7 +899,8 @@
             "name": "Elsa Bloodstone",
             "actor": "Laura Donnelly"
           }
-        ]
+        ],
+        "minutes": 55
       },
       {
         "key": "wakanda-forever",
@@ -852,7 +919,8 @@
             "name": "Ironheart",
             "actor": "Dominique Thorne"
           }
-        ]
+        ],
+        "minutes": 162
       },
       {
         "key": "guardians-holiday-special",
@@ -861,7 +929,8 @@
         "type": "movie",
         "title": "The Guardians of the Galaxy Holiday Special",
         "year": 2022,
-        "group": "Phase Four"
+        "group": "Phase Four",
+        "minutes": 45
       },
       {
         "key": "quantumania",
@@ -876,7 +945,8 @@
             "name": "Kang the Conqueror",
             "actor": "Jonathan Majors"
           }
-        ]
+        ],
+        "minutes": 125
       },
       {
         "key": "guardians-3",
@@ -895,7 +965,8 @@
             "name": "High Evolutionary",
             "actor": "Chukwudi Iwuji"
           }
-        ]
+        ],
+        "minutes": 150
       },
       {
         "key": "secret-invasion",
@@ -914,7 +985,12 @@
             "name": "Gravik",
             "actor": "Kingsley Ben-Adir"
           }
-        ]
+        ],
+        "minutes": 44,
+        "posters": {
+          "1": "426/1067116.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "loki-s2",
@@ -933,7 +1009,12 @@
             "name": "Ouroboros",
             "actor": "Ke Huy Quan"
           }
-        ]
+        ],
+        "minutes": 50,
+        "posters": {
+          "2": "477/1193470.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "the-marvels",
@@ -948,7 +1029,8 @@
             "name": "Dar-Benn",
             "actor": "Zawe Ashton"
           }
-        ]
+        ],
+        "minutes": 105
       },
       {
         "key": "what-if-s2",
@@ -967,7 +1049,12 @@
             "name": "Kahhori",
             "actor": "Devery Jacobs"
           }
-        ]
+        ],
+        "minutes": 31,
+        "posters": {
+          "2": "487/1217726.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "echo",
@@ -980,7 +1067,12 @@
         ],
         "title": "Echo",
         "year": 2024,
-        "group": "Phase Five"
+        "group": "Phase Five",
+        "minutes": 41,
+        "posters": {
+          "1": "485/1213825.jpg"
+        },
+        "expected": 5
       },
       {
         "key": "deadpool-wolverine",
@@ -1003,7 +1095,8 @@
             "name": "Cassandra Nova",
             "actor": "Emma Corrin"
           }
-        ]
+        ],
+        "minutes": 128
       },
       {
         "key": "agatha",
@@ -1026,7 +1119,12 @@
             "name": "Teen",
             "actor": "Joe Locke"
           }
-        ]
+        ],
+        "minutes": 40,
+        "posters": {
+          "1": "536/1341492.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "what-if-s3",
@@ -1039,7 +1137,12 @@
         ],
         "title": "What If...? (Season 3)",
         "year": 2024,
-        "group": "Phase Five"
+        "group": "Phase Five",
+        "minutes": 31,
+        "posters": {
+          "3": "543/1358423.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "brave-new-world",
@@ -1054,7 +1157,8 @@
             "name": "Red Hulk",
             "actor": "Harrison Ford"
           }
-        ]
+        ],
+        "minutes": 119
       },
       {
         "key": "daredevil-born-again-s1",
@@ -1067,7 +1171,12 @@
         ],
         "title": "Daredevil: Born Again (Season 1)",
         "year": 2025,
-        "group": "Phase Five"
+        "group": "Phase Five",
+        "minutes": 48,
+        "posters": {
+          "1": "552/1380878.jpg"
+        },
+        "expected": 9
       },
       {
         "key": "thunderbolts",
@@ -1082,7 +1191,8 @@
             "name": "Sentry",
             "actor": "Lewis Pullman"
           }
-        ]
+        ],
+        "minutes": 127
       },
       {
         "key": "ironheart",
@@ -1101,7 +1211,12 @@
             "name": "The Hood",
             "actor": "Anthony Ramos"
           }
-        ]
+        ],
+        "minutes": 50,
+        "posters": {
+          "1": "571/1428207.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "fantastic-four",
@@ -1136,7 +1251,8 @@
             "name": "Galactus",
             "actor": "Ralph Ineson"
           }
-        ]
+        ],
+        "minutes": 115
       },
       {
         "key": "eyes-of-wakanda",
@@ -1149,7 +1265,12 @@
         ],
         "title": "Eyes of Wakanda",
         "year": 2025,
-        "group": "Phase Six"
+        "group": "Phase Six",
+        "minutes": 30,
+        "posters": {
+          "1": "580/1451377.jpg"
+        },
+        "expected": 4
       },
       {
         "key": "marvel-zombies",
@@ -1162,7 +1283,12 @@
         ],
         "title": "Marvel Zombies",
         "year": 2025,
-        "group": "Phase Six"
+        "group": "Phase Six",
+        "minutes": 33,
+        "posters": {
+          "1": "586/1466485.jpg"
+        },
+        "expected": 4
       },
       {
         "key": "wonder-man",
@@ -1181,7 +1307,12 @@
             "name": "Wonder Man",
             "actor": "Yahya Abdul-Mateen II"
           }
-        ]
+        ],
+        "minutes": 33,
+        "posters": {
+          "1": "619/1547685.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "daredevil-born-again-s2",
@@ -1194,7 +1325,12 @@
         ],
         "title": "Daredevil: Born Again (Season 2)",
         "year": 2026,
-        "group": "Phase Six"
+        "group": "Phase Six",
+        "minutes": 48,
+        "posters": {
+          "2": "611/1528800.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "punisher-one-last-kill",
@@ -1203,7 +1339,8 @@
         "type": "movie",
         "title": "The Punisher: One Last Kill",
         "year": 2026,
-        "group": "Phase Six"
+        "group": "Phase Six",
+        "minutes": 51
       },
       {
         "key": "brand-new-day",
@@ -1212,7 +1349,8 @@
         "type": "movie",
         "title": "Spider-Man: Brand New Day",
         "year": 2026,
-        "group": "Phase Six"
+        "group": "Phase Six",
+        "minutes": 145
       },
       {
         "key": "visionquest",
@@ -1235,7 +1373,12 @@
             "name": "Paladin",
             "actor": "Todd Stashwick"
           }
-        ]
+        ],
+        "minutes": 54,
+        "posters": {
+          "1": "637/1592620.jpg"
+        },
+        "expected": 8
       }
     ],
     "routes": {
@@ -1444,7 +1587,12 @@
             "name": "Vernestra Rwoh",
             "actor": "Rebecca Henderson"
           }
-        ]
+        ],
+        "minutes": 40,
+        "posters": {
+          "1": "509/1273295.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "phantom-menace",
@@ -1475,7 +1623,8 @@
             "name": "Darth Maul",
             "actor": "Ray Park"
           }
-        ]
+        ],
+        "minutes": 136
       },
       {
         "key": "attack-of-the-clones",
@@ -1494,7 +1643,8 @@
             "name": "Jango Fett",
             "actor": "Temuera Morrison"
           }
-        ]
+        ],
+        "minutes": 142
       },
       {
         "key": "clone-wars-movie",
@@ -1517,7 +1667,8 @@
             "name": "Asajj Ventress",
             "actor": "Nika Futterman"
           }
-        ]
+        ],
+        "minutes": 98
       },
       {
         "key": "clone-wars-s1-6",
@@ -1549,7 +1700,17 @@
             "name": "Bo-Katan Kryze",
             "actor": "Katee Sackhoff"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "1": "237/594785.jpg",
+          "2": "237/594786.jpg",
+          "3": "237/594787.jpg",
+          "4": "237/594788.jpg",
+          "5": "237/594789.jpg",
+          "6": "237/594790.jpg"
+        },
+        "expected": 121
       },
       {
         "key": "clone-wars-s7",
@@ -1568,7 +1729,12 @@
             "name": "Hunter",
             "actor": "Dee Bradley Baker"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "7": "393/983597.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "revenge-of-the-sith",
@@ -1577,7 +1743,8 @@
         "type": "movie",
         "title": "Star Wars: Episode III - Revenge of the Sith",
         "year": 2005,
-        "group": "Fall of the Jedi"
+        "group": "Fall of the Jedi",
+        "minutes": 140
       },
       {
         "key": "tales-of-the-jedi",
@@ -1590,7 +1757,9 @@
         ],
         "title": "Star Wars: Tales of the Jedi",
         "year": 2022,
-        "group": "Fall of the Jedi"
+        "group": "Fall of the Jedi",
+        "minutes": 14,
+        "expected": 6
       },
       {
         "key": "bad-batch",
@@ -1611,7 +1780,14 @@
             "name": "Omega",
             "actor": "Michelle Ang"
           }
-        ]
+        ],
+        "minutes": 28,
+        "posters": {
+          "1": "433/1084422.jpg",
+          "2": "433/1084421.jpg",
+          "3": "500/1252312.jpg"
+        },
+        "expected": 47
       },
       {
         "key": "maul-shadow-lord",
@@ -1638,7 +1814,12 @@
             "name": "Eeko-Dio Daki",
             "actor": "Dennis Haysbert"
           }
-        ]
+        ],
+        "minutes": 24,
+        "posters": {
+          "1": "610/1525086.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "tales-of-the-empire",
@@ -1651,7 +1832,12 @@
         ],
         "title": "Star Wars: Tales of the Empire",
         "year": 2024,
-        "group": "Reign of the Empire"
+        "group": "Reign of the Empire",
+        "minutes": 14,
+        "posters": {
+          "1": "512/1280752.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "tales-of-the-underworld",
@@ -1691,7 +1877,8 @@
             "name": "Dryden Vos",
             "actor": "Paul Bettany"
           }
-        ]
+        ],
+        "minutes": 135
       },
       {
         "key": "obi-wan-kenobi",
@@ -1710,7 +1897,12 @@
             "name": "Reva",
             "actor": "Moses Ingram"
           }
-        ]
+        ],
+        "minutes": 45,
+        "posters": {
+          "1": "405/1014840.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "rebels",
@@ -1752,7 +1944,15 @@
             "name": "Grand Admiral Thrawn",
             "actor": "Lars Mikkelsen"
           }
-        ]
+        ],
+        "minutes": 32,
+        "posters": {
+          "1": "393/983692.jpg",
+          "2": "393/983694.jpg",
+          "3": "393/983700.jpg",
+          "4": "393/983734.jpg"
+        },
+        "expected": 69
       },
       {
         "key": "andor",
@@ -1784,7 +1984,13 @@
             "name": "Luthen Rael",
             "actor": "Stellan Skarsgård"
           }
-        ]
+        ],
+        "minutes": 48,
+        "posters": {
+          "1": "558/1396271.jpg",
+          "2": "558/1396270.jpg"
+        },
+        "expected": 24
       },
       {
         "key": "rogue-one",
@@ -1819,7 +2025,8 @@
             "name": "K-2SO",
             "actor": "Alan Tudyk"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "a-new-hope",
@@ -1854,7 +2061,8 @@
             "name": "Darth Vader",
             "actor": "David Prowse"
           }
-        ]
+        ],
+        "minutes": 121
       },
       {
         "key": "empire-strikes-back",
@@ -1877,7 +2085,8 @@
             "name": "Boba Fett",
             "actor": "Jeremy Bulloch"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "return-of-the-jedi",
@@ -1892,7 +2101,8 @@
             "name": "Emperor Palpatine",
             "actor": "Ian McDiarmid"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "mandalorian-s1",
@@ -1931,7 +2141,12 @@
             "name": "Fennec Shand",
             "actor": "Ming-Na Wen"
           }
-        ]
+        ],
+        "minutes": 40,
+        "posters": {
+          "1": "238/595394.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "mandalorian-s2",
@@ -1954,7 +2169,12 @@
             "name": "Cobb Vanth",
             "actor": "Timothy Olyphant"
           }
-        ]
+        ],
+        "minutes": 40,
+        "posters": {
+          "2": "273/683557.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "book-of-boba-fett",
@@ -1967,7 +2187,12 @@
         ],
         "title": "The Book of Boba Fett",
         "year": 2021,
-        "group": "The New Republic"
+        "group": "The New Republic",
+        "minutes": 48,
+        "posters": {
+          "1": "396/990231.jpg"
+        },
+        "expected": 7
       },
       {
         "key": "mandalorian-s3",
@@ -1980,7 +2205,12 @@
         ],
         "title": "The Mandalorian (Season 3)",
         "year": 2023,
-        "group": "The New Republic"
+        "group": "The New Republic",
+        "minutes": 40,
+        "posters": {
+          "3": "442/1106224.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "skeleton-crew",
@@ -2019,7 +2249,12 @@
             "name": "SM-33",
             "actor": "Nick Frost"
           }
-        ]
+        ],
+        "minutes": 40,
+        "posters": {
+          "1": "544/1361611.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "ahsoka",
@@ -2042,7 +2277,12 @@
             "name": "Shin Hati",
             "actor": "Ivanna Sakhno"
           }
-        ]
+        ],
+        "minutes": 45,
+        "posters": {
+          "1": "475/1189982.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "mandalorian-and-grogu",
@@ -2057,7 +2297,8 @@
             "name": "Colonel Ward",
             "actor": "Sigourney Weaver"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "resistance",
@@ -2077,7 +2318,13 @@
             "name": "Kazuda Xiono",
             "actor": "Christopher Sean"
           }
-        ]
+        ],
+        "minutes": 32,
+        "posters": {
+          "1": "170/427232.jpg",
+          "2": "212/531773.jpg"
+        },
+        "expected": 38
       },
       {
         "key": "force-awakens",
@@ -2112,7 +2359,8 @@
             "name": "General Hux",
             "actor": "Domhnall Gleeson"
           }
-        ]
+        ],
+        "minutes": 136
       },
       {
         "key": "last-jedi",
@@ -2135,7 +2383,8 @@
             "name": "DJ",
             "actor": "Benicio del Toro"
           }
-        ]
+        ],
+        "minutes": 152
       },
       {
         "key": "rise-of-skywalker",
@@ -2158,7 +2407,8 @@
             "name": "Zorii Bliss",
             "actor": "Keri Russell"
           }
-        ]
+        ],
+        "minutes": 142
       }
     ],
     "routes": {
@@ -2205,11 +2455,11 @@
           "acolyte",
           "phantom-menace",
           "attack-of-the-clones",
-          "clone-wars-movie",
           "clone-wars-s1-6",
-          "tales-of-the-jedi",
+          "clone-wars-movie",
           "clone-wars-s7",
           "revenge-of-the-sith",
+          "tales-of-the-jedi",
           "tales-of-the-empire",
           "tales-of-the-underworld",
           "bad-batch",
@@ -2232,6 +2482,72 @@
           "resistance",
           "force-awakens",
           "last-jedi",
+          "rise-of-skywalker"
+        ],
+        "steps": [
+          "acolyte",
+          "phantom-menace",
+          "attack-of-the-clones",
+          "clone-wars-s1-6@216",
+          "clone-wars-s1-6@116",
+          "clone-wars-movie",
+          "clone-wars-s1-6@301",
+          "clone-wars-s1-6@303",
+          "clone-wars-s1-6@101-115",
+          "clone-wars-s1-6@117-121",
+          "clone-wars-s1-6@201-203",
+          "clone-wars-s1-6@217-219",
+          "clone-wars-s1-6@204-214",
+          "clone-wars-s1-6@220-222",
+          "clone-wars-s1-6@305-307",
+          "clone-wars-s1-6@302",
+          "clone-wars-s1-6@304",
+          "clone-wars-s1-6@308",
+          "clone-wars-s1-6@122",
+          "clone-wars-s1-6@309-311",
+          "clone-wars-s1-6@215",
+          "clone-wars-s1-6@312-322",
+          "clone-wars-s1-6@401-422",
+          "clone-wars-s1-6@502-513",
+          "clone-wars-s1-6@501",
+          "clone-wars-s1-6@514-520",
+          "clone-wars-s1-6@601-613",
+          "clone-wars-s7@705-708",
+          "clone-wars-s7@701-704",
+          "revenge-of-the-sith",
+          "clone-wars-s7@709-712",
+          "tales-of-the-jedi",
+          "tales-of-the-empire",
+          "tales-of-the-underworld",
+          "bad-batch",
+          "maul-shadow-lord",
+          "solo",
+          "obi-wan-kenobi",
+          "andor@101-112",
+          "rebels@101-199",
+          "andor@201-203",
+          "rebels@201-299",
+          "andor@204-206",
+          "rebels@301-317",
+          "andor@207-209",
+          "rebels@318-399",
+          "rebels@401-499",
+          "andor@210-212",
+          "rogue-one",
+          "a-new-hope",
+          "empire-strikes-back",
+          "return-of-the-jedi",
+          "mandalorian-s1",
+          "mandalorian-s2",
+          "book-of-boba-fett",
+          "mandalorian-s3",
+          "ahsoka",
+          "skeleton-crew",
+          "mandalorian-and-grogu",
+          "resistance@101-119",
+          "force-awakens",
+          "last-jedi",
+          "resistance@120-299",
           "rise-of-skywalker"
         ]
       },
@@ -2289,7 +2605,8 @@
             "name": "Severus Snape",
             "actor": "Alan Rickman"
           }
-        ]
+        ],
+        "minutes": 152
       },
       {
         "key": "harry-potter-and-the-chamber-of-secrets",
@@ -2320,7 +2637,8 @@
             "name": "Arthur Weasley",
             "actor": "Mark Williams"
           }
-        ]
+        ],
+        "minutes": 161
       },
       {
         "key": "harry-potter-and-the-prisoner-of-azkaban",
@@ -2347,7 +2665,8 @@
             "name": "Sybill Trelawney",
             "actor": "Emma Thompson"
           }
-        ]
+        ],
+        "minutes": 141
       },
       {
         "key": "harry-potter-and-the-goblet-of-fire",
@@ -2378,7 +2697,8 @@
             "name": "Fleur Delacour",
             "actor": "Clémence Poésy"
           }
-        ]
+        ],
+        "minutes": 157
       },
       {
         "key": "harry-potter-and-the-order-of-the-phoenix",
@@ -2409,7 +2729,8 @@
             "name": "Kingsley Shacklebolt",
             "actor": "George Harris"
           }
-        ]
+        ],
+        "minutes": 138
       },
       {
         "key": "harry-potter-and-the-half-blood-prince",
@@ -2436,7 +2757,8 @@
             "name": "Lavender Brown",
             "actor": "Jessie Cave"
           }
-        ]
+        ],
+        "minutes": 153
       },
       {
         "key": "harry-potter-and-the-deathly-hallows-part-1",
@@ -2459,7 +2781,8 @@
             "name": "Bathilda Bagshot",
             "actor": "Hazel Douglas"
           }
-        ]
+        ],
+        "minutes": 146
       },
       {
         "key": "harry-potter-and-the-deathly-hallows-part-2",
@@ -2482,7 +2805,8 @@
             "name": "Griphook",
             "actor": "Warwick Davis"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "fantastic-beasts-and-where-to-find-them",
@@ -2517,7 +2841,8 @@
             "name": "Gellert Grindelwald",
             "actor": "Johnny Depp"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "fantastic-beasts-the-crimes-of-grindelwald",
@@ -2544,7 +2869,8 @@
             "name": "Nicolas Flamel",
             "actor": "Brontis Jodorowsky"
           }
-        ]
+        ],
+        "minutes": 134
       },
       {
         "key": "fantastic-beasts-the-secrets-of-dumbledore",
@@ -2571,7 +2897,8 @@
             "name": "Anton Vogel",
             "actor": "Oliver Masucci"
           }
-        ]
+        ],
+        "minutes": 142
       }
     ],
     "routes": {
@@ -2651,7 +2978,12 @@
             "name": "Adar",
             "actor": "Joseph Mawle"
           }
-        ]
+        ],
+        "minutes": 67,
+        "posters": {
+          "1": "519/1297725.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "rings-of-power-s2",
@@ -2670,7 +3002,12 @@
             "name": "Tom Bombadil",
             "actor": "Rory Kinnear"
           }
-        ]
+        ],
+        "minutes": 67,
+        "posters": {
+          "2": "519/1298565.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "rings-of-power-s3",
@@ -2701,7 +3038,12 @@
             "name": "Marnûkh",
             "actor": "Adam Young"
           }
-        ]
+        ],
+        "minutes": 67,
+        "posters": {
+          "3": "633/1584402.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "war-of-the-rohirrim",
@@ -2724,7 +3066,8 @@
             "name": "Wulf",
             "actor": "Luke Pasqualino"
           }
-        ]
+        ],
+        "minutes": 134
       },
       {
         "key": "unexpected-journey",
@@ -2755,7 +3098,8 @@
             "name": "Thranduil",
             "actor": "Lee Pace"
           }
-        ]
+        ],
+        "minutes": 169
       },
       {
         "key": "desolation-of-smaug",
@@ -2778,7 +3122,8 @@
             "name": "Smaug",
             "actor": "Benedict Cumberbatch"
           }
-        ]
+        ],
+        "minutes": 161
       },
       {
         "key": "battle-of-the-five-armies",
@@ -2793,7 +3138,8 @@
             "name": "Dáin Ironfoot",
             "actor": "Billy Connolly"
           }
-        ]
+        ],
+        "minutes": 144
       },
       {
         "key": "fellowship-of-the-ring",
@@ -2828,7 +3174,8 @@
             "name": "Saruman",
             "actor": "Christopher Lee"
           }
-        ]
+        ],
+        "minutes": 179
       },
       {
         "key": "two-towers",
@@ -2859,7 +3206,8 @@
             "name": "Gollum",
             "actor": "Andy Serkis"
           }
-        ]
+        ],
+        "minutes": 179
       },
       {
         "key": "return-of-the-king",
@@ -2874,7 +3222,8 @@
             "name": "Denethor",
             "actor": "John Noble"
           }
-        ]
+        ],
+        "minutes": 201
       }
     ],
     "routes": {
@@ -2962,7 +3311,8 @@
             "name": "Bathsheba",
             "actor": "Joseph Bishara"
           }
-        ]
+        ],
+        "minutes": 112
       },
       {
         "key": "annabelle",
@@ -2989,7 +3339,8 @@
             "name": "Father Perez",
             "actor": "Tony Amendola"
           }
-        ]
+        ],
+        "minutes": 99
       },
       {
         "key": "the-conjuring-2",
@@ -3016,7 +3367,8 @@
             "name": "The Crooked Man",
             "actor": "Javier Botet"
           }
-        ]
+        ],
+        "minutes": 134
       },
       {
         "key": "annabelle-creation",
@@ -3047,7 +3399,8 @@
             "name": "Sister Charlotte",
             "actor": "Stephanie Sigman"
           }
-        ]
+        ],
+        "minutes": 110
       },
       {
         "key": "the-nun",
@@ -3070,7 +3423,8 @@
             "name": "Frenchie",
             "actor": "Jonas Bloquet"
           }
-        ]
+        ],
+        "minutes": 96
       },
       {
         "key": "the-curse-of-la-llorona",
@@ -3093,7 +3447,8 @@
             "name": "La Llorona",
             "actor": "Marisol Ramirez"
           }
-        ]
+        ],
+        "minutes": 93
       },
       {
         "key": "annabelle-comes-home",
@@ -3116,7 +3471,8 @@
             "name": "Bob Palmeri",
             "actor": "Michael Cimino"
           }
-        ]
+        ],
+        "minutes": 106
       },
       {
         "key": "the-devil-made-me-do-it",
@@ -3147,7 +3503,8 @@
             "name": "Kastner",
             "actor": "John Noble"
           }
-        ]
+        ],
+        "minutes": 111
       },
       {
         "key": "the-nun-2",
@@ -3170,7 +3527,8 @@
             "name": "Sophie",
             "actor": "Katelyn Rose Downey"
           }
-        ]
+        ],
+        "minutes": 110
       },
       {
         "key": "last-rites",
@@ -3197,7 +3555,8 @@
             "name": "Heather Smurl",
             "actor": "Kíla Lord Cassidy"
           }
-        ]
+        ],
+        "minutes": 136
       }
     ],
     "routes": {
@@ -3290,7 +3649,8 @@
             "name": "Miss Moneypenny",
             "actor": "Lois Maxwell"
           }
-        ]
+        ],
+        "minutes": 110
       },
       {
         "key": "from-russia-with-love",
@@ -3321,7 +3681,8 @@
             "name": "Q",
             "actor": "Desmond Llewelyn"
           }
-        ]
+        ],
+        "minutes": 115
       },
       {
         "key": "goldfinger",
@@ -3352,7 +3713,8 @@
             "name": "Tilly Masterson",
             "actor": "Tania Mallet"
           }
-        ]
+        ],
+        "minutes": 110
       },
       {
         "key": "thunderball",
@@ -3375,7 +3737,8 @@
             "name": "Fiona Volpe",
             "actor": "Luciana Paluzzi"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "you-only-live-twice",
@@ -3406,7 +3769,8 @@
             "name": "Ernst Stavro Blofeld",
             "actor": "Donald Pleasence"
           }
-        ]
+        ],
+        "minutes": 117
       },
       {
         "key": "on-her-majestys-secret-service",
@@ -3429,7 +3793,8 @@
             "name": "Irma Bunt",
             "actor": "Ilse Steppat"
           }
-        ]
+        ],
+        "minutes": 142
       },
       {
         "key": "diamonds-are-forever",
@@ -3460,7 +3825,8 @@
             "name": "Mr. Wint",
             "actor": "Bruce Glover"
           }
-        ]
+        ],
+        "minutes": 120
       },
       {
         "key": "live-and-let-die",
@@ -3491,7 +3857,8 @@
             "name": "Baron Samedi",
             "actor": "Geoffrey Holder"
           }
-        ]
+        ],
+        "minutes": 121
       },
       {
         "key": "the-man-with-the-golden-gun",
@@ -3518,7 +3885,8 @@
             "name": "Nick Nack",
             "actor": "Hervé Villechaize"
           }
-        ]
+        ],
+        "minutes": 125
       },
       {
         "key": "the-spy-who-loved-me",
@@ -3553,7 +3921,8 @@
             "name": "Sir Frederick Gray",
             "actor": "Geoffrey Keen"
           }
-        ]
+        ],
+        "minutes": 125
       },
       {
         "key": "moonraker",
@@ -3576,7 +3945,8 @@
             "name": "Chang",
             "actor": "Toshirô Suga"
           }
-        ]
+        ],
+        "minutes": 126
       },
       {
         "key": "for-your-eyes-only",
@@ -3603,7 +3973,8 @@
             "name": "Bibi Dahl",
             "actor": "Lynn-Holly Johnson"
           }
-        ]
+        ],
+        "minutes": 128
       },
       {
         "key": "octopussy",
@@ -3638,7 +4009,8 @@
             "name": "Vijay",
             "actor": "Vijay Amritraj"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "a-view-to-a-kill",
@@ -3665,7 +4037,8 @@
             "name": "Tibbett",
             "actor": "Patrick Macnee"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "the-living-daylights",
@@ -3700,7 +4073,8 @@
             "name": "Necros",
             "actor": "Andreas Wisniewski"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "licence-to-kill",
@@ -3731,7 +4105,8 @@
             "name": "Dario",
             "actor": "Benicio del Toro"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "goldeneye",
@@ -3762,7 +4137,8 @@
             "name": "Valentin Zukovsky",
             "actor": "Robbie Coltrane"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "tomorrow-never-dies",
@@ -3789,7 +4165,8 @@
             "name": "Stamper",
             "actor": "Götz Otto"
           }
-        ]
+        ],
+        "minutes": 119
       },
       {
         "key": "the-world-is-not-enough",
@@ -3816,7 +4193,8 @@
             "name": "R",
             "actor": "John Cleese"
           }
-        ]
+        ],
+        "minutes": 128
       },
       {
         "key": "die-another-day",
@@ -3843,7 +4221,8 @@
             "name": "Zao",
             "actor": "Rick Yune"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "casino-royale",
@@ -3874,7 +4253,8 @@
             "name": "Mr. White",
             "actor": "Jesper Christensen"
           }
-        ]
+        ],
+        "minutes": 144
       },
       {
         "key": "quantum-of-solace",
@@ -3897,7 +4277,8 @@
             "name": "Strawberry Fields",
             "actor": "Gemma Arterton"
           }
-        ]
+        ],
+        "minutes": 106
       },
       {
         "key": "skyfall",
@@ -3924,7 +4305,8 @@
             "name": "Kincade",
             "actor": "Albert Finney"
           }
-        ]
+        ],
+        "minutes": 143
       },
       {
         "key": "spectre",
@@ -3951,7 +4333,8 @@
             "name": "C",
             "actor": "Andrew Scott"
           }
-        ]
+        ],
+        "minutes": 148
       },
       {
         "key": "no-time-to-die",
@@ -3978,7 +4361,8 @@
             "name": "Paloma",
             "actor": "Ana de Armas"
           }
-        ]
+        ],
+        "minutes": 163
       }
     ],
     "routes": {
@@ -4126,7 +4510,8 @@
             "name": "Dr. Harding",
             "actor": "Jerry Molen"
           }
-        ]
+        ],
+        "minutes": 127
       },
       {
         "key": "the-lost-world-jurassic-park",
@@ -4173,7 +4558,8 @@
             "name": "Dieter Stark",
             "actor": "Peter Stormare"
           }
-        ]
+        ],
+        "minutes": 129
       },
       {
         "key": "jurassic-park-iii",
@@ -4216,7 +4602,8 @@
             "name": "Ben Hildebrand",
             "actor": "Mark Harelik"
           }
-        ]
+        ],
+        "minutes": 92
       },
       {
         "key": "jurassic-world",
@@ -4275,7 +4662,8 @@
             "name": "Zara",
             "actor": "Katie McGrath"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "jurassic-world-fallen-kingdom",
@@ -4318,7 +4706,8 @@
             "name": "Mr. Eversoll",
             "actor": "Toby Jones"
           }
-        ]
+        ],
+        "minutes": 129
       },
       {
         "key": "jurassic-world-dominion",
@@ -4349,7 +4738,8 @@
             "name": "Charlotte Lockwood",
             "actor": "Elva Trill"
           }
-        ]
+        ],
+        "minutes": 147
       },
       {
         "key": "jurassic-world-rebirth",
@@ -4404,7 +4794,8 @@
             "name": "Bobby Atwater",
             "actor": "Ed Skrein"
           }
-        ]
+        ],
+        "minutes": 134
       },
       {
         "key": "battle-at-big-rock",
@@ -4435,7 +4826,8 @@
             "name": "Greg",
             "actor": "Chris Finlayson"
           }
-        ]
+        ],
+        "minutes": 11
       },
       {
         "key": "jurassic-world-camp-cretaceous-s1",
@@ -4474,7 +4866,12 @@
             "name": "Sammy Gutierrez",
             "actor": "Raini Rodriguez"
           }
-        ]
+        ],
+        "minutes": 24,
+        "posters": {
+          "1": "392/980900.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "jurassic-world-camp-cretaceous-s2",
@@ -4488,7 +4885,12 @@
         "title": "Jurassic World Camp Cretaceous (Season 2)",
         "year": 2021,
         "group": "Jurassic World",
-        "introduces": []
+        "introduces": [],
+        "minutes": 24,
+        "posters": {
+          "2": "392/980899.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "jurassic-world-camp-cretaceous-s3",
@@ -4502,7 +4904,11 @@
         "title": "Jurassic World Camp Cretaceous (Season 3)",
         "year": 2021,
         "group": "Jurassic World",
-        "introduces": []
+        "introduces": [],
+        "minutes": 24,
+        "posters": {
+          "3": "392/980901.jpg"
+        }
       },
       {
         "key": "jurassic-world-camp-cretaceous-s4",
@@ -4516,7 +4922,11 @@
         "title": "Jurassic World Camp Cretaceous (Season 4)",
         "year": 2021,
         "group": "Jurassic World",
-        "introduces": []
+        "introduces": [],
+        "minutes": 24,
+        "posters": {
+          "4": "392/980898.jpg"
+        }
       },
       {
         "key": "jurassic-world-camp-cretaceous-s5",
@@ -4530,7 +4940,12 @@
         "title": "Jurassic World Camp Cretaceous (Season 5)",
         "year": 2022,
         "group": "Jurassic World",
-        "introduces": []
+        "introduces": [],
+        "minutes": 24,
+        "posters": {
+          "5": "417/1043708.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "jurassic-world-chaos-theory-s1",
@@ -4544,7 +4959,9 @@
         "title": "Jurassic World Chaos Theory (Season 1)",
         "year": 2024,
         "group": "Age of the Dinosaurs",
-        "introduces": []
+        "introduces": [],
+        "minutes": 23,
+        "expected": 10
       },
       {
         "key": "jurassic-world-chaos-theory-s2",
@@ -4558,7 +4975,9 @@
         "title": "Jurassic World Chaos Theory (Season 2)",
         "year": 2024,
         "group": "Age of the Dinosaurs",
-        "introduces": []
+        "introduces": [],
+        "minutes": 23,
+        "expected": 10
       },
       {
         "key": "jurassic-world-chaos-theory-s3",
@@ -4572,7 +4991,9 @@
         "title": "Jurassic World Chaos Theory (Season 3)",
         "year": 2025,
         "group": "Age of the Dinosaurs",
-        "introduces": []
+        "introduces": [],
+        "minutes": 23,
+        "expected": 10
       },
       {
         "key": "jurassic-world-chaos-theory-s4",
@@ -4586,7 +5007,9 @@
         "title": "Jurassic World Chaos Theory (Season 4)",
         "year": 2025,
         "group": "Age of the Dinosaurs",
-        "introduces": []
+        "introduces": [],
+        "minutes": 23,
+        "expected": 9
       }
     ],
     "routes": {
@@ -4714,7 +5137,12 @@
             "name": "Monk Gyatso",
             "actor": "Sab Shimono"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "1": "282/706586.jpg"
+        },
+        "expected": 20
       },
       {
         "key": "atla-book-2",
@@ -4761,7 +5189,12 @@
             "name": "Hakoda",
             "actor": "André Sogliuzzo"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "2": "282/706587.jpg"
+        },
+        "expected": 20
       },
       {
         "key": "atla-book-3",
@@ -4792,7 +5225,12 @@
             "name": "Lion Turtle",
             "actor": "Kevin Michael Richardson"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "3": "282/706588.jpg"
+        },
+        "expected": 21
       },
       {
         "key": "the-last-airbender",
@@ -4801,7 +5239,8 @@
         "type": "movie",
         "title": "The Last Airbender",
         "year": 2010,
-        "group": "Aang's era"
+        "group": "Aang's era",
+        "minutes": 103
       },
       {
         "key": "korra-book-1",
@@ -4880,7 +5319,9 @@
             "name": "General Iroh",
             "actor": "Dante Basco"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 12
       },
       {
         "key": "korra-book-2",
@@ -4939,7 +5380,9 @@
             "name": "Vaatu",
             "actor": "Jonathan Adams"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 14
       },
       {
         "key": "korra-book-3",
@@ -4990,7 +5433,9 @@
             "name": "Baatar Jr.",
             "actor": "Todd Haberkorn"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 13
       },
       {
         "key": "korra-book-4",
@@ -5009,7 +5454,9 @@
             "name": "Prince Wu",
             "actor": "Sunil Malhotra"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 13
       },
       {
         "key": "live-action-s1",
@@ -5022,7 +5469,12 @@
         ],
         "title": "Avatar: The Last Airbender (Live Action, Season 1)",
         "year": 2024,
-        "group": "Aang's era"
+        "group": "Aang's era",
+        "minutes": 59,
+        "posters": {
+          "1": "500/1252448.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "live-action-s2",
@@ -5035,7 +5487,12 @@
         ],
         "title": "Avatar: The Last Airbender (Live Action, Season 2)",
         "year": 2026,
-        "group": "Aang's era"
+        "group": "Aang's era",
+        "minutes": 59,
+        "posters": {
+          "2": "629/1573436.jpg"
+        },
+        "expected": 7
       },
       {
         "key": "avatar-aang",
@@ -5066,7 +5523,8 @@
             "name": "Kallik",
             "actor": "Geraldine Viswanathan"
           }
-        ]
+        ],
+        "minutes": 99
       },
       {
         "key": "seven-havens-book-1",
@@ -5105,7 +5563,12 @@
             "name": "Kayoko",
             "actor": "Jennifer Sun Bell"
           }
-        ]
+        ],
+        "minutes": 22,
+        "posters": {
+          "1": "645/1613972.jpg"
+        },
+        "expected": 13
       }
     ],
     "routes": {
@@ -5190,7 +5653,15 @@
             "name": "Phlox",
             "actor": "John Billingsley"
           }
-        ]
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "401/1003957.jpg",
+          "2": "401/1003958.jpg",
+          "3": "401/1003959.jpg",
+          "4": "401/1003960.jpg"
+        },
+        "expected": 98
       },
       {
         "key": "discovery-s1-2",
@@ -5230,7 +5701,13 @@
             "name": "Philippa Georgiou",
             "actor": "Michelle Yeoh"
           }
-        ]
+        ],
+        "minutes": 51,
+        "posters": {
+          "1": "224/562164.jpg",
+          "2": "224/562165.jpg"
+        },
+        "expected": 29
       },
       {
         "key": "short-treks",
@@ -5244,7 +5721,13 @@
         ],
         "title": "Star Trek: Short Treks",
         "year": 2018,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 12,
+        "posters": {
+          "1": "401/1003976.jpg",
+          "2": "401/1003970.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "strange-new-worlds",
@@ -5274,7 +5757,15 @@
             "name": "Hemmer",
             "actor": "Bruce Horak"
           }
-        ]
+        ],
+        "minutes": 53,
+        "posters": {
+          "1": "415/1037708.jpg",
+          "2": "458/1146261.jpg",
+          "3": "568/1421857.jpg",
+          "4": "632/1581874.jpg"
+        },
+        "expected": 40
       },
       {
         "key": "tos",
@@ -5315,7 +5806,14 @@
             "name": "Hikaru Sulu",
             "actor": "George Takei"
           }
-        ]
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "398/996388.jpg",
+          "2": "398/996389.jpg",
+          "3": "398/996390.jpg"
+        },
+        "expected": 79
       },
       {
         "key": "tas",
@@ -5329,7 +5827,13 @@
         ],
         "title": "Star Trek: The Animated Series",
         "year": 1973,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 30,
+        "posters": {
+          "1": "401/1004005.jpg",
+          "2": "401/1004006.jpg"
+        },
+        "expected": 22
       },
       {
         "key": "motion-picture",
@@ -5338,7 +5842,8 @@
         "type": "movie",
         "title": "Star Trek: The Motion Picture",
         "year": 1979,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 132
       },
       {
         "key": "wrath-of-khan",
@@ -5353,7 +5858,8 @@
             "name": "Saavik",
             "actor": "Kirstie Alley"
           }
-        ]
+        ],
+        "minutes": 113
       },
       {
         "key": "search-for-spock",
@@ -5362,7 +5868,8 @@
         "type": "movie",
         "title": "Star Trek III: The Search for Spock",
         "year": 1984,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 105
       },
       {
         "key": "voyage-home",
@@ -5371,7 +5878,8 @@
         "type": "movie",
         "title": "Star Trek IV: The Voyage Home",
         "year": 1986,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 118
       },
       {
         "key": "final-frontier",
@@ -5386,7 +5894,8 @@
             "name": "Sybok",
             "actor": "Laurence Luckinbill"
           }
-        ]
+        ],
+        "minutes": 106
       },
       {
         "key": "undiscovered-country",
@@ -5395,7 +5904,8 @@
         "type": "movie",
         "title": "Star Trek VI: The Undiscovered Country",
         "year": 1991,
-        "group": "23rd century"
+        "group": "23rd century",
+        "minutes": 110
       },
       {
         "key": "section-31",
@@ -5414,7 +5924,8 @@
             "name": "Rachel Garrett",
             "actor": "Kacey Rohl"
           }
-        ]
+        ],
+        "minutes": 96
       },
       {
         "key": "tng",
@@ -5459,7 +5970,18 @@
             "name": "Data",
             "actor": "Brent Spiner"
           }
-        ]
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "401/1003980.jpg",
+          "2": "401/1003989.jpg",
+          "3": "401/1003991.jpg",
+          "4": "401/1003993.jpg",
+          "5": "401/1003994.jpg",
+          "6": "401/1003996.jpg",
+          "7": "401/1003997.jpg"
+        },
+        "expected": 178
       },
       {
         "key": "generations",
@@ -5474,7 +5996,8 @@
             "name": "Tolian Soran",
             "actor": "Malcolm McDowell"
           }
-        ]
+        ],
+        "minutes": 118
       },
       {
         "key": "ds9",
@@ -5519,7 +6042,18 @@
             "name": "Kira Nerys",
             "actor": "Nana Visitor"
           }
-        ]
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "163/407854.jpg",
+          "2": "163/407857.jpg",
+          "3": "163/407859.jpg",
+          "4": "163/407861.jpg",
+          "5": "163/407863.jpg",
+          "6": "163/407865.jpg",
+          "7": "163/407867.jpg"
+        },
+        "expected": 176
       },
       {
         "key": "voyager",
@@ -5564,7 +6098,18 @@
             "name": "Seven of Nine",
             "actor": "Jeri Ryan"
           }
-        ]
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "362/907308.jpg",
+          "2": "363/907920.jpg",
+          "3": "396/992304.jpg",
+          "4": "396/992307.jpg",
+          "5": "396/992308.jpg",
+          "6": "396/992305.jpg",
+          "7": "396/992306.jpg"
+        },
+        "expected": 172
       },
       {
         "key": "first-contact",
@@ -5579,7 +6124,8 @@
             "name": "The Borg Queen",
             "actor": "Alice Krige"
           }
-        ]
+        ],
+        "minutes": 111
       },
       {
         "key": "insurrection",
@@ -5588,7 +6134,8 @@
         "type": "movie",
         "title": "Star Trek: Insurrection",
         "year": 1998,
-        "group": "24th century"
+        "group": "24th century",
+        "minutes": 103
       },
       {
         "key": "nemesis",
@@ -5603,7 +6150,8 @@
             "name": "Shinzon",
             "actor": "Tom Hardy"
           }
-        ]
+        ],
+        "minutes": 116
       },
       {
         "key": "lower-decks",
@@ -5642,7 +6190,16 @@
             "name": "Carol Freeman",
             "actor": "Dawnn Lewis"
           }
-        ]
+        ],
+        "minutes": 26,
+        "posters": {
+          "1": "401/1003961.jpg",
+          "2": "403/1009298.jpg",
+          "3": "415/1039491.jpg",
+          "4": "469/1174500.jpg",
+          "5": "534/1337093.jpg"
+        },
+        "expected": 50
       },
       {
         "key": "prodigy",
@@ -5682,7 +6239,13 @@
             "name": "Murf",
             "actor": "Dee Bradley Baker"
           }
-        ]
+        ],
+        "minutes": 25,
+        "posters": {
+          "1": "401/1002529.jpg",
+          "2": "524/1310983.jpg"
+        },
+        "expected": 39
       },
       {
         "key": "picard",
@@ -5719,7 +6282,14 @@
             "name": "Elnor",
             "actor": "Evan Evagora"
           }
-        ]
+        ],
+        "minutes": 50,
+        "posters": {
+          "1": "400/1001173.jpg",
+          "2": "400/1001175.jpg",
+          "3": "440/1102453.jpg"
+        },
+        "expected": 30
       },
       {
         "key": "discovery-s3-5",
@@ -5744,7 +6314,14 @@
             "name": "Adira Tal",
             "actor": "Blu del Barrio"
           }
-        ]
+        ],
+        "minutes": 51,
+        "posters": {
+          "3": "392/980846.jpg",
+          "4": "376/940581.jpg",
+          "5": "504/1260635.jpg"
+        },
+        "expected": 36
       },
       {
         "key": "starfleet-academy",
@@ -5771,7 +6348,12 @@
             "name": "Nus Braka",
             "actor": "Paul Giamatti"
           }
-        ]
+        ],
+        "minutes": 62,
+        "posters": {
+          "1": "608/1521904.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "star-trek-2009",
@@ -5786,7 +6368,8 @@
             "name": "Nero",
             "actor": "Eric Bana"
           }
-        ]
+        ],
+        "minutes": 127
       },
       {
         "key": "into-darkness",
@@ -5795,7 +6378,8 @@
         "type": "movie",
         "title": "Star Trek Into Darkness",
         "year": 2013,
-        "group": "The Kelvin timeline"
+        "group": "The Kelvin timeline",
+        "minutes": 132
       },
       {
         "key": "beyond",
@@ -5814,7 +6398,8 @@
             "name": "Jaylah",
             "actor": "Sofia Boutella"
           }
-        ]
+        ],
+        "minutes": 122
       }
     ],
     "routes": {
@@ -5962,7 +6547,9 @@
             "name": "Mimi Davis",
             "actor": "Barbara Anderson"
           }
-        ]
+        ],
+        "minutes": 60,
+        "expected": 171
       },
       {
         "key": "mi-1988",
@@ -5998,7 +6585,9 @@
             "name": "Casey Randall",
             "actor": "Terry Markwell"
           }
-        ]
+        ],
+        "minutes": 60,
+        "expected": 35
       },
       {
         "key": "mission-impossible",
@@ -6045,7 +6634,8 @@
             "name": "William Donloe",
             "actor": "Rolf Saxon"
           }
-        ]
+        ],
+        "minutes": 111
       },
       {
         "key": "mission-impossible-2",
@@ -6080,7 +6670,8 @@
             "name": "Dr. Vladimir Nekhorvich",
             "actor": "Rade Šerbedžija"
           }
-        ]
+        ],
+        "minutes": 123
       },
       {
         "key": "mission-impossible-3",
@@ -6127,7 +6718,8 @@
             "name": "Theodore Brassel",
             "actor": "Laurence Fishburne"
           }
-        ]
+        ],
+        "minutes": 126
       },
       {
         "key": "ghost-protocol",
@@ -6174,7 +6766,8 @@
             "name": "Trevor Hanaway",
             "actor": "Josh Holloway"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "rogue-nation",
@@ -6213,7 +6806,8 @@
             "name": "Alan Hunley",
             "actor": "Alec Baldwin"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "fallout",
@@ -6248,7 +6842,8 @@
             "name": "Nils Debruuk",
             "actor": "Kristoffer Joner"
           }
-        ]
+        ],
+        "minutes": 147
       },
       {
         "key": "dead-reckoning",
@@ -6287,7 +6882,8 @@
             "name": "Denlinger",
             "actor": "Cary Elwes"
           }
-        ]
+        ],
+        "minutes": 164
       },
       {
         "key": "final-reckoning",
@@ -6322,7 +6918,8 @@
             "name": "Tapeesa",
             "actor": "Lucy Tulugarjuk"
           }
-        ]
+        ],
+        "minutes": 170
       }
     ],
     "routes": {
@@ -6427,7 +7024,8 @@
             "name": "Sgt. Tanner",
             "actor": "Ted Levine"
           }
-        ]
+        ],
+        "minutes": 106
       },
       {
         "key": "2-fast-2-furious",
@@ -6458,7 +7056,8 @@
             "name": "Suki",
             "actor": "Devon Aoki"
           }
-        ]
+        ],
+        "minutes": 108
       },
       {
         "key": "tokyo-drift",
@@ -6489,7 +7088,8 @@
             "name": "Takashi",
             "actor": "Brian Tee"
           }
-        ]
+        ],
+        "minutes": 104
       },
       {
         "key": "fast-and-furious",
@@ -6520,7 +7120,8 @@
             "name": "Rico Santos",
             "actor": "Don Omar"
           }
-        ]
+        ],
+        "minutes": 107
       },
       {
         "key": "fast-five",
@@ -6543,7 +7144,8 @@
             "name": "Elena Neves",
             "actor": "Elsa Pataky"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "fast-and-furious-6",
@@ -6570,7 +7172,8 @@
             "name": "Deckard Shaw",
             "actor": "Jason Statham"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "furious-7",
@@ -6601,7 +7204,8 @@
             "name": "Samantha Hobbs",
             "actor": "Eden Estrella"
           }
-        ]
+        ],
+        "minutes": 138
       },
       {
         "key": "the-fate-of-the-furious",
@@ -6632,7 +7236,8 @@
             "name": "Queenie Shaw",
             "actor": "Helen Mirren"
           }
-        ]
+        ],
+        "minutes": 136
       },
       {
         "key": "hobbs-and-shaw",
@@ -6659,7 +7264,8 @@
             "name": "Victor Locke",
             "actor": "Ryan Reynolds"
           }
-        ]
+        ],
+        "minutes": 137
       },
       {
         "key": "f9",
@@ -6682,7 +7288,8 @@
             "name": "Elle",
             "actor": "Anna Sawai"
           }
-        ]
+        ],
+        "minutes": 143
       },
       {
         "key": "fast-x",
@@ -6713,7 +7320,8 @@
             "name": "Abuelita",
             "actor": "Rita Moreno"
           }
-        ]
+        ],
+        "minutes": 142
       }
     ],
     "routes": {
@@ -6829,7 +7437,8 @@
             "name": "Francis",
             "actor": "Kevin Nash"
           }
-        ]
+        ],
+        "minutes": 101
       },
       {
         "key": "chapter-2",
@@ -6880,7 +7489,8 @@
             "name": "Akoni",
             "actor": "Chukwudi Iwuji"
           }
-        ]
+        ],
+        "minutes": 122
       },
       {
         "key": "chapter-3",
@@ -6923,7 +7533,8 @@
             "name": "Ernest",
             "actor": "Boban Marjanović"
           }
-        ]
+        ],
+        "minutes": 131
       },
       {
         "key": "chapter-4",
@@ -6970,7 +7581,8 @@
             "name": "Tracker",
             "actor": "Shamier Anderson"
           }
-        ]
+        ],
+        "minutes": 170
       },
       {
         "key": "the-continental",
@@ -7025,7 +7637,12 @@
             "name": "Hansel",
             "actor": "Mark Musashi"
           }
-        ]
+        ],
+        "minutes": 87,
+        "posters": {
+          "1": "474/1185483.jpg"
+        },
+        "expected": 3
       },
       {
         "key": "ballerina",
@@ -7068,7 +7685,8 @@
             "name": "Javier",
             "actor": "David Castañeda"
           }
-        ]
+        ],
+        "minutes": 125
       }
     ],
     "routes": {
@@ -7145,7 +7763,8 @@
             "name": "Rogue",
             "actor": "Anna Paquin"
           }
-        ]
+        ],
+        "minutes": 104
       },
       {
         "key": "x2",
@@ -7164,7 +7783,8 @@
             "name": "Nightcrawler",
             "actor": "Alan Cumming"
           }
-        ]
+        ],
+        "minutes": 133
       },
       {
         "key": "last-stand",
@@ -7187,7 +7807,8 @@
             "name": "Juggernaut",
             "actor": "Vinnie Jones"
           }
-        ]
+        ],
+        "minutes": 104
       },
       {
         "key": "origins-wolverine",
@@ -7202,7 +7823,8 @@
             "name": "Gambit",
             "actor": "Taylor Kitsch"
           }
-        ]
+        ],
+        "minutes": 107
       },
       {
         "key": "first-class",
@@ -7229,7 +7851,8 @@
             "name": "Sebastian Shaw",
             "actor": "Kevin Bacon"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "the-wolverine",
@@ -7252,7 +7875,8 @@
             "name": "Viper",
             "actor": "Svetlana Khodchenkova"
           }
-        ]
+        ],
+        "minutes": 126
       },
       {
         "key": "days-of-future-past",
@@ -7271,7 +7895,8 @@
             "name": "Quicksilver",
             "actor": "Evan Peters"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "deadpool",
@@ -7302,7 +7927,8 @@
             "name": "Negasonic Teenage Warhead",
             "actor": "Brianna Hildebrand"
           }
-        ]
+        ],
+        "minutes": 108
       },
       {
         "key": "apocalypse",
@@ -7317,7 +7943,8 @@
             "name": "Apocalypse",
             "actor": "Oscar Isaac"
           }
-        ]
+        ],
+        "minutes": 144
       },
       {
         "key": "logan",
@@ -7336,7 +7963,8 @@
             "name": "Donald Pierce",
             "actor": "Boyd Holbrook"
           }
-        ]
+        ],
+        "minutes": 137
       },
       {
         "key": "deadpool-2",
@@ -7359,7 +7987,8 @@
             "name": "Domino",
             "actor": "Zazie Beetz"
           }
-        ]
+        ],
+        "minutes": 120
       },
       {
         "key": "dark-phoenix",
@@ -7374,7 +8003,8 @@
             "name": "Vuk",
             "actor": "Jessica Chastain"
           }
-        ]
+        ],
+        "minutes": 114
       },
       {
         "key": "new-mutants",
@@ -7405,7 +8035,8 @@
             "name": "Sunspot",
             "actor": "Henry Zaga"
           }
-        ]
+        ],
+        "minutes": 94
       },
       {
         "key": "x-men-97",
@@ -7428,7 +8059,12 @@
             "name": "Bastion",
             "actor": "Theo James"
           }
-        ]
+        ],
+        "minutes": 33,
+        "posters": {
+          "1": "504/1261028.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "deadpool-wolverine",
@@ -7447,7 +8083,8 @@
             "name": "Mr. Paradox",
             "actor": "Matthew Macfadyen"
           }
-        ]
+        ],
+        "minutes": 128
       },
       {
         "key": "x-men-97-s2",
@@ -7466,7 +8103,12 @@
             "name": "Psylocke",
             "actor": "Naoko Mori"
           }
-        ]
+        ],
+        "minutes": 33,
+        "posters": {
+          "2": "630/1576862.jpg"
+        },
+        "expected": 9
       }
     ],
     "routes": {
@@ -7552,7 +8194,8 @@
             "name": "William Bludworth",
             "actor": "Tony Todd"
           }
-        ]
+        ],
+        "minutes": 98
       },
       {
         "key": "final-destination-2",
@@ -7583,7 +8226,8 @@
             "name": "Eugene Dix",
             "actor": "T.C. Carson"
           }
-        ]
+        ],
+        "minutes": 90
       },
       {
         "key": "final-destination-3",
@@ -7614,7 +8258,8 @@
             "name": "Julie Christensen",
             "actor": "Amanda Crew"
           }
-        ]
+        ],
+        "minutes": 92
       },
       {
         "key": "the-final-destination",
@@ -7645,7 +8290,8 @@
             "name": "George Lanter",
             "actor": "Mykelti Williamson"
           }
-        ]
+        ],
+        "minutes": 82
       },
       {
         "key": "final-destination-5",
@@ -7684,7 +8330,8 @@
             "name": "Nathan Sears",
             "actor": "Arlen Escarpeta"
           }
-        ]
+        ],
+        "minutes": 91
       },
       {
         "key": "final-destination-bloodlines",
@@ -7719,7 +8366,8 @@
             "name": "Iris Campbell",
             "actor": "Gabrielle Rose"
           }
-        ]
+        ],
+        "minutes": 110
       }
     ],
     "routes": {
@@ -7812,7 +8460,12 @@
             "name": "Madelyn Stillwell",
             "actor": "Elisabeth Shue"
           }
-        ]
+        ],
+        "minutes": 63,
+        "posters": {
+          "1": "392/980912.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "the-boys-s2",
@@ -7838,7 +8491,12 @@
             "name": "Victoria Neuman",
             "actor": "Claudia Doumit"
           }
-        ]
+        ],
+        "minutes": 63,
+        "posters": {
+          "2": "392/980914.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "diabolical",
@@ -7850,7 +8508,9 @@
         ],
         "title": "The Boys Presents: Diabolical",
         "year": 2022,
-        "group": "The Seven"
+        "group": "The Seven",
+        "minutes": 14,
+        "expected": 8
       },
       {
         "key": "the-boys-s3",
@@ -7876,7 +8536,12 @@
             "name": "Crimson Countess",
             "actor": "Laurie Holden"
           }
-        ]
+        ],
+        "minutes": 63,
+        "posters": {
+          "3": "411/1029448.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "gen-v-s1",
@@ -7922,7 +8587,12 @@
             "name": "Indira Shetty",
             "actor": "Shelley Conn"
           }
-        ]
+        ],
+        "minutes": 47,
+        "posters": {
+          "1": "474/1185402.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "the-boys-s4",
@@ -7948,7 +8618,12 @@
             "name": "Joe Kessler",
             "actor": "Jeffrey Dean Morgan"
           }
-        ]
+        ],
+        "minutes": 63,
+        "posters": {
+          "4": "505/1263567.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "gen-v-s2",
@@ -7966,7 +8641,12 @@
             "name": "Dean Cipher",
             "actor": "Hamish Linklater"
           }
-        ]
+        ],
+        "minutes": 47,
+        "posters": {
+          "2": "592/1480854.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "the-boys-s5",
@@ -7984,7 +8664,12 @@
             "name": "Bombsight",
             "actor": "Mason Dye"
           }
-        ]
+        ],
+        "minutes": 63,
+        "posters": {
+          "5": "616/1541773.jpg"
+        },
+        "expected": 8
       }
     ],
     "routes": {
@@ -8090,7 +8775,8 @@
             "name": "Starscream",
             "actor": "Charlie Adler"
           }
-        ]
+        ],
+        "minutes": 144
       },
       {
         "key": "revenge-of-the-fallen",
@@ -8133,7 +8819,8 @@
             "name": "Wheelie",
             "actor": "Tom Kenny"
           }
-        ]
+        ],
+        "minutes": 150
       },
       {
         "key": "dark-of-the-moon",
@@ -8176,7 +8863,8 @@
             "name": "Mirage",
             "actor": "Francesco Quinn"
           }
-        ]
+        ],
+        "minutes": 154
       },
       {
         "key": "age-of-extinction",
@@ -8227,7 +8915,8 @@
             "name": "Galvatron",
             "actor": "Frank Welker"
           }
-        ]
+        ],
+        "minutes": 165
       },
       {
         "key": "the-last-knight",
@@ -8270,7 +8959,8 @@
             "name": "Daytrader",
             "actor": "Steve Buscemi"
           }
-        ]
+        ],
+        "minutes": 154
       },
       {
         "key": "bumblebee",
@@ -8313,7 +9003,8 @@
             "name": "Blitzwing",
             "actor": "David Sobolov"
           }
-        ]
+        ],
+        "minutes": 114
       },
       {
         "key": "rise-of-the-beasts",
@@ -8360,7 +9051,8 @@
             "name": "Cheetor",
             "actor": "Tongayi Chirisa"
           }
-        ]
+        ],
+        "minutes": 127
       },
       {
         "key": "transformers-one",
@@ -8391,7 +9083,8 @@
             "name": "Alpha Trion",
             "actor": "Laurence Fishburne"
           }
-        ]
+        ],
+        "minutes": 104
       }
     ],
     "routes": {
@@ -8473,7 +9166,8 @@
             "name": "Calvin Swanwick",
             "actor": "Harry Lennix"
           }
-        ]
+        ],
+        "minutes": 143
       },
       {
         "key": "batman-v-superman",
@@ -8516,7 +9210,8 @@
             "name": "Cyborg",
             "actor": "Ray Fisher"
           }
-        ]
+        ],
+        "minutes": 152
       },
       {
         "key": "suicide-squad",
@@ -8567,7 +9262,8 @@
             "name": "Katana",
             "actor": "Karen Fukuhara"
           }
-        ]
+        ],
+        "minutes": 122
       },
       {
         "key": "wonder-woman",
@@ -8606,7 +9302,8 @@
             "name": "Erich Ludendorff",
             "actor": "Danny Huston"
           }
-        ]
+        ],
+        "minutes": 141
       },
       {
         "key": "justice-league",
@@ -8637,7 +9334,8 @@
             "name": "Deathstroke",
             "actor": "Joe Manganiello"
           }
-        ]
+        ],
+        "minutes": 120
       },
       {
         "key": "aquaman",
@@ -8672,7 +9370,8 @@
             "name": "Tom Curry",
             "actor": "Temuera Morrison"
           }
-        ]
+        ],
+        "minutes": 143
       },
       {
         "key": "shazam",
@@ -8707,7 +9406,8 @@
             "name": "Mary Bromfield",
             "actor": "Grace Caroline Currey"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "birds-of-prey",
@@ -8742,7 +9442,8 @@
             "name": "Victor Zsasz",
             "actor": "Chris Messina"
           }
-        ]
+        ],
+        "minutes": 109
       },
       {
         "key": "wonder-woman-1984",
@@ -8765,7 +9466,8 @@
             "name": "Asteria",
             "actor": "Lynda Carter"
           }
-        ]
+        ],
+        "minutes": 151
       },
       {
         "key": "zack-snyders-justice-league",
@@ -8796,7 +9498,8 @@
             "name": "Ryan Choi",
             "actor": "Zheng Kai"
           }
-        ]
+        ],
+        "minutes": 242
       },
       {
         "key": "the-suicide-squad",
@@ -8839,7 +9542,8 @@
             "name": "John Economos",
             "actor": "Steve Agee"
           }
-        ]
+        ],
+        "minutes": 132
       },
       {
         "key": "peacemaker-s1",
@@ -8874,7 +9578,12 @@
             "name": "Eagly",
             "actor": "Dee Bradley Baker"
           }
-        ]
+        ],
+        "minutes": 43,
+        "posters": {
+          "1": "396/990920.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "black-adam",
@@ -8913,7 +9622,8 @@
             "name": "Sabbac",
             "actor": "Marwan Kenzari"
           }
-        ]
+        ],
+        "minutes": 125
       },
       {
         "key": "shazam-fury-of-the-gods",
@@ -8936,7 +9646,8 @@
             "name": "Anthea",
             "actor": "Rachel Zegler"
           }
-        ]
+        ],
+        "minutes": 130
       },
       {
         "key": "the-flash",
@@ -8959,7 +9670,8 @@
             "name": "Nora Allen",
             "actor": "Maribel Verdú"
           }
-        ]
+        ],
+        "minutes": 144
       },
       {
         "key": "blue-beetle",
@@ -8998,7 +9710,8 @@
             "name": "Khaji-Da",
             "actor": "Becky G"
           }
-        ]
+        ],
+        "minutes": 128
       },
       {
         "key": "aquaman-and-the-lost-kingdom",
@@ -9021,7 +9734,8 @@
             "name": "Stingray",
             "actor": "Jani Zhao"
           }
-        ]
+        ],
+        "minutes": 124
       }
     ],
     "routes": {
@@ -9115,7 +9829,8 @@
             "name": "Dr. Volumnia Gaul",
             "actor": "Viola Davis"
           }
-        ]
+        ],
+        "minutes": 157
       },
       {
         "key": "sunrise-on-the-reaping",
@@ -9146,7 +9861,8 @@
             "name": "Magno Stift",
             "actor": "Billy Porter"
           }
-        ]
+        ],
+        "minutes": 159
       },
       {
         "key": "hunger-games",
@@ -9181,7 +9897,8 @@
             "name": "President Snow",
             "actor": "Donald Sutherland"
           }
-        ]
+        ],
+        "minutes": 142
       },
       {
         "key": "catching-fire",
@@ -9212,7 +9929,8 @@
             "name": "Johanna Mason",
             "actor": "Jena Malone"
           }
-        ]
+        ],
+        "minutes": 146
       },
       {
         "key": "mockingjay-part-1",
@@ -9235,7 +9953,8 @@
             "name": "Cressida",
             "actor": "Natalie Dormer"
           }
-        ]
+        ],
+        "minutes": 123
       },
       {
         "key": "mockingjay-part-2",
@@ -9258,7 +9977,8 @@
             "name": "Lieutenant Jackson",
             "actor": "Michelle Forbes"
           }
-        ]
+        ],
+        "minutes": 137
       }
     ],
     "routes": {
@@ -9328,7 +10048,8 @@
             "name": "The Xenomorph",
             "actor": "Bolaji Badejo"
           }
-        ]
+        ],
+        "minutes": 117
       },
       {
         "key": "aliens",
@@ -9363,7 +10084,8 @@
             "name": "Private Vasquez",
             "actor": "Jenette Goldstein"
           }
-        ]
+        ],
+        "minutes": 137
       },
       {
         "key": "predator",
@@ -9398,7 +10120,8 @@
             "name": "The Predator",
             "actor": "Kevin Peter Hall"
           }
-        ]
+        ],
+        "minutes": 107
       },
       {
         "key": "predator-2",
@@ -9425,7 +10148,8 @@
             "name": "Jerry Lambert",
             "actor": "Bill Paxton"
           }
-        ]
+        ],
+        "minutes": 108
       },
       {
         "key": "alien-3",
@@ -9448,7 +10172,8 @@
             "name": "Superintendent Andrews",
             "actor": "Brian Glover"
           }
-        ]
+        ],
+        "minutes": 114
       },
       {
         "key": "alien-resurrection",
@@ -9479,7 +10204,8 @@
             "name": "Dr. Wren",
             "actor": "J.E. Freeman"
           }
-        ]
+        ],
+        "minutes": 109
       },
       {
         "key": "avp",
@@ -9506,7 +10232,8 @@
             "name": "Scar",
             "actor": "Ian Whyte"
           }
-        ]
+        ],
+        "minutes": 101
       },
       {
         "key": "avp-requiem",
@@ -9537,7 +10264,8 @@
             "name": "The Predalien",
             "actor": "Tom Woodruff Jr."
           }
-        ]
+        ],
+        "minutes": 94
       },
       {
         "key": "predators",
@@ -9572,7 +10300,8 @@
             "name": "Stans",
             "actor": "Walton Goggins"
           }
-        ]
+        ],
+        "minutes": 107
       },
       {
         "key": "prometheus",
@@ -9607,7 +10336,8 @@
             "name": "Charlie Holloway",
             "actor": "Logan Marshall-Green"
           }
-        ]
+        ],
+        "minutes": 124
       },
       {
         "key": "alien-covenant",
@@ -9634,7 +10364,8 @@
             "name": "Tennessee",
             "actor": "Danny McBride"
           }
-        ]
+        ],
+        "minutes": 122
       },
       {
         "key": "the-predator",
@@ -9665,7 +10396,8 @@
             "name": "Nebraska Williams",
             "actor": "Trevante Rhodes"
           }
-        ]
+        ],
+        "minutes": 107
       },
       {
         "key": "prey",
@@ -9688,7 +10420,8 @@
             "name": "The Feral Predator",
             "actor": "Dane DiLiegro"
           }
-        ]
+        ],
+        "minutes": 100
       },
       {
         "key": "alien-romulus",
@@ -9723,7 +10456,8 @@
             "name": "Navarro",
             "actor": "Aileen Wu"
           }
-        ]
+        ],
+        "minutes": 119
       },
       {
         "key": "predator-killer-of-killers",
@@ -9746,7 +10480,8 @@
             "name": "Torres",
             "actor": "Rick Gonzalez"
           }
-        ]
+        ],
+        "minutes": 85
       },
       {
         "key": "alien-earth",
@@ -9789,7 +10524,12 @@
             "name": "Slightly",
             "actor": "Adarsh Gourav"
           }
-        ]
+        ],
+        "minutes": 79,
+        "posters": {
+          "1": "572/1432168.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "predator-badlands",
@@ -9808,7 +10548,8 @@
             "name": "Thia",
             "actor": "Elle Fanning"
           }
-        ]
+        ],
+        "minutes": 107
       }
     ],
     "routes": {
@@ -9957,7 +10698,15 @@
             "name": "Zatanna",
             "actor": "Julie Brown"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "1": "182/457356.jpg",
+          "2": "182/457362.jpg",
+          "3": "182/457363.jpg",
+          "4": "182/457364.jpg"
+        },
+        "expected": 85
       },
       {
         "key": "mask-of-the-phantasm",
@@ -9980,7 +10729,8 @@
             "name": "Salvatore Valestra",
             "actor": "Abe Vigoda"
           }
-        ]
+        ],
+        "minutes": 77
       },
       {
         "key": "stas",
@@ -10060,7 +10810,9 @@
             "name": "Aquaman",
             "actor": "Miguel Ferrer"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 54
       },
       {
         "key": "tnba",
@@ -10088,7 +10840,13 @@
             "name": "Roxy Rocket",
             "actor": "Charity James"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "1": "182/457397.jpg",
+          "2": "182/457398.jpg"
+        },
+        "expected": 24
       },
       {
         "key": "subzero",
@@ -10103,7 +10861,8 @@
             "name": "Dr. Gregory Belson",
             "actor": "George Dzundza"
           }
-        ]
+        ],
+        "minutes": 67
       },
       {
         "key": "batman-beyond",
@@ -10151,7 +10910,9 @@
             "name": "Agent Bennet",
             "actor": "Joe Spano"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 52
       },
       {
         "key": "static-shock",
@@ -10183,7 +10944,8 @@
             "name": "Hotstreak",
             "actor": "Danny Cooksey"
           }
-        ]
+        ],
+        "minutes": 30
       },
       {
         "key": "return-of-the-joker",
@@ -10202,7 +10964,8 @@
             "name": "Ghoul",
             "actor": "Michael Rosenbaum"
           }
-        ]
+        ],
+        "minutes": 77
       },
       {
         "key": "zeta-project",
@@ -10218,7 +10981,9 @@
             "name": "Ro Rowan",
             "actor": "Julie Nathanson"
           }
-        ]
+        ],
+        "minutes": 30,
+        "expected": 26
       },
       {
         "key": "justice-league",
@@ -10258,7 +11023,13 @@
             "name": "Solomon Grundy",
             "actor": "Mark Hamill"
           }
-        ]
+        ],
+        "minutes": 26,
+        "posters": {
+          "1": "330/827019.jpg",
+          "2": "158/397040.jpg"
+        },
+        "expected": 52
       },
       {
         "key": "mystery-of-the-batwoman",
@@ -10277,7 +11048,8 @@
             "name": "Rocky Ballantine",
             "actor": "Kelly Ripa"
           }
-        ]
+        ],
+        "minutes": 74
       },
       {
         "key": "jlu",
@@ -10328,7 +11100,13 @@
             "name": "Captain Marvel",
             "actor": "Jerry O'Connell"
           }
-        ]
+        ],
+        "minutes": 30,
+        "posters": {
+          "1": "158/397037.jpg",
+          "3": "331/827841.jpg"
+        },
+        "expected": 52
       },
       {
         "key": "fatal-five",
@@ -10347,7 +11125,8 @@
             "name": "Jessica Cruz",
             "actor": "Diane Guerrero"
           }
-        ]
+        ],
+        "minutes": 77
       }
     ],
     "routes": {
@@ -10420,7 +11199,12 @@
         "seasons": [
           1
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "1": "24/60870.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "power-2",
@@ -10433,7 +11217,12 @@
         "seasons": [
           2
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "2": "24/60871.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "power-3",
@@ -10446,7 +11235,12 @@
         "seasons": [
           3
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "3": "394/985764.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "power-4",
@@ -10459,7 +11253,12 @@
         "seasons": [
           4
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "4": "394/985765.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "power-5",
@@ -10472,7 +11271,12 @@
         "seasons": [
           5
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "5": "394/985766.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "power-6",
@@ -10485,7 +11289,12 @@
         "seasons": [
           6
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 60,
+        "posters": {
+          "6": "394/985767.jpg"
+        },
+        "expected": 15
       },
       {
         "key": "ghost-1",
@@ -10498,7 +11307,12 @@
         "seasons": [
           1
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 61,
+        "posters": {
+          "1": "394/985769.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "ghost-2",
@@ -10511,7 +11325,12 @@
         "seasons": [
           2
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 61,
+        "posters": {
+          "2": "394/985772.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "ghost-3",
@@ -10524,7 +11343,9 @@
         "seasons": [
           3
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 61,
+        "expected": 10
       },
       {
         "key": "ghost-4",
@@ -10537,7 +11358,9 @@
         "seasons": [
           4
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 61,
+        "expected": 10
       },
       {
         "key": "kanan-1",
@@ -10550,7 +11373,12 @@
         "seasons": [
           1
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 59,
+        "posters": {
+          "1": "394/985770.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "kanan-2",
@@ -10563,7 +11391,9 @@
         "seasons": [
           2
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 59,
+        "expected": 10
       },
       {
         "key": "kanan-3",
@@ -10576,7 +11406,9 @@
         "seasons": [
           3
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 59,
+        "expected": 10
       },
       {
         "key": "kanan-4",
@@ -10589,7 +11421,9 @@
         "seasons": [
           4
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 59,
+        "expected": 10
       },
       {
         "key": "kanan-5",
@@ -10602,7 +11436,9 @@
         "seasons": [
           5
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 59,
+        "expected": 8
       },
       {
         "key": "force-1",
@@ -10615,7 +11451,9 @@
         "seasons": [
           1
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 58,
+        "expected": 10
       },
       {
         "key": "force-2",
@@ -10628,7 +11466,9 @@
         "seasons": [
           2
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 58,
+        "expected": 10
       },
       {
         "key": "force-3",
@@ -10641,7 +11481,9 @@
         "seasons": [
           3
         ],
-        "group": "Power Universe"
+        "group": "Power Universe",
+        "minutes": 58,
+        "expected": 10
       }
     ],
     "routes": {
@@ -10684,11 +11526,34 @@
           "power-6",
           "ghost-1",
           "ghost-2",
-          "force-1",
           "ghost-3",
+          "force-1",
           "force-2",
           "ghost-4",
           "force-3"
+        ],
+        "steps": [
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "ghost-2",
+          "ghost-3@301-308",
+          "force-1",
+          "ghost-3@309-310",
+          "force-2",
+          "ghost-4@401-409",
+          "force-3@301-309",
+          "ghost-4@410",
+          "force-3@310"
         ]
       },
       "series": {
@@ -10731,7 +11596,12 @@
         "seasons": [
           1
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "1": "231/578587.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-2",
@@ -10744,7 +11614,12 @@
         "seasons": [
           2
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "2": "231/578590.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-3",
@@ -10757,7 +11632,12 @@
         "seasons": [
           3
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "3": "231/578594.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-4",
@@ -10770,7 +11650,12 @@
         "seasons": [
           4
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "4": "231/578597.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-5",
@@ -10783,7 +11668,12 @@
         "seasons": [
           5
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "5": "231/578598.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-6",
@@ -10796,7 +11686,12 @@
         "seasons": [
           6
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "6": "231/578600.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-7",
@@ -10809,7 +11704,12 @@
         "seasons": [
           7
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "7": "231/578604.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "dexter-8",
@@ -10822,7 +11722,12 @@
         "seasons": [
           8
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "8": "231/578606.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "new-blood-1",
@@ -10835,7 +11740,12 @@
         "seasons": [
           1
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 60,
+        "posters": {
+          "1": "373/933929.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "original-sin-1",
@@ -10848,7 +11758,12 @@
         "seasons": [
           1
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 50,
+        "posters": {
+          "1": "545/1364335.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "resurrection-1",
@@ -10861,7 +11776,12 @@
         "seasons": [
           1
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 53,
+        "posters": {
+          "1": "571/1428215.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "resurrection-2",
@@ -10874,7 +11794,12 @@
         "seasons": [
           2
         ],
-        "group": "Dexter"
+        "group": "Dexter",
+        "minutes": 53,
+        "posters": {
+          "2": "644/1610851.jpg"
+        },
+        "expected": 10
       }
     ],
     "routes": {
@@ -10929,7 +11854,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "1": "519/1297646.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "twd-2",
@@ -10942,7 +11872,12 @@
         "seasons": [
           2
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "2": "519/1297647.jpg"
+        },
+        "expected": 13
       },
       {
         "key": "twd-3",
@@ -10955,7 +11890,12 @@
         "seasons": [
           3
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "3": "519/1297649.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-4",
@@ -10968,7 +11908,12 @@
         "seasons": [
           4
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "4": "519/1297651.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-5",
@@ -10981,7 +11926,12 @@
         "seasons": [
           5
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "5": "519/1297653.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-6",
@@ -10994,7 +11944,12 @@
         "seasons": [
           6
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "6": "519/1297654.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-7",
@@ -11007,7 +11962,12 @@
         "seasons": [
           7
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "7": "519/1297655.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-8",
@@ -11020,7 +11980,12 @@
         "seasons": [
           8
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "8": "519/1297656.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-9",
@@ -11033,7 +11998,12 @@
         "seasons": [
           9
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "9": "519/1297658.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "twd-10",
@@ -11046,7 +12016,12 @@
         "seasons": [
           10
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "10": "519/1297643.jpg"
+        },
+        "expected": 22
       },
       {
         "key": "twd-11",
@@ -11059,7 +12034,12 @@
         "seasons": [
           11
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 62,
+        "posters": {
+          "11": "519/1297660.jpg"
+        },
+        "expected": 24
       },
       {
         "key": "fear-1",
@@ -11072,7 +12052,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "1": "149/373859.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "fear-2",
@@ -11085,7 +12070,12 @@
         "seasons": [
           2
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "2": "149/373860.jpg"
+        },
+        "expected": 15
       },
       {
         "key": "fear-3",
@@ -11098,7 +12088,12 @@
         "seasons": [
           3
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "3": "149/373862.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "fear-4",
@@ -11111,7 +12106,12 @@
         "seasons": [
           4
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "4": "212/531017.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "fear-5",
@@ -11124,7 +12124,12 @@
         "seasons": [
           5
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "5": "392/981334.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "fear-6",
@@ -11137,7 +12142,12 @@
         "seasons": [
           6
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "6": "364/911660.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "fear-7",
@@ -11150,7 +12160,12 @@
         "seasons": [
           7
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "7": "364/911661.jpg"
+        },
+        "expected": 16
       },
       {
         "key": "fear-8",
@@ -11163,7 +12178,12 @@
         "seasons": [
           8
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 58,
+        "posters": {
+          "8": "460/1151598.jpg"
+        },
+        "expected": 12
       },
       {
         "key": "beyond-1",
@@ -11176,7 +12196,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 66,
+        "posters": {
+          "1": "236/591013.jpg"
+        },
+        "expected": 10
       },
       {
         "key": "beyond-2",
@@ -11189,7 +12214,9 @@
         "seasons": [
           2
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 66,
+        "expected": 10
       },
       {
         "key": "tales-1",
@@ -11202,7 +12229,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 45,
+        "posters": {
+          "1": "421/1054808.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "city-1",
@@ -11215,7 +12247,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 52,
+        "posters": {
+          "1": "565/1414269.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "city-2",
@@ -11228,7 +12265,12 @@
         "seasons": [
           2
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 52,
+        "posters": {
+          "2": "565/1414268.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "city-3",
@@ -11241,7 +12283,12 @@
         "seasons": [
           3
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 52,
+        "posters": {
+          "3": "630/1575481.jpg"
+        },
+        "expected": 8
       },
       {
         "key": "daryl-1",
@@ -11254,7 +12301,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 69,
+        "posters": {
+          "1": "579/1449748.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "daryl-2",
@@ -11267,7 +12319,12 @@
         "seasons": [
           2
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 69,
+        "posters": {
+          "2": "579/1449750.jpg"
+        },
+        "expected": 6
       },
       {
         "key": "daryl-3",
@@ -11280,7 +12337,12 @@
         "seasons": [
           3
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 69,
+        "posters": {
+          "3": "586/1466254.jpg"
+        },
+        "expected": 7
       },
       {
         "key": "ones-1",
@@ -11293,7 +12355,12 @@
         "seasons": [
           1
         ],
-        "group": "The Walking Dead Universe"
+        "group": "The Walking Dead Universe",
+        "minutes": 74,
+        "posters": {
+          "1": "501/1253808.jpg"
+        },
+        "expected": 6
       }
     ],
     "routes": {
@@ -11363,6 +12430,41 @@
           "city-1",
           "city-2",
           "city-3"
+        ],
+        "steps": [
+          "fear-1",
+          "fear-2",
+          "fear-3@301-310",
+          "twd-1@101",
+          "fear-3@311-316",
+          "twd-1@102-106",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "twd-6",
+          "twd-7",
+          "twd-8",
+          "fear-4",
+          "tales-1",
+          "twd-9@901-905",
+          "fear-5",
+          "fear-6",
+          "fear-7",
+          "twd-9@906-916",
+          "twd-10@1001-1016",
+          "beyond-1",
+          "beyond-2",
+          "twd-10@1017-1022",
+          "twd-11",
+          "fear-8",
+          "ones-1",
+          "daryl-1",
+          "daryl-2",
+          "daryl-3",
+          "city-1",
+          "city-2",
+          "city-3"
         ]
       },
       "series": {
@@ -11397,6 +12499,3369 @@
           "daryl-2",
           "daryl-3",
           "ones-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "apes",
+    "name": "Planet of the Apes",
+    "theme": [
+      "#e9bc81",
+      "#10100e",
+      "mist",
+      "tt2103281"
+    ],
+    "nodes": [
+      {
+        "key": "tt0063442",
+        "type": "movie",
+        "imdb": "tt0063442",
+        "title": "Planet of the Apes",
+        "year": 1968,
+        "group": "Planet of the Apes",
+        "minutes": 112
+      },
+      {
+        "key": "tt0065462",
+        "type": "movie",
+        "imdb": "tt0065462",
+        "title": "Beneath the Planet of the Apes",
+        "year": 1970,
+        "group": "Planet of the Apes",
+        "minutes": 95
+      },
+      {
+        "key": "tt0067065",
+        "type": "movie",
+        "imdb": "tt0067065",
+        "title": "Escape from the Planet of the Apes",
+        "year": 1971,
+        "group": "Planet of the Apes",
+        "minutes": 98
+      },
+      {
+        "key": "tt0068408",
+        "type": "movie",
+        "imdb": "tt0068408",
+        "title": "Conquest of the Planet of the Apes",
+        "year": 1972,
+        "group": "Planet of the Apes",
+        "minutes": 88
+      },
+      {
+        "key": "tt0069768",
+        "type": "movie",
+        "imdb": "tt0069768",
+        "title": "Battle for the Planet of the Apes",
+        "year": 1973,
+        "group": "Planet of the Apes",
+        "minutes": 93
+      },
+      {
+        "key": "tt0133152",
+        "type": "movie",
+        "imdb": "tt0133152",
+        "title": "Planet of the Apes",
+        "year": 2001,
+        "group": "Planet of the Apes",
+        "minutes": 120
+      },
+      {
+        "key": "tt1318514",
+        "type": "movie",
+        "imdb": "tt1318514",
+        "title": "Rise of the Planet of the Apes",
+        "year": 2011,
+        "group": "Planet of the Apes",
+        "minutes": 105
+      },
+      {
+        "key": "tt2103281",
+        "type": "movie",
+        "imdb": "tt2103281",
+        "title": "Dawn of the Planet of the Apes",
+        "year": 2014,
+        "group": "Planet of the Apes",
+        "minutes": 130
+      },
+      {
+        "key": "tt3450958",
+        "type": "movie",
+        "imdb": "tt3450958",
+        "title": "War for the Planet of the Apes",
+        "year": 2017,
+        "group": "Planet of the Apes",
+        "minutes": 140
+      },
+      {
+        "key": "tt11389872",
+        "type": "movie",
+        "imdb": "tt11389872",
+        "title": "Kingdom of the Planet of the Apes",
+        "year": 2024,
+        "group": "Planet of the Apes",
+        "minutes": 145
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0063442",
+          "tt0065462",
+          "tt0067065",
+          "tt0068408",
+          "tt0069768",
+          "tt0133152",
+          "tt1318514",
+          "tt2103281",
+          "tt3450958",
+          "tt11389872"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0067065",
+          "tt0068408",
+          "tt0069768",
+          "tt0063442",
+          "tt0065462",
+          "tt0133152",
+          "tt1318514",
+          "tt2103281",
+          "tt3450958",
+          "tt11389872"
+        ]
+      }
+    }
+  },
+  {
+    "id": "saw",
+    "name": "Saw",
+    "theme": [
+      "#bddebc",
+      "#0a100f",
+      "grid",
+      "tt0387564"
+    ],
+    "nodes": [
+      {
+        "key": "tt0387564",
+        "type": "movie",
+        "imdb": "tt0387564",
+        "title": "Saw",
+        "year": 2004,
+        "group": "Saw",
+        "minutes": 103
+      },
+      {
+        "key": "tt0432348",
+        "type": "movie",
+        "imdb": "tt0432348",
+        "title": "Saw II",
+        "year": 2005,
+        "group": "Saw",
+        "minutes": 93
+      },
+      {
+        "key": "tt0489270",
+        "type": "movie",
+        "imdb": "tt0489270",
+        "title": "Saw III",
+        "year": 2006,
+        "group": "Saw",
+        "minutes": 108
+      },
+      {
+        "key": "tt0890870",
+        "type": "movie",
+        "imdb": "tt0890870",
+        "title": "Saw IV",
+        "year": 2007,
+        "group": "Saw",
+        "minutes": 93
+      },
+      {
+        "key": "tt1132626",
+        "type": "movie",
+        "imdb": "tt1132626",
+        "title": "Saw V",
+        "year": 2008,
+        "group": "Saw",
+        "minutes": 95
+      },
+      {
+        "key": "tt1233227",
+        "type": "movie",
+        "imdb": "tt1233227",
+        "title": "Saw VI",
+        "year": 2009,
+        "group": "Saw",
+        "minutes": 90
+      },
+      {
+        "key": "tt1477076",
+        "type": "movie",
+        "imdb": "tt1477076",
+        "title": "Saw 3D",
+        "year": 2010,
+        "group": "Saw",
+        "minutes": 90
+      },
+      {
+        "key": "tt3348730",
+        "type": "movie",
+        "imdb": "tt3348730",
+        "title": "Jigsaw",
+        "year": 2017,
+        "group": "Saw",
+        "minutes": 91
+      },
+      {
+        "key": "tt10342730",
+        "type": "movie",
+        "imdb": "tt10342730",
+        "title": "Spiral: From the Book of Saw",
+        "year": 2021,
+        "group": "Saw",
+        "minutes": 93
+      },
+      {
+        "key": "tt21807222",
+        "type": "movie",
+        "imdb": "tt21807222",
+        "title": "Saw X",
+        "year": 2023,
+        "group": "Saw",
+        "minutes": 118
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0387564",
+          "tt0432348",
+          "tt0489270",
+          "tt0890870",
+          "tt1132626",
+          "tt1233227",
+          "tt1477076",
+          "tt3348730",
+          "tt10342730",
+          "tt21807222"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0387564",
+          "tt21807222",
+          "tt0432348",
+          "tt0489270",
+          "tt0890870",
+          "tt1132626",
+          "tt1233227",
+          "tt1477076",
+          "tt3348730",
+          "tt10342730"
+        ]
+      }
+    }
+  },
+  {
+    "id": "monsterverse",
+    "name": "MonsterVerse",
+    "theme": [
+      "#6bc9e2",
+      "#06101a",
+      "mist",
+      "tt5034838"
+    ],
+    "nodes": [
+      {
+        "key": "tt0831387",
+        "type": "movie",
+        "imdb": "tt0831387",
+        "title": "Godzilla",
+        "year": 2014,
+        "group": "MonsterVerse",
+        "minutes": 123
+      },
+      {
+        "key": "tt3731562",
+        "type": "movie",
+        "imdb": "tt3731562",
+        "title": "Kong: Skull Island",
+        "year": 2017,
+        "group": "MonsterVerse",
+        "minutes": 118
+      },
+      {
+        "key": "tt3741700",
+        "type": "movie",
+        "imdb": "tt3741700",
+        "title": "Godzilla: King of the Monsters",
+        "year": 2019,
+        "group": "MonsterVerse",
+        "minutes": 132
+      },
+      {
+        "key": "tt5034838",
+        "type": "movie",
+        "imdb": "tt5034838",
+        "title": "Godzilla vs. Kong",
+        "year": 2021,
+        "group": "MonsterVerse",
+        "minutes": 114
+      },
+      {
+        "key": "tt14539740",
+        "type": "movie",
+        "imdb": "tt14539740",
+        "title": "Godzilla X Kong: The New Empire",
+        "year": 2024,
+        "group": "MonsterVerse",
+        "minutes": 115
+      },
+      {
+        "key": "tt17220216-1",
+        "type": "tv",
+        "imdb": "tt17220216",
+        "title": "Monarch: Legacy of Monsters (Season 1)",
+        "year": 2023,
+        "group": "Monarch: Legacy of Monsters",
+        "seasons": [
+          1
+        ],
+        "minutes": 47,
+        "posters": {
+          "1": "611/1529911.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt17220216-2",
+        "type": "tv",
+        "imdb": "tt17220216",
+        "title": "Monarch: Legacy of Monsters (Season 2)",
+        "year": 2026,
+        "group": "Monarch: Legacy of Monsters",
+        "seasons": [
+          2
+        ],
+        "minutes": 47,
+        "posters": {
+          "2": "611/1529910.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt13929756-1",
+        "type": "tv",
+        "imdb": "tt13929756",
+        "title": "Skull Island (Season 1)",
+        "year": 2023,
+        "group": "Skull Island",
+        "seasons": [
+          1
+        ],
+        "minutes": 23,
+        "expected": 8
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0831387",
+          "tt3731562",
+          "tt3741700",
+          "tt5034838",
+          "tt13929756-1",
+          "tt17220216-1",
+          "tt14539740",
+          "tt17220216-2"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt3731562",
+          "tt13929756-1",
+          "tt0831387",
+          "tt17220216-1",
+          "tt17220216-2",
+          "tt3741700",
+          "tt5034838",
+          "tt14539740"
+        ]
+      }
+    }
+  },
+  {
+    "id": "matrix",
+    "name": "The Matrix",
+    "theme": [
+      "#68f193",
+      "#05120b",
+      "grid",
+      "tt0133093"
+    ],
+    "nodes": [
+      {
+        "key": "tt0133093",
+        "type": "movie",
+        "imdb": "tt0133093",
+        "title": "The Matrix",
+        "year": 1999,
+        "group": "The Matrix",
+        "minutes": 136
+      },
+      {
+        "key": "tt0234215",
+        "type": "movie",
+        "imdb": "tt0234215",
+        "title": "The Matrix Reloaded",
+        "year": 2003,
+        "group": "The Matrix",
+        "minutes": 138
+      },
+      {
+        "key": "tt0328832",
+        "type": "movie",
+        "imdb": "tt0328832",
+        "title": "The Animatrix",
+        "year": 2003,
+        "group": "The Matrix",
+        "minutes": 102
+      },
+      {
+        "key": "tt0242653",
+        "type": "movie",
+        "imdb": "tt0242653",
+        "title": "The Matrix Revolutions",
+        "year": 2003,
+        "group": "The Matrix",
+        "minutes": 129
+      },
+      {
+        "key": "tt10838180",
+        "type": "movie",
+        "imdb": "tt10838180",
+        "title": "The Matrix Resurrections",
+        "year": 2021,
+        "group": "The Matrix",
+        "minutes": 148
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0133093",
+          "tt0242653",
+          "tt0234215",
+          "tt0328832",
+          "tt10838180"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0328832",
+          "tt0133093",
+          "tt0234215",
+          "tt0242653",
+          "tt10838180"
+        ]
+      }
+    }
+  },
+  {
+    "id": "terminator",
+    "name": "Terminator",
+    "theme": [
+      "#f58971",
+      "#0f1015",
+      "lines",
+      "tt0103064"
+    ],
+    "nodes": [
+      {
+        "key": "tt0088247",
+        "type": "movie",
+        "imdb": "tt0088247",
+        "title": "The Terminator",
+        "year": 1984,
+        "group": "Terminator",
+        "minutes": 108
+      },
+      {
+        "key": "tt0103064",
+        "type": "movie",
+        "imdb": "tt0103064",
+        "title": "Terminator 2: Judgment Day",
+        "year": 1991,
+        "group": "Terminator",
+        "minutes": 137
+      },
+      {
+        "key": "tt0181852",
+        "type": "movie",
+        "imdb": "tt0181852",
+        "title": "Terminator 3: Rise of the Machines",
+        "year": 2003,
+        "group": "Terminator",
+        "minutes": 109
+      },
+      {
+        "key": "tt0438488",
+        "type": "movie",
+        "imdb": "tt0438488",
+        "title": "Terminator Salvation",
+        "year": 2009,
+        "group": "Terminator",
+        "minutes": 115
+      },
+      {
+        "key": "tt1340138",
+        "type": "movie",
+        "imdb": "tt1340138",
+        "title": "Terminator Genisys",
+        "year": 2015,
+        "group": "Terminator",
+        "minutes": 126
+      },
+      {
+        "key": "tt6450804",
+        "type": "movie",
+        "imdb": "tt6450804",
+        "title": "Terminator: Dark Fate",
+        "year": 2019,
+        "group": "Terminator",
+        "minutes": 128
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0088247",
+          "tt0103064",
+          "tt0181852",
+          "tt0438488",
+          "tt1340138",
+          "tt6450804"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0088247",
+          "tt0103064",
+          "tt0181852",
+          "tt1340138",
+          "tt0438488",
+          "tt6450804"
+        ]
+      }
+    }
+  },
+  {
+    "id": "purge",
+    "name": "The Purge",
+    "theme": [
+      "#a5c9f8",
+      "#10101c",
+      "stars",
+      "tt2184339"
+    ],
+    "nodes": [
+      {
+        "key": "tt2184339",
+        "type": "movie",
+        "imdb": "tt2184339",
+        "title": "The Purge",
+        "year": 2013,
+        "group": "The Purge",
+        "minutes": 85
+      },
+      {
+        "key": "tt2975578",
+        "type": "movie",
+        "imdb": "tt2975578",
+        "title": "The Purge: Anarchy",
+        "year": 2014,
+        "group": "The Purge",
+        "minutes": 103
+      },
+      {
+        "key": "tt4094724",
+        "type": "movie",
+        "imdb": "tt4094724",
+        "title": "The Purge: Election Year",
+        "year": 2016,
+        "group": "The Purge",
+        "minutes": 109
+      },
+      {
+        "key": "tt6133466",
+        "type": "movie",
+        "imdb": "tt6133466",
+        "title": "The First Purge",
+        "year": 2018,
+        "group": "The Purge",
+        "minutes": 97
+      },
+      {
+        "key": "tt6110648-1",
+        "type": "tv",
+        "imdb": "tt6110648",
+        "title": "The Purge (Season 1)",
+        "year": 2018,
+        "group": "The Purge",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "215/539045.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt6110648-2",
+        "type": "tv",
+        "imdb": "tt6110648",
+        "title": "The Purge (Season 2)",
+        "year": 2019,
+        "group": "The Purge",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 10
+      },
+      {
+        "key": "tt10327252",
+        "type": "movie",
+        "imdb": "tt10327252",
+        "title": "The Forever Purge",
+        "year": 2021,
+        "group": "The Purge",
+        "minutes": 103
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt2184339",
+          "tt2975578",
+          "tt4094724",
+          "tt6133466",
+          "tt6110648-1",
+          "tt6110648-2",
+          "tt10327252"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt6133466",
+          "tt2184339",
+          "tt2975578",
+          "tt6110648-1",
+          "tt6110648-2",
+          "tt4094724",
+          "tt10327252"
+        ]
+      }
+    }
+  },
+  {
+    "id": "breaking-bad",
+    "name": "Breaking Bad",
+    "theme": [
+      "#b0d870",
+      "#09140d",
+      "grid",
+      "tt0903747"
+    ],
+    "nodes": [
+      {
+        "key": "tt0903747-1",
+        "type": "tv",
+        "imdb": "tt0903747",
+        "title": "Breaking Bad (Season 1)",
+        "year": 2008,
+        "group": "Breaking Bad",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "405/1012791.jpg"
+        },
+        "expected": 7
+      },
+      {
+        "key": "tt0903747-2",
+        "type": "tv",
+        "imdb": "tt0903747",
+        "title": "Breaking Bad (Season 2)",
+        "year": 2009,
+        "group": "Breaking Bad",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "405/1012792.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt0903747-3",
+        "type": "tv",
+        "imdb": "tt0903747",
+        "title": "Breaking Bad (Season 3)",
+        "year": 2010,
+        "group": "Breaking Bad",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "405/1012793.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt0903747-4",
+        "type": "tv",
+        "imdb": "tt0903747",
+        "title": "Breaking Bad (Season 4)",
+        "year": 2011,
+        "group": "Breaking Bad",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "405/1012794.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt0903747-5",
+        "type": "tv",
+        "imdb": "tt0903747",
+        "title": "Breaking Bad (Season 5)",
+        "year": 2012,
+        "group": "Breaking Bad",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "405/1012795.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt3032476-1",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 1)",
+        "year": 2015,
+        "group": "Better Call Saul",
+        "seasons": [
+          1
+        ],
+        "minutes": 64,
+        "posters": {
+          "1": "400/1000649.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3032476-2",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 2)",
+        "year": 2016,
+        "group": "Better Call Saul",
+        "seasons": [
+          2
+        ],
+        "minutes": 64,
+        "posters": {
+          "2": "400/1000650.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3032476-3",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 3)",
+        "year": 2017,
+        "group": "Better Call Saul",
+        "seasons": [
+          3
+        ],
+        "minutes": 64,
+        "posters": {
+          "3": "400/1000651.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3032476-4",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 4)",
+        "year": 2018,
+        "group": "Better Call Saul",
+        "seasons": [
+          4
+        ],
+        "minutes": 64,
+        "posters": {
+          "4": "400/1000652.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3032476-5",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 5)",
+        "year": 2020,
+        "group": "Better Call Saul",
+        "seasons": [
+          5
+        ],
+        "minutes": 64,
+        "posters": {
+          "5": "400/1000653.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3032476-6",
+        "type": "tv",
+        "imdb": "tt3032476",
+        "title": "Better Call Saul (Season 6)",
+        "year": 2022,
+        "group": "Better Call Saul",
+        "seasons": [
+          6
+        ],
+        "minutes": 64,
+        "posters": {
+          "6": "405/1013247.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt9243946",
+        "type": "movie",
+        "imdb": "tt9243946",
+        "title": "El Camino: A Breaking Bad Movie",
+        "year": 2019,
+        "group": "Breaking Bad",
+        "minutes": 123
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0903747-1",
+          "tt0903747-2",
+          "tt0903747-3",
+          "tt0903747-4",
+          "tt0903747-5",
+          "tt3032476-1",
+          "tt3032476-2",
+          "tt3032476-3",
+          "tt3032476-4",
+          "tt9243946",
+          "tt3032476-5",
+          "tt3032476-6"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt3032476-1",
+          "tt3032476-2",
+          "tt3032476-3",
+          "tt3032476-4",
+          "tt3032476-5",
+          "tt3032476-6",
+          "tt0903747-1",
+          "tt0903747-2",
+          "tt0903747-3",
+          "tt0903747-4",
+          "tt0903747-5",
+          "tt9243946"
+        ],
+        "steps": [
+          "tt3032476-1",
+          "tt3032476-2",
+          "tt3032476-3",
+          "tt3032476-4",
+          "tt3032476-5",
+          "tt3032476-6@601-609",
+          "tt0903747-1",
+          "tt0903747-2",
+          "tt0903747-3",
+          "tt0903747-4",
+          "tt0903747-5",
+          "tt9243946",
+          "tt3032476-6@610-613"
+        ]
+      }
+    }
+  },
+  {
+    "id": "game-of-thrones",
+    "name": "Game of Thrones",
+    "theme": [
+      "#adcaff",
+      "#0c1019",
+      "mist",
+      "tt0944947"
+    ],
+    "nodes": [
+      {
+        "key": "tt0944947-1",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 1)",
+        "year": 2011,
+        "group": "Game of Thrones",
+        "seasons": [
+          1
+        ],
+        "minutes": 61,
+        "posters": {
+          "1": "24/60659.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-2",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 2)",
+        "year": 2012,
+        "group": "Game of Thrones",
+        "seasons": [
+          2
+        ],
+        "minutes": 61,
+        "posters": {
+          "2": "24/60660.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-3",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 3)",
+        "year": 2013,
+        "group": "Game of Thrones",
+        "seasons": [
+          3
+        ],
+        "minutes": 61,
+        "posters": {
+          "3": "24/60661.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-4",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 4)",
+        "year": 2014,
+        "group": "Game of Thrones",
+        "seasons": [
+          4
+        ],
+        "minutes": 61,
+        "posters": {
+          "4": "24/60662.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-5",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 5)",
+        "year": 2015,
+        "group": "Game of Thrones",
+        "seasons": [
+          5
+        ],
+        "minutes": 61,
+        "posters": {
+          "5": "24/60663.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-6",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 6)",
+        "year": 2016,
+        "group": "Game of Thrones",
+        "seasons": [
+          6
+        ],
+        "minutes": 61,
+        "posters": {
+          "6": "24/60664.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt0944947-7",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 7)",
+        "year": 2017,
+        "group": "Game of Thrones",
+        "seasons": [
+          7
+        ],
+        "minutes": 61,
+        "posters": {
+          "7": "394/987293.jpg"
+        },
+        "expected": 7
+      },
+      {
+        "key": "tt0944947-8",
+        "type": "tv",
+        "imdb": "tt0944947",
+        "title": "Game of Thrones (Season 8)",
+        "year": 2019,
+        "group": "Game of Thrones",
+        "seasons": [
+          8
+        ],
+        "minutes": 61,
+        "posters": {
+          "8": "394/987294.jpg"
+        },
+        "expected": 6
+      },
+      {
+        "key": "tt11198330-1",
+        "type": "tv",
+        "imdb": "tt11198330",
+        "title": "House of the Dragon (Season 1)",
+        "year": 2022,
+        "group": "House of the Dragon",
+        "seasons": [
+          1
+        ],
+        "minutes": 66,
+        "posters": {
+          "1": "624/1560448.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt11198330-2",
+        "type": "tv",
+        "imdb": "tt11198330",
+        "title": "House of the Dragon (Season 2)",
+        "year": 2024,
+        "group": "House of the Dragon",
+        "seasons": [
+          2
+        ],
+        "minutes": 66,
+        "posters": {
+          "2": "624/1560447.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt11198330-3",
+        "type": "tv",
+        "imdb": "tt11198330",
+        "title": "House of the Dragon (Season 3)",
+        "year": 2026,
+        "group": "House of the Dragon",
+        "seasons": [
+          3
+        ],
+        "minutes": 66,
+        "posters": {
+          "3": "624/1560445.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt27497448-1",
+        "type": "tv",
+        "imdb": "tt27497448",
+        "title": "A Knight of the Seven Kingdoms (Season 1)",
+        "year": 2026,
+        "group": "A Knight of the Seven Kingdoms",
+        "seasons": [
+          1
+        ],
+        "minutes": 37,
+        "posters": {
+          "1": "609/1524078.jpg"
+        },
+        "expected": 6
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0944947-1",
+          "tt0944947-2",
+          "tt0944947-3",
+          "tt0944947-4",
+          "tt0944947-5",
+          "tt0944947-6",
+          "tt0944947-7",
+          "tt0944947-8",
+          "tt11198330-1",
+          "tt11198330-2",
+          "tt27497448-1",
+          "tt11198330-3"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt11198330-1",
+          "tt11198330-2",
+          "tt11198330-3",
+          "tt27497448-1",
+          "tt0944947-1",
+          "tt0944947-2",
+          "tt0944947-3",
+          "tt0944947-4",
+          "tt0944947-5",
+          "tt0944947-6",
+          "tt0944947-7",
+          "tt0944947-8"
+        ]
+      }
+    }
+  },
+  {
+    "id": "yellowstone",
+    "name": "Yellowstone",
+    "theme": [
+      "#f1b878",
+      "#171109",
+      "mist",
+      "tt4236770"
+    ],
+    "nodes": [
+      {
+        "key": "tt4236770-1",
+        "type": "tv",
+        "imdb": "tt4236770",
+        "title": "Yellowstone (Season 1)",
+        "year": 2018,
+        "group": "Yellowstone",
+        "seasons": [
+          1
+        ],
+        "minutes": 67,
+        "posters": {
+          "1": "392/980849.jpg"
+        },
+        "expected": 9
+      },
+      {
+        "key": "tt4236770-2",
+        "type": "tv",
+        "imdb": "tt4236770",
+        "title": "Yellowstone (Season 2)",
+        "year": 2019,
+        "group": "Yellowstone",
+        "seasons": [
+          2
+        ],
+        "minutes": 67,
+        "posters": {
+          "2": "392/980848.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt4236770-3",
+        "type": "tv",
+        "imdb": "tt4236770",
+        "title": "Yellowstone (Season 3)",
+        "year": 2020,
+        "group": "Yellowstone",
+        "seasons": [
+          3
+        ],
+        "minutes": 67,
+        "posters": {
+          "3": "392/980850.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt4236770-4",
+        "type": "tv",
+        "imdb": "tt4236770",
+        "title": "Yellowstone (Season 4)",
+        "year": 2021,
+        "group": "Yellowstone",
+        "seasons": [
+          4
+        ],
+        "minutes": 67,
+        "posters": {
+          "4": "394/985726.jpg"
+        }
+      },
+      {
+        "key": "tt4236770-5",
+        "type": "tv",
+        "imdb": "tt4236770",
+        "title": "Yellowstone (Season 5)",
+        "year": 2022,
+        "group": "Yellowstone",
+        "seasons": [
+          5
+        ],
+        "minutes": 67,
+        "posters": {
+          "5": "439/1098095.jpg"
+        },
+        "expected": 14
+      },
+      {
+        "key": "tt13991232-1",
+        "type": "tv",
+        "imdb": "tt13991232",
+        "title": "1883 (Season 1)",
+        "year": 2021,
+        "group": "1883",
+        "seasons": [
+          1
+        ],
+        "minutes": 56,
+        "posters": {
+          "1": "436/1092203.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt18335752-1",
+        "type": "tv",
+        "imdb": "tt18335752",
+        "title": "1923 (Season 1)",
+        "year": 2022,
+        "group": "1923",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "449/1123502.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt18335752-2",
+        "type": "tv",
+        "imdb": "tt18335752",
+        "title": "1923 (Season 2)",
+        "year": 2025,
+        "group": "1923",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "554/1387445.jpg"
+        },
+        "expected": 7
+      },
+      {
+        "key": "tt36849871-1",
+        "type": "tv",
+        "imdb": "tt36849871",
+        "title": "Marshals (Season 1)",
+        "year": 2026,
+        "group": "Marshals",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "615/1539991.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt34991493-1",
+        "type": "tv",
+        "imdb": "tt34991493",
+        "title": "Dutton Ranch (Season 1)",
+        "year": 2026,
+        "group": "Dutton Ranch",
+        "seasons": [
+          1
+        ],
+        "minutes": 48,
+        "posters": {
+          "1": "625/1563071.jpg"
+        },
+        "expected": 9
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt4236770-1",
+          "tt4236770-2",
+          "tt4236770-3",
+          "tt4236770-4",
+          "tt13991232-1",
+          "tt4236770-5",
+          "tt18335752-1",
+          "tt18335752-2",
+          "tt36849871-1",
+          "tt34991493-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt13991232-1",
+          "tt18335752-1",
+          "tt18335752-2",
+          "tt4236770-1",
+          "tt4236770-2",
+          "tt4236770-3",
+          "tt4236770-4",
+          "tt4236770-5",
+          "tt36849871-1",
+          "tt34991493-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "stargate",
+    "name": "Stargate",
+    "theme": [
+      "#54d6ee",
+      "#081221",
+      "stars",
+      "tt0118480"
+    ],
+    "nodes": [
+      {
+        "key": "tt0111282",
+        "type": "movie",
+        "imdb": "tt0111282",
+        "title": "Stargate",
+        "year": 1994,
+        "group": "Stargate",
+        "minutes": 121
+      },
+      {
+        "key": "tt0118480-1",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 1)",
+        "year": 1997,
+        "group": "Stargate SG-1",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "261/653998.jpg"
+        },
+        "expected": 21
+      },
+      {
+        "key": "tt0118480-2",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 2)",
+        "year": 1998,
+        "group": "Stargate SG-1",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "482/1206167.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-3",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 3)",
+        "year": 1999,
+        "group": "Stargate SG-1",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "261/654000.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-4",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 4)",
+        "year": 2000,
+        "group": "Stargate SG-1",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "261/654002.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-5",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 5)",
+        "year": 2001,
+        "group": "Stargate SG-1",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "261/654003.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-6",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 6)",
+        "year": 2002,
+        "group": "Stargate SG-1",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "posters": {
+          "6": "261/654004.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-7",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 7)",
+        "year": 2003,
+        "group": "Stargate SG-1",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "posters": {
+          "7": "261/654005.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt0118480-8",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 8)",
+        "year": 2004,
+        "group": "Stargate SG-1",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "posters": {
+          "8": "261/654006.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0118480-9",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 9)",
+        "year": 2005,
+        "group": "Stargate SG-1",
+        "seasons": [
+          9
+        ],
+        "minutes": 60,
+        "posters": {
+          "9": "261/654007.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0118480-10",
+        "type": "tv",
+        "imdb": "tt0118480",
+        "title": "Stargate SG-1 (Season 10)",
+        "year": 2006,
+        "group": "Stargate SG-1",
+        "seasons": [
+          10
+        ],
+        "minutes": 60,
+        "posters": {
+          "10": "261/654008.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0374455-1",
+        "type": "tv",
+        "imdb": "tt0374455",
+        "title": "Stargate Atlantis (Season 1)",
+        "year": 2004,
+        "group": "Stargate Atlantis",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "407/1019910.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0374455-2",
+        "type": "tv",
+        "imdb": "tt0374455",
+        "title": "Stargate Atlantis (Season 2)",
+        "year": 2005,
+        "group": "Stargate Atlantis",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "407/1019911.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0374455-3",
+        "type": "tv",
+        "imdb": "tt0374455",
+        "title": "Stargate Atlantis (Season 3)",
+        "year": 2006,
+        "group": "Stargate Atlantis",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "407/1019912.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0374455-4",
+        "type": "tv",
+        "imdb": "tt0374455",
+        "title": "Stargate Atlantis (Season 4)",
+        "year": 2007,
+        "group": "Stargate Atlantis",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "407/1019913.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0374455-5",
+        "type": "tv",
+        "imdb": "tt0374455",
+        "title": "Stargate Atlantis (Season 5)",
+        "year": 2008,
+        "group": "Stargate Atlantis",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "407/1019914.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0942903",
+        "type": "movie",
+        "imdb": "tt0942903",
+        "title": "Stargate: The Ark of Truth",
+        "year": 2008,
+        "group": "Stargate",
+        "minutes": 101
+      },
+      {
+        "key": "tt0929629",
+        "type": "movie",
+        "imdb": "tt0929629",
+        "title": "Stargate: Continuum",
+        "year": 2008,
+        "group": "Stargate",
+        "minutes": 98
+      },
+      {
+        "key": "tt1286039-1",
+        "type": "tv",
+        "imdb": "tt1286039",
+        "title": "Stargate Universe (Season 1)",
+        "year": 2009,
+        "group": "Stargate Universe",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "50/127123.jpg"
+        }
+      },
+      {
+        "key": "tt1286039-2",
+        "type": "tv",
+        "imdb": "tt1286039",
+        "title": "Stargate Universe (Season 2)",
+        "year": 2010,
+        "group": "Stargate Universe",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "482/1206166.jpg"
+        }
+      },
+      {
+        "key": "tt7161862-1",
+        "type": "tv",
+        "imdb": "tt7161862",
+        "title": "Stargate: Origins (Season 1)",
+        "year": 2018,
+        "group": "Stargate: Origins",
+        "seasons": [
+          1
+        ],
+        "minutes": 10,
+        "expected": 10
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0111282",
+          "tt0118480-1",
+          "tt0118480-2",
+          "tt0118480-3",
+          "tt0118480-4",
+          "tt0118480-5",
+          "tt0118480-6",
+          "tt0118480-7",
+          "tt0118480-8",
+          "tt0374455-1",
+          "tt0118480-9",
+          "tt0374455-2",
+          "tt0118480-10",
+          "tt0374455-3",
+          "tt0374455-4",
+          "tt0942903",
+          "tt0929629",
+          "tt0374455-5",
+          "tt1286039-1",
+          "tt1286039-2",
+          "tt7161862-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt7161862-1",
+          "tt0111282",
+          "tt0118480-1",
+          "tt0118480-2",
+          "tt0118480-3",
+          "tt0118480-4",
+          "tt0118480-5",
+          "tt0118480-6",
+          "tt0118480-7",
+          "tt0118480-8",
+          "tt0374455-1",
+          "tt0118480-9",
+          "tt0374455-2",
+          "tt0118480-10",
+          "tt0374455-3",
+          "tt0942903",
+          "tt0374455-4",
+          "tt0374455-5",
+          "tt0929629",
+          "tt1286039-1",
+          "tt1286039-2"
+        ],
+        "steps": [
+          "tt7161862-1",
+          "tt0111282",
+          "tt0118480-1",
+          "tt0118480-2",
+          "tt0118480-3",
+          "tt0118480-4",
+          "tt0118480-5",
+          "tt0118480-6",
+          "tt0118480-7",
+          "tt0118480-8",
+          "tt0374455-1",
+          "tt0118480-9",
+          "tt0374455-2",
+          "tt0118480-10",
+          "tt0374455-3",
+          "tt0942903",
+          "tt0374455-4",
+          "tt0374455-5@501",
+          "tt0929629",
+          "tt0374455-5@502-599",
+          "tt1286039-1",
+          "tt1286039-2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "witcher",
+    "name": "The Witcher",
+    "theme": [
+      "#cad3df",
+      "#101216",
+      "mist",
+      "tt5180504"
+    ],
+    "nodes": [
+      {
+        "key": "tt5180504-1",
+        "type": "tv",
+        "imdb": "tt5180504",
+        "title": "The Witcher (Season 1)",
+        "year": 2019,
+        "group": "The Witcher",
+        "seasons": [
+          1
+        ],
+        "minutes": 57,
+        "posters": {
+          "1": "232/580518.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt5180504-2",
+        "type": "tv",
+        "imdb": "tt5180504",
+        "title": "The Witcher (Season 2)",
+        "year": 2021,
+        "group": "The Witcher",
+        "seasons": [
+          2
+        ],
+        "minutes": 57,
+        "posters": {
+          "2": "385/964582.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt5180504-3",
+        "type": "tv",
+        "imdb": "tt5180504",
+        "title": "The Witcher (Season 3)",
+        "year": 2023,
+        "group": "The Witcher",
+        "seasons": [
+          3
+        ],
+        "minutes": 57,
+        "posters": {
+          "3": "459/1147977.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt5180504-4",
+        "type": "tv",
+        "imdb": "tt5180504",
+        "title": "The Witcher (Season 4)",
+        "year": 2025,
+        "group": "The Witcher",
+        "seasons": [
+          4
+        ],
+        "minutes": 57,
+        "posters": {
+          "4": "587/1469223.jpg"
+        },
+        "expected": 8
+      },
+      {
+        "key": "tt11657662",
+        "type": "movie",
+        "imdb": "tt11657662",
+        "title": "The Witcher: Nightmare of the Wolf",
+        "year": 2021,
+        "group": "The Witcher",
+        "minutes": 83
+      },
+      {
+        "key": "tt12785720-1",
+        "type": "tv",
+        "imdb": "tt12785720",
+        "title": "The Witcher: Blood Origin (Season 1)",
+        "year": 2022,
+        "group": "The Witcher: Blood Origin",
+        "seasons": [
+          1
+        ],
+        "minutes": 52,
+        "posters": {
+          "1": "430/1075722.jpg"
+        },
+        "expected": 4
+      },
+      {
+        "key": "tt15495150",
+        "type": "movie",
+        "imdb": "tt15495150",
+        "title": "The Witcher: Sirens of the Deep",
+        "year": 2025,
+        "group": "The Witcher",
+        "minutes": 92
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt5180504-1",
+          "tt11657662",
+          "tt5180504-2",
+          "tt12785720-1",
+          "tt5180504-3",
+          "tt15495150",
+          "tt5180504-4"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt12785720-1",
+          "tt11657662",
+          "tt5180504-1",
+          "tt15495150",
+          "tt5180504-2",
+          "tt5180504-3",
+          "tt5180504-4"
+        ],
+        "steps": [
+          "tt12785720-1",
+          "tt11657662",
+          "tt5180504-1@101-105",
+          "tt15495150",
+          "tt5180504-1@106-108",
+          "tt5180504-2",
+          "tt5180504-3",
+          "tt5180504-4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "battlestar",
+    "name": "Battlestar Galactica",
+    "theme": [
+      "#e9985d",
+      "#110c0a",
+      "stars",
+      "tt0407362"
+    ],
+    "nodes": [
+      {
+        "key": "tt0314979-1",
+        "type": "tv",
+        "imdb": "tt0314979",
+        "title": "Battlestar Galactica Miniseries (Season 1)",
+        "year": 2003,
+        "group": "Battlestar Galactica Miniseries",
+        "seasons": [
+          1
+        ],
+        "minutes": 90,
+        "expected": 2
+      },
+      {
+        "key": "tt0407362-1",
+        "type": "tv",
+        "imdb": "tt0407362",
+        "title": "Battlestar Galactica (Season 1)",
+        "year": 2004,
+        "group": "Battlestar Galactica",
+        "seasons": [
+          1
+        ],
+        "minutes": 61,
+        "posters": {
+          "1": "14/37278.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt0407362-2",
+        "type": "tv",
+        "imdb": "tt0407362",
+        "title": "Battlestar Galactica (Season 2)",
+        "year": 2005,
+        "group": "Battlestar Galactica",
+        "seasons": [
+          2
+        ],
+        "minutes": 61,
+        "posters": {
+          "2": "14/37277.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0407362-3",
+        "type": "tv",
+        "imdb": "tt0407362",
+        "title": "Battlestar Galactica (Season 3)",
+        "year": 2006,
+        "group": "Battlestar Galactica",
+        "seasons": [
+          3
+        ],
+        "minutes": 61,
+        "posters": {
+          "3": "14/37276.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0407362-4",
+        "type": "tv",
+        "imdb": "tt0407362",
+        "title": "Battlestar Galactica (Season 4)",
+        "year": 2008,
+        "group": "Battlestar Galactica",
+        "seasons": [
+          4
+        ],
+        "minutes": 61,
+        "posters": {
+          "4": "14/37275.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt0991178",
+        "type": "movie",
+        "imdb": "tt0991178",
+        "title": "Battlestar Galactica: Razor",
+        "year": 2007,
+        "group": "Battlestar Galactica",
+        "minutes": 88
+      },
+      {
+        "key": "tt1286130",
+        "type": "movie",
+        "imdb": "tt1286130",
+        "title": "Battlestar Galactica: The Plan",
+        "year": 2009,
+        "group": "Battlestar Galactica",
+        "minutes": 112
+      },
+      {
+        "key": "tt0799862-1",
+        "type": "tv",
+        "imdb": "tt0799862",
+        "title": "Caprica (Season 1)",
+        "year": 2010,
+        "group": "Caprica",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "422/1055817.jpg"
+        },
+        "expected": 18
+      },
+      {
+        "key": "tt1704292",
+        "type": "movie",
+        "imdb": "tt1704292",
+        "title": "Battlestar Galactica: Blood & Chrome",
+        "year": 2012,
+        "group": "Battlestar Galactica",
+        "minutes": 91
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0314979-1",
+          "tt0407362-1",
+          "tt0407362-2",
+          "tt0407362-3",
+          "tt0991178",
+          "tt0407362-4",
+          "tt1286130",
+          "tt0799862-1",
+          "tt1704292"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0799862-1",
+          "tt1704292",
+          "tt0314979-1",
+          "tt0407362-1",
+          "tt0407362-2",
+          "tt0991178",
+          "tt0407362-3",
+          "tt0407362-4",
+          "tt1286130"
+        ]
+      }
+    }
+  },
+  {
+    "id": "resident-evil",
+    "name": "Resident Evil",
+    "theme": [
+      "#ee7c84",
+      "#13090e",
+      "grid",
+      "tt0120804"
+    ],
+    "nodes": [
+      {
+        "key": "tt0120804",
+        "type": "movie",
+        "imdb": "tt0120804",
+        "title": "Resident Evil",
+        "year": 2002,
+        "group": "Resident Evil",
+        "minutes": 100
+      },
+      {
+        "key": "tt0318627",
+        "type": "movie",
+        "imdb": "tt0318627",
+        "title": "Resident Evil: Apocalypse",
+        "year": 2004,
+        "group": "Resident Evil",
+        "minutes": 94
+      },
+      {
+        "key": "tt0432021",
+        "type": "movie",
+        "imdb": "tt0432021",
+        "title": "Resident Evil: Extinction",
+        "year": 2007,
+        "group": "Resident Evil",
+        "minutes": 94
+      },
+      {
+        "key": "tt1220634",
+        "type": "movie",
+        "imdb": "tt1220634",
+        "title": "Resident Evil: Afterlife",
+        "year": 2010,
+        "group": "Resident Evil",
+        "minutes": 97
+      },
+      {
+        "key": "tt1855325",
+        "type": "movie",
+        "imdb": "tt1855325",
+        "title": "Resident Evil: Retribution",
+        "year": 2012,
+        "group": "Resident Evil",
+        "minutes": 95
+      },
+      {
+        "key": "tt2592614",
+        "type": "movie",
+        "imdb": "tt2592614",
+        "title": "Resident Evil: The Final Chapter",
+        "year": 2016,
+        "group": "Resident Evil",
+        "minutes": 107
+      },
+      {
+        "key": "tt1174954",
+        "type": "movie",
+        "imdb": "tt1174954",
+        "title": "Resident Evil: Degeneration",
+        "year": 2008,
+        "group": "Resident Evil",
+        "minutes": 97
+      },
+      {
+        "key": "tt1753496",
+        "type": "movie",
+        "imdb": "tt1753496",
+        "title": "Resident Evil: Damnation",
+        "year": 2012,
+        "group": "Resident Evil",
+        "minutes": 100
+      },
+      {
+        "key": "tt5776208",
+        "type": "movie",
+        "imdb": "tt5776208",
+        "title": "Resident Evil: Vendetta",
+        "year": 2017,
+        "group": "Resident Evil",
+        "minutes": 97
+      },
+      {
+        "key": "tt13173144-1",
+        "type": "tv",
+        "imdb": "tt13173144",
+        "title": "Resident Evil: Infinite Darkness (Season 1)",
+        "year": 2021,
+        "group": "Resident Evil: Infinite Darkness",
+        "seasons": [
+          1
+        ],
+        "minutes": 26,
+        "expected": 4
+      },
+      {
+        "key": "tt26674627",
+        "type": "movie",
+        "imdb": "tt26674627",
+        "title": "Resident Evil: Death Island",
+        "year": 2023,
+        "group": "Resident Evil",
+        "minutes": 91
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0120804",
+          "tt0318627",
+          "tt0432021",
+          "tt1174954",
+          "tt1220634",
+          "tt1855325",
+          "tt1753496",
+          "tt2592614",
+          "tt5776208",
+          "tt13173144-1",
+          "tt26674627"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0120804",
+          "tt0318627",
+          "tt0432021",
+          "tt1220634",
+          "tt1855325",
+          "tt2592614",
+          "tt1174954",
+          "tt13173144-1",
+          "tt1753496",
+          "tt5776208",
+          "tt26674627"
+        ]
+      }
+    }
+  },
+  {
+    "id": "vampire-diaries",
+    "name": "The Vampire Diaries",
+    "theme": [
+      "#ee8ba9",
+      "#140a14",
+      "mist",
+      "tt1405406"
+    ],
+    "nodes": [
+      {
+        "key": "tt1405406-1",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 1)",
+        "year": 2009,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "398/995293.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-2",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 2)",
+        "year": 2010,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "398/995290.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-3",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 3)",
+        "year": 2011,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "398/995291.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-4",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 4)",
+        "year": 2012,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "398/995292.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt1405406-5",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 5)",
+        "year": 2013,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "398/995289.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-6",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 6)",
+        "year": 2014,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "posters": {
+          "6": "398/995294.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-7",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 7)",
+        "year": 2015,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "posters": {
+          "7": "398/995288.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt1405406-8",
+        "type": "tv",
+        "imdb": "tt1405406",
+        "title": "The Vampire Diaries (Season 8)",
+        "year": 2016,
+        "group": "The Vampire Diaries",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "posters": {
+          "8": "398/995287.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt2632424-1",
+        "type": "tv",
+        "imdb": "tt2632424",
+        "title": "The Originals (Season 1)",
+        "year": 2013,
+        "group": "The Originals",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 22
+      },
+      {
+        "key": "tt2632424-2",
+        "type": "tv",
+        "imdb": "tt2632424",
+        "title": "The Originals (Season 2)",
+        "year": 2014,
+        "group": "The Originals",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 22
+      },
+      {
+        "key": "tt2632424-3",
+        "type": "tv",
+        "imdb": "tt2632424",
+        "title": "The Originals (Season 3)",
+        "year": 2015,
+        "group": "The Originals",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 22
+      },
+      {
+        "key": "tt2632424-4",
+        "type": "tv",
+        "imdb": "tt2632424",
+        "title": "The Originals (Season 4)",
+        "year": 2017,
+        "group": "The Originals",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "100/251433.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt2632424-5",
+        "type": "tv",
+        "imdb": "tt2632424",
+        "title": "The Originals (Season 5)",
+        "year": 2018,
+        "group": "The Originals",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "229/574403.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt8103070-1",
+        "type": "tv",
+        "imdb": "tt8103070",
+        "title": "Legacies (Season 1)",
+        "year": 2018,
+        "group": "Legacies",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "235/587545.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt8103070-2",
+        "type": "tv",
+        "imdb": "tt8103070",
+        "title": "Legacies (Season 2)",
+        "year": 2019,
+        "group": "Legacies",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "235/587544.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt8103070-3",
+        "type": "tv",
+        "imdb": "tt8103070",
+        "title": "Legacies (Season 3)",
+        "year": 2021,
+        "group": "Legacies",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 16
+      },
+      {
+        "key": "tt8103070-4",
+        "type": "tv",
+        "imdb": "tt8103070",
+        "title": "Legacies (Season 4)",
+        "year": 2021,
+        "group": "Legacies",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "413/1033001.jpg"
+        },
+        "expected": 20
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt1405406-1",
+          "tt1405406-2",
+          "tt1405406-3",
+          "tt1405406-4",
+          "tt1405406-5",
+          "tt2632424-1",
+          "tt1405406-6",
+          "tt2632424-2",
+          "tt1405406-7",
+          "tt2632424-3",
+          "tt1405406-8",
+          "tt2632424-4",
+          "tt2632424-5",
+          "tt8103070-1",
+          "tt8103070-2",
+          "tt8103070-3",
+          "tt8103070-4"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt1405406-1",
+          "tt1405406-2",
+          "tt1405406-3",
+          "tt1405406-4",
+          "tt2632424-1",
+          "tt1405406-5",
+          "tt1405406-6",
+          "tt2632424-2",
+          "tt1405406-7",
+          "tt2632424-3",
+          "tt1405406-8",
+          "tt2632424-4",
+          "tt2632424-5",
+          "tt8103070-1",
+          "tt8103070-2",
+          "tt8103070-3",
+          "tt8103070-4"
+        ],
+        "steps": [
+          "tt1405406-1",
+          "tt1405406-2",
+          "tt1405406-3",
+          "tt1405406-4@401-420",
+          "tt2632424-1@101",
+          "tt1405406-4@421-423",
+          "tt1405406-5",
+          "tt2632424-1@102-122",
+          "tt1405406-6",
+          "tt2632424-2",
+          "tt1405406-7@701-713",
+          "tt2632424-3@301-313",
+          "tt1405406-7@714",
+          "tt2632424-3@314",
+          "tt1405406-7@715-722",
+          "tt2632424-3@315-322",
+          "tt1405406-8",
+          "tt2632424-4",
+          "tt2632424-5",
+          "tt8103070-1",
+          "tt8103070-2",
+          "tt8103070-3",
+          "tt8103070-4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "arrowverse",
+    "name": "Arrowverse",
+    "theme": [
+      "#75d790",
+      "#06140e",
+      "lines",
+      "tt2193021"
+    ],
+    "nodes": [
+      {
+        "key": "tt2193021-1",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 1)",
+        "year": 2012,
+        "group": "Arrow",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "24/60357.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-2",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 2)",
+        "year": 2013,
+        "group": "Arrow",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "24/60558.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-3",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 3)",
+        "year": 2014,
+        "group": "Arrow",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "24/60559.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-4",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 4)",
+        "year": 2015,
+        "group": "Arrow",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "394/987298.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-5",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 5)",
+        "year": 2016,
+        "group": "Arrow",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "157/394203.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-6",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 6)",
+        "year": 2017,
+        "group": "Arrow",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "posters": {
+          "6": "157/394198.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt2193021-7",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 7)",
+        "year": 2018,
+        "group": "Arrow",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "posters": {
+          "7": "187/469822.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt2193021-8",
+        "type": "tv",
+        "imdb": "tt2193021",
+        "title": "Arrow (Season 8)",
+        "year": 2019,
+        "group": "Arrow",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "posters": {
+          "8": "254/637287.jpg"
+        },
+        "expected": 10
+      },
+      {
+        "key": "tt3107288-1",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 1)",
+        "year": 2014,
+        "group": "The Flash",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "256/642333.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt3107288-2",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 2)",
+        "year": 2015,
+        "group": "The Flash",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "256/642336.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt3107288-3",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 3)",
+        "year": 2016,
+        "group": "The Flash",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "256/642335.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt3107288-4",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 4)",
+        "year": 2017,
+        "group": "The Flash",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "256/642337.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt3107288-5",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 5)",
+        "year": 2018,
+        "group": "The Flash",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "170/426844.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt3107288-6",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 6)",
+        "year": 2019,
+        "group": "The Flash",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "posters": {
+          "6": "256/642338.jpg"
+        },
+        "expected": 19
+      },
+      {
+        "key": "tt3107288-7",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 7)",
+        "year": 2021,
+        "group": "The Flash",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "posters": {
+          "7": "290/727057.jpg"
+        },
+        "expected": 18
+      },
+      {
+        "key": "tt3107288-8",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 8)",
+        "year": 2021,
+        "group": "The Flash",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "posters": {
+          "8": "414/1036291.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt3107288-9",
+        "type": "tv",
+        "imdb": "tt3107288",
+        "title": "The Flash (Season 9)",
+        "year": 2023,
+        "group": "The Flash",
+        "seasons": [
+          9
+        ],
+        "minutes": 60,
+        "posters": {
+          "9": "446/1116220.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt4016454-1",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 1)",
+        "year": 2015,
+        "group": "Supergirl",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "217/544580.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt4016454-2",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 2)",
+        "year": 2016,
+        "group": "Supergirl",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "217/544582.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt4016454-3",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 3)",
+        "year": 2017,
+        "group": "Supergirl",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "157/394183.jpg"
+        },
+        "expected": 23
+      },
+      {
+        "key": "tt4016454-4",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 4)",
+        "year": 2018,
+        "group": "Supergirl",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "172/431095.jpg"
+        },
+        "expected": 22
+      },
+      {
+        "key": "tt4016454-5",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 5)",
+        "year": 2019,
+        "group": "Supergirl",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "210/526474.jpg"
+        },
+        "expected": 19
+      },
+      {
+        "key": "tt4016454-6",
+        "type": "tv",
+        "imdb": "tt4016454",
+        "title": "Supergirl (Season 6)",
+        "year": 2021,
+        "group": "Supergirl",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "expected": 20
+      },
+      {
+        "key": "tt4532368-1",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 1)",
+        "year": 2016,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "228/570580.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt4532368-2",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 2)",
+        "year": 2016,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "228/570583.jpg"
+        },
+        "expected": 17
+      },
+      {
+        "key": "tt4532368-3",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 3)",
+        "year": 2017,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "228/570584.jpg"
+        },
+        "expected": 18
+      },
+      {
+        "key": "tt4532368-4",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 4)",
+        "year": 2018,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "posters": {
+          "4": "228/570586.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt4532368-5",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 5)",
+        "year": 2020,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "posters": {
+          "5": "252/631687.jpg"
+        },
+        "expected": 15
+      },
+      {
+        "key": "tt4532368-6",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 6)",
+        "year": 2021,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "posters": {
+          "6": "543/1358687.jpg"
+        },
+        "expected": 15
+      },
+      {
+        "key": "tt4532368-7",
+        "type": "tv",
+        "imdb": "tt4532368",
+        "title": "DC's Legends of Tomorrow (Season 7)",
+        "year": 2021,
+        "group": "DC's Legends of Tomorrow",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "posters": {
+          "7": "543/1358688.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt6045840-1",
+        "type": "tv",
+        "imdb": "tt6045840",
+        "title": "Black Lightning (Season 1)",
+        "year": 2018,
+        "group": "Black Lightning",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "170/426848.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt6045840-2",
+        "type": "tv",
+        "imdb": "tt6045840",
+        "title": "Black Lightning (Season 2)",
+        "year": 2018,
+        "group": "Black Lightning",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "170/426847.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt6045840-3",
+        "type": "tv",
+        "imdb": "tt6045840",
+        "title": "Black Lightning (Season 3)",
+        "year": 2019,
+        "group": "Black Lightning",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "224/562177.jpg"
+        },
+        "expected": 16
+      },
+      {
+        "key": "tt6045840-4",
+        "type": "tv",
+        "imdb": "tt6045840",
+        "title": "Black Lightning (Season 4)",
+        "year": 2021,
+        "group": "Black Lightning",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 13
+      },
+      {
+        "key": "tt8712204-1",
+        "type": "tv",
+        "imdb": "tt8712204",
+        "title": "Batwoman (Season 1)",
+        "year": 2019,
+        "group": "Batwoman",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "posters": {
+          "1": "398/997150.jpg"
+        },
+        "expected": 20
+      },
+      {
+        "key": "tt8712204-2",
+        "type": "tv",
+        "imdb": "tt8712204",
+        "title": "Batwoman (Season 2)",
+        "year": 2021,
+        "group": "Batwoman",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "398/997149.jpg"
+        },
+        "expected": 18
+      },
+      {
+        "key": "tt8712204-3",
+        "type": "tv",
+        "imdb": "tt8712204",
+        "title": "Batwoman (Season 3)",
+        "year": 2021,
+        "group": "Batwoman",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "posters": {
+          "3": "398/997148.jpg"
+        },
+        "expected": 13
+      },
+      {
+        "key": "tt4406248-1",
+        "type": "tv",
+        "imdb": "tt4406248",
+        "title": "Vixen (Season 1)",
+        "year": 2015,
+        "group": "Vixen",
+        "seasons": [
+          1
+        ],
+        "minutes": 5,
+        "expected": 6
+      },
+      {
+        "key": "tt4406248-2",
+        "type": "tv",
+        "imdb": "tt4406248",
+        "title": "Vixen (Season 2)",
+        "year": 2016,
+        "group": "Vixen",
+        "seasons": [
+          2
+        ],
+        "minutes": 5,
+        "expected": 6
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt2193021-1",
+          "tt2193021-2",
+          "tt3107288-1",
+          "tt2193021-3",
+          "tt4406248-1",
+          "tt3107288-2",
+          "tt2193021-4",
+          "tt4016454-1",
+          "tt4532368-1",
+          "tt3107288-3",
+          "tt2193021-5",
+          "tt4016454-2",
+          "tt4532368-2",
+          "tt4406248-2",
+          "tt4016454-3",
+          "tt3107288-4",
+          "tt4532368-3",
+          "tt2193021-6",
+          "tt6045840-1",
+          "tt3107288-5",
+          "tt6045840-2",
+          "tt4016454-4",
+          "tt2193021-7",
+          "tt4532368-4",
+          "tt4016454-5",
+          "tt8712204-1",
+          "tt6045840-3",
+          "tt3107288-6",
+          "tt2193021-8",
+          "tt4532368-5",
+          "tt8712204-2",
+          "tt6045840-4",
+          "tt3107288-7",
+          "tt4016454-6",
+          "tt4532368-6",
+          "tt4532368-7",
+          "tt8712204-3",
+          "tt3107288-8",
+          "tt3107288-9"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt2193021-1",
+          "tt2193021-2",
+          "tt2193021-3",
+          "tt3107288-1",
+          "tt4406248-1",
+          "tt2193021-4",
+          "tt3107288-2",
+          "tt4532368-1",
+          "tt4016454-1",
+          "tt4406248-2",
+          "tt2193021-5",
+          "tt3107288-3",
+          "tt4532368-2",
+          "tt4016454-2",
+          "tt2193021-6",
+          "tt3107288-4",
+          "tt4532368-3",
+          "tt4016454-3",
+          "tt6045840-1",
+          "tt2193021-7",
+          "tt3107288-5",
+          "tt4016454-4",
+          "tt4532368-4",
+          "tt6045840-2",
+          "tt8712204-1",
+          "tt2193021-8",
+          "tt3107288-6",
+          "tt6045840-3",
+          "tt4016454-5",
+          "tt4532368-5",
+          "tt8712204-2",
+          "tt3107288-7",
+          "tt4016454-6",
+          "tt4532368-6",
+          "tt6045840-4",
+          "tt8712204-3",
+          "tt3107288-8",
+          "tt4532368-7",
+          "tt3107288-9"
+        ],
+        "steps": [
+          "tt2193021-1",
+          "tt2193021-2",
+          "tt2193021-3@301-307",
+          "tt3107288-1@101-107",
+          "tt3107288-1@108",
+          "tt2193021-3@308-314",
+          "tt3107288-1@109-114",
+          "tt4406248-1",
+          "tt2193021-3@315-323",
+          "tt3107288-1@115-123",
+          "tt2193021-4@401-407",
+          "tt3107288-2@201-207",
+          "tt3107288-2@208",
+          "tt2193021-4@408",
+          "tt4532368-1",
+          "tt4016454-1@101-117",
+          "tt3107288-2@209-218",
+          "tt4016454-1@118-120",
+          "tt2193021-4@409-423",
+          "tt3107288-2@219-223",
+          "tt4406248-2",
+          "tt2193021-5@501-507",
+          "tt3107288-3@301-307",
+          "tt4532368-2@201-206",
+          "tt4016454-2@201-208",
+          "tt3107288-3@308",
+          "tt2193021-5@508",
+          "tt4532368-2@207-217",
+          "tt3107288-3@309-316",
+          "tt4016454-2@209-216",
+          "tt3107288-3@317-323",
+          "tt4016454-2@217-222",
+          "tt2193021-5@509-523",
+          "tt2193021-6@601-607",
+          "tt3107288-4@401-407",
+          "tt4532368-3@301-307",
+          "tt4016454-3@301-308",
+          "tt2193021-6@608",
+          "tt3107288-4@408",
+          "tt4532368-3@308-318",
+          "tt4016454-3@309-323",
+          "tt2193021-6@609-623",
+          "tt3107288-4@409-423",
+          "tt6045840-1",
+          "tt2193021-7@701-708",
+          "tt3107288-5@501-508",
+          "tt4016454-4@401-408",
+          "tt3107288-5@509",
+          "tt2193021-7@709",
+          "tt4016454-4@409-422",
+          "tt2193021-7@710-722",
+          "tt3107288-5@510-522",
+          "tt4532368-4",
+          "tt6045840-2",
+          "tt8712204-1@101-108",
+          "tt2193021-8@801-807",
+          "tt3107288-6@601-608",
+          "tt6045840-3@301-309",
+          "tt4016454-5@501-509",
+          "tt8712204-1@109",
+          "tt3107288-6@609",
+          "tt2193021-8@808",
+          "tt4532368-5",
+          "tt2193021-8@809-810",
+          "tt3107288-6@610-619",
+          "tt4016454-5@510-519",
+          "tt8712204-1@110-120",
+          "tt6045840-3@310-316",
+          "tt8712204-2",
+          "tt3107288-7",
+          "tt4016454-6",
+          "tt4532368-6",
+          "tt6045840-4",
+          "tt8712204-3",
+          "tt3107288-8",
+          "tt4532368-7",
+          "tt3107288-9"
         ]
       }
     }

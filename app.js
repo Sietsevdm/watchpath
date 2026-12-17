@@ -1,6 +1,27 @@
+import {steps,entry,remaining,poster} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
 let version,session,attempt=0
+let installPrompt
+if(!window.isSecureContext)$('#installHelp').textContent='Open Watchpath over HTTPS to install it.'
+else if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{
+  $('#installHelp').textContent='Installation is unavailable in this browser session.'
+})
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#installation').hidden=true
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault()
+  installPrompt=event
+  $('#install').hidden=false
+})
+$('#install').onclick=async()=>{
+  if(!installPrompt)return
+  const prompt=installPrompt
+  installPrompt=null
+  $('#install').hidden=true
+  await prompt.prompt()
+}
+window.addEventListener('appinstalled',()=>$('#installation').hidden=true)
+
 async function api(path,extra={}){
   const res=await fetch('/'+path,{method:'POST',headers:{'X-Watchpath':'1','X-Version':version||'',...extra}})
   if(res.status===401){location.reload();throw Error()}
@@ -174,6 +195,7 @@ const themes={
  'power-universe':['#f4cb82','#120f0a','lines','tt3281796'],
  'walking-dead':['#c5cb98','#0e100c','mist','tt1520211']
 }
+for(const p of catalog)if(p.theme)themes[p.id]=p.theme
 function applyTheme(){
  const [accent,base,texture,imdb]=themes[franchise.id]||themes.mcu
  const body=document.body
@@ -184,26 +206,79 @@ function applyTheme(){
 }
 
 document.addEventListener('error',e=>{
- if(e.target.matches?.('.cover img,.chapterBg img,.portrait img'))e.target.hidden=true
+ const image=e.target
+ if(!image.matches?.('img'))return
+ if(image.dataset.fallback){
+   const paths=image.dataset.fallback.split(' ')
+   image.src=paths.shift()
+   image.dataset.fallback=paths.join(' ')
+ }else if(image.hasAttribute('data-fallback')||image.closest('.portrait'))image.hidden=true
 },true)
 
 // Rank exact matches ahead of missing titles, and live results ahead of stale ones.
+function clock(seconds){
+ const mins=Math.ceil(seconds/60)
+ return [mins>=60?Math.floor(mins/60)+'h':'',mins%60||mins<60?mins%60+'m':''].filter(Boolean).join(' ')
+}
+function timeLabel(keys,states){
+ const {time,estimated,unknown}=remaining(keys,states)
+ if(!time&&unknown)return 'Time unavailable'
+ return (unknown?'At least ':estimated?'≈ ':'')+clock(time)+' left'
+}
+function resumeInfo(play,compact=false){
+ if(!play?.elapsed)return ''
+ const percent=play.duration?Math.min(99,Math.floor(100*play.elapsed/play.duration)):0
+ const position=clock(play.elapsed)
+ const text=play.resume+' · '+position+(play.duration?' of '+clock(play.duration):'')
+ const bar=play.duration?'<progress value="'+percent+'" max="100" aria-label="'+text+'"></progress>':''
+ return '<div class="resumeBar" title="'+text+'">'+bar+(compact?'':'<span>'+text+'</span>')+'</div>'
+}
+function setArtwork(image,sources){
+ const paths=[...new Set(sources.filter(Boolean))]
+ if(image.dataset.art===paths.join(' '))return
+ image.dataset.art=paths.join(' ')
+ image.hidden=false
+ image.dataset.fallback=paths.slice(1).join(' ')
+ if(paths.length)image.src=paths[0]
+ else image.hidden=true
+}
+function artTag(sources,lazy=true){
+ const paths=[...new Set(sources.filter(Boolean))]
+ if(!paths.length)return ''
+ return '<img alt="" '+(lazy?'loading="lazy" ':'')+'src="'+escape(paths[0])+'" data-fallback="'+escape(paths.slice(1).join(' '))+'">'
+}
+function backdrop(n,state,episode){
+ const still=episode?.fallback||state?.fallback
+ return [state?.background,episode?.still,still?.replace('/medium_landscape/','/original_untouched/'),media(n,'background')]
+}
+function brandMark(p){
+ const main={
+  mcu:'Marvel',starwars:'Star Wars',dceu:'DC',dcau:'DC', 'alien-predator':'Alien × Predator',
+  'middle-earth':'Middle-earth',monsterverse:'MonsterVerse',arrowverse:'Arrowverse',
+  'james-bond':'007', 'power-universe':'Power', 'walking-dead':'The Walking Dead'
+ }[p.id]
+ if(main)return '<span class="emblem '+p.id+'">'+main+'</span>'
+ const n=p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0]
+ return '<span class="franchiseLogo">'+artTag([media(n,'logo')])+'</span>'
+}
 function serviceOrder(links,failed=progress?.failed||[]){
  const rank=name=>(links[name]?(failed.includes(name)?2:0):4)+(name===preferred?0:1)
  return services.toSorted((a,b)=>rank(a)-rank(b))
 }
-function serviceButtons(title,links={},sources=[],hero=false,failed){
+function serviceButtons(title,links={},sources=[],hero=false,failed,play){
  return serviceOrder(links,failed).map(name=>{
   const played=sources.includes(name)
   const href=links[name]
   const label=escape(`${title} · ${name}`)
   const icon=`<img src="${icons[name]}" alt="${played?'Watched on '+name:''}">`
-  const contents=icon+`<span>${hero?'Open in ':''}${name}</span>`+(played&&!hero?svg('check',14):'')
+  const offset=!played&&!play?.done&&play?.streams?.[name]?.position
+  const verb=offset?'Resume in ':'Open in '
+  const contents=icon+`<span>${hero?verb:''}${name}</span>`+(played&&!hero?svg('check',14):'')
   if(!href){
    if(hero)return ''
    return `<button type="button" class="service missing" aria-disabled="true" aria-label="${label} unavailable" title="No match in ${name}" data-missing="${name}">${contents}</button>`
   }
-  const action=escape(`Open ${title} in ${name}${played?' · Watched on '+name:''}`)
+  const action=escape(`${offset?'Resume':'Open'} ${title} in ${name}${played?' · Watched on '+name:''}`)
   return `<a class="service${played?' played':''}" title="${action}" aria-label="${action}" target="_blank" rel="noopener noreferrer" href="${escape(href)}">${contents}</a>`
  }).join('')
 }
@@ -215,14 +290,20 @@ function episodeLabel(ep){
  return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
 }
 function details(n){
+ const grouped=new Set(n.episodes.map(ep=>ep.id.split('.')[0])).size>1
+ let lastSeason
  const episodes=n.episodes.map(ep=>{
+   const season=Number(ep.id.split('.')[0])
+   const heading=grouped&&season!==lastSeason?
+     '<li class="seasonHead">'+artTag([poster(n,season),ep.poster,ep.fallback,media(n,'poster')])+'Season '+season+'</li>':''
+   lastSeason=season
    const title=episodeLabel(ep)
-   return `<li><div>${ep.sources.length?'✓ ':''}${escape(title)}</div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources)}</div></li>`
+   return heading+`<li><div class="episodeLine">${artTag([ep.still,ep.fallback,media(n,'background')])}<div>${ep.sources.length?'✓ ':''}${escape(title)}${resumeInfo(ep)}</div></div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources,false,undefined,ep)}</div></li>`
  }).join('')
  const cast=(n.introduces||[]).map(c=>`<li>${escape(c.name)}${c.actor?' · '+escape(c.actor):''}</li>`).join('')
  const state=n.seen?'✓ Watched':n===next?'Up next':'Unwatched'
  pop(n.title,`<p>${[state,...desc(n)].map(escape).join(' · ')}</p>
-   <div class="providers">${serviceButtons(n.title,n.links,n.services)}</div>
+   ${resumeInfo(n.state)}<div class="providers">${serviceButtons(n.title,n.links,n.services,false,undefined,n.state)}</div>
    ${episodes?`<h3>Episodes</h3><ol class="episodes">${episodes}</ol>`:''}
    ${cast?`<h3>Character debuts</h3><ul>${cast}</ul>`:''}`)
 }
@@ -235,6 +316,7 @@ function choose(){
  ready=false
  progress=null
  $('#chapters').replaceChildren()
+ $('#top').classList.remove('arrive')
  $('#top').classList.add('loading')
  $('#search').disabled=true
  sync()
@@ -243,9 +325,10 @@ function display(r){
  const before=progress
  progress=r
  saveSummary(franchise,r)
- if(ready&&['sources','links','watched','counts','episodeList','failed'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
+ if(ready&&['sources','links','watched','counts','episodeList','failed','states'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
  ready=true
  $('#top').classList.remove('loading')
+ $('#top').classList.add('arrive')
  $('#search').disabled=false
  render()
 }
@@ -300,13 +383,15 @@ function setupSettings(){
 function renderUpNext(){
  const ep=next?.episodes.find(e=>e.sources.length===0)
  const target=ep||next
+ const play=ep||next?.state
+ $('#resume').innerHTML=resumeInfo(play)
  const title=ep?next.title+' '+episodeLabel(ep):next?.title
  const episode=$('#episode')
  episode.hidden=!ep
  episode.innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):''
  $('#meta').innerHTML=next?[next.year,tv(next),next.group].filter(Boolean).map(escape).join('<u></u>'):''
  const actions=$('#open-title')
- actions.innerHTML=target?serviceButtons(title,target.links,target.sources||target.services,true):''
+ actions.innerHTML=target?serviceButtons(title,target.links,target.sources||target.services,true,progress.failed,play):''
  if(next?.episodes.length)actions.insertAdjacentHTML('beforeend',episodesButton(next))
  const fallback=$('#fallback')
  const primary=target&&serviceOrder(target.links).find(name=>target.links[name])
@@ -320,10 +405,11 @@ function renderUpNext(){
  fallback.textContent=hint
 }
 function render(){
- rows=route.keys.map((k,i)=>({...franchise.nodes.find(n=>n.key===k),pos:i+1}))
+ rows=steps(route).map((k,i)=>({...entry(franchise,k),pos:i+1}))
  for(const n of rows){
    n.group ||= franchise.name
-   n.seen=progress.watched.includes(n.key)
+   n.state=progress.states[n.key]
+   n.seen=n.state.done
    n.services=progress.sources[n.key]||[]
    n.links=progress.links[n.key]||{}
    n.counts=progress.counts[n.key]
@@ -332,8 +418,8 @@ function render(){
  next=rows.find(n=>!n.seen)
  const focus=next||rows.at(-1),count=rows.filter(n=>n.seen).length
  const bg=$('.backdrop')
- bg.style.opacity=1;bg.onerror=()=>bg.style.opacity=0
- bg.src=media(focus,'background')
+ setArtwork(bg,backdrop(focus,focus.state,focus.episodes.find(ep=>!ep.done)))
+ $('#timeLeft').textContent=timeLabel(route.keys,progress.states)
  const logo=$('#wordmark'),title=$('#top h1 span')
  title.textContent=next?focus.title:franchise.name;title.classList.remove("sr-only");logo.hidden=true
  if(next){
@@ -347,7 +433,7 @@ function render(){
  $('.percent').innerHTML=`${Math.round(count/rows.length*100)}<span>%</span>`
  $('.watched').innerHTML=`<b>${count}</b> of ${rows.length} watched`
  $('.segments').innerHTML=rows.map(n=>`<button data-jump="${n.pos}" aria-label="${escape(n.title)}" title="${num(n.pos)} · ${escape(n.title)}" class="${n.seen?'seen':n===next?'next':''}"></button>`).join('')
- $('#routes').innerHTML=Object.entries(franchise.routes).map(([k,r])=>`<button data-route="${k}" aria-pressed="${r===route}" class="${r===route?'active':''}">${escape(r.name)}<small>${r.keys.length}</small></button>`).join('')
+ $('#routes').innerHTML=Object.entries(franchise.routes).map(([k,r])=>`<button data-route="${k}" aria-pressed="${r===route}" class="${r===route?'active':''}">${escape(r.name)}<small>${steps(r).length}</small></button>`).join('')
  draw()
 }
 function episodesButton(n){
@@ -357,7 +443,9 @@ function node(n){
  const isNext=n===next
  return `<article data-pos="${n.pos}" id="n${n.pos}" class="node ${n.seen?"done":""} ${n.seen?'seen':isNext?'next':''}">
  <button class="cover" data-details="${n.pos}" aria-label="Details for ${escape(n.title)}">
- <img src="${media(n,'poster')}" loading="${n.pos<7?'eager':'lazy'}" alt="">
+ ${artTag([n.state.cover,n.state.poster,n.state.fallback,media(n,'poster')],n.pos>=7)}
+ ${n.state.season?'<span class="seasonTag">S'+num(n.state.season)+'</span>':''}
+ ${resumeInfo(n.state.partial||n.state,true)}
  <span class="index">${num(n.pos)}</span>${n.seen?`<i class="tick">${svg('check',16)}</i>`:isNext?'<span class="ribbon">Up next</span>':''}</button>
  <div class="nodeText"><div class="nodeLabel"><b>${num(n.pos)}</b> / <span class="${isNext?'on':''}">${n.seen?'Watched':isNext?'Up next':'Unwatched'}</span></div>
  <button class="nodeTitle" data-details="${n.pos}">${escape(n.title)}</button>
@@ -376,7 +464,7 @@ function chapter(block,index){
  const castMarkup=faces.map(c=>`<button data-cast="${index}" title="${escape(c.actor)}" class="${c.seen?'seen':''}"><span class="portrait">${escape(c.name.split(' ').map(q=>q[0]).join('').slice(0,2))}${portraits[c.actor]?`<img alt="" loading="lazy" src="${portraits[c.actor]}">`:''}</span><span>${escape(c.name)}</span></button>`).join('')
  people[index]=cast
  return `<div class="phase"><div class="wrap"><div class="phaseHead">
- ${mode==='road'?`<div class="chapterBg"><img loading="lazy" alt="" src="${media(ns[0],'background')}"></div>`:''}
+ ${mode==='road'?`<div class="chapterBg">${artTag(backdrop(ns[0],ns[0].state))}</div>`:''}
  <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName">${escape(block.name)}</h3>
  <div class="phaseMeta">${start}${end!==start?' – '+end:''}<u></u>${ns.length} ${ns.length===1?'title':'titles'}<u></u>${seen} watched</div>
  ${cast.length&&mode==='road'?`<div class="miniLabel">Character debuts</div><div class="cast">${castMarkup}${badge}</div>`:''}
@@ -406,9 +494,9 @@ function roads(){
   })
   const head=`M${W/2} 24 Q${x(0)} 24 ${x(0)} ${y(0)}`
   const route=head+parts.join(' ')
-  const fill=(list[0].classList.contains('seen')?head:'')+parts.filter((_,i)=>list[i].classList.contains('seen')&&i<list.length-1).join(' ')
+  const fill=(list[0].classList.contains('seen')?head:'')+parts.filter((_,i)=>list[i].classList.contains('seen')).join(' ')
   const stroke=W<460?14:21
-  el.insertAdjacentHTML('beforeend',`<svg class="track" viewBox="0 0 ${W} ${H}" aria-hidden="true" fill="none"><path d="${route}" stroke="#030405" stroke-width="${stroke+8}"/><path d="${route}" stroke="#35363c" stroke-width="${stroke+2}"/><path d="${route}" stroke="#202126" stroke-width="${stroke}"/><path d="${route}" stroke="#75767c" stroke-width="2" stroke-dasharray="9 10"/><path d="${fill}" stroke="var(--accent)" stroke-width="${stroke*.29}"/><circle cx="${W/2}" cy="24" r="8" fill="var(--base)" stroke="var(--accent)" stroke-width="4"/><circle cx="${W/2}" cy="${H-24}" r="8" fill="var(--base)" stroke="#858791" stroke-width="4"/></svg>`)
+  el.insertAdjacentHTML('beforeend',`<svg class="track" viewBox="0 0 ${W} ${H}" aria-hidden="true" fill="none"><path d="${route}" stroke="#030405" stroke-width="${stroke+8}"/><path d="${route}" stroke="#35363c" stroke-width="${stroke+2}"/><path d="${route}" stroke="#202126" stroke-width="${stroke}"/><path d="${route}" stroke="#75767c" stroke-width="2" stroke-dasharray="9 10"/><path class="lit" pathLength="1" d="${fill}" stroke="var(--accent)" stroke-width="${stroke*.29}"/><circle cx="${W/2}" cy="24" r="8" fill="var(--base)" stroke="var(--accent)" stroke-width="4"/><circle cx="${W/2}" cy="${H-24}" r="8" fill="var(--base)" stroke="#858791" stroke-width="4"/></svg>`)
  }
 }
 let timer
@@ -471,21 +559,25 @@ const watchURL=p=>'#watch/'+p.id
 function saveSummary(p,data){
  const episodes={}
  for(const [key,list] of Object.entries(data.episodeList))episodes[key]=list.find(e=>!e.sources.length)
- const {watched,counts,links,failed}=data
- library[p.id]={watched,counts,links,episodes,failed}
+ const {watched,counts,links,failed,states}=data
+ library[p.id]={watched,counts,links,episodes,failed,states}
  markComplete(p,watched.length===p.nodes.length)
 }
 function homeEntry(p){
  const data=library[p.id]
  const watched=data?.watched||[]
  const complete=watched.length===p.nodes.length
- const started=watched.length>0||Object.values(data?.counts||{}).some(([played])=>played>0)
+ const started=watched.length>0||Object.values(data?.states||{}).some(s=>s.elapsed||s.partial)||Object.values(data?.counts||{}).some(([played])=>played>0)
  const order=selectedRoute(p)
- const key=order.keys.find(k=>!watched.includes(k))
- const node=p.nodes.find(n=>n.key===key)
- const links=data?.episodes[key]?.links||data?.links[key]||{}
+ const keys=steps(order)
+ const partial=keys.find(k=>data?.states[k]?.elapsed||data?.states[k]?.partial)
+ const key=partial||keys.find(k=>!data?.states[k]?.done)
+ const node=key&&entry(p,key)
+ const state=data?.states[key]
+ const ep=state?.partial||data?.episodes[key]
+ const links=ep?.links||data?.links[key]||{}
  const playable=services.some(name=>links[name]&&!data?.failed.includes(name))
- return {p,data,complete,started,node,playable,count:watched.length,total:p.nodes.length}
+ return {p,data,complete,started,node,playable,state,ep,partial,count:watched.length,total:p.nodes.length}
 }
 function selectSlide(offset){
  const i=slides.findIndex(s=>s.p.id===featured)
@@ -495,21 +587,17 @@ function selectSlide(offset){
 function renderSlide(){
  const item=slides.find(s=>s.p.id===featured)||slides[0]
  if(!item)return
- const {p,data,node,started,complete,count,total}=item
+ const {p,data,node,started,complete,count,total,state,ep}=item
  featured=p.id
  const [accent,,,imdb]=themes[p.id]
- const ep=data?.episodes[node?.key]
+ const play=ep||state
+ $('#homeResume').innerHTML=resumeInfo(play)
  const name=node?.title||p.name
  const hero=$('.spotlight')
  $('#home').style.setProperty('--accent',accent)
  $('.kicker').textContent=complete?'Completed':started?'Continue watching':'Discover a franchise'
  const scene=$('#scene')
- const src=media(node||{imdb},'background')
- if(scene.src!==src){
-   scene.hidden=false
-   scene.onerror=()=>{scene.hidden=true}
-   scene.src=src
- }
+ setArtwork(scene,backdrop(node||{imdb},state,ep))
  const logo=$('#featureLogo'),label=$('#featureLink span')
  $('#featureLink').href=watchURL(p)
  const wordmark=node&&media(node,'logo')
@@ -525,9 +613,9 @@ function renderSlide(){
    node?[node.year,tv(node),node.group].filter(Boolean).map(escape).join(' · '):''
  const meta=$('#featureMeta')
  meta.href=watchURL(p)
- meta.innerHTML=escape(p.name)+'<i></i>'+(data?count+' of '+total+' titles watched':total+' titles')+svg('next',15)
+ meta.innerHTML=escape(p.name)+'<i></i>'+(data?count+' of '+total+' titles · '+timeLabel(p.routes.release.keys,data.states):total+' titles')+svg('next',15)
  const links=ep?ep.links:data?.links[node?.key]
- const actions=links?serviceButtons(name+(ep?' '+episodeLabel(ep):''),links,[],true,data.failed):''
+ const actions=links?serviceButtons(name+(ep?' '+episodeLabel(ep):''),links,[],true,data.failed,play):''
  const actionRow=hero.querySelector('.actions')
  const markup=actions||'<a href="'+watchURL(p)+'">View franchise '+svg('right')+'</a>'
  if(lastActions!==markup){actionRow.innerHTML=markup;lastActions=markup}
@@ -548,10 +636,10 @@ function renderSlide(){
 }
 function paintTray(selector,entries,poster=false){
  const el=$(selector)
- const key=entries.map(e=>[e.p.id,e.count,e.data?.episodes[e.node?.key]?.id].join(':')).join(',')
+ const key=entries.map(e=>[e.p.id,e.count,e.ep?.id,e.data&&timeLabel(e.p.routes.release.keys,e.data.states)].join(':')).join(',')
  if(el.dataset.key===key)return
  el.dataset.key=key
- el.replaceChildren(...entries.map(({p,count,total,complete,node,data})=>{
+ el.replaceChildren(...entries.map(({p,count,total,complete,node,data,ep})=>{
    const a=document.createElement('a')
    a.href=watchURL(p)
    a.dataset.id=p.id
@@ -567,13 +655,19 @@ function paintTray(selector,entries,poster=false){
      a.innerHTML='<div class="art"></div><b>'+escape(p.name)+'</b><span>'+total+' titles</span>'
    }else{
      const percent=Math.round(count/total*100)
-     const ep=data?.episodes[node?.key]
      const detail=ep?'Next '+escape(episodeCode(ep)):percent+'%'
      a.innerHTML='<div class="land"><div class="tag">'+escape(p.name)+'</div>'+(complete?'<i class="badge">'+svg('check')+'</i>':'')+
        '</div><div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
      a.querySelector('.line div').style.width=percent+'%'
    }
    a.firstElementChild.prepend(image)
+   a.firstElementChild.insertAdjacentHTML('beforeend',brandMark(p))
+   if(data&&!complete){
+     const time=document.createElement('small')
+     time.className='duration'
+     time.textContent=timeLabel(p.routes.release.keys,data.states)
+     a.append(time)
+   }
    return a
  }))
 }
@@ -581,7 +675,7 @@ function renderHome(){
  if(screenName!=='home')return
  const entries=catalog.map(homeEntry)
  const last=localStorage.getItem(prefix+'pack')
- const rank=e=>(e.p.id===last?2:0)+(e.playable?1:0)
+ const rank=e=>(e.p.id===last?2:0)+(e.playable?1:0)+(e.partial?4:0)
  const active=entries.filter(e=>e.started&&!e.complete).sort((a,b)=>rank(b)-rank(a))
  const done=entries.filter(e=>e.complete)
  const explore=entries.filter(e=>!e.started).sort((a,b)=>a.p.name.localeCompare(b.p.name,'en'))
@@ -627,7 +721,8 @@ function navigate(){
  $('#settings').hidden=!settings
  $('#home').hidden=!home
  $('#homeNav').hidden=!home
- for(const selector of ['#top','#pick','.divider','footer'])$(selector).hidden=!watch
+ $('footer').hidden=settings
+ for(const selector of ['#top','#pick','.divider'])$(selector).hidden=!watch
  $('#search').hidden=settings
  $('#search').disabled=watch&&!ready
  $('#search').setAttribute('aria-label',home?'Find a franchise':'Find a title')

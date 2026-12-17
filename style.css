@@ -512,3 +512,58 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 @media(max-width:370px){#home .headLink{font-size:12px}#home h2{font-size:23px}#home #library{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #featureLink{display:block;width:100%;height:100%}
 @media(max-width:855px){#homeNav{display:none}}
+
+/* Background artwork, route progress and playback details */
+#timeLeft{font-size:14px;color:#e0e3e7;padding-left:16px;border-left:1px solid #ffffff47}
+#home .duration{display:block;color:#bbc1cc;font-size:12px;margin-top:8px}
+#home .land .franchiseLogo,#home .land .emblem,#home .art .emblem,#home .art .franchiseLogo{display:grid;place-items:center;position:absolute;z-index:2;filter:drop-shadow(0 2px 6px #000b);pointer-events:none}
+#home .land .franchiseLogo,#home .land .emblem{top:9%;left:5%;width:40%;height:34%;justify-items:start}
+#home .art .franchiseLogo,#home .art .emblem{inset:auto 0 0;width:100%;height:30%;padding:12% 9% 5%;background:linear-gradient(transparent,#03050bea)}
+#home .art,#home .land{container-type:inline-size}
+#home .franchiseLogo img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:left center;filter:drop-shadow(0 1px 5px #000)}
+#home .art .franchiseLogo img{object-position:center;width:82%;height:63%;top:26%;left:9%}
+#home .emblem{font:800 min(10cqw,38px)/.93 var(--big);letter-spacing:-.03em;color:white;text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000}
+#home .land .emblem{font-size:min(7cqw,38px);text-align:left}
+#home .starwars{color:#ffdc55;letter-spacing:-.06em;font-family:Impact,sans-serif}
+#home .emblem.mcu{letter-spacing:-.045em;font-size:min(11cqw,38px)}
+#home .land .mcu{width:auto;height:auto;background:#d9222a;padding:3px 6px;font-size:min(6cqw,32px)}
+#home .land .dcau,#home .land .dceu{border:3px solid white;padding:4px;aspect-ratio:1;border-radius:50%;width:auto;height:auto}
+#home .land .james-bond{font-style:italic;font-size:min(10cqw,42px)}
+.seasonTag{position:absolute;bottom:7px;left:6px;border-radius:4px;background:#090a0cdc;padding:3px 6px;font:800 14px/1.2 var(--big);letter-spacing:1px;color:#fff}
+.next .seasonTag{bottom:15px}
+#home .detail{max-width:570px}
+.episodeLine{display:flex;align-items:center;gap:12px;min-width:0}
+.episodeLine img{flex:none;width:110px;aspect-ratio:16/9;border-radius:6px;object-fit:cover}
+#panel:has(.episodes){width:min(690px,94%)}
+.resumeBar{display:flex;gap:8px;align-items:baseline;color:#f5f5f7;flex-wrap:wrap;font-size:13px;font-weight:600;margin:10px 0}
+.resumeBar progress{appearance:none;display:block;width:min(170px,100%);height:5px;border:0;border-radius:8px;background:#ffffff36;overflow:hidden;accent-color:var(--accent)}
+.resumeBar progress::-webkit-progress-bar{background:transparent}
+.resumeBar progress::-webkit-progress-value{background:var(--accent)}
+.resumeBar progress::-moz-progress-bar{background:var(--accent)}
+.cover .resumeBar{position:absolute;bottom:0;left:0;right:0;margin:0}
+.cover .resumeBar progress{width:100%;height:5px;background:#17171b}
+.episodeLine .resumeBar{font-size:12px;color:#c7cad1}
+.episodeLine .resumeBar progress{width:min(100%,108px)}
+#install{color:var(--accent)}
+#home .episode{min-width:0}
+@media(min-width:761px){
+ .hero .focus{width:52%}
+}
+@media(max-width:760px){
+ .tracker{flex-wrap:wrap}
+ #timeLeft{order:6;flex-basis:100%;padding:0;border:0;font-size:12px}
+ .episodeLine img{width:94px}
+ .seasonTag{font-size:12px}
+ #home .episode{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arrive .hero,.arrive #chapters,.landing #home{animation:appear .38s ease-out both}
+ .track .lit{animation:illuminate 1.15s ease-out both;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--accent))}
+ .tick{animation:checkIn .36s ease-out both}
+ @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ @keyframes illuminate{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+ @keyframes checkIn{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+}
+
+.episodes .seasonHead{display:flex;justify-content:flex-start;padding-top:12px;border-top:1px solid #ffffff24;font-size:18px;font-weight:700}
+.seasonHead img{width:44px;aspect-ratio:2/3;border-radius:4px;object-fit:cover}

@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/watchpath.webmanifest">
+<meta name="theme-color" content="#090b10"><link rel="apple-touch-icon" href="/watchpath-192.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
 <body class="road">
 <header><div class="wrap head">
@@ -23,7 +25,7 @@
 <div class="kicker"></div>
 <h1><a id="featureLink"><img id="featureLogo" alt=""><span></span></a></h1>
 <div class="episode"></div><a id="featureMeta" class="detail"></a>
-<div class="actions"></div>
+<div id="homeResume"></div><div class="actions"></div>
 </div>
 <div class="pager"><div id="dots"></div><button id="prev" aria-label="Previous title" data-icon="prev"></button><button id="next" aria-label="Next title" data-icon="next"></button></div>
 </section>
@@ -45,9 +47,9 @@
 <h1><span></span><img id="wordmark" alt=""></h1>
 <div id="episode" hidden></div>
 <div id="meta"></div>
-<div class="actions" id="open-title"></div>
+<div id="resume"></div><div class="actions" id="open-title"></div>
 <div id="fallback" hidden></div></div>
-<div class="tracker"><div id="percent" class="percent"></div><div class="watched"></div><div class="push"></div><button id="jump">Jump to next<i data-icon="arrow"></i></button></div>
+<div class="tracker"><div id="percent" class="percent"></div><div class="watched"></div><div id="timeLeft"></div><div class="push"></div><button id="jump">Jump to next<i data-icon="arrow"></i></button></div>
 <div class="segments"></div>
 </div></section>
 <div class="bar"><div class="wrap toolbar"><div id="routes"></div><div class="push"></div>
@@ -76,9 +78,14 @@
 <p id="linked"></p>
 <button id="manage">Manage connections <i data-icon="arrow"></i></button>
 </div>
+<div class="settingBlock" id="installation">
+<h2>Install Watchpath</h2>
+<p id="installHelp">Use Install app in your browser menu. On iPhone or iPad, open Share and choose Add to Home Screen.</p>
+<button hidden id="install">Install on this device</button>
+</div>
 <p class="saved" role="status">Changes save automatically for this viewer.</p>
 </div></section>
-<footer hidden class="wrap">Cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
+<footer hidden class="wrap">Episode data, season artwork and cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
 <dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
 

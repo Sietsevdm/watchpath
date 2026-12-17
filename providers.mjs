@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto'
+import {createHash,randomUUID} from 'node:crypto'
 export const bases={Plex:process.env.PLEX_URL,Silo:process.env.SILO_URL}
 for(const [k,v] of Object.entries(bases)){
   if(!v)continue
@@ -99,14 +99,59 @@ async function plexPages(a,path,visit){
     if(!rows.length)throw Error()
   }
 }
+// Media positions are seconds inside Watchpath. Provider URLs and signed
+// artwork stay in the encrypted snapshot, never in the browser response.
+function playback(a,item){
+  const plex=a.provider==='Plex'
+  const state=item.user_data||item
+  const duration=Number(plex?item.duration/1000:state.duration_seconds||item.runtime*60)||0
+  const position=Number(plex?item.viewOffset/1000:state.position_seconds)||0
+  return {duration,position:position>0&&(!duration||position<duration)?position:0,
+    at:(plex?Number(item.lastViewedAt)*1000:Date.parse(item.progress_updated_at))||0}
+}
+function artwork(a,images,path){
+  if(!path||typeof path!=='string')return
+  let url
+  try{url=new URL(path,bases[a.provider]+'/')}catch{return}
+  if(url.origin!==new URL(bases[a.provider]).origin||url.username||url.password)return
+  if(a.provider==='Plex'&&!/^\/library\/metadata\/\d+\/(thumb|art)(\/\d+)?$/.test(url.pathname))return
+  const id=createHash('sha256').update(url.href).digest('hex').slice(0,32)
+  images[id]=url.href
+  return '/art/'+a.provider+'/'+id
+}
+export async function picture(a,id){
+  const url=Object.values(a.snapshots||{}).map(s=>s.images?.[id]).find(Boolean)
+  if(!url||new URL(url).origin!==new URL(bases[a.provider]).origin)return
+  const res=await fetch(url,{headers:a.provider==='Plex'?a.headers:{},method:'GET',redirect:'error',signal:AbortSignal.timeout(9000)})
+  const type=res.headers.get('content-type')?.split(';')[0]
+  if(!res.ok||!['image/jpeg','image/webp','image/png','image/avif'].includes(type))return
+  const pieces=[]
+  let size=0
+  for await(const piece of res.body){
+    size+=piece.length
+    if(size>10*1024*1024)return
+    pieces.push(piece)
+  }
+  return {type,data:Buffer.concat(pieces)}
+}
+function mergeStream(item,provider,stream){
+  if(!stream)return
+  item.streams??={}
+  const existing=item.streams[provider]
+  if(!existing||stream.position>existing.position)item.streams[provider]=stream
+  if(stream.poster)item.poster ||= stream.poster
+  if(stream.still)item.still ||= stream.still
+  if(stream.background)item.background ||= stream.background
+}
 async function library(a){
   const index=new Map()
-  function put(tv,ids,key,played){
+  function put(tv,ids,key,played,m){
+    const record={played,stream:playback(a,m)}
     for(const id of ids){
       if(!/^(imdb|tmdb|tvdb):\/\//.test(id))continue
       const k=Number(tv)+id
       if(!index.has(k))index.set(k,new Map())
-      index.get(k).set(key,played)
+      index.get(k).set(key,record)
     }
   }
   if(a.provider==='Plex'){
@@ -114,14 +159,14 @@ async function library(a){
     for(const dir of sections.Directory||[]){
       if(!['movie','show'].includes(dir.type))continue
       await plexPages(a,'/library/sections/'+encodeURIComponent(dir.key)+'/all',m=>{
-        put(dir.type==='show',[m.guid,...(m.Guid||[]).map(g=>g.id)],m.ratingKey,m.viewCount>0)
+        put(dir.type==='show',[m.guid,...(m.Guid||[]).map(g=>g.id)],m.ratingKey,m.viewCount>0,m)
       })
     }
   }else{
     let cursor=''
     do{
       const page=await read(a,'/catalog?type=video&limit=200'+(cursor?'&cursor='+encodeURIComponent(cursor):''))
-      for(const m of page.items)put(m.type==='series',['imdb://'+m.imdb_id,'tmdb://'+m.tmdb_id,'tvdb://'+m.tvdb_id],m.content_id,m.user_state?.played===true)
+      for(const m of page.items)put(m.type==='series',['imdb://'+m.imdb_id,'tmdb://'+m.tmdb_id,'tvdb://'+m.tvdb_id],m.content_id,m.user_state?.played===true,m)
       const next=page.page?.has_more?page.page.next_cursor:''
       if(page.page?.has_more&&(!next||next===cursor))throw Error()
       cursor=next
@@ -131,19 +176,28 @@ async function library(a){
 }
 async function episodes(a,id,seasons){
   const rows=[]
-  function add(s,n,end,done,key,title){
+  function add(s,n,end,done,key,title,stream){
     if(seasons?.length&&!seasons.includes(s))return
-    for(let i=Number(n);i<=Number(end||n);i++)rows.push([s+'.'+i,done,key,title])
+    const span=Number(end||n)-Number(n)+1
+    if(!Number.isInteger(span)||span<1||span>500)return
+    for(let i=0;i<span;i++){
+      const duration=stream.duration/span
+      const position=Math.max(0,Math.min(duration||Infinity,stream.position-i*duration))
+      rows.push([s+'.'+(Number(n)+i),done,key,title,{...stream,duration,position}])
+    }
   }
   if(a.provider==='Plex'){
-    await plexPages(a,'/library/metadata/'+encodeURIComponent(id)+'/allLeaves',m=>add(m.parentIndex,m.index,m.indexEnd,m.viewCount>0,m.ratingKey,m.title))
+    await plexPages(a,'/library/metadata/'+encodeURIComponent(id)+'/allLeaves',m=>add(m.parentIndex,m.index,m.indexEnd,m.viewCount>0,m.ratingKey,m.title,{
+      ...playback(a,m),poster:m.parentThumb||(m.parentRatingKey?'/library/metadata/'+m.parentRatingKey+'/thumb':null),
+      background:m.parentArt,still:m.thumb
+    }))
   }else{
     const base='/catalog/series/'+encodeURIComponent(id)+'/seasons'
     const list=await read(a,base)
-    for(const {season_number:s} of list.items){
+    for(const {season_number:s,poster_url} of list.items){
       if(seasons?.length?!seasons.includes(s):!s)continue
       const page=await read(a,base+'/'+Number(s)+'/episodes')
-      for(const e of page.items)add(s,e.episode_number,e.episode_number_end,e.user_data?.played===true,e.content_id,e.title)
+      for(const e of page.items)add(s,e.episode_number,e.episode_number_end,e.user_data?.played===true,e.content_id,e.title,{...playback(a,e),poster:poster_url,still:e.still_url})
     }
   }
   return rows
@@ -151,17 +205,19 @@ async function episodes(a,id,seasons){
 export async function collect(a,nodes){
   if(!a.cache||a.cache.until<Date.now())a.cache={until:Date.now()+300000,index:await library(a),shows:new Map()}
   const {index,shows}=a.cache
-  const result={},links={}
+  const result={},links={},movies={},images={}
   for(const n of nodes){
     const tv=n.type!=='movie'
-    const ids=['imdb://'+n.imdb,'tmdb://'+n.tmdb,...(n.tvdb?['tvdb://'+n.tvdb]:[])]
+    const ids=['imdb://'+n.imdb,...(n.tmdb?['tmdb://'+n.tmdb]:[]),...(n.tvdb?['tvdb://'+n.tvdb]:[])]
     const matches=ids.map(id=>index.get(Number(tv)+id)).find(Boolean)
     if(!matches)continue
     const first=matches.keys().next().value
     links[n.key]=titleLink(a,first)
     if(!tv){
-      const played=[...matches].find(([,done])=>done)
-      if(played)links[n.key]=titleLink(a,played[0])
+      const versions=[...matches].sort((a,b)=>b[1].stream.position-a[1].stream.position)
+      const played=versions.find(([,m])=>m.played)
+      movies[n.key]=(played||versions[0])[1].stream
+      links[n.key]=titleLink(a,(played||versions[0])[0])
       result[n.key]=Boolean(played)
       continue
     }
@@ -175,15 +231,18 @@ export async function collect(a,nodes){
         const season=Number(row[0].split('.')[0])
         if(n.seasons?.length?n.seasons.includes(season):season!==0){
           if(!rows.length||row[1])links[n.key]=titleLink(a,key)
-          rows.push(row)
+          const stream={...row[4]}
+          for(const field of ['poster','still','background'])stream[field]=artwork(a,images,stream[field])
+          rows.push([...row.slice(0,4),stream])
         }
       }
     }
     result[n.key]=rows
   }
-  return {items:result,links}
+  return {items:result,links,movies,images}
 }
-export function combine(nodes,results,includeEpisodes=true){
+export function combine(nodes,results){
+  const movies={}
   const watched=[],counts={},sources={},links={},episodeList={}
   results.sort((a,b)=>a.provider.localeCompare(b.provider))
   for(const n of nodes){
@@ -196,17 +255,19 @@ export function combine(nodes,results,includeEpisodes=true){
     if(contributors.length)sources[n.key]=contributors.map(r=>r.provider)
     if(n.type==='movie'){
       if(values.includes(true))watched.push(n.key)
+      const movie=movies[n.key]={}
+      for(const r of results)mergeStream(movie,r.provider,r.movies?.[n.key])
       continue
     }
     const all=new Set(),done=new Set(),episodesById=new Map()
     for(const {provider,items,machineIdentifier} of results){
-      for(const [id,played,key,title] of items[n.key]||[]){
+      for(const [id,played,key,title,stream] of items[n.key]||[]){
         all.add(id)
         if(played)done.add(id)
-        if(!includeEpisodes)continue
         // Previously cached rows may lack their provider ID until refreshed.
         if(!episodesById.has(id))episodesById.set(id,{id,links:{},sources:[]})
         const episode=episodesById.get(id)
+        mergeStream(episode,provider,stream)
         if(typeof title==='string'&&title)episode.title ||= title
         if(key!=null&&(played||!episode.links[provider])){
           episode.links[provider]=titleLink({provider,machineIdentifier},key)
@@ -220,5 +281,5 @@ export function combine(nodes,results,includeEpisodes=true){
     if(all.size)counts[n.key]=[done.size,all.size]
     if(all.size&&done.size===all.size&&n.seasons?.every(s=>[...all].some(id=>id.startsWith(s+'.')))!==false)watched.push(n.key)
   }
-  return {watched,counts,sources,links,episodeList}
+  return {watched,counts,sources,links,episodeList,movies}
 }
