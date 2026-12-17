@@ -32,7 +32,6 @@ header{position:absolute;inset:0 0 auto;z-index:5;background:linear-gradient(180
 .brand{font-size:29px;letter-spacing:1.25px;line-height:1;gap:6px}
 .brand svg{color:var(--accent)}
 .divider{height:22px;border-right:1px solid #ffffff47}
-#pick{font-size:15px;text-shadow:0 1px 5px #000}
 #viewer i{color:#d7dbe0}
 #viewer{padding:9px 13px;border:1px solid #ffffff35;background:#080b10b3;border-radius:8px;gap:8px;font-size:14px}
 #viewer em{font-style:normal;color:#acb1b8;margin:0 2px}
@@ -50,7 +49,8 @@ header{position:absolute;inset:0 0 auto;z-index:5;background:linear-gradient(180
 .eyebrow span b{font-weight:inherit;color:#888e98;margin:0 4px}
 h1{font-size:clamp(46px,6.8vw,102px);letter-spacing:-.02em;line-height:.98;margin:20px 0 18px;filter:drop-shadow(0 6px 12px #0008)}
 h1 span{display:block;overflow-wrap:anywhere;font-size:clamp(34px,5.1vw,76px)}
-.hero h1:has(#wordmark[src]){--logo-height:clamp(114px,9vw,153px);display:grid;align-items:center;min-height:var(--logo-height)}
+.hero h1{--logo-height:clamp(114px,9vw,153px);display:grid;align-items:center;min-height:var(--logo-height)}
+#wordmark:not(.readyArt),#wordmark.readyArt+span{display:none}
 #wordmark{object-fit:contain;object-position:left center;width:100%;max-width:475px;height:var(--logo-height)}
 #meta{gap:12px;font-size:15px;font-weight:500;color:#e4e6ea;text-shadow:0 1px 3px #000;flex-wrap:wrap}
 #meta u,.phaseMeta u{display:inline-block;width:4px;height:4px;border-radius:50%;background:#a4a8ae}
@@ -180,14 +180,13 @@ h2{overflow-wrap:anywhere;font-size:31px;line-height:1.1}
   #viewer span,#viewer em,#viewer i,.divider{display:none}
   #viewer{padding:7px;gap:5px}#viewer img{width:19px;height:19px}
   #search{padding:2px}
-  #pick{position:absolute;top:182px;max-width:92%;font-size:15px;text-shadow:0 1px 5px #000;padding:5px 0}
   .backdrop{width:100%;height:308px;object-position:56% top}
   .hero:before{height:308px}
   .hero:after{background:linear-gradient(180deg,#06070952 0%,#090a0c14 27%,var(--base) 315px),linear-gradient(60deg,var(--base) 10%,transparent 60%);height:345px}
   .hero,.shelf .hero{padding-top:230px}
   .focus{min-width:0;width:100%}
   h1{margin:15px 0 12px;font-size:52px}
-  .hero h1:has(#wordmark[src]){--logo-height:83px}
+  .hero h1{--logo-height:83px}
   #wordmark{max-width:320px}
   .eyebrow{font-size:12px;letter-spacing:1.7px;gap:10px}
   .eyebrow strong{padding:5px 8px}
@@ -252,9 +251,6 @@ h2{overflow-wrap:anywhere;font-size:31px;line-height:1.1}
 @media (max-width:365px){#routes button{font-size:14px}}
 /* Live account and watch state */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#pick{position:relative;display:flex;align-items:center;font-weight:600;min-width:0}
-#pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pick:hover,#pick:focus-within{color:var(--accent)}
 #pack{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:15px system-ui}
 #viewer{white-space:nowrap;flex-shrink:0}
 #people{display:grid;gap:10px;margin-top:22px}
@@ -307,7 +303,6 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
   .cast button{max-width:19%}
 }
 @media(max-width:760px){
-  #pick{position:absolute}
   .episodes li{display:block}
   .episodes .providers{margin-top:8px}
   .road .node .service{font-size:12px;padding:5px 6px}
@@ -332,6 +327,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
   .portrait{width:43px}
 }
 @media(max-width:355px){
+  .brand{font-size:17px;letter-spacing:.5px}
   .cast button{max-width:21%}
   #routes{gap:14px}
   .head{gap:5px}
@@ -553,7 +549,12 @@ header{position:fixed;z-index:10;background:linear-gradient(#06080df5,#07090ce0)
 #homeNav a[aria-current] i{color:var(--accent)}
 #homeNav a[aria-current]:before{content:"";position:absolute;inset:auto 0 -16px;height:2px;background:var(--accent)}
 #settingsLink i{transform:none}
-#pick{flex:0 1 auto}
+#pick{display:flex;align-items:center;min-width:0;max-width:165px;height:48px;gap:8px}
+#pick .fallback{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pick.finished:after{content:"✓";color:var(--accent);font:700 17px system-ui}
+#pick:is(:hover,:focus-visible){filter:brightness(1.16)}
+#pick .franchiseLogo{display:flex;align-items:center;min-width:0;height:40px;gap:7px}
+#pick .franchiseLogo img{width:auto;min-width:0;max-width:100%}
 #routes{min-width:0;overflow:auto;scrollbar-width:thin}
 #routes button{flex:none}
 .road .phaseHead{top:68px}
@@ -586,16 +587,23 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 .art>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2;transition:transform .35s}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#070911ad,#10121c40 65%,#0a0c11af);z-index:-1}
 a:hover>.art>img{transform:scale(1.055)}
-.art .franchiseLogo{width:69%;height:61%;position:absolute;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);filter:drop-shadow(0 3px 6px black)}
-.art .franchiseLogo img{width:100%;height:100%;object-fit:contain}
-.art .franchiseLogo:has(img:not([hidden]))+.fallback{display:none}
+.art .franchiseLogo{width:69%;height:61%;position:absolute}
+.franchiseLogo{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);filter:drop-shadow(0 3px 6px black)}
+.franchiseLogo img{width:100%;height:100%;object-fit:contain}
+.franchiseLogo:not(:has(img:not([hidden]))){display:none!important}
+h1 .franchiseLogo{width:min(100%,475px);height:var(--logo-height);gap:4%}
+h1 .franchiseLogo img{object-position:left center}
+#timeline h1 .franchiseLogo{width:min(100%,360px);height:clamp(72px,8vw,104px)}
+#timeline .fallback{font-size:inherit}
+.franchiseLogo:has(img:not([hidden]))+.fallback{display:none}
 .art .fallback{font:800 9cqw/1 var(--big);text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000;max-width:90%;overflow-wrap:anywhere;text-wrap:balance}
 /* Keep the original silhouettes legible on dark backdrops. */
 [data-id=monsterverse] .franchiseLogo img{filter:invert(1)}
 [data-id=middle-earth] .franchiseLogo img{filter:invert(.88) sepia(1) saturate(1.7)}
+[data-id=harry-potter] .franchiseLogo img{filter:invert(.8) sepia(.96) saturate(1.8)}
 [data-id=starwars] .franchiseLogo img{filter:brightness(.86) sepia(1) saturate(4)}
 [data-id=dceu] .franchiseLogo img{filter:brightness(1.4)}
-[data-id=arrowverse] .franchiseLogo{width:62%;height:66%;gap:3%}
+[data-id=arrowverse] .art .franchiseLogo{width:62%;height:66%;gap:3%}
 [data-id=arrowverse] .franchiseLogo img:first-child{filter:brightness(1.45)}
 .collectionCard strong{display:block;font-size:16px;margin:11px 0 1px}
 .collectionCard small{font-size:13px}
@@ -660,7 +668,8 @@ a:hover>.art>img{transform:scale(1.055)}
 }
 @media(max-width:760px){
  .head{gap:6px}
- #pick{position:static;max-width:38vw}
+ #pick{max-width:140px}
+ #pick .franchiseLogo{height:34px}
  body[data-font] #pick{font:600 12px system-ui}
  .road .node{height:206px}
  .pills button{padding:6px 11px;font-size:13px}
@@ -680,8 +689,11 @@ a:hover>.art>img{transform:scale(1.055)}
  .road[data-font] .phaseName{font-size:clamp(28px,8vw,48px)}
 }
 @media(max-width:510px){
- #pick{display:none}
- .head .divider{display:none}
+ #pick{flex:1;justify-content:center;max-width:none;gap:4px;padding:0 4px}
+ #pick:not([hidden])+.push{display:none}
+ #pick .franchiseLogo{max-width:124px;gap:4px}
+ #pick[data-id=arrowverse] .franchiseLogo{display:grid;height:42px;gap:0}
+ #pick[data-id=arrowverse] img{width:100%}
  .road .phaseHead{overflow-wrap:anywhere}
 }
 
@@ -702,10 +714,7 @@ a:hover>.art>img{transform:scale(1.055)}
  .pills button{padding:7px 8px;font-size:12px}
 }
 
-#mobilePick{display:none}
 @media(max-width:510px){
- #mobilePick{display:inline-flex;align-items:center;font-size:13px;font-weight:600;gap:6px;margin-bottom:12px}
- #mobilePick i{color:var(--accent)}
  .hero,.shelf .hero{padding-top:192px}
 }
 

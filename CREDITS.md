@@ -86,17 +86,6 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Hannibal Lecter | Hannibal Rising (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/06/hannibal-rising-2007/) |
 | Hannibal Lecter | Manhunter (1986) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/manhunter-1986/) |
 | Hannibal Lecter | The Silence of the Lambs (1991) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/silence-of-the-lambs-the-1991/) |
-| Harry Potter | Fantastic Beasts and Where to Find Them (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2016/11/fantastic-beasts-find-2016/) |
-| Harry Potter | Fantastic Beasts: The Crimes of Grindelwald (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/11/fantastic-beasts-the-crimes-of-grindelwald-2018/) |
-| Harry Potter | Fantastic Beasts: The Secrets of Dumbledore (2022) | No bonus reported | [aftercredits.com](https://aftercredits.com/2022/04/fantastic-beasts-the-secrets-of-dumbledore-2022/) |
-| Harry Potter | Harry Potter and the Chamber of Secrets (2002) | After | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-chamber-of-secrets-2002/) |
-| Harry Potter | Harry Potter and the Deathly Hallows - Part 1 (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-deathly-hallows-part-1-2010/) |
-| Harry Potter | Harry Potter and the Deathly Hallows - Part 2 (2011) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/07/harry-potter-and-the-deathly-hallows-part-2-2011/) |
-| Harry Potter | Harry Potter and the Goblet of Fire (2005) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-goblet-of-fire-2005/) |
-| Harry Potter | Harry Potter and the Half-Blood Prince (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-half-blood-prince-2009/) |
-| Harry Potter | Harry Potter and the Order of the Phoenix (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-order-of-the-phoenix-2007/) |
-| Harry Potter | Harry Potter and the Prisoner of Azkaban (2004) | Audio after | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-prisoner-of-azkaban-2004/) |
-| Harry Potter | Harry Potter and the Sorcerer's Stone (2001) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-sorcerers-stone-2001/) |
 | Indiana Jones | Indiana Jones and the Dial of Destiny (2023) | No bonus reported | [aftercredits.com](https://aftercredits.com/2023/06/indiana-jones-and-the-dial-of-destiny-2023/) |
 | Indiana Jones | Indiana Jones and the Kingdom of the Crystal Skull (2008) | No bonus reported | [digitalspy.com](https://www.digitalspy.com/movies/a44284619/indiana-jones-5-credit-scene/) |
 | Indiana Jones | Indiana Jones and the Last Crusade (1989) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/09/indiana-jones-and-the-last-crusade-1989/) |
@@ -311,6 +300,17 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Underworld | Underworld: Evolution (2006) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/10/underworld-evolution-2006/) |
 | Underworld | Underworld: Rise of the Lycans (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/underworld-rise-of-the-lycans-2009/) |
 | Wet Hot American Summer | Wet Hot American Summer (2001) | After | [imdb.com](https://www.imdb.com/title/tt0243655/crazycredits/) |
+| Wizarding World | Fantastic Beasts and Where to Find Them (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2016/11/fantastic-beasts-find-2016/) |
+| Wizarding World | Fantastic Beasts: The Crimes of Grindelwald (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/11/fantastic-beasts-the-crimes-of-grindelwald-2018/) |
+| Wizarding World | Fantastic Beasts: The Secrets of Dumbledore (2022) | No bonus reported | [aftercredits.com](https://aftercredits.com/2022/04/fantastic-beasts-the-secrets-of-dumbledore-2022/) |
+| Wizarding World | Harry Potter and the Chamber of Secrets (2002) | After | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-chamber-of-secrets-2002/) |
+| Wizarding World | Harry Potter and the Deathly Hallows - Part 1 (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-deathly-hallows-part-1-2010/) |
+| Wizarding World | Harry Potter and the Deathly Hallows - Part 2 (2011) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/07/harry-potter-and-the-deathly-hallows-part-2-2011/) |
+| Wizarding World | Harry Potter and the Goblet of Fire (2005) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-goblet-of-fire-2005/) |
+| Wizarding World | Harry Potter and the Half-Blood Prince (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-half-blood-prince-2009/) |
+| Wizarding World | Harry Potter and the Order of the Phoenix (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-order-of-the-phoenix-2007/) |
+| Wizarding World | Harry Potter and the Prisoner of Azkaban (2004) | Audio after | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-prisoner-of-azkaban-2004/) |
+| Wizarding World | Harry Potter and the Sorcerer's Stone (2001) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/08/harry-potter-and-the-sorcerers-stone-2001/) |
 | X Trilogy | MaXXXine (2024) | During and after | [aftercredits.com](https://aftercredits.com/2024/07/maxxxine-2024/) |
 | X Trilogy | Pearl (2022) | During and after | [aftercredits.com](https://aftercredits.com/2022/09/pearl-2022/) |
 | X Trilogy | X (2022) | After | [aftercredits.com](https://aftercredits.com/2022/03/x-2022/) |

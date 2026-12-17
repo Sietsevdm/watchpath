@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as d:
             page.route('https://images.metahub.space/background/large/**',
                 lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
                 body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
-            page.route('https://images.metahub.space/logo/medium/{tt6644200,tt2193021,tt3107288}/img',
+            page.route('https://images.metahub.space/logo/medium/*/img',
                        lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
             page.goto(url)
             page.wait_for_function('''() => {
@@ -110,7 +110,13 @@ with tempfile.TemporaryDirectory() as d:
                 }))""")
             home_art=artwork('#home')
             assert len(home_art)==size and all(len(paths)>=2 for paths in home_art.values())
-            for pack,file in {'mcu':'marvel.svg','dceu':'dc.svg','monsterverse':'monsterverse.png','middle-earth':'lotr.svg'}.items():
+            def check_mark(selector,pack):
+                mark=page.locator(selector)
+                mark.locator('.franchiseLogo img.readyArt').last.wait_for()
+                assert mark.locator('.franchiseLogo img').evaluate_all("imgs=>imgs.map(i=>i.src)")==home_art[pack][1:]
+                assert mark.locator('.fallback').is_hidden()
+                assert mark.get_attribute('aria-label').startswith(next(p['name'] for p in catalog if p['id']==pack))
+            for pack,file in {'mcu':'marvel.svg','dceu':'dc.svg','monsterverse':'monsterverse.png','middle-earth':'lotr.svg','harry-potter':'wizarding-world.svg'}.items():
                 assert home_art[pack][1]==url+'/'+file
                 assert page.request.get(url+'/'+file).headers['content-type'].startswith('image/')
             for pack,ids in {'walking-dead':['tt1520211'],'alien-predator':['tt0370263'],'arrowverse':['tt2193021','tt3107288'],
@@ -231,7 +237,7 @@ with tempfile.TemporaryDirectory() as d:
             assert artwork('#collection')==home_art
             def card(id):
                 return page.locator('#collection [data-id="'+id+'"] strong')
-            assert card('harry-potter').text_content().endswith('✓')
+            assert card('harry-potter').text_content()=='Wizarding World ✓'
             assert not card('mcu').text_content().endswith('✓')
             assert page.evaluate("""() => {
                 const names = [...document.querySelectorAll('#collection strong')].map(o=>o.textContent.replace(' ✓',''))
@@ -264,6 +270,9 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#branchMap .fork').count()>0
             page.click('#branchMap [data-lane=Andor]')
             page.wait_for_selector('#timeline .storyRow')
+            check_mark('#pick','starwars')
+            check_mark('#timeline h1','starwars')
+            assert page.locator('#pick').get_attribute('href')=='#timeline'
             assert page.locator('.storyRow').count()==5
             page.fill('#findYear','S02E09')
             assert '2 BBY' in page.inner_text('#timeRows')
@@ -292,6 +301,15 @@ with tempfile.TemporaryDirectory() as d:
                 page.evaluate("id=>location.hash='#watch/'+id",id)
                 page.wait_for_function("id=>document.querySelector('#returnOrder').getAttribute('href')==='#watch/'+id&&!document.querySelector('#top').classList.contains('loading')",arg=id)
                 page.wait_for_selector('#top article')
+            choose('arrowverse')
+            check_mark('#pick','arrowverse')
+            assert page.locator('#pick').is_visible()
+            # Even without artwork, the header remains a named return link.
+            page.locator('#pick img').evaluate_all("imgs=>imgs.forEach(i=>i.src='/missing-logo.png')")
+            page.wait_for_selector('#pick .fallback')
+            assert page.locator('#pick .fallback').text_content()=='Arrowverse'
+            page.click('#pick')
+            page.wait_for_selector('#browse')
             choose('mcu')
             assert 'After credits' in page.locator('article').first.inner_text()
             def silo():
@@ -335,7 +353,9 @@ with tempfile.TemporaryDirectory() as d:
                     page.wait_for_selector(selector)
                     assert nav_bounds()==reference,(width,target,reference,nav_bounds())
                 choose('alien-predator')
-                assert 'Alien & Predator' in page.text_content('#pick')
+                check_mark('#pick','alien-predator')
+                assert page.get_by_role('link',name='Alien & Predator',exact=True).is_visible()
+                assert page.locator('#wordmark').get_attribute('src')!=home_art['alien-predator'][1]
                 assert not page.locator('#pick svg').count()
                 page.click('#pick')
                 page.wait_for_selector('#browse')
@@ -606,6 +626,9 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#prev')
             assert page.locator('#featureMeta').get_attribute('href')=='#watch/dexter'
             page.click('#search')
+            for term in ('Harry Potter','Fantastic Beasts','Wizarding World'):
+                page.fill('.content input',term)
+                assert page.locator('#results a[href="#watch/harry-potter"]').inner_text()=='Wizarding World'
             page.fill('.content input','Walking')
             page.click('#results a')
             page.wait_for_selector('#top article')
@@ -626,6 +649,8 @@ with tempfile.TemporaryDirectory() as d:
                     assert sorted(order['keys'])==sorted(n['key'] for n in p['nodes'])
                     choose(p['id'])
                     page.wait_for_selector('article')
+                    check_mark('#pick',p['id'])
+                    assert page.locator('#pick.finished').count()==int(p['id']=='harry-potter')
                     theme=page.evaluate('''() => {
                         const css=getComputedStyle(document.body)
                         return ['--accent','--base','--scenery'].map(k=>css.getPropertyValue(k)).concat([
@@ -646,7 +671,9 @@ with tempfile.TemporaryDirectory() as d:
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
                             assert not page.locator('#queue').is_visible()
-                            assert page.text_content('#watchlist h1')=='Harry Potter'
+                            check_mark('#watchlist h1','harry-potter')
+                            assert not page.locator('#wordmark').count()
+                            assert 'completed' in page.locator('#pick').get_attribute('aria-label')
                             assert page.inner_text('#percent')=='100%'
                             assert page.locator('.phase.complete .finishedMark').count()==page.locator('.phase').count()
                         else:
@@ -716,7 +743,7 @@ with tempfile.TemporaryDirectory() as d:
             check_logos('Silo')
             page.click('[data-page=browse]')
             page.wait_for_selector('#collection [data-id=harry-potter]')
-            assert card('harry-potter').text_content()=='Harry Potter'
+            assert card('harry-potter').text_content()=='Wizarding World'
             page.click('#viewer')
             # Plex is already disconnected, so its sign-in button is present
             # even before logout. Wait for the response and the other button.
@@ -793,7 +820,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed matching Home and Franchises artwork, franchise logo assets and fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed matching card, header and timeline artwork, franchise logo assets and fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

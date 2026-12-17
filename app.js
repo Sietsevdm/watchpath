@@ -307,15 +307,33 @@ function backdrop(n,state,episode){
 const titleLogo=imdb=>media({imdb},'logo')
 const franchiseLogos={
  mcu:['/marvel.svg'],dceu:['/dc.svg'],monsterverse:['/monsterverse.png'],
+ 'harry-potter':['/wizarding-world.svg'],
  'middle-earth':['/lotr.svg'],starwars:[titleLogo('tt0076759')],
  'alien-predator':[titleLogo('tt0370263')],
  arrowverse:[titleLogo('tt2193021'),titleLogo('tt3107288')],
  'power-universe':[titleLogo('tt3281796')],
  'walking-dead':[titleLogo('tt1520211')]
 }
-function brandMark(p){
+function brandMark(p,lazy=true){
  const logos=franchiseLogos[p.id]||[media(p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0],'logo')]
- return '<span class="franchiseLogo">'+logos.map(src=>artTag([src])).join('')+'</span><span class="fallback">'+escape(p.name)+'</span>'
+ return '<span class="franchiseLogo">'+logos.map(src=>artTag([src],lazy)).join('')+'</span><span class="fallback">'+escape(p.name)+'</span>'
+}
+function franchiseHeading(el,p){
+ if(el.dataset.id===p.id)return
+ el.dataset.id=p.id
+ el.setAttribute('aria-label',p.name)
+ el.innerHTML=brandMark(p,false)
+}
+function heroTitle(item){
+ const heading=$('.hero h1')
+ if(!item)return franchiseHeading(heading,franchise)
+ const src=media(item,'logo')
+ if(heading.querySelector('#wordmark')?.src!==src){
+   delete heading.dataset.id
+   heading.innerHTML='<img id="wordmark" alt="" data-fallback="" src="'+escape(src)+'"><span></span>'
+ }
+ heading.setAttribute('aria-label',item.title)
+ heading.querySelector('span').textContent=item.title
 }
 function franchiseArt(p,checked=false){
  const background=media({imdb:themes[p.id][3]},'background')
@@ -431,12 +449,13 @@ function details(n,episodeId,episodeFocus=false){
 }
 function choose(p,saved){
  franchise=p
+ franchiseHeading($('#pick'),p)
  markComplete(p,complete(p))
  $('#timeRows').replaceChildren()
  $('#timelineGraph').replaceChildren()
  $('#savePack').innerHTML=visibilityButton(p)+star(p)
  $('#overview').replaceChildren()
- $('#timeline h1').textContent=p.name
+ if(isTimeline)franchiseHeading($('#timeline h1'),p)
  $('#eraGuide').textContent=''
  $('#returnOrder').href=watchURL(p)
  $('#branchMap').replaceChildren()
@@ -663,16 +682,7 @@ function render(){
  const bg=$('.backdrop')
  setArtwork(bg,backdrop(focus,focus.state,focus.episodes.find(ep=>!ep.done)))
  $('#timeLeft').textContent=timeLabel(route.keys,progress.states)
- const logo=$('#wordmark'),title=$('.hero h1 span')
- title.textContent=next?focus.title:franchise.name
- const wordmark=next&&media(focus,'logo')
- if(!wordmark||wordmark!==logo.src){
-   title.classList.remove('sr-only')
-   logo.hidden=true
-   logo.onload=wordmark?()=>{title.classList.add('sr-only');logo.hidden=false}:null
-   if(wordmark)logo.src=wordmark
-   else logo.removeAttribute('src')
- }
+ heroTitle(next)
  renderUpNext()
  renderQueue()
  $('.eyebrow').hidden=!next;$('#open-title').hidden=!next;$('#jump').hidden=!next
@@ -1339,8 +1349,6 @@ function showTimeline(){
 $('#findYear').oninput=showTimeline
 function renderStory(){
  const d=story[franchise.id]
- $('#timeline h1').textContent=franchise.name
- $('#returnOrder').href=watchURL(franchise)
  const notes={
    starwars:'BBY and ABY count years before and after the Battle of Yavin.',
    'middle-earth':'TA means Third Age. The Rings of Power takes place in the Second Age.',
@@ -1357,8 +1365,9 @@ function searchHome(){
  pop('Search franchises','<input type="search" placeholder="Find a franchise" aria-label="Franchise"><div id="results"></div>')
  const input=$('.content input')
  input.oninput=()=>{
-   const matches=sorted.filter(p=>visible(p)&&p.name.toLowerCase().includes(input.value.toLowerCase().trim()))
-   $('#results').innerHTML=matches.map(p=>'<a href="'+watchURL(p)+'">'+escape(p.name)+'</a>').join('')||'<p>No matching franchises.</p>'
+   const q=normalize(input.value)
+   const results=sorted.filter(p=>visible(p)&&matches(p,q))
+   $('#results').innerHTML=results.map(p=>'<a href="'+watchURL(p)+'">'+escape(p.name)+'</a>').join('')||'<p>No matching franchises.</p>'
  }
  input.oninput()
  input.focus()
@@ -1438,10 +1447,10 @@ function navigate(){
 }
 let pendingLane=''
 function markComplete(p,done){
- if(screenName==='watch'&&p===franchise){
-    $('#pick span').textContent=p.name+(done?' ✓':'')
-    $('#mobilePick span').textContent=$('#pick span').textContent
-  }
+ if(screenName!=='watch'||p!==franchise)return
+ const pick=$('#pick')
+ pick.classList.toggle('finished',done)
+ pick.setAttribute('aria-label',p.name+(done?', completed':''))
 }
 let checking=false,lastCheck=0,manual=false,scan=0
 let unavailable=[]

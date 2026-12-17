@@ -20,7 +20,7 @@ export function scrollMemory(readFilters){
   document.addEventListener('click',e=>{
     remember()
     // Use real Back for return links only when they lead to the prior entry.
-    const link=e.target.closest('#back,#returnOrder,#pick,#mobilePick')
+    const link=e.target.closest('#back,#returnOrder,#pick')
     if(!link||link.href!==page?.from||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
     e.preventDefault()
     history.back()
