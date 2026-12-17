@@ -79,21 +79,30 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#loading').is_hidden()
             page.wait_for_selector('#n1 .cover img.readyArt',state='attached')
             assert page.locator('#n1 .cover').evaluate("e=>getComputedStyle(e,'::after').backgroundImage.includes('tt0371746')")
-            page.click('#queueHeading')
+            # A burst of changes saves in click order. Collapse all is one request.
+            page.evaluate("for(let i=0;i<3;i++) document.querySelector('#queueHeading').click()")
+            page.click('#branchMap [data-fold]')
+            with page.expect_response('**/collapse/mcu/release/**') as saved:
+                page.click('#foldChapters')
+            assert saved.value.ok and ',' in saved.value.url
+            page.reload()
+            page.wait_for_selector('#foldChapters.isClosed')
             assert page.locator('#upcoming').is_hidden()
+            assert page.locator('#branchContents').is_hidden()
+            assert page.locator('article:visible').count()==0
             page.click('#queueHeading')
             assert page.locator('#upcoming').is_visible()
             page.click('#branchMap [data-fold]')
-            assert page.locator('#branchContents').is_hidden()
-            page.click('#branchMap [data-fold]')
             assert page.locator('#branchContents').is_visible()
-            page.click('#foldChapters')
-            assert page.locator('article:visible').count()==0
             page.click('#jump')
             page.wait_for_selector('#n2.jumpFocus')
             assert page.locator('#n2').is_visible()
             assert page.locator('.phase.folded').count()>0
-            page.click('#foldChapters')
+            # A jump reveals the target without overwriting collapsed chapters.
+            page.reload()
+            page.wait_for_selector('#foldChapters.isClosed')
+            assert page.locator('#upcoming').is_visible() and page.locator('#branchContents').is_visible()
+            assert page.locator('article:visible').count()==0
             page.click('#foldChapters')
             assert page.locator('article:visible').count()==mcu_size
             page.locator('.phaseName button').first.click()
@@ -106,9 +115,19 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#expandPanel')
             assert page.locator('#panel.wide').is_visible()
             assert page.locator('#panel').evaluate('el=>el.scrollWidth<=el.clientWidth')
-            page.click('#panel .castPanel summary')
-            assert not page.locator('.castPanel .castGrid').is_visible()
+            with page.expect_response(url+'/collapse/mcu/title/iron-man/cast') as saved:
+                page.click('#panel .castPanel summary')
+            assert saved.value.ok and not page.locator('.castPanel .castGrid').is_visible()
+            with page.expect_response(url+'/expand/mcu/title/iron-man/debuts') as saved:
+                page.click('[data-section$="/debuts"] summary')
+            assert saved.value.ok
             page.click('#expandPanel')
+            page.click('#close')
+            page.reload()
+            page.click('#n1 .cover')
+            page.wait_for_selector('.castPanel summary')
+            assert page.locator('[data-section$="/debuts"] .castGrid').is_visible()
+            assert not page.locator('.castPanel .castGrid').is_visible()
             page.click('#close')
             page.emulate_media(reduced_motion='reduce')
             assert page.locator('#watchlist').evaluate("e=>getComputedStyle(e).animationName==='none'")
@@ -196,9 +215,16 @@ with tempfile.TemporaryDirectory() as d:
                 page.fill('#people input','1234')
                 click('Two \u00b7 PIN')
                 check_logos('Plex','Silo')
+            page.click('#queueHeading')
+            page.click('#branchMap [data-fold]')
             page.click('#viewer')
             silo()
             page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
+            # A first-time Silo viewer must not inherit the Plex viewer's choices.
+            assert page.locator('#upcoming').is_visible() and page.locator('#branchContents').is_visible()
+            page.click('#n1 .cover')
+            page.wait_for_selector('.castPanel .castGrid')
+            page.click('#close')
             assert page.text_content('#watchlist h1')=='Iron Man 2'
             assert '30m' in page.inner_text('#resume')
             assert page.locator('#resume progress').get_attribute('value')=='24'
@@ -221,6 +247,12 @@ with tempfile.TemporaryDirectory() as d:
                     page.click('#homeNav [data-page='+target+']')
                     page.wait_for_selector(selector)
                     assert nav_bounds()==reference,(width,target,reference,nav_bounds())
+                choose('alien-predator')
+                assert 'Alien & Predator' in page.text_content('#pick')
+                assert not page.locator('#pick svg').count()
+                page.click('#pick')
+                page.wait_for_selector('#browse')
+                assert page.url.endswith('#franchises')
                 choose('mcu')
                 assert nav_bounds()==reference,(width,'watch',reference,nav_bounds())
                 assert page.locator('.hero,.hero .backdrop').evaluate_all("""els=>els.length===2&&els.every(el=>{
@@ -333,6 +365,17 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('body.shelf .trail')
             page.locator('.phaseName button').first.click()
             assert page.locator('#n1').is_hidden()
+            toggle('map')
+            page.wait_for_selector('body.road .phase.folded')
+            page.click('[data-route=chronological]')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            assert page.locator('#n1').is_visible()
+            page.click('[data-route=release]')
+            page.wait_for_selector('#trail-0[hidden]',state='attached')
+            toggle('grid')
+            page.reload()
+            page.wait_for_selector('body.shelf .phase.folded')
+            assert page.locator('#n1').is_hidden() and page.locator('#n7').is_visible()
             page.locator('.phaseName button').first.click()
             assert page.locator('#n1 .cover').bounding_box()['height']==page.locator('#n2 .cover').bounding_box()['height']
             episodes()
@@ -373,8 +416,17 @@ with tempfile.TemporaryDirectory() as d:
             first=page.locator('.queued').first
             assert 'S02E10' in first.inner_text()
             assert first.locator('a').get_attribute('href')==plex+'60'
+            # An exact episode link reveals its row even with Episodes collapsed.
+            page.click('#n2 .cover')
+            with page.expect_response(url+'/collapse/dexter/title/dexter-2/episodes') as saved:
+                page.click('[data-section$="/episodes"] summary')
+            assert saved.value.ok
+            page.click('#close')
             first.locator('.queueCard').click()
             page.wait_for_selector('#panel [data-episode="2.10"].targetEpisode[aria-current="true"]')
+            page.click('#close')
+            page.click('#n2 .cover')
+            assert page.locator('#panel .episodes').is_hidden()
             page.click('#close')
             assert 'Waiting to Exhale' in page.inner_text('#episode')
             assert 'Plex · 15m' in page.inner_text('#resume')
@@ -469,6 +521,9 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('[data-route=release][aria-pressed=true]')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
+            with page.expect_response(url+'/collapse/mcu/release/iron-man-3') as saved:
+                page.locator('.phaseName button').nth(1).click()
+            assert saved.value.ok
             cookies=page.context.cookies()
             cookie=next(c for c in cookies if c['name']=='watchpath')
             assert cookie['httpOnly'] and cookie['expires']>time.time()+89*86400
@@ -491,6 +546,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#current [data-id=mcu]')
             page.wait_for_selector('#error:text-matches("Showing saved")')
             assert page.locator('#shelf').get_attribute('aria-pressed')=='true'
+            assert page.locator('#n1').is_visible() and page.locator('#n7').is_hidden()
             episodes()
             assert page.locator('article.done').count()==3
             assert page.locator('#resume progress').get_attribute('value')=='24'
@@ -506,11 +562,14 @@ with tempfile.TemporaryDirectory() as d:
             check_logos('Plex')
             page.wait_for_selector('article.done')
             assert page.locator('article.done').count()==1
+            assert page.locator('#upcoming').is_hidden() and page.locator('#branchContents').is_hidden()
+            assert page.locator('#n7').is_visible()
             Path(d,'offline').touch()
             page.click('#viewer')
             silo()
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:text-matches("Partial progress")')
+            assert page.locator('#upcoming').is_visible() and page.locator('#n7').is_hidden()
             page.click('#viewer')
             click('Disconnect Plex')
             check_logos('Silo')
@@ -546,6 +605,17 @@ with tempfile.TemporaryDirectory() as d:
                 assert session['view']==expected,(provider,session['view'])
                 assert session['service']==service
                 assert session['favourites']==(['grease'] if provider=='Silo' and profile==1 else [])
+                closed={key for key,v in session['collapsed'].items() if v}
+                if provider=='Silo' and profile==1:
+                    assert closed=={'mcu/release/iron-man-3','dexter/title/dexter-2/episodes'},closed
+                elif provider=='Plex' and (change or service=='Plex'):
+                    assert closed=={'mcu/queue','mcu/branches','mcu/title/iron-man/cast'},closed
+                else:
+                    assert not closed,closed
+                for path in ['collapse/invalid/queue','expand/mcu/other/iron-man','collapse/mcu/release/thor',
+                             'collapse/mcu/title/iron-man/episodes','collapse/mcu/queue,mcu/invalid']:
+                    assert ctx.post('/'+path,headers={'X-Version':version}).status==400
+                assert post('session')['collapsed']==session['collapsed']
                 assert ctx.post('/favourite/unknown',headers={'X-Version':version}).status==400
                 assert ctx.post('/service/unknown',headers={'X-Version':version}).status==400
                 assert ctx.post('/hide/invalid',headers={'X-Version':version}).status==400
@@ -582,7 +652,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed loading state, poster lighting, collapsible chapters, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

@@ -1,7 +1,7 @@
 import {period,timelineRows,diagram,storyList} from './atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {steps,entry,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
+import {steps,entry,chapters,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
 import {collect,combine} from './providers.mjs'
 
 const catalog=JSON.parse(readFileSync('catalog.json'))
@@ -29,6 +29,9 @@ for(const p of catalog){
   for(const r of Object.values(p.routes)){
     assert.equal(new Set(r.keys).size,r.keys.length,p.name)
     assert(r.keys.every(k=>keys.includes(k)),p.name)
+    const blocks=chapters(steps(r).map(k=>entry(p,k)),p.name)
+    assert.equal(new Set(blocks.map(b=>b.key)).size,blocks.length,p.name)
+    assert.deepEqual(blocks.flatMap(b=>b.nodes.map(n=>n.key)),steps(r),p.name)
   }
   if(!chronological.steps)continue
   split++

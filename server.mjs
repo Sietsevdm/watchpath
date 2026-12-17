@@ -1,4 +1,4 @@
-import {enrich} from './timing.mjs'
+import {chapters,entry,enrich,steps} from './timing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
@@ -25,7 +25,24 @@ const files=new Map(Object.entries({
 const guide=JSON.parse(readFileSync('episodes.json','utf8'))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
-import {session,save,logout,connect,preferences,setPreference} from './sessions.mjs'
+import {session,save,logout,connect,preferences,setPreference,setSections} from './sessions.mjs'
+
+// Only accept section IDs that can be built from this catalog.
+const sectionKeys=new Set()
+for(const pack of catalog){
+  sectionKeys.add(pack.id+'/queue')
+  sectionKeys.add(pack.id+'/branches')
+  for(const [order,route] of Object.entries(pack.routes)){
+    const rows=steps(route).map(key=>entry(pack,key))
+    for(const block of chapters(rows,pack.name))sectionKeys.add(pack.id+'/'+order+'/'+block.key)
+  }
+  for(const n of pack.nodes){
+    const key=pack.id+'/title/'+n.key+'/'
+    sectionKeys.add(key+'cast')
+    if(n.type!=='movie')sectionKeys.add(key+'episodes')
+    if(n.introduces?.length)sectionKeys.add(key+'debuts')
+  }
+}
 
 // Return only the next unplayed episode per entry for the home carousel.
 function summary({watched,counts,links,episodeList,states},failed=[]){
@@ -68,11 +85,16 @@ async function handle(req,res){
   const s=session(req,res)
   if(!s)return send(401)
   if(req.url==='/session'){
-    const {view,service,order,hideDone,hidden,favourites,routes}=preferences(s)
-    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
+    const {view,service,order,hideDone,hidden,favourites,routes,collapsed}=preferences(s)
+    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name,route]=req.url.split('/')
+  if(action==='collapse'||action==='expand'){
+    const keys=req.url.slice(action.length+2).split(',')
+    if(!s.accounts.size||keys.some(key=>!sectionKeys.has(key)))return send(400)
+    return setSections(s,keys,action==='collapse')?json({ok:true}):send(400)
+  }
   if(['view','service','order','hideDone','hide','show','favourite','unfavourite','route'].includes(action)){
     const pack=catalog.find(p=>p.id===name)
     return setPreference(s,action,name,pack,route)?json({[action]:name}):send(400)

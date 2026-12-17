@@ -1,6 +1,18 @@
 // A step is either a whole catalog entry or a range of episodes in it.
 // S2E03 is written 203. Endpoints are inclusive, and 99 means end of season.
 export const steps=route=>route.steps||route.keys
+
+// Group before filtering. The first step identifies each chapter even if
+// several chapters in the same order share a name.
+export function chapters(rows,fallback){
+  const blocks=[]
+  for(const n of rows){
+    const name=n.group||fallback
+    if(blocks.at(-1)?.name!==name)blocks.push({name,key:n.key,nodes:[]})
+    blocks.at(-1).nodes.push(n)
+  }
+  return blocks
+}
 const pad=v=>String(v).padStart(2,'0')
 const code=v=>'S'+pad(Math.floor(v/100))+'E'+pad(v%100)
 const number=id=>{const [s,e]=id.split('.');return Number(s)*100+Number(e)}

@@ -1,5 +1,5 @@
 import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
-import {steps,entry,remaining,poster,upcoming,compareOrders} from './timing.mjs'
+import {steps,entry,chapters,remaining,poster,upcoming,compareOrders} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
 const loading=$('#loading')
@@ -24,8 +24,10 @@ $('#install').onclick=async()=>{
 }
 window.addEventListener('appinstalled',()=>$('#installation').hidden=true)
 
-async function api(path,extra={}){
-  const res=await fetch('/'+path,{method:'POST',headers:{'X-Watchpath':'1','X-Version':version||'',...extra}})
+let sectionWrites=Promise.resolve()
+async function api(path,extra={},keepalive=false){
+  if(path==='logout'||path.startsWith('disconnect/'))await sectionWrites
+  const res=await fetch('/'+path,{method:'POST',keepalive,headers:{'X-Watchpath':'1','X-Version':version||'',...extra}})
   if(res.status===401){location.reload();throw Error()}
   if(!res.ok)throw Error()
   return res.json()
@@ -345,10 +347,18 @@ function creditFaces(list){
      (actor&&name?'<small>'+escape(name)+'</small>':'')+'</div></div>'
  }).join('')
 }
-function section(label,body,open=true){
- return '<details class="detailGroup"'+(open?' open':'')+'><summary>'+escape(label)+svg('down',17)+'</summary>'+body+'</details>'
+function section(key,label,body,forceOpen){
+ const open=forceOpen??!(session.collapsed[key]??key.endsWith('/debuts'))
+ return '<details class="detailGroup" data-section="'+escape(key)+'" data-open="'+open+'"'+(open?' open':'')+'><summary>'+escape(label)+svg('down',17)+'</summary>'+body+'</details>'
 }
-async function loadCast(n,target,open){
+// Native details also emit a toggle when created open. Save only changes.
+content.addEventListener('toggle',e=>{
+ const group=e.target
+ if(!group.dataset.section||group.dataset.open===String(group.open))return
+ group.dataset.open=String(group.open)
+ saveSections([group.dataset.section],!group.open)
+},true)
+async function loadCast(n,target,key,focusEpisodes){
  try{
    castRequest??=fetch('/cast.json').then(r=>{
      if(!r.ok)throw Error()
@@ -361,7 +371,7 @@ async function loadCast(n,target,open){
      return {...c,name:c.name||debut?.name}
    })
    if(!list.length){target.remove();return}
-   target.innerHTML=section(n.type==='movie'?'Cast':'Series cast','<div class="castGrid">'+creditFaces(list)+'</div>',open)
+   target.innerHTML=section(key,n.type==='movie'?'Cast':'Series cast','<div class="castGrid">'+creditFaces(list)+'</div>',focusEpisodes?false:undefined)
  }catch{
    castRequest=null
    target.remove()
@@ -392,11 +402,13 @@ function details(n,episodeId,episodeFocus=false){
    '<div class="storyInfo">Story · '+escape(period(d,n))+' '+credit(d,n,null,true)+'</div>'+
    (links.length?'<div class="connections">'+escape(links.join(' · '))+'</div>':'')+
    resumeInfo(n.state)+'<div class="providers">'+serviceButtons(n.title,n.links,n.services,false,undefined,n.state)+'</div></div></div>'
- const epPanel=episodes?section('Episodes','<ol class="episodes">'+episodes+'</ol>'):''
+ const prefix=franchise.id+'/title/'+(n.base||n.key)+'/'
+ const focusEpisodes=!!episodeId||episodeFocus
+ const epPanel=episodes?section(prefix+'episodes','Episodes','<ol class="episodes">'+episodes+'</ol>',focusEpisodes?true:undefined):''
  const castPanel='<div class="castPanel"><div class="ghostCast" aria-label="Loading cast"></div></div>'
- const debuts=n.introduces?.length?section('Character debuts','<div class="castGrid">'+creditFaces(n.introduces)+'</div>',false):''
+ const debuts=n.introduces?.length?section(prefix+'debuts','Character debuts','<div class="castGrid">'+creditFaces(n.introduces)+'</div>'):''
  pop(n.title,summary+'<div class="detailBody">'+castPanel+epPanel+debuts+'</div>',true)
- loadCast(n,content.querySelector('.castPanel'),!episodeId&&!episodeFocus)
+ loadCast(n,content.querySelector('.castPanel'),prefix+'cast',focusEpisodes)
  if(episodeId){
    const selected=content.querySelector('[data-episode="'+CSS.escape(episodeId)+'"]')
    selected?.classList.add('targetEpisode')
@@ -492,17 +504,18 @@ function setupSettings(){
  updateSettings()
 
 }
-// Keep section choices within this tab. Chapters use the route as well as
-// the franchise because interleaved orders can repeat the same chapter name.
-const folded=new Set()
-function foldKey(id){
- const order=Object.keys(franchise.routes).find(k=>franchise.routes[k]===route)
- return [franchise.id,id,id.startsWith('phase-')?order:''].join('/')
+// Apply clicks immediately. Serialize writes so fast toggles arrive in order.
+// Rendering and temporary reveals (e.g. Jump to next) never save a preference.
+function saveSections(keys,closed){
+ if(!keys.length)return
+ for(const key of keys)session.collapsed[key]=closed
+ const path=(closed?'collapse/':'expand/')+keys.join(',')
+ sectionWrites=sectionWrites.then(()=>api(path,{},true)).catch(()=>{
+   notice('Could not save your section choices. Please try again.')
+ })
 }
-function fold(button,closed=folded.has(foldKey(button.dataset.fold))){
- const key=foldKey(button.dataset.fold)
- if(closed)folded.add(key)
- else folded.delete(key)
+const foldKey=button=>franchise.id+'/'+button.dataset.fold
+function fold(button,closed=session.collapsed[foldKey(button)]??false){
  const part=document.getElementById(button.getAttribute('aria-controls'))
  part.hidden=closed
  button.setAttribute('aria-expanded',String(!closed))
@@ -526,7 +539,9 @@ function chapterControls(){
 }
 $('#foldChapters').onclick=()=>{
  const close=!!$('#chapters [data-fold][aria-expanded=true]')
- for(const b of $$('#chapters [data-fold]'))fold(b,close)
+ const buttons=$$('#chapters [data-fold]')
+ for(const b of buttons)fold(b,close)
+ saveSections(buttons.map(foldKey),close)
  chapterControls()
  if(mode==='road')roads()
  $('#mapStage').scrollIntoView({block:'start',behavior:'instant'})
@@ -534,7 +549,9 @@ $('#foldChapters').onclick=()=>{
 function toggleSection(button){
  const chapter=button.closest('.phase')
  const sticky=chapter&&chapter.getBoundingClientRect().top<40
- fold(button,button.getAttribute('aria-expanded')==='true')
+ const closed=button.getAttribute('aria-expanded')==='true'
+ fold(button,closed)
+ saveSections([foldKey(button)],closed)
  if(chapter){
    chapterControls()
    if(mode==='road')roads()
@@ -665,7 +682,7 @@ function node(n){
  ${credit(story[franchise.id],n)}
  <div class="providers sources">${serviceButtons(n.title,n.links,n.services)}</div></div></article>`
 }
-function chapter(block,index){
+function chapter(block,index,order){
  const ns=block.nodes,visible=ns.filter(n=>filter==='All titles'||n.seen===(filter==='Watched'))
  if(!visible.length)return ''
  const seen=ns.filter(n=>n.seen).length
@@ -678,7 +695,7 @@ function chapter(block,index){
  people[index]=cast
  return `<div class="phase"><div class="wrap"><div class="phaseHead">
  ${mode==='road'?`<div class="chapterBg">${artTag(backdrop(ns[0],ns[0].state))}</div>`:''}
- <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName"><button data-fold="phase-${index}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
+ <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName"><button data-fold="${escape(order+'/'+block.key)}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
  <div class="phaseMeta">${start}${end!==start?' – '+end:''}<u></u>${ns.length} ${ns.length===1?'title':'titles'}<u></u>${seen} watched</div>
  ${cast.length&&mode==='road'?`<div class="miniLabel">Character debuts</div><div class="cast">${castMarkup}${badge}</div>`:''}
  </div><div class="trail" id="trail-${index}">${visible.map(node).join('')}</div></div></div>`
@@ -689,13 +706,10 @@ function draw(){
  if(screenName==='watch'&&!isTimeline)document.body.className=mode
  for(const m of ['road','shelf']){$('#'+m).classList.toggle('selected',m===mode);$('#'+m).setAttribute('aria-pressed',String(m===mode))}
  $('#filter span').textContent=filter
- let blocks=[]
- for(const n of rows){
-   if(blocks.at(-1)?.name!==n.group)blocks.push({name:n.group,nodes:[]})
-   blocks.at(-1).nodes.push(n)
- }
+ const order=Object.keys(franchise.routes).find(k=>franchise.routes[k]===route)
+ const blocks=chapters(rows,franchise.name)
  people=[]
- $('#chapters').innerHTML=blocks.map(chapter).join('')||'<p class="wrap empty">No titles in this filter.</p>'
+ $('#chapters').innerHTML=blocks.map((block,i)=>chapter(block,i,order)).join('')||'<p class="wrap empty">No titles in this filter.</p>'
  for(const button of $$('#chapters [data-fold]'))fold(button)
  chapterControls()
  mapSize()

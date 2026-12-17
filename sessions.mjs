@@ -75,8 +75,8 @@ export function preferences(s){
     const text=readFileSync(file,'utf8')
     // Earlier installations stored only the layout as plain text.
     if(text==='map'||text==='grid')return {view:text}
-    const {view,service,order,hideDone,hidden,favourites,routes}=JSON.parse(text)
-    return {view,service,order,hideDone,hidden,favourites,routes}
+    const {view,service,order,hideDone,hidden,favourites,routes,collapsed}=JSON.parse(text)
+    return {view,service,order,hideDone,hidden,favourites,routes,collapsed}
   }catch(e){
     if(e.code==='ENOENT'||e instanceof SyntaxError)return {}
     throw e
@@ -88,6 +88,12 @@ function writePreferences(s,prefs){
   writeFileSync(file+'.tmp',JSON.stringify(prefs),{mode:0o600})
   renameSync(file+'.tmp',file)
   return true
+}
+export function setSections(s,keys,closed){
+  const prefs=preferences(s)
+  const collapsed={...prefs.collapsed}
+  for(const key of keys)collapsed[key]=closed
+  return writePreferences(s,{...prefs,collapsed})
 }
 export function setPreference(s,field,value,pack,route){
   const prefs=preferences(s)
@@ -130,8 +136,8 @@ export function connect(s,a,res){
   const previous=preferences(s)
   s.accounts.set(a.provider,a)
   if(Object.keys(previous).length&&!Object.keys(preferences(s)).length){
-    // A newly selected household member starts with their own favourites.
-    writePreferences(s,{...previous,favourites:[]})
+    // Do not inherit another viewer's favourites or section choices.
+    writePreferences(s,{...previous,favourites:[],collapsed:{}})
   }
   s.pending=null
   save(s)

@@ -16,7 +16,9 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent nav
 
 Select a poster or title in Map or Grid to open its details. The panel combines artwork, playback links, story dates, available credit indicators and a selection of cast members. Select the expand icon for a larger panel. Series cast lists cover the show as a whole and can include actors from other seasons. Portraits use initials when a photo is unavailable. Opening an episode from Next 5 or the timeline highlights the selected row.
 
-Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** control the chapters in either layout. Choices last until the page reloads. Jumping to a title reopens its chapter. The compact map still shows every title matching your filter.
+Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** apply to the chapters in the current filter. The compact map still shows every title matching your filter.
+
+Watchpath saves these choices for each viewer on the existing `progress` volume. They return after a refresh, a restart or signing back in with the same viewer. Map and Grid share your choices. Next 5 and Story paths are saved per franchise, chapters per watch order, and Cast, Episodes and Character debuts per title. Jumping to a title or opening a specific episode temporarily reveals it without changing your saved choices.
 
 Loading placeholders reserve space for artwork and progress. Saved progress stays visible during refreshes. The glow around each poster uses the displayed artwork. The device’s reduced motion setting turns off the shimmer, transitions and animations.
 
