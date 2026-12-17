@@ -3,12 +3,7 @@
 :root{color-scheme:dark;--base:#090a0c;--fg:#f7f7f6;--muted:#a5a9b0;--line:#ffffff20;--big:Shoulders,Impact,sans-serif}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--base);color:var(--fg);font:15px/1.45 "Segoe UI",system-ui,sans-serif;--accent:#ff4e54;--action:var(--accent);--contrast:#0d0a11;--glow:color-mix(in srgb,var(--accent) 13%,transparent);--shade:color-mix(in srgb,var(--base) 76%,transparent)}
-body[data-texture=stars]{--pattern:radial-gradient(#fff4 .6px,transparent 1px) 2px 6px/83px 97px,radial-gradient(#fff2 .8px,transparent 1px) 9px 16px/59px 47px,radial-gradient(#fff2 .6px,transparent 1px) 0 0/41px 79px}
-body[data-texture=lines]{--pattern:repeating-linear-gradient(124deg,transparent 0 26px,#ffffff05 26px 27px)}
-body[data-texture=grid]{--pattern:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/40px 40px}
-body[data-texture=dots]{--pattern:radial-gradient(#ffffff0e .84px,transparent 1px) 0 0/14px 14px}
-body[data-texture=mist]{--pattern:radial-gradient(ellipse at 85% 50%,var(--glow),transparent 65%) 0 0/100% 900px}
-#chapters{isolation:isolate;position:relative;background:var(--pattern,none)}
+#chapters{isolation:isolate;position:relative;background:radial-gradient(#ffffff0e .84px,transparent 1px) 0 0/14px 14px}
 #chapters:before,#settings:before{content:"";position:absolute;inset:0 0 auto;height:min(100%,680px);pointer-events:none;z-index:-1;background:linear-gradient(0deg,var(--base),transparent 95%),linear-gradient(105deg,var(--base),var(--glow)),var(--scenery) center 25%/cover;opacity:.22}
 .road #chapters:before{opacity:.13}
 .bar,.settingBlock{background:linear-gradient(105deg,var(--glow),transparent 72%)}
@@ -342,7 +337,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #settingsLink{display:inline-flex;padding:6px;border-radius:8px}
 #settingsLink:hover,#back:hover,#manage:hover{color:var(--accent)}
 #settingsLink i{transform:scale(1.16)}
-#settings{min-height:100vh;position:relative;isolation:isolate;padding:110px 0 60px;background:var(--pattern,none)}
+#settings{min-height:100vh;position:relative;isolation:isolate;padding:110px 0 60px}
 #settings:before{opacity:.42}
 .settingsWrap{width:min(92%,660px);margin:0 auto}
 #settingsHeading{font-size:clamp(50px,6vw,74px);margin:24px 0 30px;outline:none}
@@ -619,12 +614,18 @@ h1 .franchiseLogo img{object-position:left center}
 #returnOrder{margin-bottom:26px}
 #branchMap:empty{display:none}
 .diagram{margin:26px 0 32px;padding:19px 24px 12px;border:1px solid #ffffff20;background:linear-gradient(115deg,var(--glow),#11151ac2),#090b10;border-radius:14px}
-.diagramHead{margin-bottom:14px}
+.diagramHead{margin-bottom:5px}
 .diagramHead b{font:800 24px var(--big);text-transform:uppercase}
 .diagramHead button{color:var(--accent);font-size:14px}
-.diagram p{font-size:12px;margin:14px 0 4px}
-.railWindow{display:flex;overflow:auto;scrollbar-color:#60626b #111318;scrollbar-width:thin;border-radius:6px}
-.labels{display:flex;flex-direction:column;flex:none;position:sticky;left:0;z-index:2;background:#101217f5;padding:2px 12px}
+.diagram p{font-size:12px;margin:6px 0 4px}
+/* Keep complete halos inside the chart. Fade partial stops passing the viewport edges. */
+.storyRail{display:flex;align-items:flex-start}
+.railWindow{
+ display:flex;flex:1;min-width:0;overflow-x:auto;padding-block:12px;scroll-padding-inline:18px;
+ scrollbar-color:#60626b #111318;scrollbar-width:thin;
+ mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)
+}
+.labels{display:flex;flex-direction:column;flex:none;margin-block:12px;background:#101217f5;padding:2px 12px;border-radius:6px}
 .labels button{font-size:13px;height:37px;justify-content:flex-start;max-width:145px;text-align:left;line-height:1.1}
 .labels button[aria-pressed=true]{color:var(--accent)}
 .lane0{--ink:var(--accent)}.lane1{--ink:#71d7c7}.lane2{--ink:#a993fc}.lane3{--ink:#ffa467}.lane4{--ink:#79bafa}.lane5{--ink:#f39eba}.lane6{--ink:#ccdb86}.lane7{--ink:#afc6d9}

@@ -276,6 +276,25 @@ with tempfile.TemporaryDirectory() as d:
             card('starwars').click()
             page.wait_for_selector('[data-route=chronological][aria-pressed=true]',state='attached')
             assert page.locator('#branchMap .fork').count()>0
+            # Compare the outer glow with the sticky label edge and both
+            # ends of the scrollable chart, including a horizontal scrollbar.
+            def check_glow(root):
+                bounds=page.locator(root+' .railWindow').evaluate("""rail=>{
+                    const dots=[...rail.querySelectorAll('.stop')]
+                    const view=rail.getBoundingClientRect()
+                    const labels=rail.parentElement.querySelector('.labels')
+                    const prev=rail.scrollLeft
+                    rail.scrollLeft=0
+                    const left=dots[0].getBoundingClientRect().left-labels.getBoundingClientRect().right
+                    rail.scrollLeft=rail.scrollWidth
+                    const right=view.right-dots.at(-1).getBoundingClientRect().right
+                    rail.scrollLeft=prev
+                    const rects=dots.map(dot=>dot.getBoundingClientRect())
+                    return [left,right,Math.min(...rects.map(r=>r.top-view.top)),
+                        view.top+rail.clientHeight-Math.max(...rects.map(r=>r.bottom))]
+                }""")
+                assert min(bounds)>=15,(root,bounds)
+            check_glow('#branchMap')
             page.click('#branchMap [data-lane=Andor]')
             page.wait_for_selector('#timeline .storyRow')
             check_mark('#pick','starwars')
@@ -289,6 +308,7 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#timelineGraph .eventPoint').count()==2
             page.set_viewport_size(dict(width=1260,height=800))
             page.wait_for_timeout(150)
+            check_glow('#timelineGraph')
             assert page.locator('#timelineGraph .eventPoint').evaluate_all("""aa=>aa.every(a=>{
                 const r=a.getBoundingClientRect(), l=document.querySelector('#timelineGraph .labels').getBoundingClientRect()
                 return r.left>=l.right && r.right<innerWidth
@@ -687,6 +707,7 @@ with tempfile.TemporaryDirectory() as d:
             page.set_viewport_size(dict(width=375,height=812))
             page.emulate_media(reduced_motion='reduce')
             themes={}
+            patterns=set()
             for mode in ('map','grid'):
                 if mode=='grid':
                     toggle(mode)
@@ -705,7 +726,13 @@ with tempfile.TemporaryDirectory() as d:
                             getComputedStyle(document.querySelector('.brand svg')).color
                         ])
                     }''')
-                    assert all(theme)
+                    assert all(theme) and '/tt' in theme[2],p['id']
+                    pattern=page.locator('#chapters').evaluate("""el=>{
+                        const css=getComputedStyle(el)
+                        return [css.backgroundImage,css.backgroundSize]
+                    }""")
+                    assert pattern[0].startswith('radial-gradient(') and pattern[1]=='14px 14px',pattern
+                    patterns.add(tuple(pattern))
                     assert themes.setdefault(p['id'],theme)==theme
                     if p['id']=='dexter':
                         assert page.locator('article.done').count()==1
@@ -726,6 +753,7 @@ with tempfile.TemporaryDirectory() as d:
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
                         assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
+            assert len(patterns)==1
             assert len({t[0] for t in themes.values()})==size
             assert len({t[2] for t in themes.values()})==size
             choose('mcu')

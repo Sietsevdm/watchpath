@@ -4,7 +4,7 @@ import {refreshSettings} from './settings.mjs'
 import {setupTips,setupSheet} from './interactions.mjs'
 import {setupContrast} from './contrast.mjs'
 import {scrollMemory} from './scroll.mjs'
-import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
+import {period,credit,events,timelineRows,diagram,storyList,storyInset} from './atlas.mjs'
 import {steps,entry,chapters,remaining,poster,upcoming,compareOrders} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
@@ -220,31 +220,35 @@ function notice(text,warning=false,undoId){
  noticeId=setTimeout(()=>{toast.hidden=true},undoId?6500:warning?4200:2200)
 }
 const tv=n=>n.type==='movie'?'Movie':'Series'
-// Accent, dark background, texture and signature backdrop for each franchise.
+// Accent, dark background, and signature backdrop for each franchise.
 const themes={
- 'alien-predator':['#a6e843','#080f0a','grid','tt0078748'],
- 'conjuring':['#a0c2cf','#081114','mist','tt1457767'],
- 'dceu':['#edc77f','#100f0e','grid','tt12361974'],
- 'fast-and-furious':['#46ebd8','#051318','lines','tt1596343'],
- 'final-destination':['#86bafc','#080d19','mist','tt0195714'],
- 'harry-potter':['#edc37c','#0a1019','stars','tt0304141'],
- 'hunger-games':['#ff9c59','#150d0b','stars','tt1951264'],
- 'john-wick':['#ff73b8','#100920','lines','tt10366206'],
- 'mcu':['#ff4e54','#0f090c','dots','tt4154796'],
- 'middle-earth':['#dfbf7b','#0e130f','mist','tt0120737'],
- 'startrek':['#74c8ff','#07101f','stars','tt0796366'],
- 'starwars':['#ffdb4f','#060a15','stars','tt0080684'],
- 'transformers':['#59d8fa','#071219','grid','tt0418279'],
- 'xmen':['#b8a5ff','#0c0b1a','grid','tt1877832'],
- 'dexter':['#ff5b58','#15080b','mist','tt0773262'],
- 'power-universe':['#f4cb82','#120f0a','lines','tt3281796'],
- 'walking-dead':['#c5cb98','#0e100c','mist','tt1520211']
+ 'alien-predator':['#a6e843','#080f0a','tt0078748'],
+ 'conjuring':['#a0c2cf','#081114','tt1457767'],
+ 'dceu':['#edc77f','#100f0e','tt12361974'],
+ 'fast-and-furious':['#46ebd8','#051318','tt1596343'],
+ 'final-destination':['#86bafc','#080d19','tt0195714'],
+ 'harry-potter':['#edc37c','#0a1019','tt0304141'],
+ 'hunger-games':['#ff9c59','#150d0b','tt1951264'],
+ 'john-wick':['#ff73b8','#100920','tt10366206'],
+ 'mcu':['#ff4e54','#0f090c','tt4154796'],
+ 'middle-earth':['#dfbf7b','#0e130f','tt0120737'],
+ 'startrek':['#74c8ff','#07101f','tt0796366'],
+ 'starwars':['#ffdb4f','#060a15','tt0080684'],
+ 'transformers':['#59d8fa','#071219','tt0418279'],
+ 'xmen':['#b8a5ff','#0c0b1a','tt1877832'],
+ 'dexter':['#ff5b58','#15080b','tt0773262'],
+ 'power-universe':['#f4cb82','#120f0a','tt3281796'],
+ 'walking-dead':['#c5cb98','#0e100c','tt1520211']
 }
-for(const p of catalog)if(p.theme)themes[p.id]=p.theme
+// Keep the catalog format compatible with older clients that used a texture slot.
+for(const p of catalog)if(p.theme){
+ const [accent,base,,imdb]=p.theme
+ themes[p.id]=[accent,base,imdb]
+}
+
 function applyTheme(){
- const [accent,base,texture,imdb]=themes[franchise.id]||themes.mcu
+ const [accent,base,imdb]=themes[franchise.id]||themes.mcu
  const body=document.body
- body.dataset.texture=texture
  body.dataset.font=story[franchise.id].font
  body.style.setProperty('--accent',accent)
  body.style.setProperty('--base',base)
@@ -341,7 +345,7 @@ function heroTitle(item){
  heading.querySelector('span').textContent=item.title
 }
 function franchiseArt(p,checked=false){
- const background=media({imdb:themes[p.id][3]},'background')
+ const background=media({imdb:themes[p.id][2]},'background')
  const badge=checked?'<i class="badge">'+svg('check')+'</i>':''
  return '<div class="art" aria-hidden="true">'+artTag([background])+brandMark(p)+badge+'</div>'
 }
@@ -1040,7 +1044,7 @@ document.addEventListener('click',e=>{
  }
  if(d.pan){
    const rail=b.closest('.diagram').querySelector('.railWindow')
-   rail.scrollBy({left:Number(d.pan)*(rail.clientWidth-rail.querySelector('.labels').offsetWidth-24)})
+   rail.scrollBy({left:Number(d.pan)*(rail.clientWidth-storyInset)})
  }
  if(d.start!==undefined)focusEvent(b)
  if(d.tab){tab=d.tab;browse()}
@@ -1119,7 +1123,7 @@ function renderSlide(){
  if(!item)return
  const {p,data,node,started,complete,count,total,state,ep}=item
  featured=p.id
- const [accent,,,imdb]=themes[p.id]
+ const [accent,,imdb]=themes[p.id]
  const play=ep||state
  $('#homeResume').innerHTML=resumeInfo(play)
  const name=node?.title||p.name
@@ -1339,12 +1343,11 @@ function setVisibility(id){
 }
 function focusEvent(b){
  const box=b.closest('.diagram'),rail=box.querySelector('.railWindow')
- const labels=box.querySelector('.labels').offsetWidth
  const first=box.querySelector('[data-story="'+b.dataset.start+'"]')
  const last=box.querySelector('[data-story="'+b.dataset.end+'"]')
- const w=rail.clientWidth-labels
+ const w=rail.clientWidth
  const middle=(first.offsetLeft+last.offsetLeft)/2
- rail.scrollLeft=Math.abs(first.offsetLeft-last.offsetLeft)<w-40?middle-w/2:first.offsetLeft-w/2
+ rail.scrollLeft=Math.abs(first.offsetLeft-last.offsetLeft)<=w-2*storyInset?middle-w/2:first.offsetLeft-w/2
  for(const el of box.querySelectorAll('.stop'))el.classList.toggle('eventPoint',el===first||el===last)
  for(const el of box.querySelectorAll('[data-start]'))el.setAttribute('aria-pressed',String(el===b))
 }
@@ -1375,7 +1378,7 @@ function showDiagram(target,full){
  const marker=box.querySelector('.milestones button')
  if(selected){
    const dot=box.querySelector('.stop:not(.dim)')
-   if(dot)rail.scrollLeft=dot.offsetLeft-30
+   if(dot)rail.scrollLeft=dot.offsetLeft-storyInset
  }else if(current)focusEvent(box.querySelector('[data-start="'+current+'"]'))
  else if(left)rail.scrollLeft=left
  else if(marker)focusEvent(marker)
@@ -1467,7 +1470,6 @@ function navigate(){
    ready=false
    document.body.className=home?'landing':browsing?'browsing':'preferences'
    for(const prop of ['--accent','--base','--scenery'])document.body.style.removeProperty(prop)
-   delete document.body.dataset.texture
    delete document.body.dataset.font
    if(home&&saved){expanded=saved.expanded;featured=saved.featured}
    if(home)renderHome()

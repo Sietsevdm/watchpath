@@ -26,13 +26,15 @@ export function timelineRows(p,progress){
    episodes:progress.episodeList[key]||[],counts:progress.counts[key],services:progress.sources[key]||[],links:progress.links[key]||{}
  }))
 }
+// A 29px stop needs room on each side for its glow and focus ring.
+export const storyInset=32
 // Each column is a chronological watch step. Independent tracks remain
 // separate unless the catalog explicitly identifies a crossover or fork.
 export function diagram(d,list,selected,full){
  const tracks=[...new Set(list.map(n=>lane(d,n)))]
  if(!full&&tracks.length<2)return ''
- const gap=39,row=37,x=i=>gap*i+20,y=i=>row*i+20
- const w=gap*list.length+1,h=tracks.length*row+4
+ const gap=39,row=37,x=i=>gap*i+storyInset,y=i=>row*i+20
+ const w=gap*(list.length-1)+2*storyInset,h=tracks.length*row+4
  const coords=list.map((n,i)=>[x(i),y(tracks.indexOf(lane(d,n)))])
  const path=(a,b,color,cls='')=>{
    const [x1,y1]=coords[a],[x2,y2]=coords[b],mid=(x1+x2)/2
@@ -64,7 +66,8 @@ export function diagram(d,list,selected,full){
  }).join('')
  const labelsHead=full?'<button data-lane="" aria-pressed="'+!selected+'">All stories</button>':'<button data-timeline>Full timeline ↗</button>'
  return '<section class="diagram"><div class="diagramHead"><b>Story paths</b>'+controls+labelsHead+'</div>'+
- '<div class="railWindow"><div class="labels">'+labels+'</div><div class="plot" ><svg width="'+w+'" height="'+h+'" fill="none" aria-hidden="true">'+lines+'</svg>'+points+'</div></div>'+
+ '<div class="storyRail"><div class="labels">'+labels+'</div><div class="railWindow">'+
+ '<div class="plot"><svg width="'+w+'" height="'+h+'" fill="none" aria-hidden="true">'+lines+'</svg>'+points+'</div></div></div>'+
  '<p>Numbered in story order'+(d.events?.length?' · Dashed lines connect shared events and branches':'')+'</p>'+(milestones?'<div class="milestones">'+milestones+'</div>':'')+'</section>'
 }
 function episodes(d,n){
