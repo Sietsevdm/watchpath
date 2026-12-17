@@ -1,4 +1,4 @@
-import {period,timelineRows,diagram,storyList} from './atlas.mjs'
+import {period,credit,timelineRows,diagram,storyList} from './atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {steps,entry,chapters,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
@@ -110,11 +110,13 @@ for(const p of catalog){
     const n=p.nodes.find(n=>n.key===key)
     assert(n&&(!ep||guide[n.imdb]?.[ep]),k)
     assert(['none','mid','after','both','audio'].includes(value))
+    assert.equal(Boolean(credit(story,n,ep)),value!=='none',k)
   }
   const graph=diagram(story,timeline,'',true)
   assert.equal(graph.match(/data-story=/g)?.length,timeline.length,p.name)
   const html=storyList(story,timeline,'','')
   assert(!html.includes('undefined'),p.id)
+  assert(!/No bonus reported|Credits unverified/.test(html),p.id)
   assert.equal(html.match(/class="storyRow"/g)?.length,timeline.length,p.name)
 }
 assert.equal(period(stories.starwars,{key:'andor'},'2.9'),'2 BBY')

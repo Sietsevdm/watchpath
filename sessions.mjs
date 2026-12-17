@@ -31,8 +31,8 @@ export function save(s){
   if(active.get(s.key)!==s)return
   const path=filename(s.key)
   if(!s.accounts.size){rmSync(path,{force:true});return}
-  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots,viewerId})=>({
-    provider,base:bases[provider],headers,machineIdentifier,snapshots,viewerId,
+  const accounts=[...s.accounts.values()].map(({provider,headers,tokens,machineIdentifier,snapshots,synced,viewerId})=>({
+    provider,base:bases[provider],headers,machineIdentifier,snapshots,synced,viewerId,
     tokens:tokens&&{access_token:tokens.access_token,refresh_token:tokens.refresh_token}
   }))
   const iv=randomBytes(12)
@@ -146,6 +146,7 @@ export function connect(s,a,res){
 
 export function logout(s,res){
   rmSync(filename(s.key),{force:true})
+  s.version=randomUUID()
   active.delete(s.key)
   res.setHeader('Set-Cookie','watchpath=; Max-Age=0'+cookieFlags)
 }

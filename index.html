@@ -13,7 +13,7 @@
 <a id="settingsLink" href="#settings" data-page="settings"><i data-icon="settings"></i>Settings</a>
 </nav>
 <div class="divider" hidden></div>
-<a href="#franchises" id="pick" hidden title="Switch franchise"><span></span></a>
+<a href="#franchises" id="pick" hidden data-tip="Switch franchise"><span></span></a>
 <div class="push"></div>
 <button aria-label="Find a title" id="search" hidden><i data-icon="search"></i></button>
 
@@ -83,9 +83,10 @@
 <div class="segments"></div>
 </div></section>
 <div class="bar"><div class="wrap toolbar"><div id="routes"></div><div class="push"></div>
-<button id="compare" aria-label="Compare watch orders" title="Compare watch orders"><i data-icon="compare"></i><span>Compare</span></button>
-<button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
-<div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
+<button id="chaptersNav" aria-label="Jump to chapter" data-tip="Jump to chapter" aria-haspopup="dialog"><i data-icon="chapters"></i><span>Chapters</span></button>
+<button id="compare" aria-label="Compare watch orders" data-tip="Compare watch orders"><i data-icon="compare"></i><span>Compare</span></button>
+<button id="filter" data-tip="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
+<div class="switch"><button id="road" data-tip="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" data-tip="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
 <section class="wrap" id="queue" aria-labelledby="queueHeading" hidden>
 <div class="queueHead"><h2><button id="queueHeading" data-fold="queue" aria-controls="upcoming" aria-expanded="true"></button></h2><span></span>
 <div class="push"></div><div id="queueArrows" hidden><button data-scroll="-1" aria-label="Previous titles"><i data-icon="prev"></i></button><button data-scroll="1" aria-label="More titles"><i data-icon="next"></i></button></div></div>
@@ -96,10 +97,10 @@
 <button id="foldChapters" aria-controls="chapters"></button>
 <div id="mapSummary" hidden></div>
 <div id="mapTools" role="group" aria-label="Map zoom">
-<button data-zoom="fit" title="Full map" aria-label="Full map"><i data-icon="fit"></i><span>Full map</span></button>
-<button data-zoom="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
-<button data-zoom="reset" title="Reset zoom" aria-label="Reset zoom">100%</button>
-<button data-zoom="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+<button data-zoom="fit" data-tip="Full map" aria-label="Full map"><i data-icon="fit"></i><span>Full map</span></button>
+<button data-zoom="out" data-tip="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+<button data-zoom="reset" data-tip="Reset zoom" aria-label="Reset zoom">100%</button>
+<button data-zoom="in" data-tip="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
 </div></div>
 <div id="overview" class="wrap" hidden></div>
 <div id="chapters"></div></div></div></main>
@@ -107,6 +108,12 @@
 <div class="settingsWrap">
 <a href="#home" id="back"><i data-icon="back"></i> Back to watchlist</a>
 <h1 id="settingsHeading" tabindex="-1">Settings</h1>
+<div class="settingBlock">
+<div class="syncHead"><h2>Watch progress</h2>
+<button id="syncNow"><i data-icon="sync"></i><span>Sync now</span></button></div>
+<p class="syncLabel">Last successful sync</p>
+<div id="syncTimes"></div>
+<p id="syncResult" role="status"></p></div>
 <div class="settingBlock">
 <h2>Preferred streaming service</h2>
 <p>Up Next uses this service first. If the movie or episode is missing, Watchpath offers the other service.</p>
@@ -143,7 +150,7 @@
 <p class="saved" role="status">Changes save automatically for this viewer.</p>
 </div></section>
 <footer hidden class="wrap">Episode data, season artwork and cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
-<dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button id="expandPanel" aria-label="Expand details" title="Expand details" aria-pressed="false" hidden><i data-icon="fit"></i></button><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
+<dialog id="panel" aria-labelledby="heading"><div class="topline"><div class="sheetGrip" aria-hidden="true"></div><h2 id="heading"></h2><button id="expandPanel" aria-label="Expand details" data-tip="Expand details" aria-pressed="false" hidden><i data-icon="fit"></i></button><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 </body></html>

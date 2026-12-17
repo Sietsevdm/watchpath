@@ -1,8 +1,14 @@
+import {setupTips,setupSheet} from './interactions.mjs'
+import {setupContrast} from './contrast.mjs'
+import {scrollMemory} from './scroll.mjs'
 import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
 import {steps,entry,chapters,remaining,poster,upcoming,compareOrders} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
 const loading=$('#loading')
+setupTips()
+setupSheet($('#panel'))
+setupContrast()
 let version,session,attempt=0
 let installPrompt
 if(!window.isSecureContext)$('#installHelp').textContent='Open Watchpath over HTTPS to install it.'
@@ -121,7 +127,7 @@ try{
   if(session.connected.length){
     const viewer=$('#viewer')
     viewer.replaceChildren()
-    viewer.title='Manage connected accounts'
+    viewer.dataset.tip='Manage connected accounts'
     viewer.setAttribute('aria-label','Manage accounts: '+session.connected.join(' + '))
     session.connected.forEach((name,i)=>{
       if(i)viewer.append(' + ')
@@ -145,6 +151,10 @@ const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.j
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ info:'M12 8v.1M12 11v5m10-4a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ chapters:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
+ sync:'M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16-2l1 3M3 14l1 3a8.5 8.5 0 0 0 16-2',
+ play:'M7 4l13 8-13 8z',pause:'M8 5v14m8-14v14',
  star:'M12 2l3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1z',
  compare:'M3 6h17m-4-4 4 4-4 4M21 18H4m4 4-4-4 4-4',
  fit:'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5',
@@ -165,8 +175,8 @@ const dialog=$('#panel'),content=$('.content')
 function expandPanel(wide){
  dialog.classList.toggle('wide',wide)
  const toggle=$('#expandPanel')
- toggle.title=wide?'Restore details':'Expand details'
- toggle.setAttribute('aria-label',toggle.title)
+ toggle.dataset.tip=wide?'Restore details':'Expand details'
+ toggle.setAttribute('aria-label',toggle.dataset.tip)
  toggle.setAttribute('aria-pressed',String(wide))
 }
 $('#expandPanel').onclick=()=>expandPanel(!dialog.classList.contains('wide'))
@@ -190,10 +200,13 @@ let mode=session.view==='grid'?'shelf':'road'
 let preferred=session.providers.includes(session.service)?session.service:services[0]
 let franchise=catalog[0],route,rows,next,filter='All titles',people=[]
 let noticeId
-function notice(t){
- const b=$('#toast')
- b.hidden=false;b.textContent=t;clearTimeout(noticeId)
- noticeId=setTimeout(()=>{b.hidden=true},2600)
+function notice(text,warning=false){
+ const toast=$('#toast')
+ clearTimeout(noticeId)
+ toast.classList.toggle('warning',warning)
+ toast.innerHTML=svg(warning?'info':'check',17)+'<span>'+escape(text)+'</span>'
+ toast.hidden=false
+ noticeId=setTimeout(()=>{toast.hidden=true},warning?4200:2200)
 }
 const tv=n=>n.type==='movie'?'Movie':'Series'
 // Accent, dark background, texture and signature backdrop for each franchise.
@@ -268,21 +281,11 @@ function resumeInfo(play,compact=false){
  const position=clock(play.elapsed)
  const text=play.resume+' · '+position+(play.duration?' of '+clock(play.duration):'')
  const bar=play.duration?'<progress value="'+percent+'" max="100" aria-label="'+text+'"></progress>':''
- return '<div class="resumeBar" title="'+text+'">'+bar+(compact?'':'<span>'+text+'</span>')+'</div>'
+ return '<div class="resumeBar" data-tip="'+text+'">'+bar+(compact?'':'<span>'+text+'</span>')+'</div>'
 }
 function setArtwork(image,sources){
  const paths=[...new Set(sources.filter(Boolean))]
  if(image.dataset.art===paths.join(' '))return
- if(image.id==='scene'&&image.complete&&image.naturalWidth&&!image.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const old=image.cloneNode()
-   old.removeAttribute('id')
-   old.className='outgoing'
-   image.parentElement.querySelector('.outgoing')?.remove()
-   image.after(old)
-   const retire=()=>{old.classList.add('fade');setTimeout(()=>old.remove(),850)}
-   image.addEventListener('load',retire,{once:true})
-   setTimeout(retire,2700)
- }
  image.classList.remove('readyArt')
  image.dataset.art=paths.join(' ')
  image.hidden=false
@@ -290,10 +293,10 @@ function setArtwork(image,sources){
  if(paths.length)image.src=paths[0]
  else image.hidden=true
 }
-function artTag(sources,lazy=true){
+function artTag(sources,lazy=true,measure=false){
  const paths=[...new Set(sources.filter(Boolean))]
  if(!paths.length)return ''
- return '<img alt="" '+(lazy?'loading="lazy" ':'')+'src="'+escape(paths[0])+'" data-fallback="'+escape(paths.slice(1).join(' '))+'">'
+ return '<img alt="" '+(measure?'crossorigin="anonymous" ':'')+(lazy?'loading="lazy" ':'')+'src="'+escape(paths[0])+'" data-fallback="'+escape(paths.slice(1).join(' '))+'">'
 }
 function backdrop(n,state,episode){
  const still=episode?.fallback||state?.fallback
@@ -324,10 +327,10 @@ function serviceButtons(title,links={},sources=[],hero=false,failed,play){
   const contents=icon+`<span>${hero?verb:''}${name}</span>`+(played&&!hero?svg('check',14):'')
   if(!href){
    if(hero)return ''
-   return `<button type="button" class="service missing" aria-disabled="true" aria-label="${label} unavailable" title="No match in ${name}" data-missing="${name}">${contents}</button>`
+   return `<button type="button" class="service missing" aria-disabled="true" aria-label="${label} unavailable" data-tip="No match in ${name}" data-missing="${name}">${contents}</button>`
   }
   const action=escape(`${offset?'Resume':'Open'} ${title} in ${name}${played?' · Watched on '+name:''}`)
-  return `<a class="service${played?' played':''}" title="${action}" aria-label="${action}" target="_blank" rel="noopener noreferrer" href="${escape(href)}">${contents}</a>`
+  return `<a class="service${played?' played':''}" data-tip="${action}" aria-label="${action}" target="_blank" rel="noopener noreferrer" href="${escape(href)}">${contents}</a>`
  }).join('')
 }
 function episodeCode(ep){
@@ -389,17 +392,17 @@ function details(n,episodeId,episodeFocus=false){
    const title=episodeLabel(ep)
    return heading+`<li data-episode="${escape(ep.id)}"><div class="episodeLine">${artTag([ep.still,ep.fallback,media(n,'background')])}<div>${ep.sources.length?'✓ ':''}${escape(title)}<small class="episodeDate">${escape(period(d,n,ep.id))} ${credit(d,n,ep.id)}</small>${resumeInfo(ep)}</div></div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources,false,undefined,ep)}</div></li>`
  }).join('')
- const state=n.seen?'Watched':n===next?'Up next':'Unwatched'
+ const state=n.seen?'Watched':n===next?'Up next':n.state.elapsed||n.state.partial||n.counts?.[0]?'In progress':'Unwatched'
  const info=[n.year,tv(n),n.group,n.counts?n.counts.join(' / ')+' episodes watched':null]
  if(n.type==='movie'&&n.state.duration)info.push((n.state.estimated?'≈ ':'')+clock(n.state.duration))
  const links=events(d,n)
  const art=[media(n,'background'),...backdrop(n,n.state,n.episodes.find(e=>!e.done))]
  const cover=artTag([n.state.cover,n.state.poster,n.state.fallback,media(n,'poster')],false)
- const summary='<div class="detailHeader">'+artTag(art,false)+
+ const summary='<div class="detailHeader">'+artTag(art,false,true)+
    '<div class="detailPoster">'+cover+'</div><div class="detailCopy">'+
-   '<div class="detailState">'+(n.seen?svg('check',15):'')+state+'</div>'+
+   '<div class="detailState">'+svg(n.seen?'check':n===next?'play':state==='In progress'?'pause':'eye',15)+state+'</div>'+
    '<h2>'+escape(n.title)+'</h2><div class="detailMeta">'+info.filter(Boolean).map(escape).join(' · ')+'</div>'+
-   '<div class="storyInfo">Story · '+escape(period(d,n))+' '+credit(d,n,null,true)+'</div>'+
+   '<div class="storyInfo">Story · '+escape(period(d,n))+' '+credit(d,n)+'</div>'+
    (links.length?'<div class="connections">'+escape(links.join(' · '))+'</div>':'')+
    resumeInfo(n.state)+'<div class="providers">'+serviceButtons(n.title,n.links,n.services,false,undefined,n.state)+'</div></div></div>'
  const prefix=franchise.id+'/title/'+(n.base||n.key)+'/'
@@ -416,7 +419,7 @@ function details(n,episodeId,episodeFocus=false){
    selected?.scrollIntoView({block:'center',behavior:'instant'})
  }
 }
-function choose(p){
+function choose(p,saved){
  franchise=p
  markComplete(p,complete(p))
  $('#timeRows').replaceChildren()
@@ -427,10 +430,10 @@ function choose(p){
  $('#eraGuide').textContent=''
  $('#returnOrder').href=watchURL(p)
  $('#branchMap').replaceChildren()
- zoom=100
+ zoom=saved?.zoom??100
  applyTheme()
  route=selectedRoute(franchise)
- filter='All titles'
+ filter=saved?.filter??'All titles'
  ready=false
  progress=null
  $('#chapters').replaceChildren()
@@ -452,6 +455,7 @@ function display(r){
  $('#top').classList.add('arrive')
  $('#search').disabled=false
  render()
+ positions.restore()
 }
 function updateSettings(){
  $('#hideDone').checked=session.hideDone
@@ -479,11 +483,12 @@ async function saveChoice(field,value){
  try{
    await api(field+'/'+(isView?(value==='road'?'map':'grid'):value))
    if(!isView)session.service=value
+   notice(isView?(value==='road'?'Map':'Grid')+' view saved.':value+' is your preferred service.')
    status.textContent='Saved for this viewer.'
  }catch{
    apply(previous)
    status.textContent='Could not save your preference. Please try again.'
-   if($('#settings').hidden)notice(status.textContent)
+   if($('#settings').hidden)notice(status.textContent,true)
  }finally{
    saving=false
    controls.forEach(b=>b.disabled=false)
@@ -511,7 +516,7 @@ function saveSections(keys,closed){
  for(const key of keys)session.collapsed[key]=closed
  const path=(closed?'collapse/':'expand/')+keys.join(',')
  sectionWrites=sectionWrites.then(()=>api(path,{},true)).catch(()=>{
-   notice('Could not save your section choices. Please try again.')
+   notice('Could not save your section choices. Please try again.',true)
  })
 }
 const foldKey=button=>franchise.id+'/'+button.dataset.fold
@@ -548,7 +553,7 @@ $('#foldChapters').onclick=()=>{
 }
 function toggleSection(button){
  const chapter=button.closest('.phase')
- const sticky=chapter&&chapter.getBoundingClientRect().top<40
+ const sticky=chapter&&chapter.getBoundingClientRect().top<$('.bar').getBoundingClientRect().bottom
  const closed=button.getAttribute('aria-expanded')==='true'
  fold(button,closed)
  saveSections([foldKey(button)],closed)
@@ -591,7 +596,7 @@ function renderQueue(){
    const links=ep?ep.links:n.links
    const actions=serviceButtons(title+' · '+label,links,[],false,progress.failed,play)
    const runtime=play.duration?(play.estimated?'≈ ':'')+clock(play.left||play.duration)+(play.elapsed?' left':''):''
-   return '<div class="queued"><button class="queueCard" data-queue="'+index+'" title="'+escape(title+' · '+label)+'">'+
+   return '<div class="queued"><button class="queueCard" data-queue="'+index+'" data-tip="'+escape(title+' · '+label)+'">'+
      '<span class="still">'+img+'<b>'+num(index+1)+'</b>'+(runtime?'<small>'+escape(runtime)+'</small>':'')+resumeInfo(play,true)+'</span>'+
      '<strong>'+escape(title)+'</strong><span>'+escape(label)+'</span></button><div class="providers">'+actions+'</div></div>'
  }).join('')
@@ -649,19 +654,22 @@ function render(){
  setArtwork(bg,backdrop(focus,focus.state,focus.episodes.find(ep=>!ep.done)))
  $('#timeLeft').textContent=timeLabel(route.keys,progress.states)
  const logo=$('#wordmark'),title=$('.hero h1 span')
- title.textContent=next?focus.title:franchise.name;title.classList.remove("sr-only");logo.hidden=true
- if(next){
-  logo.onload=()=>{title.classList.add('sr-only');logo.hidden=false}
-  logo.onerror=()=>{title.classList.remove("sr-only");logo.hidden=true}
-  logo.src=media(focus,'logo')
- }else{logo.onload=null;logo.removeAttribute('src')}
+ title.textContent=next?focus.title:franchise.name
+ const wordmark=next&&media(focus,'logo')
+ if(!wordmark||wordmark!==logo.src){
+   title.classList.remove('sr-only')
+   logo.hidden=true
+   logo.onload=wordmark?()=>{title.classList.add('sr-only');logo.hidden=false}:null
+   if(wordmark)logo.src=wordmark
+   else logo.removeAttribute('src')
+ }
  renderUpNext()
  renderQueue()
  $('.eyebrow').hidden=!next;$('#open-title').hidden=!next;$('#jump').hidden=!next
  $('#number').innerHTML=num(focus.pos)+' <b>/</b> '+num(rows.length)
  $('.percent').innerHTML=`${Math.round(count/rows.length*100)}<span>%</span>`
  $('.watched').innerHTML=`<b>${count}</b> of ${rows.length} watched`
- $('.segments').innerHTML=rows.map(n=>`<button data-jump="${n.pos}" aria-label="${escape(n.title)}" title="${num(n.pos)} · ${escape(n.title)}" class="${n.seen?'seen':n===next?'next':''}"></button>`).join('')
+ $('.segments').innerHTML=rows.map(n=>`<button data-jump="${n.pos}" aria-label="${escape(n.title)}" data-tip="${num(n.pos)} · ${escape(n.title)}" class="${n.seen?'seen':n===next?'next':''}"></button>`).join('')
  $('#routes').innerHTML=Object.entries(franchise.routes).map(([k,r])=>`<button data-route="${k}" aria-pressed="${r===route}" class="${r===route?'active':''}">${escape(r.name)}<small>${steps(r).length}</small></button>`).join('')
  draw()
 }
@@ -670,35 +678,61 @@ function episodesButton(n){
 }
 function node(n){
  const isNext=n===next
+ const partial=!n.seen&&(n.state.partial?.elapsed||n.state.elapsed||n.counts?.[0])
+ const status=n.seen?'Watched':isNext?'Up next':partial?'In progress':'Unwatched'
+ const badge=n.seen?'check':isNext?'play':partial?'pause':''
  return `<article data-pos="${n.pos}" id="n${n.pos}" class="node ${n.seen?"done":""} ${n.seen?'seen':isNext?'next':''}">
- <button class="cover" data-details="${n.pos}" aria-label="Details for ${escape(n.title)}">
+ <button class="cover" data-details="${n.pos}" aria-label="Details for ${escape(n.title)} · ${status}">
  ${artTag([n.state.cover,n.state.poster,n.state.fallback,media(n,'poster')],n.pos>=7)}
  ${n.state.season?'<span class="seasonTag">S'+num(n.state.season)+'</span>':''}
  ${resumeInfo(n.state.partial||n.state,true)}
- <span class="index">${num(n.pos)}</span>${n.seen?`<i class="tick">${svg('check',16)}</i>`:isNext?'<span class="ribbon">Up next</span>':''}</button>
- <div class="nodeText"><div class="nodeLabel"><b>${num(n.pos)}</b> / <span class="${isNext?'on':''}">${n.seen?'Watched':isNext?'Up next':'Unwatched'}</span></div>
- <button class="nodeTitle" data-details="${n.pos}" title="${escape(n.title)}"><span>${escape(n.title)}</span></button>
+ <span class="index">${num(n.pos)}</span>${badge?`<i class="tick ${badge}" data-tip="${status}">${svg(badge,16)}</i>`:''}</button>
+ <div class="nodeText"><div class="nodeLabel"><b>${num(n.pos)}</b> / <span class="${isNext?'on':''}">${status}</span></div>
+ <button class="nodeTitle" data-details="${n.pos}" data-tip="${escape(n.title)}"><span>${escape(n.title)}</span></button>
  <div class="credits">${n.year}<span class="sep"></span>${n.episodes.length?episodesButton(n):tv(n)}</div>
  ${credit(story[franchise.id],n)}
- <div class="providers sources">${serviceButtons(n.title,n.links,n.services)}</div></div></article>`
+ <div class="providers sources">${serviceButtons(n.title,n.links,n.services,false,progress.failed,n.state)}</div></div></article>`
 }
 function chapter(block,index,order){
  const ns=block.nodes,visible=ns.filter(n=>filter==='All titles'||n.seen===(filter==='Watched'))
  if(!visible.length)return ''
  const seen=ns.filter(n=>n.seen).length
+ const done=seen===ns.length
  const cast=ns.flatMap(n=>(n.introduces||[]).map(c=>({...c,film:n.title,seen:n.seen})))
  const start=Math.min(...ns.map(n=>n.year)),end=Math.max(...ns.map(n=>n.year))
  const f=cast.filter(c=>portraits[c.actor])
  const faces=(f.length>=4?[...f,...cast.filter(c=>!portraits[c.actor])]:cast).slice(0,5)
  const badge=cast.length>5?`<button data-cast="${index}"><span class="portrait">+${cast.length-5}</span><span>More</span></button>`:''
- const castMarkup=faces.map(c=>`<button data-cast="${index}" title="${escape(c.actor)}" class="${c.seen?'seen':''}"><span class="portrait">${escape(c.name.split(' ').map(q=>q[0]).join('').slice(0,2))}${portraits[c.actor]?`<img alt="" loading="lazy" src="${portraits[c.actor]}">`:''}</span><span>${escape(c.name)}</span></button>`).join('')
+ const castMarkup=faces.map(c=>`<button data-cast="${index}" data-tip="${escape(c.actor)}" class="${c.seen?'seen':''}"><span class="portrait">${escape(c.name.split(' ').map(q=>q[0]).join('').slice(0,2))}${portraits[c.actor]?`<img alt="" loading="lazy" src="${portraits[c.actor]}">`:''}</span><span>${escape(c.name)}</span></button>`).join('')
  people[index]=cast
- return `<div class="phase"><div class="wrap"><div class="phaseHead">
+ return `<div class="phase${done?' complete':''}" data-chapter="${index}"><div class="wrap"><div class="phaseHead">
  ${mode==='road'?`<div class="chapterBg">${artTag(backdrop(ns[0],ns[0].state))}</div>`:''}
- <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName"><button data-fold="${escape(order+'/'+block.key)}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
+ <div class="chapterNo">Chapter ${num(index+1)}</div><h3 class="phaseName">${done?'<i class="finishedMark" data-tip="Chapter complete">'+svg('check',16)+'</i>':''}<button data-fold="${escape(order+'/'+block.key)}" aria-controls="trail-${index}">${escape(block.name)}${svg('down',18)}</button></h3>
  <div class="phaseMeta">${start}${end!==start?' – '+end:''}<u></u>${ns.length} ${ns.length===1?'title':'titles'}<u></u>${seen} watched</div>
+ <progress class="chapterProgress" value="${seen}" max="${ns.length}" aria-label="${escape(block.name)} · ${seen} of ${ns.length} watched"></progress>
  ${cast.length&&mode==='road'?`<div class="miniLabel">Character debuts</div><div class="cast">${castMarkup}${badge}</div>`:''}
  </div><div class="trail" id="trail-${index}">${visible.map(node).join('')}</div></div></div>`
+}
+$('#chaptersNav').onclick=()=>{
+ const items=$$('#chapters .phase').map(phase=>{
+   const bar=phase.querySelector('.chapterProgress')
+   return '<button data-go="'+phase.dataset.chapter+'"><b>'+num(+phase.dataset.chapter+1)+'</b><span>'+
+     escape(phase.querySelector('.phaseName').textContent)+'</span><small>'+bar.value+' / '+bar.max+'</small>'+
+     (bar.value===bar.max?svg('check'):svg('next'))+'</button>'
+ })
+ pop('Jump to chapter','<div id="chapterList">'+items.join('')+'</div>')
+}
+function goToChapter(index){
+ const phase=$('#chapters [data-chapter="'+index+'"]')
+ if(!phase)return
+ dialog.close()
+ if(!zoom){zoom=100;mapSize()}
+ const heading=phase.querySelector('[data-fold]')
+ fold(heading,false)
+ chapterControls()
+ if(mode==='road')roads()
+ heading.focus({preventScroll:true})
+ phase.scrollIntoView({block:'start',behavior:'instant'})
 }
 function draw(){
  if(mode==='road')showDiagram('#branchMap',false)
@@ -711,6 +745,7 @@ function draw(){
  people=[]
  $('#chapters').innerHTML=blocks.map((block,i)=>chapter(block,i,order)).join('')||'<p class="wrap empty">No titles in this filter.</p>'
  for(const button of $$('#chapters [data-fold]'))fold(button)
+ $('#chaptersNav').disabled=!$('#chapters .phase')
  chapterControls()
  mapSize()
  if(mode==='road'&&!isTimeline&&!$('#top').hidden)roads()
@@ -777,7 +812,7 @@ function overview(){
      const [a,b]=center(i-1)
      lines+='<path d="M'+a+' '+b+'L'+x+' '+y+'" stroke="'+(list[i-1].seen?'var(--accent)':'#ffffff40')+'"/>'
    }
-   cards+='<button data-jump="'+n.pos+'" title="'+escape(label)+'" aria-label="'+escape(label+(n.seen?' · Watched':n===next?' · Up next':''))+'" class="'+(n.seen?'seen':n===next?'next':'')+'">'+
+   cards+='<button data-jump="'+n.pos+'" data-tip="'+escape(label)+'" aria-label="'+escape(label+(n.seen?' · Watched':n===next?' · Up next':''))+'" class="'+(n.seen?'seen':n===next?'next':'')+'">'+
      artTag([n.state.cover,n.state.poster,media(n,'poster')])+'<span>'+(n.seen?'✓ ':'')+num(n.pos)+'</span></button>'
  }
  box.innerHTML='<div class="overviewLabel" aria-live="polite"></div><div class="miniMap"><svg aria-hidden="true" viewBox="0 0 '+width+' '+extent+'">'+lines+'</svg>'+cards+'</div>'
@@ -790,7 +825,7 @@ function overview(){
    b.style.top=y+'px'
    b.style.width=Math.max(27,gap*.64)+'px'
  })
- const preview=b=>box.firstChild.textContent=b?.title||'Select a poster to jump to it'
+ const preview=b=>box.firstChild.textContent=b?.dataset.tip||'Select a poster to jump to it'
  board.onpointerover=board.onfocusin=e=>preview(e.target.closest('button'))
  board.onpointerleave=()=>preview()
  preview(board.querySelector('.next'))
@@ -802,14 +837,23 @@ function roads(){
   const list=[...el.querySelectorAll('article')],W=el.offsetWidth,H=el.offsetHeight,step=list[0].getBoundingClientRect().height
   const x=i=>W*(i%2?.73:.27),y=i=>48+(i+.5)*step
   const parts=list.map((n,i)=>{
-   const a=x(i),b=x(i+1),t=y(i),mid=t+step/2
-   return i===list.length-1?`M${a} ${t} Q${a} ${H-24} ${W/2} ${H-24}`:`M${a} ${t} C${a} ${mid+32},${b} ${mid-32},${b} ${y(i+1)}`
+   const a=x(i),b=x(i+1),t=y(i),bend=step*.64
+   return i===list.length-1?`M${a} ${t} Q${a} ${H-24} ${W/2} ${H-24}`:`M${a} ${t} C${a} ${t+bend},${b} ${y(i+1)-bend},${b} ${y(i+1)}`
   })
   const head=`M${W/2} 24 Q${x(0)} 24 ${x(0)} ${y(0)}`
   const route=head+parts.join(' ')
   const fill=(list[0].classList.contains('seen')?head:'')+parts.filter((_,i)=>list[i].classList.contains('seen')).join(' ')
-  const stroke=W<460?14:21
-  el.insertAdjacentHTML('beforeend',`<svg class="track" viewBox="0 0 ${W} ${H}" aria-hidden="true" fill="none"><path d="${route}" stroke="#030405" stroke-width="${stroke+8}"/><path d="${route}" stroke="#35363c" stroke-width="${stroke+2}"/><path d="${route}" stroke="#202126" stroke-width="${stroke}"/><path d="${route}" stroke="#75767c" stroke-width="2" stroke-dasharray="9 10"/><path class="lit" pathLength="1" d="${fill}" stroke="var(--accent)" stroke-width="${stroke*.29}"/><circle cx="${W/2}" cy="24" r="8" fill="var(--base)" stroke="var(--accent)" stroke-width="4"/><circle cx="${W/2}" cy="${H-24}" r="8" fill="var(--base)" stroke="#858791" stroke-width="4"/></svg>`)
+  const width=W<460?8:11
+  const ends=list.at(-1).classList.contains('seen')
+  el.insertAdjacentHTML('beforeend',`<svg class="track" viewBox="0 0 ${W} ${H}" aria-hidden="true" fill="none" stroke-linecap="round">
+    <path d="${route}" stroke="#080a10" stroke-opacity=".66" stroke-width="${width+4}"/>
+    <path d="${route}" stroke="#9299b4" stroke-opacity=".16" stroke-width="${width}"/>
+    <path d="${route}" stroke="#b6bfce" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 9"/>
+    <path d="${fill}" stroke="var(--accent)" stroke-opacity=".21" stroke-width="${width}"/>
+    <path class="lit" pathLength="1" d="${fill}" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="${W/2}" cy="24" r="6" fill="var(--base)" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="${W/2}" cy="${H-24}" r="6" fill="var(--base)" stroke="${ends?'var(--accent)':'#858791'}" stroke-width="3"/>
+  </svg>`)
  }
 }
 let timer
@@ -929,6 +973,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.go!==undefined)goToChapter(d.go)
  if(d.fold)toggleSection(b)
  if(d.missing){
    const msg='No matching item was found in '+d.missing+'.'
@@ -941,7 +986,7 @@ document.addEventListener('click',e=>{
      }
      status.textContent=msg
      status.scrollIntoView({block:'nearest'})
-   }else notice(msg)
+   }else notice(msg,true)
  }
  if(d.pan){
    const rail=b.closest('.diagram').querySelector('.railWindow')
@@ -1069,7 +1114,7 @@ function favourite(p){return session.favourites.includes(p.id)}
 function star(p){
  const on=favourite(p)
  const label=escape((on?'Remove '+p.name+' from':'Add '+p.name+' to')+' favourites')
- return '<button class="star" data-favourite="'+p.id+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+on+'">'+svg('star',18)+'</button>'
+ return '<button class="star" data-favourite="'+p.id+'" aria-label="'+label+'" data-tip="'+label+'" aria-pressed="'+on+'">'+svg('star',18)+'</button>'
 }
 function toggleFavourite(id){
  const p=byId(id),remove=favourite(p)
@@ -1197,7 +1242,7 @@ function browse(){
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
    el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+
-     '<button data-visibility="'+p.id+'" aria-label="'+(hidden(p)?'Restore ':'Hide ')+title+'" title="'+(hidden(p)?'Restore':'Hide')+'">'+svg(hidden(p)?'eye':'hide',17)+'</button>'
+     '<button data-visibility="'+p.id+'" aria-label="'+(hidden(p)?'Restore ':'Hide ')+title+'" data-tip="'+(hidden(p)?'Restore':'Hide')+'">'+svg(hidden(p)?'eye':'hide',17)+'</button>'
    return el
  }))
  if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'
@@ -1208,16 +1253,17 @@ async function preference(path,apply){
  if(saving)return
  saving=true
  const status=$('#settings .saved')
- const controls=$$('#settings button,#hideDone,[data-visibility],[data-favourite],#routes button,#compare')
+ const controls=$$('#settings button:not(#syncNow),#hideDone,[data-visibility],[data-favourite],#routes button,#compare')
  controls.forEach(b=>b.disabled=true)
  status.textContent='Saving…'
  try{
    await api(path)
    apply()
+   if(/^(order|hideDone|route)\//.test(path))notice(path.startsWith('hideDone')?'Visibility saved.':'Watch order saved.')
    status.textContent='Saved for this viewer.'
  }catch{
    status.textContent='Could not save your preference. Please try again.'
-   notice(status.textContent)
+   notice(status.textContent,true)
  }finally{
    saving=false
    controls.forEach(b=>b.disabled=false)
@@ -1316,7 +1362,9 @@ $('#next').onclick=()=>selectSlide(1)
 $('#all').onclick=()=>{expanded=!expanded;renderHome()}
 
 let isTimeline=false
+const positions=scrollMemory(()=>({tab,query:$('#findPack').value,year:$('#findYear').value,selected,filter,zoom,expanded,featured}))
 function navigate(){
+ const saved=positions.enter()
  const [page,id]=location.hash.slice(1).split('/')
  const requested=['watch','timeline'].includes(page)&&byId(id)
  isTimeline=page==='timeline'&&!!requested
@@ -1356,11 +1404,10 @@ function navigate(){
    localStorage.setItem(prefix+'pack',id)
    featured=id
    document.body.className=isTimeline?'historyView':mode
-   if(page!=='timeline'||!pendingLane)selected=''
-   else selected=pendingLane
+   selected=isTimeline?(saved?.selected??pendingLane):''
    pendingLane=''
-   $('#findYear').value=''
-   choose(requested)
+   $('#findYear').value=saved?.year??''
+   choose(requested,saved)
  }else{
    loading.hidden=true
    revision++
@@ -1369,19 +1416,19 @@ function navigate(){
    for(const prop of ['--accent','--base','--scenery'])document.body.style.removeProperty(prop)
    delete document.body.dataset.texture
    delete document.body.dataset.font
+   if(home&&saved){expanded=saved.expanded;featured=saved.featured}
    if(home)renderHome()
    if(browsing){
      browseTarget=page==='timeline'?'timeline':'watch'
-     tab=id==='favourites'?'favourites':'all'
-     $('#findPack').value=''
+     tab=saved?.tab??(id==='favourites'?'favourites':'all')
+     if(tab==='finished'&&session.hideDone)tab='all'
+     $('#findPack').value=saved?.query??''
      browse()
    }
-   if(!settings)refreshCompletion()
-   else $('#settingsHeading').focus({preventScroll:true})
+   if(settings)$('#settingsHeading').focus({preventScroll:true})
+   refreshCompletion()
  }
- const section=['#current','#explore','#done'].includes(location.hash)&&$(location.hash)
- if(section&&!section.hidden)section.scrollIntoView()
- else window.scrollTo({top:0,behavior:'instant'})
+ if(!watch)positions.restore()
 }
 let pendingLane=''
 function markComplete(p,done){
@@ -1390,9 +1437,63 @@ function markComplete(p,done){
     $('#mobilePick span').textContent=$('#pick span').textContent
   }
 }
-let checking=false,lastCheck=0
+let checking=false,lastCheck=0,manual=false,scan=0
+let unavailable=[]
+const syncFormat=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'})
+function syncTimes(times,failed=unavailable){
+ if(!times)return
+ session.synced=times
+ unavailable=failed
+ const info=services.map(name=>{
+   const time=times[name]
+   const label=time?syncFormat.format(time):'Awaiting first sync'
+   const stale=failed.includes(name)
+   const status=stale?(time?'Last success · '+label:'Unavailable'):label
+   return {name,status,stale}
+ })
+ $('#syncTimes').innerHTML=info.map(({name,status,stale})=>
+   '<div class="'+(stale?'stale':'')+'"><img alt="" src="'+icons[name]+'"><strong>'+name+'</strong><span>'+escape(status)+'</span></div>'
+ ).join('')
+ $('#viewer').dataset.tip='Last successful sync\n'+info.map(s=>s.name+' · '+s.status).join('\n')
+}
+function staleMessage(names){
+ return names.length?'Some progress may be missing or out of date. Check '+names.join(' and ')+'.':''
+}
+$('#syncNow').onclick=async()=>{
+ if(manual)return
+ manual=true
+ scan++
+ const button=$('#syncNow'),result=$('#syncResult')
+ button.disabled=true
+ button.setAttribute('aria-busy','true')
+ button.querySelector('span').textContent='Syncing…'
+ result.textContent='Refreshing watch history from '+services.join(' and ')+'…'
+ try{
+   const {library:data,failed,synced}=await api('sync')
+   Object.assign(library,data)
+   syncTimes(synced,failed)
+   lastCheck=Date.now()
+   const message=staleMessage(failed)
+   $('#homeStatus').textContent=message
+   result.textContent=message||'Watch progress is up to date.'
+   notice(result.textContent,!!failed.length)
+   renderHome()
+   browse()
+   if(screenName==='watch')sync()
+ }catch{
+   result.textContent='Could not refresh watch history. Your saved progress is still available.'
+   $('#homeStatus').textContent=result.textContent
+   notice(result.textContent,true)
+ }finally{
+   manual=false
+   button.disabled=false
+   button.removeAttribute('aria-busy')
+   button.querySelector('span').textContent='Sync now'
+ }
+}
 async function refreshCompletion(){
-  if(checking||Date.now()-lastCheck<295000)return
+  if(checking||manual||Date.now()-lastCheck<295000)return
+  const token=++scan
   checking=true
   $('#home').classList.add('syncing')
   $('#browse').classList.add('syncing')
@@ -1402,7 +1503,9 @@ async function refreshCompletion(){
   try{
     for(const p of catalog){
       if(screenName==='watch'&&p===franchise)continue
-      const {summary,available,failed}=await api('check/'+p.id)
+      const {summary,available,failed,synced}=await api('check/'+p.id)
+      if(token!==scan)return
+      session.synced=synced
       for(const name of failed)offline.add(name)
       if(screenName!=='watch'||p!==franchise){
         if(available)library[p.id]=summary
@@ -1418,8 +1521,11 @@ async function refreshCompletion(){
       }
     }
     lastCheck=Date.now()
-    status.textContent=offline.size?'Some progress may be missing or out of date. Check '+[...offline].join(' and ')+'.':''
+    syncTimes(session.synced,[...offline])
+    status.textContent=staleMessage([...offline])
+    $('#syncResult').textContent=status.textContent
   }catch{
+    if(token!==scan)return
     status.textContent='Could not refresh progress. Check server access or reconnect in Settings.'
   }finally{
     checking=false
@@ -1441,6 +1547,7 @@ async function sync(){
     }
     const r=await api('progress/'+franchise.id)
     if(token!==revision)return
+    syncTimes(r.synced,r.failed)
     if(!r.available)throw Error()
     const messages=r.stale.map(({provider,at})=>'Showing saved '+provider+' progress from '+new Date(at).toLocaleString()+'.')
     if(r.failed.length>r.stale.length)messages.push('Partial progress.')
@@ -1455,11 +1562,12 @@ async function sync(){
   }
 }
 setupSettings()
+syncTimes(session.synced)
 window.addEventListener('hashchange',navigate)
 navigate()
 function refresh(){
  if(document.hidden)return
- if(['home','browse'].includes(screenName))refreshCompletion()
+ if(['home','browse','settings'].includes(screenName))refreshCompletion()
  if(screenName==='watch')sync()
 }
 setInterval(refresh,300000)

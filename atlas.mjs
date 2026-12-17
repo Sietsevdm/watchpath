@@ -10,14 +10,12 @@ export function period(d,n,id){
  const end=id?start:n.to
  return d.episodes?.[base(n)]?.find(([a,b])=>start>=a&&end<=b)?.[2]||d.dates[base(n)]
 }
-export function credit(d,n,id,detail=false){
+export function credit(d,n,id){
  const key=base(n)+(id?'@'+id:'')
  const kind=d.credits?.[key]
- if(!kind&&!detail)return ''
- if(!kind&&n.type!=='movie')return ''
- const label={both:'During & after credits',mid:'During credits',after:'After credits',audio:'Audio after credits',none:'No bonus reported'}[kind]||'Credits unverified'
- const title=kind==='none'?'No credit extras reported':kind?'Stay for extras. Some are audio, clips or other bonuses.':'No verified information for this title'
- return '<span class="extra '+(kind||'unknown')+'" title="'+title+'">'+(kind&&kind!=='none'?'◷ ':'')+label+'</span>'
+ const label={both:'During & after credits',mid:'During credits',after:'After credits',audio:'Audio after credits'}[kind]
+ if(!label)return ''
+ return '<span class="extra '+kind+'" data-tip="Stay for the credits"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 1.5"/></svg>'+label+'</span>'
 }
 export function events(d,n){
  return [...new Set((d.events||[]).filter(([a,b])=>[a,b].some(k=>k===n.key||(!n.base&&k.split('@')[0]===n.key))).map(x=>x[2]))]
@@ -57,7 +55,7 @@ export function diagram(d,list,selected,full){
  }
  list.forEach((n,j)=>{
    const i=tracks.indexOf(lane(d,n)),title=num(n.pos)+' · '+n.title+' · '+period(d,n)
-   points+='<button class="stop lane'+i+(n.seen?' filled':'')+(selected&&lane(d,n)!==selected?' dim':'')+'" data-story="'+j+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" data-x="'+coords[j][0]+'" data-y="'+coords[j][1]+'" >'+(n.seen?'✓':n.pos)+'</button>'
+   points+='<button class="stop lane'+i+(n.seen?' filled':'')+(selected&&lane(d,n)!==selected?' dim':'')+'" data-story="'+j+'" data-tip="'+esc(title)+'" aria-label="'+esc(title)+'" data-x="'+coords[j][0]+'" data-y="'+coords[j][1]+'" >'+(n.seen?'✓':n.pos)+'</button>'
  })
  const controls='<div class="pan"><button data-pan="-1" aria-label="Scroll paths left">‹</button><button data-pan="1" aria-label="Scroll paths right">›</button></div>'
  const milestones=(d.events||[]).map(([a,b,label])=>{
@@ -100,7 +98,7 @@ export function storyList(d,list,query,selected){
      return ep.links?'<button data-story="'+i+'" data-ep="'+esc(ep.id)+'">'+inner+'</button>':'<div>'+inner+'</div>'
    }).join('')
    if(!show&&!eps)return ''
-   return '<div class="storyRow"><button data-story="'+i+'"><time>'+esc(when)+'</time><span><small>'+esc(name)+(links?' · '+esc(links):'')+'</small><strong>'+(n.seen?'✓ ':'')+esc(n.title)+'</strong></span>'+credit(d,n,null,n.type==='movie')+'<b>›</b></button>'+
+   return '<div class="storyRow"><button data-story="'+i+'"><time>'+esc(when)+'</time><span><small>'+esc(name)+(links?' · '+esc(links):'')+'</small><strong>'+(n.seen?'✓ ':'')+esc(n.title)+'</strong></span>'+credit(d,n)+'<b>›</b></button>'+
     (eps?'<details'+(q&&!show?' open':'')+'><summary>Episode timeline</summary>'+eps+'</details>':'')+'</div>'
  }).join('')||'<p>No matching timeline entries.</p>'
 }

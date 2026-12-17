@@ -12,9 +12,15 @@ Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent nav
 - **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
 - **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
 
+Back and Forward restore your position, search, filters and map zoom while the tab stays open. Reloading or switching viewers clears this navigation history.
+
 ## Title details and page controls
 
-Select a poster or title in Map or Grid to open its details. The panel combines artwork, playback links, story dates, available credit indicators and a selection of cast members. Select the expand icon for a larger panel. Series cast lists cover the show as a whole and can include actors from other seasons. Portraits use initials when a photo is unavailable. Opening an episode from Next 5 or the timeline highlights the selected row.
+Select a poster or title in Map or Grid to open its details. The panel combines artwork, playback links, story dates, available credit indicators and a selection of cast members. Select the expand icon for a larger panel. Series cast lists cover the show as a whole and can include actors from other seasons. Portraits use initials when a photo is unavailable. Opening an episode from Next 5 or the timeline highlights the selected row. On phones, pull down on the handle to dismiss the details sheet.
+
+Use the sticky toolbar to change watch order, switch between Map and Grid, or filter titles. **Chapters** jumps to a chapter in the current filter and shows progress for the full chapter. Completed chapters have a checkmark. The progress bar is visible even when the chapter is collapsed.
+
+A play badge marks Up Next. A pause badge identifies other titles in progress, and a checkmark marks watched titles. Hover over a service logo or focus it with the keyboard for its action and status. A grey logo with a dashed border means there is no direct link. A small check on a logo means that service reports the title as watched.
 
 Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** apply to the chapters in the current filter. The compact map still shows every title matching your filter.
 
@@ -28,7 +34,7 @@ Open **Timeline** from a watchlist to explore that franchise, or from Home to ch
 
 The numbered points always follow **Chronological**, even on a release-order map. Select a point to open its title, a track name to focus on one story, or an event below the map to locate a crossover. Scroll horizontally or use the arrows. Dashed connectors show selected crossovers and branches. Separate tracks can represent alternate continuities. Dates can be approximate or cover a whole season. See [timeline sources](TIMELINES.md).
 
-Credit labels indicate bonuses during the credits, after them, both or audio only. They can include clips, photos and other extras. **Credits unverified** means the film has no confirmed information here. Episode coverage is selective. A missing label does not guarantee that you can skip the credits. Editions may vary. [Credit research and sources](CREDITS.md) may contain spoilers.
+Credit labels indicate bonuses during the credits, after them, both or audio only. They can include clips, photos and other extras. Only confirmed extras receive a badge. Episode coverage is selective. A missing label does not guarantee that you can skip the credits. Editions may vary. [Credit research and sources](CREDITS.md) may contain spoilers.
 
 ## Home
 
@@ -41,7 +47,7 @@ After sign-in the homepage shows your combined Plex and Silo progress. **Continu
 - A progress bar and **Resume in Plex** or **Resume in Silo** show where a player stopped. Select the service with the saved position to open that movie or episode. The player controls resuming and may ask you to press Play. Watchpath never copies positions between services.
 - When both players report a position, the summary uses the furthest one. Completion on either service takes precedence. Partial playback reduces the time left without adding a checkmark.
 - Home shows time left for the full franchise after its first sync. Inside a franchise the total follows the chosen order. It counts each movie or episode once, even when a season is split into several steps. **≈** means some runtimes come from the catalog. **At least** means some runtimes are missing. **Time unavailable** means there is no usable total.
-- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Franchise banners use a still image. The moving banner on Home, franchise transitions and path animations respect the device’s reduced motion setting.
+- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Home and franchise banners use still images. Use the arrows or dots to change the featured title on Home. Gradients adapt to bright artwork where the image host allows it. A fixed gradient protects readability elsewhere.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -172,6 +178,12 @@ Watchpath saves viewer preferences on the existing `progress` volume and keeps y
 - Each movie or series has a button for every connected service. A dimmed button means Watchpath has no matching link in that service. A tick on a button shows that the service reported watch history.
 - Select a poster, title or episode count to open details. Series show all matched episodes in season order, with separate Plex and Silo links when both are available. Older saved progress gains episode links after the first successful refresh.
 - Links open Plex Web or your configured Silo site in a new tab. Each player may prompt for its own sign-in. Watchpath never includes credentials in these links or starts playback.
+
+### Refresh watch progress
+
+Under **Settings → Watch progress**, **Sync now** reads the latest watch history from all connected services immediately, bypassing the five-minute cache. It never writes to Plex or Silo. The time beside each service is its last successful full library sync for this session, shown in your device’s local time. You can leave Settings while a sync runs.
+
+If one service fails, Watchpath keeps its previous progress and timestamp, updates any service that responded, and shows a warning. Check the connection and select **Sync now** again to retry. The account button also shows the timestamps on hover or keyboard focus.
 
 ### Sessions and progress
 

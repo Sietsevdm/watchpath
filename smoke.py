@@ -27,6 +27,10 @@ with tempfile.TemporaryDirectory() as d:
             page.set_default_timeout(8000)
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
+            # The gradient must be stronger on very bright artwork.
+            page.route('https://images.metahub.space/background/large/**',
+                lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
+                body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
             page.goto(url)
             page.wait_for_function('''() => {
                 const logos = [...document.querySelectorAll('#people .provider img')]
@@ -57,6 +61,10 @@ with tempfile.TemporaryDirectory() as d:
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#home').is_visible()
             assert page.locator('#home .emblem').count()>0
+            page.wait_for_function("""() => {
+                const css=getComputedStyle(document.querySelector('#scene'))
+                return css.animationName==='none' && css.transform==='none' && css.getPropertyValue('--copy-opacity')==='0.38'
+            }""")
             manifest=page.request.get(url+'/watchpath.webmanifest').json()
             for icon in manifest['icons']:
                 assert page.request.get(url+icon['src']).body()[:4]==bytes([137,80,78,71])
@@ -90,8 +98,12 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('#upcoming').is_hidden()
             assert page.locator('#branchContents').is_hidden()
             assert page.locator('article:visible').count()==0
+            assert page.locator('.phase.folded .chapterProgress').first.is_visible()
+            assert page.locator('.chapterProgress').first.get_attribute('value')=='1'
             page.click('#queueHeading')
             assert page.locator('#upcoming').is_visible()
+            assert page.locator('.queueCard strong').first.evaluate('el=>getComputedStyle(el).webkitLineClamp')=='2'
+
             page.click('#branchMap [data-fold]')
             assert page.locator('#branchContents').is_visible()
             page.click('#jump')
@@ -103,6 +115,11 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#foldChapters.isClosed')
             assert page.locator('#upcoming').is_visible() and page.locator('#branchContents').is_visible()
             assert page.locator('article:visible').count()==0
+            page.click('#chaptersNav')
+            page.click('#chapterList [data-go="1"]')
+            assert page.locator('#n7').is_visible() and page.locator('#n1').is_hidden()
+            assert page.locator('.bar').bounding_box()['y']==60
+            page.click('#foldChapters')
             page.click('#foldChapters')
             assert page.locator('article:visible').count()==mcu_size
             page.locator('.phaseName button').first.click()
@@ -128,7 +145,16 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('.castPanel summary')
             assert page.locator('[data-section$="/debuts"] .castGrid').is_visible()
             assert not page.locator('.castPanel .castGrid').is_visible()
-            page.click('#close')
+            page.locator('#panel').evaluate('el=>Promise.all(el.getAnimations().map(a=>a.finished))')
+            sheet=page.locator('#panel').bounding_box()
+            assert abs(sheet['y']+sheet['height']-812)<2 and sheet['width']>=360
+            page.locator('#panel .sheetGrip').evaluate("""handle=>{
+                for(const [type,y] of [['touchstart',40],['touchmove',190],['touchend',190]]){
+                    const touch=new Touch({identifier:1,target:handle,clientX:180,clientY:y})
+                    handle.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:type==='touchend'?[]:[touch]}))
+                }
+            }""")
+            page.wait_for_selector('#panel',state='hidden')
             page.emulate_media(reduced_motion='reduce')
             assert page.locator('#watchlist').evaluate("e=>getComputedStyle(e).animationName==='none'")
             assert page.locator('#n1 .cover').evaluate("e=>getComputedStyle(e).transitionDuration==='0s'")
@@ -277,6 +303,13 @@ with tempfile.TemporaryDirectory() as d:
                 row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
                 return row.locator('.sources a').evaluate_all("links=>links.map(a=>[a.href,a.target])")
             plex='https://app.plex.tv/desktop/#!/server/test/details?key=%2Flibrary%2Fmetadata%2F'
+            assert page.locator('#n3 .tick.play').is_visible()
+            assert page.locator('#n2 .extra').count()==0
+            page.locator('#n1 .sources a').first.hover()
+            page.wait_for_selector('#watchTip')
+            assert 'Watched on Plex' in page.inner_text('#watchTip')
+            page.keyboard.press('Escape')
+            assert not page.locator('#watchTip').count()
             assert targets('Iron Man')==[[plex+'7','_blank'],['https://silo.example/item/im','_blank']]
             assert targets('WandaVision')==[[plex+'8','_blank'],['https://silo.example/item/wv','_blank']]
             assert targets('The Incredible Hulk')==[['https://silo.example/item/h','_blank']]
@@ -385,6 +418,13 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#filter')
             page.click('[data-filter=Watched]')
             assert page.locator('article').count()==3
+            page.evaluate("window.scrollTo({top:900,behavior:'instant'})")
+            saved_y=page.evaluate('scrollY')
+            page.click('#settingsLink')
+            page.click('#back')
+            page.wait_for_selector('body.shelf .trail')
+            assert abs(page.evaluate('scrollY')-saved_y)<3
+            assert page.locator('article').count()==3
             page.click('#jump')
             assert page.locator('article').count()==mcu_size
             page.click('#search')
@@ -443,6 +483,26 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#settingsLink')
             page.wait_for_selector('#settingsHeading')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
+            assert page.locator('#syncTimes strong').all_text_contents()==['Plex','Silo']
+            def force_sync():
+                with page.expect_response(url+'/sync') as pending:
+                    page.click('#syncNow')
+                assert pending.value.ok
+                page.wait_for_selector('#syncNow:enabled')
+                return pending.value.json()
+            before=Path(d,'calls').read_text().splitlines().count('GET /library/sections')
+            fresh=force_sync()
+            assert set(fresh['synced'])=={'Plex','Silo'} and all(fresh['synced'].values())
+            assert not fresh['failed'] and len(fresh['library'])==size
+            assert Path(d,'calls').read_text().splitlines().count('GET /library/sections')==before+1
+            Path(d,'offline').touch()
+            stale=force_sync()
+            Path(d,'offline').unlink()
+            assert stale['failed']==['Silo']
+            assert stale['synced']['Silo']==fresh['synced']['Silo'] and stale['synced']['Plex']>fresh['synced']['Plex']
+            assert stale['library']['dexter']['watched']==fresh['library']['dexter']['watched']
+            assert page.locator('#syncTimes .stale strong').inner_text()=='Silo'
+            assert 'Silo' in page.inner_text('#syncResult')
             save_option('service','Plex','[data-service=Plex]')
             save_option('service','Silo','[data-service=Silo]')
             save_option('view','grid','[data-view=shelf]')
@@ -510,6 +570,7 @@ with tempfile.TemporaryDirectory() as d:
                             assert not page.locator('#queue').is_visible()
                             assert page.text_content('#watchlist h1')=='Harry Potter'
                             assert page.inner_text('#percent')=='100%'
+                            assert page.locator('.phase.complete .finishedMark').count()==page.locator('.phase').count()
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
                         assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
@@ -650,9 +711,9 @@ with tempfile.TemporaryDirectory() as d:
             assert not errors,errors
             browser.close()
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
-        assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
+        assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

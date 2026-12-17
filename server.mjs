@@ -2,7 +2,7 @@ import {chapters,entry,enrich,steps} from './timing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
-import {bases,begin,poll,select,collect,combine,picture} from './providers.mjs'
+import {bases,begin,poll,select,collect,combine,picture,freshCache} from './providers.mjs'
 
 const files=new Map(Object.entries({
   '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
@@ -10,6 +10,9 @@ const files=new Map(Object.entries({
   '/watchpath-192.png':['watchpath-192.png','image/png'], '/watchpath-512.png':['watchpath-512.png','image/png'],
   '/sw.js':['sw.js','text/javascript'], '/offline.html':['offline.html','text/html'],
   '/atlas.mjs':['atlas.mjs','text/javascript'],
+  '/interactions.mjs':['interactions.mjs','text/javascript'],
+  '/contrast.mjs':['contrast.mjs','text/javascript'],
+  '/scroll.mjs':['scroll.mjs','text/javascript'],
   '/story.json':['story.json','application/json'],
   '/cinzel.woff2':['cinzel.woff2','font/woff2'],
   '/orbitron.woff2':['orbitron.woff2','font/woff2'],
@@ -52,7 +55,7 @@ function summary({watched,counts,links,episodeList,states},failed=[]){
   }
   return {watched,counts,links,episodes,failed,states}
 }
-function library(s){
+function library(s,failed=[]){
   const data={}
   for(const pack of catalog){
     const results=[]
@@ -60,9 +63,47 @@ function library(s){
       const snapshot=a.snapshots?.[pack.id]
       if(snapshot)results.push({provider,machineIdentifier:a.machineIdentifier,...snapshot})
     }
-    if(results.length)data[pack.id]=summary(enrich(pack,combine(pack.nodes,results),guide))
+    if(results.length)data[pack.id]=summary(enrich(pack,combine(pack.nodes,results),guide),failed)
   }
   return data
+}
+
+function synced(s){
+  return Object.fromEntries([...s.accounts].map(([name,a])=>[name,a.synced??null]))
+}
+// All reads for an account share one queue, including token refreshes. The
+// two services can still run concurrently and fail independently.
+function enqueue(s,a,task){
+  a.onRefresh=()=>save(s)
+  const job=(a.queue||Promise.resolve()).then(task)
+  a.queue=job.then(()=>{},()=>{})
+  return job
+}
+async function syncAll(s){
+  const {version}=s
+  const failures=await Promise.all([...s.accounts].map(async([name,a])=>{
+    try{
+      await enqueue(s,a,async()=>{
+        if(s.version!==version)return
+        // Stage a complete generation per provider. A failed series lookup
+        // must never replace good snapshots with a half-finished scan.
+        a.cache=null
+        const cache=await freshCache(a)
+        const snapshots={}
+        for(const pack of catalog){
+          if(s.version!==version)return
+          const data=await collect(a,pack.nodes,cache)
+          snapshots[pack.id]={...data,at:cache.at}
+        }
+        if(s.version!==version)return
+        a.snapshots=snapshots
+        a.cache=cache
+        a.synced=Date.now()
+      })
+    }catch{return name}
+  }))
+  if(s.version===version)save(s)
+  return failures.filter(Boolean)
 }
 
 async function handle(req,res){
@@ -86,7 +127,7 @@ async function handle(req,res){
   if(!s)return send(401)
   if(req.url==='/session'){
     const {view,service,order,hideDone,hidden,favourites,routes,collapsed}=preferences(s)
-    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
+    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),synced:synced(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name,route]=req.url.split('/')
@@ -100,6 +141,17 @@ async function handle(req,res){
     return setPreference(s,action,name,pack,route)?json({[action]:name}):send(400)
   }
   if(action==='logout'){logout(s,res);return json({})}
+  if(req.url==='/sync'){
+    if(!s.accounts.size)return send(400)
+    // A second tab requesting a refresh can join the in-flight scan.
+    if(s.manual?.version!==s.version)s.manual={version:s.version,job:syncAll(s)}
+    const scan=s.manual
+    try{
+      const failed=await scan.job
+      if(s.version!==scan.version)return send(401)
+      return json({library:library(s,failed),failed,synced:synced(s)})
+    }finally{if(s.manual===scan)delete s.manual}
+  }
   if(['progress','cached','check'].includes(action)){
     const pack=catalog.find(p=>p.id===name)
     if(!pack||!s.accounts.size)return send(400)
@@ -107,17 +159,17 @@ async function handle(req,res){
     let updated=false
     await Promise.all([...s.accounts].map(async([provider,a])=>{
       a.snapshots??={}
-      if(action!=='cached'&&!(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.until-300000)){
+      if(action!=='cached'){
         try{
-          a.onRefresh=()=>save(s)
-          const job=(a.queue||Promise.resolve()).then(()=>collect(a,pack.nodes))
-          a.queue=job.then(()=>{},()=>{})
-          const data=await job
-          const at=a.cache.until-300000
-          if(a.snapshots[name]?.at!==at){
+          await enqueue(s,a,async()=>{
+            if(req.headers['x-version']!==s.version)return
+            if(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.at)return
+            const data=await collect(a,pack.nodes)
+            const at=a.cache.at
             a.snapshots[name]={...data,at}
+            if(catalog.every(p=>a.snapshots[p.id]?.at===at))a.synced=Date.now()
             updated=true
-          }
+          })
         }catch{failed.push(provider)}
       }
       const snapshot=a.snapshots[name]
@@ -126,10 +178,11 @@ async function handle(req,res){
         if(failed.includes(provider))stale.push({provider,at:snapshot.at})
       }
     }))
+    if(req.headers['x-version']!==s.version)return send(401)
     if(updated)save(s)
     const data=enrich(pack,combine(pack.nodes,results),guide)
-    if(action==='check')return json({summary:summary(data,failed),available:results.length,failed})
-    return json({...data,available:results.length,failed,stale})
+    if(action==='check')return json({summary:summary(data,failed),available:results.length,failed,synced:synced(s)})
+    return json({...data,available:results.length,failed,stale,synced:synced(s)})
   }
   if(!providers.includes(name))return send(400)
   if(action==='disconnect'){

@@ -174,7 +174,7 @@ async function library(a){
   }
   return index
 }
-async function episodes(a,id,seasons){
+async function episodes(a,id,seasons,seasonLists){
   const rows=[]
   function add(s,n,end,done,key,title,stream){
     if(seasons?.length&&!seasons.includes(s))return
@@ -193,7 +193,9 @@ async function episodes(a,id,seasons){
     }))
   }else{
     const base='/catalog/series/'+encodeURIComponent(id)+'/seasons'
-    const list=await read(a,base)
+    // A series can span many separate season entries in the catalog.
+    if(!seasonLists.has(id))seasonLists.set(id,await read(a,base))
+    const list=seasonLists.get(id)
     for(const {season_number:s,poster_url} of list.items){
       if(seasons?.length?!seasons.includes(s):!s)continue
       const page=await read(a,base+'/'+Number(s)+'/episodes')
@@ -206,9 +208,17 @@ function catalogEpisode(n,id){
   const canonical=n.episodeAliases?.[id]||id
   return n.excludeEpisodes?.includes(canonical)?null:canonical
 }
-export async function collect(a,nodes){
-  if(!a.cache||a.cache.until<Date.now())a.cache={until:Date.now()+300000,index:await library(a),shows:new Map()}
-  const {index,shows}=a.cache
+export async function freshCache(a){
+  const index=await library(a)
+  const at=Date.now()
+  return {at,until:at+300000,index,shows:new Map(),seasonLists:new Map()}
+}
+export async function collect(a,nodes,cache){
+  if(!cache){
+    if(!a.cache||a.cache.until<=Date.now())a.cache=await freshCache(a)
+    cache=a.cache
+  }
+  const {index,shows,seasonLists}=cache
   const result={},links={},movies={},images={}
   for(const n of nodes){
     const tv=n.type!=='movie'
@@ -233,7 +243,7 @@ export async function collect(a,nodes){
       // Plex returns every season in a single paginated feed.
       const seasons=a.provider==='Plex'?undefined:source.seasons
       const k=JSON.stringify([key,seasons])
-      if(!shows.has(k))shows.set(k,await episodes(a,key,seasons))
+      if(!shows.has(k))shows.set(k,await episodes(a,key,seasons,seasonLists))
       for(const row of shows.get(k)){
         const [season,episode]=row[0].split('.').map(Number)
         if(source.seasons?.length?!source.seasons.includes(season):season===0)continue
