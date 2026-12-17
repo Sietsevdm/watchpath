@@ -1,42 +1,42 @@
-import {chapters,entry,enrich,steps} from './timing.mjs'
-import {statistics,releaseStatus,checkRelease} from './insights.mjs'
+import {chapters,entry,enrich,steps} from './src/timing.mjs'
+import {statistics,releaseStatus,checkRelease} from './src/insights.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
-import {bases,begin,poll,select,collect,combine,picture,freshCache} from './providers.mjs'
+import {bases,begin,poll,select,collect,combine,picture,freshCache} from './src/providers.mjs'
 
 const files=new Map(Object.entries({
-  '/':['index.html','text/html'], '/style.css':['style.css','text/css'],
-  '/watchpath.webmanifest':['watchpath.webmanifest','application/manifest+json'],
-  '/watchpath-192.png':['watchpath-192.png','image/png'], '/watchpath-512.png':['watchpath-512.png','image/png'],
-  '/sw.js':['sw.js','text/javascript'], '/offline.html':['offline.html','text/html'],
-  '/settings.css':['settings.css','text/css'], '/settings.mjs':['settings.mjs','text/javascript'],
-  '/cards.css':['cards.css','text/css'], '/cards.mjs':['cards.mjs','text/javascript'],
-  '/chapters.css':['chapters.css','text/css'], '/navigation.css':['navigation.css','text/css'],
-  '/navigation.mjs':['navigation.mjs','text/javascript'],
-  '/atlas.mjs':['atlas.mjs','text/javascript'],
-  '/interactions.mjs':['interactions.mjs','text/javascript'],
-  '/contrast.mjs':['contrast.mjs','text/javascript'],
-  '/scroll.mjs':['scroll.mjs','text/javascript'],
-  '/story.json':['story.json','application/json'],
-  '/cinzel.woff2':['cinzel.woff2','font/woff2'],
-  '/orbitron.woff2':['orbitron.woff2','font/woff2'],
-  '/barlowcondensed.woff2':['barlowcondensed.woff2','font/woff2'],
-  '/timing.mjs':['timing.mjs','text/javascript'],
-  '/title.woff2':['title.woff2','font/woff2'], '/OFL.txt':['OFL.txt','text/plain'],
-  '/cast.json':['cast.json','application/json'],
-  '/portraits.json':['portraits.json','application/json'],
-  '/favicon.svg':['favicon.svg','image/svg+xml'],
-  '/marvel.svg':['marvel.svg','image/svg+xml'], '/dc.svg':['dc.svg','image/svg+xml'],
-  '/wizarding-world.svg':['wizarding-world.svg','image/svg+xml'],
-  '/lotr.svg':['lotr.svg','image/svg+xml'], '/monsterverse.png':['monsterverse.png','image/png'],
-  '/plex.svg':['plex.svg','image/svg+xml'], '/silo.webp':['silo.webp','image/webp'],
-  '/app.js':['app.js','text/javascript'], '/catalog.json':['catalog.json','application/json']
+  '/':['public/index.html','text/html'], '/style.css':['public/style.css','text/css'],
+  '/watchpath.webmanifest':['public/watchpath.webmanifest','application/manifest+json'],
+  '/watchpath-192.png':['public/assets/watchpath-192.png','image/png'], '/watchpath-512.png':['public/assets/watchpath-512.png','image/png'],
+  '/sw.js':['src/sw.js','text/javascript'], '/offline.html':['public/offline.html','text/html'],
+  '/settings.css':['public/settings.css','text/css'], '/settings.mjs':['src/settings.mjs','text/javascript'],
+  '/cards.css':['public/cards.css','text/css'], '/cards.mjs':['src/cards.mjs','text/javascript'],
+  '/chapters.css':['public/chapters.css','text/css'], '/navigation.css':['public/navigation.css','text/css'],
+  '/navigation.mjs':['src/navigation.mjs','text/javascript'],
+  '/atlas.mjs':['src/atlas.mjs','text/javascript'],
+  '/interactions.mjs':['src/interactions.mjs','text/javascript'],
+  '/contrast.mjs':['src/contrast.mjs','text/javascript'],
+  '/scroll.mjs':['src/scroll.mjs','text/javascript'],
+  '/story.json':['data/story.json','application/json'],
+  '/cinzel.woff2':['public/assets/cinzel.woff2','font/woff2'],
+  '/orbitron.woff2':['public/assets/orbitron.woff2','font/woff2'],
+  '/barlowcondensed.woff2':['public/assets/barlowcondensed.woff2','font/woff2'],
+  '/timing.mjs':['src/timing.mjs','text/javascript'],
+  '/title.woff2':['public/assets/title.woff2','font/woff2'], '/OFL.txt':['public/assets/OFL.txt','text/plain'],
+  '/cast.json':['data/cast.json','application/json'],
+  '/portraits.json':['data/portraits.json','application/json'],
+  '/favicon.svg':['public/assets/favicon.svg','image/svg+xml'],
+  '/marvel.svg':['public/assets/marvel.svg','image/svg+xml'], '/dc.svg':['public/assets/dc.svg','image/svg+xml'],
+  '/wizarding-world.svg':['public/assets/wizarding-world.svg','image/svg+xml'],
+  '/lotr.svg':['public/assets/lotr.svg','image/svg+xml'], '/monsterverse.png':['public/assets/monsterverse.png','image/png'],
+  '/plex.svg':['public/assets/plex.svg','image/svg+xml'], '/silo.webp':['public/assets/silo.webp','image/webp'],
+  '/app.js':['src/app.js','text/javascript'], '/catalog.json':['data/catalog.json','application/json']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
-const guide=JSON.parse(readFileSync('episodes.json','utf8'))
+const guide=JSON.parse(readFileSync('data/episodes.json','utf8'))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
-import {session,save,logout,connect,preferences,setPreference,setSections} from './sessions.mjs'
+import {session,save,logout,connect,preferences,setPreference,setSections} from './src/sessions.mjs'
 
 // Only accept section IDs that can be built from this catalog.
 const sectionKeys=new Set()

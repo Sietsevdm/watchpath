@@ -1,0 +1,71 @@
+# Developing Watchpath
+
+[Watchpath](../README.md) · [Deployment guide](DEPLOYMENT.md) · [Tests](#run-the-tests) · [Credits and license](#credits-and-license)
+
+## Run locally
+
+Use Node.js 24 or newer. Run commands from the repository root. The app uses built-in Node modules. Supply at least one [provider URL](DEPLOYMENT.md#environment-variables). For a local test with Plex, replace the example address with the URL of your server.
+
+```sh
+HOST=127.0.0.1 PLEX_URL=http://192.168.1.100:32400 node server.mjs
+```
+
+In PowerShell, use the same settings in the current terminal.
+
+```powershell
+$env:HOST = '127.0.0.1'
+$env:PLEX_URL = 'http://192.168.1.100:32400'
+node server.mjs
+```
+
+Open [the local app](http://127.0.0.1:8098/) or request [the health endpoint](http://127.0.0.1:8098/health) and check for `ok`. `HOST` and `PORT` default to `0.0.0.0` and `8098`. The examples bind only to loopback. Local sessions and preferences live in `.watchpath-sessions` unless you set `SESSION_DIR`. Keep this directory private.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [server.mjs](../server.mjs) | HTTP entry point, session-aware endpoints and file serving |
+| [src/](../src/) | Browser and server modules, including provider access, preferences, playback and timeline logic |
+| [public/](../public/) | HTML, CSS, web app manifest, icons, fonts and logos |
+| [data/](../data/) | Franchise catalog, story dates, episode guides, cast and portraits |
+| [tests/](../tests/) | Node tests, mock service responses and the browser suite |
+| [bundle.mjs](../bundle.mjs) | Generator for the two Portainer stacks |
+| [version.json](../version.json) | Installed release number and public version check |
+| [docs/](./) | Deployment instructions, viewer guide and [screenshots](SHOWCASE.md) |
+
+The [showcase branch](https://github.com/Sietsevdm/watchpath/tree/codex/showcase) holds the two MP4 trailers separately from the app. Neither the videos nor the screenshots are included in the generated Portainer stacks.
+
+New franchises need a documented difference between release and story order. Keep the catalog focused on English-language live action. Record placement decisions in [TIMELINES.md](../TIMELINES.md) and confirmed credits scenes in [CREDITS.md](../CREDITS.md). Both may contain spoilers.
+
+## Run the tests
+
+```sh
+node tests/test.mjs
+node tests/settings.test.mjs
+node bundle.mjs
+python tests/smoke.py
+```
+
+- **Catalog and playback** tests validate the cast, orders, episode ranges, order comparison, queue, merged playback and remaining time.
+- **Settings** tests cover viewer statistics, deduplication, version comparisons, caching and update checks when offline.
+- **Browser** tests require Python, Playwright for Python and Microsoft Edge. Rebuild the stacks first. The suite starts the generated app at `127.0.0.1:18099` using [mock provider responses](../tests/mock.cjs). Live-server compatibility still requires testing with actual accounts.
+
+The browser suite covers loading and motion preferences, artwork, title panels, favourite and hidden franchises, chapter state, zoom, focus, minimap navigation, order comparison, timelines and exact episode links. It checks every order in both layouts, the offline notice, viewer isolation, saved preferences, playback positions, fallback, read-only sync, disconnection, restart and outage handling.
+
+## Build a release
+
+1. Set a numeric `major.minor.patch` in [version.json](../version.json). Settings reads this value and compares it with the version on `main` when asked.
+2. Run `node bundle.mjs` after runtime changes. If you add runtime files, include their paths in the generator. Each stack embeds a Brotli-compressed, base64-encoded copy of the app and extracts it into temporary storage on startup.
+3. Run the tests above. Commit both generated files, [portainer.yml](../portainer.yml) and [portainer-proxy.yml](../portainer-proxy.yml), with the corresponding sources. Keep both Compose paths at the repository root for existing deployments.
+
+References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
+
+## Credits and license
+
+Watchpath is available under the [GNU General Public License v3.0](../LICENSE). The catalog adapts work by [tjklint and contributors](https://github.com/tjklint/jellyfin-doomsday/tree/96e32cebf741208ebebbbd85f7dde1af11eee328/packs). Posters and backgrounds belong to their owners and are loaded remotely. The bundled sign-in marks identify Plex and Silo. The [Silo icon](https://github.com/Silo-Server/silo-server/blob/e03023ed2a479f2cf79477cf8dec9e41bd491c75/web/public/silo-icon-128.webp) comes from Silo Server.
+
+Franchise logos identify their respective titles and belong to their owners. Most load from MetaHub. Watchpath bundles five marks from Wikimedia Commons for [Marvel](https://commons.wikimedia.org/wiki/File:Marvel_logo_%28version_2%29.svg), [DC](https://commons.wikimedia.org/wiki/File:DC_Comics_logo.svg), [MonsterVerse](https://commons.wikimedia.org/wiki/File:MonsterVerse_logo.svg), [The Lord of the Rings](https://commons.wikimedia.org/wiki/File:The_Lord_of_the_Rings_logo.svg) and [Wizarding World](https://commons.wikimedia.org/wiki/File:Wizarding_World_logo.svg). The MonsterVerse file contains the PNG extracted from the source SVG. Some marks use CSS colour adjustments for contrast on dark backgrounds.
+
+[TVmaze](https://www.tvmaze.com/) supplies series cast and character names, portraits, season artwork and episode metadata. Watchpath selects and reformats these records for `data/cast.json`, `data/portraits.json`, `data/episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie cast lists, supplemental series credits, movie runtime estimates and additional movie identifiers use [Cinemeta](https://v3-cinemeta.strem.io/).
+
+The display fonts are bundled locally under the SIL Open Font License. See the licenses for [Big Shoulders Display](../public/assets/OFL.txt), [Cinzel](../public/assets/cinzel-OFL.txt), [Orbitron](../public/assets/orbitron-OFL.txt) and [Barlow Condensed](../public/assets/barlowcondensed-OFL.txt).

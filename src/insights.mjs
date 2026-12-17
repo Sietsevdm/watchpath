@@ -31,7 +31,7 @@ export function statistics(catalog,snapshot){
   return {complete,loaded,total:catalog.length,seconds,movies,remaining}
 }
 
-const installed=JSON.parse(readFileSync(new URL('./version.json',import.meta.url))).version
+const installed=JSON.parse(readFileSync(new URL('../version.json',import.meta.url))).version
 const upstream='https://raw.githubusercontent.com/Sietsevdm/watchpath/main/version.json'
 const format=/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/
 if(!format.test(installed))throw Error('Use a numeric major.minor.patch in version.json')

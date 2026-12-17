@@ -13,7 +13,7 @@ global.fetch=async (url,{method,headers,body})=>{
   }
   if(path==='/artwork/dex'&&u.searchParams.get('sig')==='silo-image-secret'){
     if(headers.Authorization||headers['X-Plex-Token'])throw Error('Unexpected artwork credentials')
-    return new Response(fs.readFileSync('silo.webp'),{headers:{'Content-Type':'image/webp'}})
+    return new Response(fs.readFileSync('public/assets/silo.webp'),{headers:{'Content-Type':'image/webp'}})
   }
   if(method==='POST'){
     if(path==='/auth/refresh'&&JSON.parse(body).refresh_token==='initial-refresh'){
@@ -57,7 +57,7 @@ global.fetch=async (url,{method,headers,body})=>{
   if(headers['X-Plex-Token']!=='server-token')throw Error()
   if(path==='/library/sections')return media({Directory:[{key:1,type:'movie',title:'Movies'},{key:2,type:'show',title:'TV shows'}]})
   if(path==='/library/sections/1/all'){
-    const pack=JSON.parse(fs.readFileSync('catalog.json')).find(p=>p.id==='harry-potter')
+    const pack=JSON.parse(fs.readFileSync('data/catalog.json')).find(p=>p.id==='harry-potter')
     const Metadata=['tt0371746',...pack.nodes.map(n=>n.imdb)].map((id,i)=>({
       ratingKey:7+i,viewCount:1,Guid:[{id:'imdb://'+id}]
     }))

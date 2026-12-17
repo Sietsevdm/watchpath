@@ -1,17 +1,17 @@
-import {period,credit,timelineRows,diagram,storyList} from './atlas.mjs'
+import {period,credit,timelineRows,diagram,storyList} from '../src/atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {steps,entry,chapters,enrich,remaining,compareOrders,upcoming} from './timing.mjs'
-import {collect,combine} from './providers.mjs'
+import {steps,entry,chapters,enrich,remaining,compareOrders,upcoming} from '../src/timing.mjs'
+import {collect,combine} from '../src/providers.mjs'
 
-const catalog=JSON.parse(readFileSync('catalog.json'))
-const cast=JSON.parse(readFileSync('cast.json'))
+const catalog=JSON.parse(readFileSync('data/catalog.json'))
+const cast=JSON.parse(readFileSync('data/cast.json'))
 assert.deepEqual(new Set(Object.keys(cast)),new Set(catalog.flatMap(p=>p.nodes.map(n=>n.imdb))))
 for(const [id,actors] of Object.entries(cast)){
   assert(actors.length>=3&&actors.length<=6,id)
   assert(actors.every(c=>c.actor?.trim()&&(!c.photo||c.photo.startsWith('https://static.tvmaze.com/'))),id)
 }
-const guide=JSON.parse(readFileSync('episodes.json'))
+const guide=JSON.parse(readFileSync('data/episodes.json'))
 let split=0,covered=0
 for(const p of catalog){
   const {chronological,release}=p.routes
@@ -84,7 +84,7 @@ assert.deepEqual(upcoming(queueRows.slice(0,1)),[])
 assert.deepEqual(upcoming([]),[])
 console.log('Order comparison and upcoming episodes passed')
 
-const stories=JSON.parse(readFileSync('story.json'))
+const stories=JSON.parse(readFileSync('data/story.json'))
 assert.deepEqual(new Set(Object.keys(stories)),new Set(catalog.map(p=>p.id)))
 const shows=new Set(catalog.flatMap(p=>p.nodes.filter(n=>n.type==='tv').map(n=>n.imdb)))
 for(const imdb of Object.keys(guide))assert(shows.has(imdb),imdb)

@@ -2,7 +2,7 @@
 
 The app shows spoiler-free timing information. Some sources linked below reveal plot details. A bonus can be a story scene, an audio cue, outtakes, footage or a teaser. Different cuts can have different extras. The Endgame label is for the original theatrical release.
 
-Watchpath stores these labels in `story.json` and makes no live requests to a credit database. The app only shows labels for confirmed extras. A missing label can mean that no bonus was reported or that the title has not been verified.
+Watchpath stores these labels in [`data/story.json`](data/story.json) and makes no live requests to a credit database. The app only shows labels for confirmed extras. A missing label can mean that no bonus was reported or that the title has not been verified.
 
 ## Selected episodes
 

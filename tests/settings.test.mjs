@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {statistics,releaseStatus,checkRelease} from './insights.mjs'
+import {statistics,releaseStatus,checkRelease} from '../src/insights.mjs'
 
 const movie={imdb:'tt1',type:'movie',key:'film'}
 const season={imdb:'tt2',type:'tv',key:'show'}
@@ -35,14 +35,14 @@ try{
   assert.equal(calls,1)
   for(const [sample,expected] of [[installed,false],['0.9.9',false],['not a version',undefined]]){
     globalThis.fetch=async ()=>Response.json({version:sample})
-    const {checkRelease}=await import('./insights.mjs?sample='+encodeURIComponent(sample))
+    const {checkRelease}=await import('../src/insights.mjs?sample='+encodeURIComponent(sample))
     const result=await checkRelease()
     assert.equal(result.installed,installed)
     assert.equal(result.update,expected)
     assert.equal(!!result.failed,expected===undefined)
   }
   globalThis.fetch=async ()=>{throw Error('offline')}
-  const offline=await import('./insights.mjs?offline')
+  const offline=await import('../src/insights.mjs?offline')
   assert.equal((await offline.checkRelease()).failed,true)
 }finally{globalThis.fetch=original}
 console.log('Viewer statistics, deduplication, version comparison, offline handling and update caching passed')

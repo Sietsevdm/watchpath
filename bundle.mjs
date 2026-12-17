@@ -1,9 +1,38 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brotliCompressSync} from 'node:zlib'
-const files=['sessions.mjs','providers.mjs','server.mjs','catalog.json','index.html','app.js','cards.mjs','cards.css','settings.mjs','settings.css','version.json','insights.mjs','chapters.css','navigation.mjs','navigation.css','interactions.mjs','scroll.mjs','contrast.mjs','style.css','plex.svg','silo.webp','marvel.svg','dc.svg','monsterverse.png','lotr.svg','wizarding-world.svg','favicon.svg','title.woff2','OFL.txt','portraits.json','cast.json','watchpath.webmanifest','sw.js','offline.html','watchpath-192.png','watchpath-512.png','timing.mjs','episodes.json','story.json','atlas.mjs','cinzel.woff2','orbitron.woff2','barlowcondensed.woff2','cinzel-OFL.txt','orbitron-OFL.txt','barlowcondensed-OFL.txt']
-const data=Object.fromEntries(files.map(f=>[f,/\.(png|webp|woff2)$/.test(f)?readFileSync(f,'base64'):readFileSync(f,'utf8').replaceAll('\r\n','\n')]))
+
+// Include only runtime files and font licenses in the self-contained stacks.
+const files=[
+  'server.mjs','version.json',
+  'src/app.js','src/atlas.mjs','src/cards.mjs','src/contrast.mjs','src/insights.mjs',
+  'src/interactions.mjs','src/navigation.mjs','src/providers.mjs','src/scroll.mjs',
+  'src/sessions.mjs','src/settings.mjs','src/sw.js','src/timing.mjs',
+  'data/cast.json','data/catalog.json','data/episodes.json','data/portraits.json','data/story.json',
+  'public/cards.css','public/chapters.css','public/index.html','public/navigation.css',
+  'public/offline.html','public/settings.css','public/style.css','public/watchpath.webmanifest',
+  'public/assets/plex.svg','public/assets/silo.webp','public/assets/dc.svg',
+  'public/assets/lotr.svg','public/assets/marvel.svg','public/assets/monsterverse.png',
+  'public/assets/wizarding-world.svg','public/assets/favicon.svg',
+  'public/assets/watchpath-192.png','public/assets/watchpath-512.png',
+  'public/assets/title.woff2','public/assets/OFL.txt',
+  'public/assets/barlowcondensed.woff2','public/assets/barlowcondensed-OFL.txt',
+  'public/assets/cinzel.woff2','public/assets/cinzel-OFL.txt',
+  'public/assets/orbitron.woff2','public/assets/orbitron-OFL.txt'
+]
+const data=Object.fromEntries(files.map(file=>{
+  const binary=/\.(png|webp|woff2)$/.test(file)
+  return [file,binary?readFileSync(file,'base64'):readFileSync(file,'utf8').replaceAll('\r\n','\n')]
+}))
 const payload=brotliCompressSync(JSON.stringify(data)).toString('base64')
-const boot="for(const [file,text] of Object.entries(JSON.parse(require('node:zlib').brotliDecompressSync(Buffer.from(process.argv.slice(1).join(''),'base64')))))require('node:fs').writeFileSync(file,text,/\\.(png|webp|woff2)$/.test(file)?'base64':'utf8');import('./server.mjs')"
+const boot=String.raw`const fs=require('node:fs')
+const {dirname}=require('node:path')
+const payload=Buffer.from(process.argv.slice(1).join(''),'base64')
+const files=JSON.parse(require('node:zlib').brotliDecompressSync(payload))
+for(const [file,text] of Object.entries(files)){
+  fs.mkdirSync(dirname(file),{recursive:true})
+  fs.writeFileSync(file,text,/\.(png|webp|woff2)$/.test(file)?'base64':'utf8')
+}
+import('./server.mjs')`
 // Keep each argument well below the Linux per-argument limit.
 const chunks=payload.match(/.{1,64000}/g)
 function stack(proxy){

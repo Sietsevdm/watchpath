@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url='http://127.0.0.1:18099'
-catalog=json.loads(Path('catalog.json').read_text(encoding='utf-8'))
+catalog=json.loads(Path('data/catalog.json').read_text(encoding='utf-8'))
 size=len(catalog)
 mcu_size=next(len(p['nodes']) for p in catalog if p['id']=='mcu')
 def stack_command(filename):
@@ -14,7 +14,7 @@ assert cmd==stack_command('portainer-proxy.yml')
 with tempfile.TemporaryDirectory() as d:
     Path(d,'boot.cjs').write_text("process.argv[1]="+json.dumps(''.join(cmd[3:]))+";"+cmd[2])
     def start():
-        return subprocess.Popen(['node','--require',str(Path('mock.cjs').resolve()),'boot.cjs'],cwd=d,
+        return subprocess.Popen(['node','--require',str(Path(__file__).with_name('mock.cjs').resolve()),'boot.cjs'],cwd=d,
         env=dict(os.environ,SESSION_DIR=str(Path(d,'.watchpath-sessions')),SECURE_COOKIE='false',PORT='18099',HOST='127.0.0.1',PLEX_URL='http://plex.test',SILO_URL='http://silo.internal',SILO_WEB_URL='https://silo.example'))
     proc=start()
     try:
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as d:
                 lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
                 body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
             page.route('https://images.metahub.space/logo/medium/*/img',
-                       lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
+                       lambda route:route.fulfill(content_type='image/png',body=Path('public/assets/watchpath-192.png').read_bytes()))
             page.goto(url)
             page.wait_for_function('''() => {
                 const logos = [...document.querySelectorAll('#people .provider img')]
@@ -146,7 +146,7 @@ with tempfile.TemporaryDirectory() as d:
             waiting=[]
             page.route('**/cached/mcu',lambda route:waiting.append(route),times=1)
             page.route('https://images.metahub.space/poster/medium/tt0371746/img',
-                       lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
+                       lambda route:route.fulfill(content_type='image/png',body=Path('public/assets/watchpath-192.png').read_bytes()))
             page.click('#current [data-id=mcu]')
             page.wait_for_selector('#loading .ghostHero')
             assert page.locator('#watchlist').is_hidden()
