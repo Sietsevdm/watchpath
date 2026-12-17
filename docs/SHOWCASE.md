@@ -8,8 +8,8 @@ Both edits run for 27 seconds. Each MP4 uses H.264 video with on-screen titles a
 
 | Download | Framing | File size |
 | --- | --- | --- |
-| [Mobile trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/54a6fa1a0ef19c97dc6fccdf0fe5368bf52f5f01/Watchpath-Mobile.mp4) | Portrait · 1080 × 1920 · 9:16 | 7.6 MB |
-| [Desktop trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/54a6fa1a0ef19c97dc6fccdf0fe5368bf52f5f01/Watchpath-Desktop.mp4) | Widescreen · 1920 × 1080 · 16:9 | 7.5 MB |
+| [Mobile trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Mobile.mp4) | Portrait · 1080 × 1920 · 9:16 | 7.5 MB |
+| [Desktop trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Desktop.mp4) | Widescreen · 1920 × 1080 · 16:9 | 7.5 MB |
 
 ## Mobile
 
