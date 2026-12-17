@@ -3224,6 +3224,33 @@
           }
         ],
         "minutes": 201
+      },
+      {
+        "key": "tt0077687",
+        "type": "movie",
+        "imdb": "tt0077687",
+        "title": "The Hobbit",
+        "year": 1977,
+        "group": "Animated classics",
+        "minutes": 77
+      },
+      {
+        "key": "tt0077869",
+        "type": "movie",
+        "imdb": "tt0077869",
+        "title": "The Lord of the Rings",
+        "year": 1978,
+        "group": "Animated classics",
+        "minutes": 132
+      },
+      {
+        "key": "tt0079802",
+        "type": "movie",
+        "imdb": "tt0079802",
+        "title": "The Return of the King",
+        "year": 1980,
+        "group": "Animated classics",
+        "minutes": 98
       }
     ],
     "routes": {
@@ -3231,6 +3258,9 @@
         "name": "Release order",
         "description": "Every film and season, in the order it came out.",
         "keys": [
+          "tt0077687",
+          "tt0077869",
+          "tt0079802",
           "fellowship-of-the-ring",
           "two-towers",
           "return-of-the-king",
@@ -3255,7 +3285,10 @@
           "battle-of-the-five-armies",
           "fellowship-of-the-ring",
           "two-towers",
-          "return-of-the-king"
+          "return-of-the-king",
+          "tt0077687",
+          "tt0077869",
+          "tt0079802"
         ]
       },
       "films": {
@@ -3270,6 +3303,14 @@
           "fellowship-of-the-ring",
           "two-towers",
           "return-of-the-king"
+        ]
+      },
+      "animated": {
+        "name": "Animated classics",
+        "keys": [
+          "tt0077687",
+          "tt0077869",
+          "tt0079802"
         ]
       }
     }
@@ -3600,6 +3641,21 @@
           "the-conjuring-2",
           "the-devil-made-me-do-it",
           "last-rites"
+        ]
+      },
+      "nun": {
+        "name": "The Nun",
+        "keys": [
+          "the-nun",
+          "the-nun-2"
+        ]
+      },
+      "annabelle": {
+        "name": "Annabelle",
+        "keys": [
+          "annabelle-creation",
+          "annabelle",
+          "annabelle-comes-home"
         ]
       }
     }
@@ -15862,6 +15918,2507 @@
           "tt3107288-8",
           "tt4532368-7",
           "tt3107288-9"
+        ]
+      }
+    }
+  },
+  {
+    "id": "it",
+    "name": "IT",
+    "theme": [
+      "#ff665f",
+      "#0c1017",
+      "stars",
+      "tt1396484"
+    ],
+    "nodes": [
+      {
+        "key": "tt1396484",
+        "type": "movie",
+        "imdb": "tt1396484",
+        "title": "It",
+        "year": 2017,
+        "group": "IT",
+        "minutes": 135
+      },
+      {
+        "key": "tt7349950",
+        "type": "movie",
+        "imdb": "tt7349950",
+        "title": "It: Chapter Two",
+        "year": 2019,
+        "group": "IT",
+        "minutes": 169
+      },
+      {
+        "key": "tt19244304-1",
+        "type": "tv",
+        "imdb": "tt19244304",
+        "title": "IT: Welcome to Derry (Season 1)",
+        "year": 2025,
+        "group": "IT: Welcome to Derry",
+        "seasons": [
+          1
+        ],
+        "minutes": 64,
+        "expected": 8
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt1396484",
+          "tt7349950",
+          "tt19244304-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt19244304-1",
+          "tt1396484",
+          "tt7349950"
+        ]
+      }
+    }
+  },
+  {
+    "id": "indiana-jones",
+    "name": "Indiana Jones",
+    "theme": [
+      "#ffb95a",
+      "#0c1017",
+      "grid",
+      "tt0082971"
+    ],
+    "nodes": [
+      {
+        "key": "tt0082971",
+        "type": "movie",
+        "imdb": "tt0082971",
+        "title": "Raiders of the Lost Ark",
+        "year": 1981,
+        "group": "Indiana Jones",
+        "minutes": 115
+      },
+      {
+        "key": "tt0087469",
+        "type": "movie",
+        "imdb": "tt0087469",
+        "title": "Indiana Jones and the Temple of Doom",
+        "year": 1984,
+        "group": "Indiana Jones",
+        "minutes": 118
+      },
+      {
+        "key": "tt0097576",
+        "type": "movie",
+        "imdb": "tt0097576",
+        "title": "Indiana Jones and the Last Crusade",
+        "year": 1989,
+        "group": "Indiana Jones",
+        "minutes": 127
+      },
+      {
+        "key": "tt0367882",
+        "type": "movie",
+        "imdb": "tt0367882",
+        "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+        "year": 2008,
+        "group": "Indiana Jones",
+        "minutes": 122
+      },
+      {
+        "key": "tt1462764",
+        "type": "movie",
+        "imdb": "tt1462764",
+        "title": "Indiana Jones and the Dial of Destiny",
+        "year": 2023,
+        "group": "Indiana Jones",
+        "minutes": 155
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0082971",
+          "tt0087469",
+          "tt0097576",
+          "tt0367882",
+          "tt1462764"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0087469",
+          "tt0082971",
+          "tt0097576",
+          "tt0367882",
+          "tt1462764"
+        ]
+      }
+    }
+  },
+  {
+    "id": "godfather",
+    "name": "The Godfather",
+    "theme": [
+      "#d9b693",
+      "#0c1017",
+      "mist",
+      "tt0068646"
+    ],
+    "nodes": [
+      {
+        "key": "tt0068646",
+        "type": "movie",
+        "imdb": "tt0068646",
+        "title": "The Godfather",
+        "year": 1972,
+        "group": "The Godfather",
+        "minutes": 175
+      },
+      {
+        "key": "tt0071562",
+        "type": "movie",
+        "imdb": "tt0071562",
+        "title": "The Godfather Part II",
+        "year": 1974,
+        "group": "The Godfather",
+        "minutes": 202
+      },
+      {
+        "key": "tt0099674",
+        "type": "movie",
+        "imdb": "tt0099674",
+        "title": "The Godfather Part III",
+        "year": 1990,
+        "group": "The Godfather",
+        "minutes": 162
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0068646",
+          "tt0071562",
+          "tt0099674"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0071562",
+          "tt0068646",
+          "tt0099674"
+        ]
+      }
+    }
+  },
+  {
+    "id": "underworld",
+    "name": "Underworld",
+    "theme": [
+      "#85b9e8",
+      "#0c1017",
+      "lines",
+      "tt0320691"
+    ],
+    "nodes": [
+      {
+        "key": "tt0320691",
+        "type": "movie",
+        "imdb": "tt0320691",
+        "title": "Underworld",
+        "year": 2003,
+        "group": "Underworld",
+        "minutes": 122
+      },
+      {
+        "key": "tt0401855",
+        "type": "movie",
+        "imdb": "tt0401855",
+        "title": "Underworld: Evolution",
+        "year": 2006,
+        "group": "Underworld",
+        "minutes": 106
+      },
+      {
+        "key": "tt0834001",
+        "type": "movie",
+        "imdb": "tt0834001",
+        "title": "Underworld: Rise of the Lycans",
+        "year": 2009,
+        "group": "Underworld",
+        "minutes": 92
+      },
+      {
+        "key": "tt1496025",
+        "type": "movie",
+        "imdb": "tt1496025",
+        "title": "Underworld: Awakening",
+        "year": 2012,
+        "group": "Underworld",
+        "minutes": 88
+      },
+      {
+        "key": "tt3717252",
+        "type": "movie",
+        "imdb": "tt3717252",
+        "title": "Underworld: Blood Wars",
+        "year": 2016,
+        "group": "Underworld",
+        "minutes": 91
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0320691",
+          "tt0401855",
+          "tt0834001",
+          "tt1496025",
+          "tt3717252"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0834001",
+          "tt0320691",
+          "tt0401855",
+          "tt1496025",
+          "tt3717252"
+        ]
+      }
+    }
+  },
+  {
+    "id": "insidious",
+    "name": "Insidious",
+    "theme": [
+      "#df9387",
+      "#0c1017",
+      "stars",
+      "tt1591095"
+    ],
+    "nodes": [
+      {
+        "key": "tt1591095",
+        "type": "movie",
+        "imdb": "tt1591095",
+        "title": "Insidious",
+        "year": 2010,
+        "group": "Insidious",
+        "minutes": 102
+      },
+      {
+        "key": "tt2226417",
+        "type": "movie",
+        "imdb": "tt2226417",
+        "title": "Insidious: Chapter 2",
+        "year": 2013,
+        "group": "Insidious",
+        "minutes": 106
+      },
+      {
+        "key": "tt3195644",
+        "type": "movie",
+        "imdb": "tt3195644",
+        "title": "Insidious: Chapter 3",
+        "year": 2015,
+        "group": "Insidious",
+        "minutes": 97
+      },
+      {
+        "key": "tt5726086",
+        "type": "movie",
+        "imdb": "tt5726086",
+        "title": "Insidious: The Last Key",
+        "year": 2018,
+        "group": "Insidious",
+        "minutes": 103
+      },
+      {
+        "key": "tt13405778",
+        "type": "movie",
+        "imdb": "tt13405778",
+        "title": "Insidious: The Red Door",
+        "year": 2023,
+        "group": "Insidious",
+        "minutes": 107
+      },
+      {
+        "key": "tt32393988",
+        "type": "movie",
+        "imdb": "tt32393988",
+        "title": "Insidious: Out of the Further",
+        "year": 2026,
+        "group": "Insidious",
+        "minutes": 106
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt1591095",
+          "tt2226417",
+          "tt3195644",
+          "tt5726086",
+          "tt13405778",
+          "tt32393988"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt3195644",
+          "tt5726086",
+          "tt1591095",
+          "tt2226417",
+          "tt13405778",
+          "tt32393988"
+        ]
+      }
+    }
+  },
+  {
+    "id": "kingsman",
+    "name": "Kingsman",
+    "theme": [
+      "#e2c482",
+      "#0c1017",
+      "grid",
+      "tt2802144"
+    ],
+    "nodes": [
+      {
+        "key": "tt2802144",
+        "type": "movie",
+        "imdb": "tt2802144",
+        "title": "Kingsman: The Secret Service",
+        "year": 2014,
+        "group": "Kingsman",
+        "minutes": 129
+      },
+      {
+        "key": "tt4649466",
+        "type": "movie",
+        "imdb": "tt4649466",
+        "title": "Kingsman: The Golden Circle",
+        "year": 2017,
+        "group": "Kingsman",
+        "minutes": 141
+      },
+      {
+        "key": "tt6856242",
+        "type": "movie",
+        "imdb": "tt6856242",
+        "title": "The King's Man",
+        "year": 2021,
+        "group": "Kingsman",
+        "minutes": 131
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt2802144",
+          "tt4649466",
+          "tt6856242"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt6856242",
+          "tt2802144",
+          "tt4649466"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mad-max",
+    "name": "Mad Max",
+    "theme": [
+      "#ffa14d",
+      "#0c1017",
+      "mist",
+      "tt0079501"
+    ],
+    "nodes": [
+      {
+        "key": "tt0079501",
+        "type": "movie",
+        "imdb": "tt0079501",
+        "title": "Mad Max",
+        "year": 1979,
+        "group": "Mad Max",
+        "minutes": 91
+      },
+      {
+        "key": "tt0082694",
+        "type": "movie",
+        "imdb": "tt0082694",
+        "title": "The Road Warrior",
+        "year": 1981,
+        "group": "Mad Max",
+        "minutes": 96
+      },
+      {
+        "key": "tt0089530",
+        "type": "movie",
+        "imdb": "tt0089530",
+        "title": "Mad Max: Beyond Thunderdome",
+        "year": 1985,
+        "group": "Mad Max",
+        "minutes": 107
+      },
+      {
+        "key": "tt1392190",
+        "type": "movie",
+        "imdb": "tt1392190",
+        "title": "Mad Max: Fury Road",
+        "year": 2015,
+        "group": "Mad Max",
+        "minutes": 121
+      },
+      {
+        "key": "tt12037194",
+        "type": "movie",
+        "imdb": "tt12037194",
+        "title": "Furiosa: A Mad Max Saga",
+        "year": 2024,
+        "group": "Mad Max",
+        "minutes": 149
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0079501",
+          "tt0082694",
+          "tt0089530",
+          "tt1392190",
+          "tt12037194"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt0079501",
+          "tt0082694",
+          "tt0089530",
+          "tt12037194",
+          "tt1392190"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sopranos",
+    "name": "The Sopranos",
+    "theme": [
+      "#e76859",
+      "#0c1017",
+      "lines",
+      "tt0141842"
+    ],
+    "nodes": [
+      {
+        "key": "tt0141842-1",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 1)",
+        "year": 1999,
+        "group": "The Sopranos",
+        "seasons": [
+          1
+        ],
+        "minutes": 58,
+        "expected": 13,
+        "posters": {
+          "1": "394/987005.jpg"
+        }
+      },
+      {
+        "key": "tt0141842-2",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 2)",
+        "year": 2000,
+        "group": "The Sopranos",
+        "seasons": [
+          2
+        ],
+        "minutes": 58,
+        "expected": 13,
+        "posters": {
+          "2": "394/987006.jpg"
+        }
+      },
+      {
+        "key": "tt0141842-3",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 3)",
+        "year": 2001,
+        "group": "The Sopranos",
+        "seasons": [
+          3
+        ],
+        "minutes": 58,
+        "expected": 13,
+        "posters": {
+          "3": "394/987007.jpg"
+        }
+      },
+      {
+        "key": "tt0141842-4",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 4)",
+        "year": 2002,
+        "group": "The Sopranos",
+        "seasons": [
+          4
+        ],
+        "minutes": 58,
+        "expected": 13,
+        "posters": {
+          "4": "394/987008.jpg"
+        }
+      },
+      {
+        "key": "tt0141842-5",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 5)",
+        "year": 2004,
+        "group": "The Sopranos",
+        "seasons": [
+          5
+        ],
+        "minutes": 58,
+        "expected": 13,
+        "posters": {
+          "5": "394/987009.jpg"
+        }
+      },
+      {
+        "key": "tt0141842-6",
+        "type": "tv",
+        "imdb": "tt0141842",
+        "title": "The Sopranos (Season 6)",
+        "year": 2006,
+        "group": "The Sopranos",
+        "seasons": [
+          6
+        ],
+        "minutes": 58,
+        "expected": 21,
+        "posters": {
+          "6": "394/987010.jpg"
+        }
+      },
+      {
+        "key": "tt8110232",
+        "type": "movie",
+        "imdb": "tt8110232",
+        "title": "The Many Saints of Newark",
+        "year": 2021,
+        "group": "The Sopranos",
+        "minutes": 120
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0141842-1",
+          "tt0141842-2",
+          "tt0141842-3",
+          "tt0141842-4",
+          "tt0141842-5",
+          "tt0141842-6",
+          "tt8110232"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt8110232",
+          "tt0141842-1",
+          "tt0141842-2",
+          "tt0141842-3",
+          "tt0141842-4",
+          "tt0141842-5",
+          "tt0141842-6"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ncis",
+    "name": "NCIS",
+    "theme": [
+      "#67d7ed",
+      "#0c1017",
+      "stars",
+      "tt0364845"
+    ],
+    "nodes": [
+      {
+        "key": "tt0364845-1",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 1)",
+        "year": 2003,
+        "group": "NCIS",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 23,
+        "posters": {
+          "1": "78/196124.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-2",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 2)",
+        "year": 2004,
+        "group": "NCIS",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 23,
+        "posters": {
+          "2": "78/196123.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-3",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 3)",
+        "year": 2005,
+        "group": "NCIS",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "3": "78/196104.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-4",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 4)",
+        "year": 2006,
+        "group": "NCIS",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "4": "78/196122.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-5",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 5)",
+        "year": 2007,
+        "group": "NCIS",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "expected": 19,
+        "posters": {
+          "5": "78/196121.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-6",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 6)",
+        "year": 2008,
+        "group": "NCIS",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "expected": 25,
+        "posters": {
+          "6": "78/196120.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-7",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 7)",
+        "year": 2009,
+        "group": "NCIS",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "7": "78/196118.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-1",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 1)",
+        "year": 2009,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "1": "78/195512.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-8",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 8)",
+        "year": 2010,
+        "group": "NCIS",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "8": "78/196116.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-2",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 2)",
+        "year": 2010,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "2": "78/195511.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-9",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 9)",
+        "year": 2011,
+        "group": "NCIS",
+        "seasons": [
+          9
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "9": "78/196115.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-3",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 3)",
+        "year": 2011,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "3": "78/195510.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-10",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 10)",
+        "year": 2012,
+        "group": "NCIS",
+        "seasons": [
+          10
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "10": "78/196113.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-4",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 4)",
+        "year": 2012,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "4": "78/195515.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-11",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 11)",
+        "year": 2013,
+        "group": "NCIS",
+        "seasons": [
+          11
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "11": "78/196110.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-5",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 5)",
+        "year": 2013,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "5": "78/195518.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-12",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 12)",
+        "year": 2014,
+        "group": "NCIS",
+        "seasons": [
+          12
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "12": "78/196103.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-1",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 1)",
+        "year": 2014,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 23,
+        "posters": {
+          "1": "212/531776.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-6",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 6)",
+        "year": 2014,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "6": "78/195519.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-7",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 7)",
+        "year": 2015,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "7": "78/195520.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-13",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 13)",
+        "year": 2015,
+        "group": "NCIS",
+        "seasons": [
+          13
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "13": "78/196107.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-2",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 2)",
+        "year": 2015,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "2": "159/397646.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-14",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 14)",
+        "year": 2016,
+        "group": "NCIS",
+        "seasons": [
+          14
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "14": "398/996028.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-3",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 3)",
+        "year": 2016,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "3": "159/397645.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-8",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 8)",
+        "year": 2016,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          8
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "8": "153/382984.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-15",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 15)",
+        "year": 2017,
+        "group": "NCIS",
+        "seasons": [
+          15
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "15": "398/996029.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-4",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 4)",
+        "year": 2017,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          4
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "4": "212/531778.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-9",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 9)",
+        "year": 2017,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          9
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "9": "398/996023.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-16",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 16)",
+        "year": 2018,
+        "group": "NCIS",
+        "seasons": [
+          16
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "16": "398/996030.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-5",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 5)",
+        "year": 2018,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          5
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "5": "398/996024.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-10",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 10)",
+        "year": 2018,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          10
+        ],
+        "minutes": 60,
+        "expected": 24,
+        "posters": {
+          "10": "398/996022.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-17",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 17)",
+        "year": 2019,
+        "group": "NCIS",
+        "seasons": [
+          17
+        ],
+        "minutes": 60,
+        "expected": 20,
+        "posters": {
+          "17": "398/996025.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-6",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 6)",
+        "year": 2019,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          6
+        ],
+        "minutes": 60,
+        "expected": 20,
+        "posters": {
+          "6": "210/526226.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-11",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 11)",
+        "year": 2019,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          11
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "posters": {
+          "11": "398/996019.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-12",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 12)",
+        "year": 2020,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          12
+        ],
+        "minutes": 60,
+        "expected": 18,
+        "posters": {
+          "12": "398/996020.jpg"
+        }
+      },
+      {
+        "key": "tt3560084-7",
+        "type": "tv",
+        "imdb": "tt3560084",
+        "title": "NCIS: New Orleans (Season 7)",
+        "year": 2020,
+        "group": "NCIS: New Orleans",
+        "seasons": [
+          7
+        ],
+        "minutes": 60,
+        "expected": 16,
+        "posters": {
+          "7": "279/699419.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-18",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 18)",
+        "year": 2020,
+        "group": "NCIS",
+        "seasons": [
+          18
+        ],
+        "minutes": 60,
+        "expected": 16,
+        "posters": {
+          "18": "398/996026.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-19",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 19)",
+        "year": 2021,
+        "group": "NCIS",
+        "seasons": [
+          19
+        ],
+        "minutes": 60,
+        "expected": 21,
+        "posters": {
+          "19": "398/996027.jpg"
+        }
+      },
+      {
+        "key": "tt14218674-1",
+        "type": "tv",
+        "imdb": "tt14218674",
+        "title": "NCIS: Hawaiʻi (Season 1)",
+        "year": 2021,
+        "group": "NCIS: Hawaiʻi",
+        "seasons": [
+          1
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "posters": {
+          "1": "410/1025056.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-13",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 13)",
+        "year": 2021,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          13
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "posters": {
+          "13": "398/996018.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-20",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 20)",
+        "year": 2022,
+        "group": "NCIS",
+        "seasons": [
+          20
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "posters": {
+          "20": "444/1110916.jpg"
+        }
+      },
+      {
+        "key": "tt14218674-2",
+        "type": "tv",
+        "imdb": "tt14218674",
+        "title": "NCIS: Hawaiʻi (Season 2)",
+        "year": 2022,
+        "group": "NCIS: Hawaiʻi",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "expected": 22,
+        "posters": {
+          "2": "503/1258558.jpg"
+        }
+      },
+      {
+        "key": "tt1378167-14",
+        "type": "tv",
+        "imdb": "tt1378167",
+        "title": "NCIS: Los Angeles (Season 14)",
+        "year": 2022,
+        "group": "NCIS: Los Angeles",
+        "seasons": [
+          14
+        ],
+        "minutes": 60,
+        "expected": 21
+      },
+      {
+        "key": "tt18258908-1",
+        "type": "tv",
+        "imdb": "tt18258908",
+        "title": "NCIS: Sydney (Season 1)",
+        "year": 2023,
+        "group": "NCIS: Sydney",
+        "seasons": [
+          1
+        ],
+        "minutes": 47,
+        "expected": 8,
+        "posters": {
+          "1": "554/1387449.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-21",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 21)",
+        "year": 2024,
+        "group": "NCIS",
+        "seasons": [
+          21
+        ],
+        "minutes": 60,
+        "expected": 10,
+        "posters": {
+          "21": "590/1476331.jpg"
+        }
+      },
+      {
+        "key": "tt14218674-3",
+        "type": "tv",
+        "imdb": "tt14218674",
+        "title": "NCIS: Hawaiʻi (Season 3)",
+        "year": 2024,
+        "group": "NCIS: Hawaiʻi",
+        "seasons": [
+          3
+        ],
+        "minutes": 60,
+        "expected": 10,
+        "posters": {
+          "3": "503/1258557.jpg"
+        }
+      },
+      {
+        "key": "tt30796986-1",
+        "type": "tv",
+        "imdb": "tt30796986",
+        "title": "NCIS: Origins (Season 1)",
+        "year": 2024,
+        "group": "NCIS: Origins",
+        "seasons": [
+          1
+        ],
+        "minutes": 59,
+        "expected": 18,
+        "posters": {
+          "1": "640/1602264.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-22",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 22)",
+        "year": 2024,
+        "group": "NCIS",
+        "seasons": [
+          22
+        ],
+        "minutes": 60,
+        "expected": 20,
+        "posters": {
+          "22": "590/1476330.jpg"
+        }
+      },
+      {
+        "key": "tt18258908-2",
+        "type": "tv",
+        "imdb": "tt18258908",
+        "title": "NCIS: Sydney (Season 2)",
+        "year": 2025,
+        "group": "NCIS: Sydney",
+        "seasons": [
+          2
+        ],
+        "minutes": 47,
+        "expected": 10,
+        "posters": {
+          "2": "554/1387452.jpg"
+        }
+      },
+      {
+        "key": "tt31512256-1",
+        "type": "tv",
+        "imdb": "tt31512256",
+        "title": "NCIS: Tony & Ziva (Season 1)",
+        "year": 2025,
+        "group": "NCIS: Tony & Ziva",
+        "seasons": [
+          1
+        ],
+        "minutes": 44,
+        "expected": 10,
+        "posters": {
+          "1": "574/1436824.jpg"
+        }
+      },
+      {
+        "key": "tt30796986-2",
+        "type": "tv",
+        "imdb": "tt30796986",
+        "title": "NCIS: Origins (Season 2)",
+        "year": 2025,
+        "group": "NCIS: Origins",
+        "seasons": [
+          2
+        ],
+        "minutes": 59,
+        "expected": 18,
+        "posters": {
+          "2": "640/1602267.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-23",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 23)",
+        "year": 2025,
+        "group": "NCIS",
+        "seasons": [
+          23
+        ],
+        "minutes": 60,
+        "expected": 20,
+        "posters": {
+          "23": "590/1476329.jpg"
+        }
+      },
+      {
+        "key": "tt18258908-3",
+        "type": "tv",
+        "imdb": "tt18258908",
+        "title": "NCIS: Sydney (Season 3)",
+        "year": 2025,
+        "group": "NCIS: Sydney",
+        "seasons": [
+          3
+        ],
+        "minutes": 47,
+        "expected": 20,
+        "posters": {
+          "3": "590/1476323.jpg"
+        }
+      },
+      {
+        "key": "tt30796986-3",
+        "type": "tv",
+        "imdb": "tt30796986",
+        "title": "NCIS: Origins (Season 3)",
+        "year": 2026,
+        "group": "NCIS: Origins",
+        "seasons": [
+          3
+        ],
+        "minutes": 59,
+        "expected": 10,
+        "posters": {
+          "3": "640/1602263.jpg"
+        }
+      },
+      {
+        "key": "tt0364845-24",
+        "type": "tv",
+        "imdb": "tt0364845",
+        "title": "NCIS (Season 24)",
+        "year": 2026,
+        "group": "NCIS",
+        "seasons": [
+          24
+        ],
+        "minutes": 60,
+        "expected": 12,
+        "posters": {
+          "24": "640/1602422.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0364845-1",
+          "tt0364845-2",
+          "tt0364845-3",
+          "tt0364845-4",
+          "tt0364845-5",
+          "tt0364845-6",
+          "tt0364845-7",
+          "tt1378167-1",
+          "tt0364845-8",
+          "tt1378167-2",
+          "tt0364845-9",
+          "tt1378167-3",
+          "tt0364845-10",
+          "tt1378167-4",
+          "tt0364845-11",
+          "tt1378167-5",
+          "tt0364845-12",
+          "tt3560084-1",
+          "tt1378167-6",
+          "tt1378167-7",
+          "tt0364845-13",
+          "tt3560084-2",
+          "tt0364845-14",
+          "tt3560084-3",
+          "tt1378167-8",
+          "tt0364845-15",
+          "tt3560084-4",
+          "tt1378167-9",
+          "tt0364845-16",
+          "tt3560084-5",
+          "tt1378167-10",
+          "tt0364845-17",
+          "tt3560084-6",
+          "tt1378167-11",
+          "tt1378167-12",
+          "tt3560084-7",
+          "tt0364845-18",
+          "tt0364845-19",
+          "tt14218674-1",
+          "tt1378167-13",
+          "tt0364845-20",
+          "tt14218674-2",
+          "tt1378167-14",
+          "tt18258908-1",
+          "tt0364845-21",
+          "tt14218674-3",
+          "tt30796986-1",
+          "tt0364845-22",
+          "tt18258908-2",
+          "tt31512256-1",
+          "tt30796986-2",
+          "tt0364845-23",
+          "tt18258908-3",
+          "tt30796986-3",
+          "tt0364845-24"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt30796986-1",
+          "tt30796986-2",
+          "tt30796986-3",
+          "tt0364845-1",
+          "tt0364845-2",
+          "tt0364845-3",
+          "tt0364845-4",
+          "tt0364845-5",
+          "tt0364845-6",
+          "tt0364845-7",
+          "tt1378167-1",
+          "tt0364845-8",
+          "tt1378167-2",
+          "tt0364845-9",
+          "tt1378167-3",
+          "tt0364845-10",
+          "tt1378167-4",
+          "tt0364845-11",
+          "tt1378167-5",
+          "tt0364845-12",
+          "tt3560084-1",
+          "tt1378167-6",
+          "tt1378167-7",
+          "tt0364845-13",
+          "tt3560084-2",
+          "tt0364845-14",
+          "tt3560084-3",
+          "tt1378167-8",
+          "tt0364845-15",
+          "tt3560084-4",
+          "tt1378167-9",
+          "tt0364845-16",
+          "tt3560084-5",
+          "tt1378167-10",
+          "tt0364845-17",
+          "tt3560084-6",
+          "tt1378167-11",
+          "tt1378167-12",
+          "tt3560084-7",
+          "tt0364845-18",
+          "tt0364845-19",
+          "tt14218674-1",
+          "tt1378167-13",
+          "tt0364845-20",
+          "tt14218674-2",
+          "tt1378167-14",
+          "tt18258908-1",
+          "tt0364845-21",
+          "tt14218674-3",
+          "tt0364845-22",
+          "tt18258908-2",
+          "tt31512256-1",
+          "tt0364845-23",
+          "tt18258908-3",
+          "tt0364845-24"
+        ],
+        "steps": [
+          "tt30796986-1",
+          "tt30796986-2",
+          "tt30796986-3",
+          "tt0364845-1",
+          "tt0364845-2",
+          "tt0364845-3",
+          "tt0364845-4",
+          "tt0364845-5",
+          "tt0364845-6",
+          "tt0364845-7",
+          "tt1378167-1",
+          "tt0364845-8",
+          "tt1378167-2",
+          "tt0364845-9",
+          "tt1378167-3",
+          "tt0364845-10",
+          "tt1378167-4",
+          "tt0364845-11",
+          "tt1378167-5",
+          "tt0364845-12",
+          "tt3560084-1",
+          "tt1378167-6",
+          "tt1378167-7",
+          "tt0364845-13",
+          "tt3560084-2",
+          "tt0364845-14",
+          "tt3560084-3",
+          "tt1378167-8",
+          "tt0364845-15",
+          "tt3560084-4",
+          "tt1378167-9",
+          "tt0364845-16",
+          "tt3560084-5",
+          "tt1378167-10",
+          "tt0364845-17",
+          "tt3560084-6",
+          "tt1378167-11",
+          "tt1378167-12",
+          "tt3560084-7",
+          "tt0364845-18",
+          "tt0364845-19",
+          "tt14218674-1",
+          "tt1378167-13",
+          "tt0364845-20@2001-2009",
+          "tt14218674-2@201-209",
+          "tt1378167-14@1401-1409",
+          "tt0364845-20@2010",
+          "tt14218674-2@210",
+          "tt1378167-14@1410",
+          "tt0364845-20@2011-2099",
+          "tt14218674-2@211-299",
+          "tt1378167-14@1411-1499",
+          "tt18258908-1",
+          "tt0364845-21",
+          "tt14218674-3",
+          "tt0364845-22",
+          "tt18258908-2",
+          "tt31512256-1",
+          "tt0364845-23",
+          "tt18258908-3",
+          "tt0364845-24"
+        ]
+      }
+    }
+  },
+  {
+    "id": "big-bang",
+    "name": "The Big Bang Theory",
+    "theme": [
+      "#ffd863",
+      "#0c1017",
+      "grid",
+      "tt0898266"
+    ],
+    "nodes": [
+      {
+        "key": "tt0898266-1",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 1)",
+        "year": 2007,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          1
+        ],
+        "minutes": 30,
+        "expected": 17,
+        "posters": {
+          "1": "9/23758.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-2",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 2)",
+        "year": 2008,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          2
+        ],
+        "minutes": 30,
+        "expected": 23,
+        "posters": {
+          "2": "9/23759.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-3",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 3)",
+        "year": 2009,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          3
+        ],
+        "minutes": 30,
+        "expected": 23,
+        "posters": {
+          "3": "9/23760.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-4",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 4)",
+        "year": 2010,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          4
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "4": "9/23761.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-5",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 5)",
+        "year": 2011,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          5
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "5": "9/23762.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-6",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 6)",
+        "year": 2012,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          6
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "6": "9/23773.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-7",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 7)",
+        "year": 2013,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          7
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "7": "9/23776.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-8",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 8)",
+        "year": 2014,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          8
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "8": "9/23772.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-9",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 9)",
+        "year": 2015,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          9
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "9": "43/108554.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-10",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 10)",
+        "year": 2016,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          10
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "10": "147/369297.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-1",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 1)",
+        "year": 2017,
+        "group": "Young Sheldon",
+        "seasons": [
+          1
+        ],
+        "minutes": 30,
+        "expected": 22,
+        "posters": {
+          "1": "168/422281.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-11",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 11)",
+        "year": 2017,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          11
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "11": "147/369299.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-2",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 2)",
+        "year": 2018,
+        "group": "Young Sheldon",
+        "seasons": [
+          2
+        ],
+        "minutes": 30,
+        "expected": 22,
+        "posters": {
+          "2": "168/422280.jpg"
+        }
+      },
+      {
+        "key": "tt0898266-12",
+        "type": "tv",
+        "imdb": "tt0898266",
+        "title": "The Big Bang Theory (Season 12)",
+        "year": 2018,
+        "group": "The Big Bang Theory",
+        "seasons": [
+          12
+        ],
+        "minutes": 30,
+        "expected": 24,
+        "posters": {
+          "12": "168/422279.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-3",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 3)",
+        "year": 2019,
+        "group": "Young Sheldon",
+        "seasons": [
+          3
+        ],
+        "minutes": 30,
+        "expected": 21,
+        "posters": {
+          "3": "252/631660.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-4",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 4)",
+        "year": 2020,
+        "group": "Young Sheldon",
+        "seasons": [
+          4
+        ],
+        "minutes": 30,
+        "expected": 18,
+        "posters": {
+          "4": "421/1053900.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-5",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 5)",
+        "year": 2021,
+        "group": "Young Sheldon",
+        "seasons": [
+          5
+        ],
+        "minutes": 30,
+        "expected": 22,
+        "posters": {
+          "5": "422/1055890.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-6",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 6)",
+        "year": 2022,
+        "group": "Young Sheldon",
+        "seasons": [
+          6
+        ],
+        "minutes": 30,
+        "expected": 22,
+        "posters": {
+          "6": "500/1251063.jpg"
+        }
+      },
+      {
+        "key": "tt6226232-7",
+        "type": "tv",
+        "imdb": "tt6226232",
+        "title": "Young Sheldon (Season 7)",
+        "year": 2024,
+        "group": "Young Sheldon",
+        "seasons": [
+          7
+        ],
+        "minutes": 30,
+        "expected": 14,
+        "posters": {
+          "7": "500/1251062.jpg"
+        }
+      },
+      {
+        "key": "tt31589662-1",
+        "type": "tv",
+        "imdb": "tt31589662",
+        "title": "Georgie & Mandy's First Marriage (Season 1)",
+        "year": 2024,
+        "group": "Georgie & Mandy's First Marriage",
+        "seasons": [
+          1
+        ],
+        "minutes": 30,
+        "expected": 22
+      },
+      {
+        "key": "tt31589662-2",
+        "type": "tv",
+        "imdb": "tt31589662",
+        "title": "Georgie & Mandy's First Marriage (Season 2)",
+        "year": 2025,
+        "group": "Georgie & Mandy's First Marriage",
+        "seasons": [
+          2
+        ],
+        "minutes": 30,
+        "expected": 22
+      },
+      {
+        "key": "tt27497393-1",
+        "type": "tv",
+        "imdb": "tt27497393",
+        "title": "Stuart Fails to Save the Universe (Season 1)",
+        "year": 2026,
+        "group": "Stuart Fails to Save the Universe",
+        "seasons": [
+          1
+        ],
+        "minutes": 20,
+        "expected": 10,
+        "posters": {
+          "1": "635/1589175.jpg"
+        }
+      },
+      {
+        "key": "tt31589662-3",
+        "type": "tv",
+        "imdb": "tt31589662",
+        "title": "Georgie & Mandy's First Marriage (Season 3)",
+        "year": 2026,
+        "group": "Georgie & Mandy's First Marriage",
+        "seasons": [
+          3
+        ],
+        "minutes": 30,
+        "expected": 22
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0898266-1",
+          "tt0898266-2",
+          "tt0898266-3",
+          "tt0898266-4",
+          "tt0898266-5",
+          "tt0898266-6",
+          "tt0898266-7",
+          "tt0898266-8",
+          "tt0898266-9",
+          "tt0898266-10",
+          "tt6226232-1",
+          "tt0898266-11",
+          "tt6226232-2",
+          "tt0898266-12",
+          "tt6226232-3",
+          "tt6226232-4",
+          "tt6226232-5",
+          "tt6226232-6",
+          "tt6226232-7",
+          "tt31589662-1",
+          "tt31589662-2",
+          "tt27497393-1",
+          "tt31589662-3"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt6226232-1",
+          "tt6226232-2",
+          "tt6226232-3",
+          "tt6226232-4",
+          "tt6226232-5",
+          "tt6226232-6",
+          "tt6226232-7",
+          "tt31589662-1",
+          "tt31589662-2",
+          "tt31589662-3",
+          "tt0898266-1",
+          "tt0898266-2",
+          "tt0898266-3",
+          "tt0898266-4",
+          "tt0898266-5",
+          "tt0898266-6",
+          "tt0898266-7",
+          "tt0898266-8",
+          "tt0898266-9",
+          "tt0898266-10",
+          "tt0898266-11",
+          "tt0898266-12",
+          "tt27497393-1"
+        ]
+      }
+    }
+  },
+  {
+    "id": "bridgerton",
+    "name": "Bridgerton",
+    "theme": [
+      "#edbce7",
+      "#0c1017",
+      "mist",
+      "tt8740790"
+    ],
+    "nodes": [
+      {
+        "key": "tt8740790-1",
+        "type": "tv",
+        "imdb": "tt8740790",
+        "title": "Bridgerton (Season 1)",
+        "year": 2020,
+        "group": "Bridgerton",
+        "seasons": [
+          1
+        ],
+        "minutes": 63,
+        "expected": 8,
+        "posters": {
+          "1": "396/990439.jpg"
+        }
+      },
+      {
+        "key": "tt8740790-2",
+        "type": "tv",
+        "imdb": "tt8740790",
+        "title": "Bridgerton (Season 2)",
+        "year": 2022,
+        "group": "Bridgerton",
+        "seasons": [
+          2
+        ],
+        "minutes": 63,
+        "expected": 8,
+        "posters": {
+          "2": "398/995480.jpg"
+        }
+      },
+      {
+        "key": "tt14661396-1",
+        "type": "tv",
+        "imdb": "tt14661396",
+        "title": "Queen Charlotte: A Bridgerton Story (Season 1)",
+        "year": 2023,
+        "group": "Queen Charlotte: A Bridgerton Story",
+        "seasons": [
+          1
+        ],
+        "minutes": 65,
+        "expected": 6
+      },
+      {
+        "key": "tt8740790-3",
+        "type": "tv",
+        "imdb": "tt8740790",
+        "title": "Bridgerton (Season 3)",
+        "year": 2024,
+        "group": "Bridgerton",
+        "seasons": [
+          3
+        ],
+        "minutes": 63,
+        "expected": 8,
+        "posters": {
+          "3": "513/1283932.jpg"
+        }
+      },
+      {
+        "key": "tt8740790-4",
+        "type": "tv",
+        "imdb": "tt8740790",
+        "title": "Bridgerton (Season 4)",
+        "year": 2026,
+        "group": "Bridgerton",
+        "seasons": [
+          4
+        ],
+        "minutes": 63,
+        "expected": 8,
+        "posters": {
+          "4": "592/1480816.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt8740790-1",
+          "tt8740790-2",
+          "tt14661396-1",
+          "tt8740790-3",
+          "tt8740790-4"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt14661396-1",
+          "tt8740790-1",
+          "tt8740790-2",
+          "tt8740790-3",
+          "tt8740790-4"
+        ]
+      }
+    }
+  },
+  {
+    "id": "narcos",
+    "name": "Narcos",
+    "theme": [
+      "#b4d187",
+      "#0c1017",
+      "lines",
+      "tt2707408"
+    ],
+    "nodes": [
+      {
+        "key": "tt2707408-1",
+        "type": "tv",
+        "imdb": "tt2707408",
+        "title": "Narcos (Season 1)",
+        "year": 2015,
+        "group": "Narcos",
+        "seasons": [
+          1
+        ],
+        "minutes": 52,
+        "expected": 10,
+        "posters": {
+          "1": "392/980941.jpg"
+        }
+      },
+      {
+        "key": "tt2707408-2",
+        "type": "tv",
+        "imdb": "tt2707408",
+        "title": "Narcos (Season 2)",
+        "year": 2016,
+        "group": "Narcos",
+        "seasons": [
+          2
+        ],
+        "minutes": 52,
+        "expected": 10,
+        "posters": {
+          "2": "392/980940.jpg"
+        }
+      },
+      {
+        "key": "tt2707408-3",
+        "type": "tv",
+        "imdb": "tt2707408",
+        "title": "Narcos (Season 3)",
+        "year": 2017,
+        "group": "Narcos",
+        "seasons": [
+          3
+        ],
+        "minutes": 52,
+        "expected": 10,
+        "posters": {
+          "3": "159/399464.jpg"
+        }
+      },
+      {
+        "key": "tt8714904-1",
+        "type": "tv",
+        "imdb": "tt8714904",
+        "title": "Narcos: Mexico (Season 1)",
+        "year": 2018,
+        "group": "Narcos: Mexico",
+        "seasons": [
+          1
+        ],
+        "minutes": 59,
+        "expected": 10,
+        "posters": {
+          "1": "393/984893.jpg"
+        }
+      },
+      {
+        "key": "tt8714904-2",
+        "type": "tv",
+        "imdb": "tt8714904",
+        "title": "Narcos: Mexico (Season 2)",
+        "year": 2020,
+        "group": "Narcos: Mexico",
+        "seasons": [
+          2
+        ],
+        "minutes": 59,
+        "expected": 10,
+        "posters": {
+          "2": "393/984892.jpg"
+        }
+      },
+      {
+        "key": "tt8714904-3",
+        "type": "tv",
+        "imdb": "tt8714904",
+        "title": "Narcos: Mexico (Season 3)",
+        "year": 2021,
+        "group": "Narcos: Mexico",
+        "seasons": [
+          3
+        ],
+        "minutes": 59,
+        "expected": 10,
+        "posters": {
+          "3": "393/984891.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt2707408-1",
+          "tt2707408-2",
+          "tt2707408-3",
+          "tt8714904-1",
+          "tt8714904-2",
+          "tt8714904-3"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt2707408-1",
+          "tt8714904-1",
+          "tt8714904-2",
+          "tt2707408-2",
+          "tt2707408-3",
+          "tt8714904-3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "quiet-place",
+    "name": "A Quiet Place",
+    "theme": [
+      "#a7caad",
+      "#0c1017",
+      "stars",
+      "tt6644200"
+    ],
+    "nodes": [
+      {
+        "key": "tt6644200",
+        "type": "movie",
+        "imdb": "tt6644200",
+        "title": "A Quiet Place",
+        "year": 2018,
+        "group": "A Quiet Place",
+        "minutes": 91
+      },
+      {
+        "key": "tt8332922",
+        "type": "movie",
+        "imdb": "tt8332922",
+        "title": "A Quiet Place Part II",
+        "year": 2021,
+        "group": "A Quiet Place",
+        "minutes": 97
+      },
+      {
+        "key": "tt13433802",
+        "type": "movie",
+        "imdb": "tt13433802",
+        "title": "A Quiet Place: Day One",
+        "year": 2024,
+        "group": "A Quiet Place",
+        "minutes": 100
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt6644200",
+          "tt8332922",
+          "tt13433802"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt13433802",
+          "tt6644200",
+          "tt8332922"
+        ]
+      }
+    }
+  },
+  {
+    "id": "dark-crystal",
+    "name": "The Dark Crystal",
+    "theme": [
+      "#cca2fc",
+      "#0c1017",
+      "grid",
+      "tt0083791"
+    ],
+    "nodes": [
+      {
+        "key": "tt0083791",
+        "type": "movie",
+        "imdb": "tt0083791",
+        "title": "The Dark Crystal",
+        "year": 1982,
+        "group": "The Dark Crystal",
+        "minutes": 93
+      },
+      {
+        "key": "tt6905542-1",
+        "type": "tv",
+        "imdb": "tt6905542",
+        "title": "The Dark Crystal: Age of Resistance (Season 1)",
+        "year": 2019,
+        "group": "The Dark Crystal: Age of Resistance",
+        "seasons": [
+          1
+        ],
+        "minutes": 51,
+        "expected": 10,
+        "posters": {
+          "1": "212/531316.jpg"
+        }
+      }
+    ],
+    "routes": {
+      "release": {
+        "name": "Release order",
+        "keys": [
+          "tt0083791",
+          "tt6905542-1"
+        ]
+      },
+      "chronological": {
+        "name": "Chronological",
+        "keys": [
+          "tt6905542-1",
+          "tt0083791"
         ]
       }
     }

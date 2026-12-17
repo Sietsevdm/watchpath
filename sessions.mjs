@@ -75,8 +75,8 @@ export function preferences(s){
     const text=readFileSync(file,'utf8')
     // Earlier installations stored only the layout as plain text.
     if(text==='map'||text==='grid')return {view:text}
-    const {view,service}=JSON.parse(text)
-    return {view,service}
+    const {view,service,order,hideDone,hidden,routes}=JSON.parse(text)
+    return {view,service,order,hideDone,hidden,routes}
   }catch(e){
     if(e.code==='ENOENT'||e instanceof SyntaxError)return {}
     throw e
@@ -89,11 +89,27 @@ function writePreferences(s,prefs){
   renameSync(file+'.tmp',file)
   return true
 }
-export function setPreference(s,field,value){
+export function setPreference(s,field,value,pack,route){
+  const prefs=preferences(s)
+  if(field==='order'&&['chronological','release'].includes(value)){
+    return writePreferences(s,{...prefs,order:value,routes:{}})
+  }
+  if(field==='hideDone'&&['yes','no'].includes(value)){
+    return writePreferences(s,{...prefs,hideDone:value==='yes'})
+  }
+  if(field==='route'&&pack&&Object.hasOwn(pack.routes,route)){
+    return writePreferences(s,{...prefs,routes:{...prefs.routes,[pack.id]:route}})
+  }
+  if((field==='hide'||field==='show')&&pack){
+    const hidden=new Set(prefs.hidden)
+    if(field==='hide')hidden.add(pack.id)
+    else hidden.delete(pack.id)
+    return writePreferences(s,{...prefs,hidden:[...hidden]})
+  }
   if(field==='view'&&!['map','grid'].includes(value))return false
   if(field==='service'&&(!['Plex','Silo'].includes(value)||!bases[value]))return false
   if(field!=='view'&&field!=='service')return false
-  return writePreferences(s,{...preferences(s),[field]:value})
+  return writePreferences(s,{...prefs,[field]:value})
 }
 
 export function connect(s,a,res){

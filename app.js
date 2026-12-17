@@ -1,3 +1,4 @@
+import {period,credit,events,timelineRows,diagram,storyList} from './atlas.mjs'
 import {steps,entry,remaining,poster} from './timing.mjs'
 const $=s=>document.querySelector(s)
 const dialog=$('#accounts'),notice=$('#notice'),people=$('#people')
@@ -134,13 +135,15 @@ try{
 }
 async function start(){
 const prefix='watchpath.'
-const pack=$('#pack')
 const services=['Plex','Silo'].filter(s=>session.connected.includes(s))
 const icons={Plex:'/plex.svg',Silo:'/silo.webp'}
-const [catalog,portraits]=await Promise.all(['/catalog.json','/portraits.json'].map(async url=>(await fetch(url)).json()))
+const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.json','/story.json'].map(async url=>(await fetch(url)).json()))
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
+ hide:'M3 3L21 21M10 5Q17 4 22 12L19 16M5 8L2 12Q8 22 17 18M10 10Q8 16 14 14',
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
  prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',right:'M4 12h16m-7-7 7 7-7 7',
  settings:'M9 4l1-2h4l1 2 2 1 2.3-.1 2 3.5L20 10.5v3l1.3 2.1-2 3.5L17 19l-2 1-1 2h-4l-1-2-2-1-2.3.1-2-3.5L4 13.5v-3L2.7 8.4l2-3.5L7 5z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  back:'M20 12H4m7-7-7 7 7 7',
@@ -200,6 +203,7 @@ function applyTheme(){
  const [accent,base,texture,imdb]=themes[franchise.id]||themes.mcu
  const body=document.body
  body.dataset.texture=texture
+ body.dataset.font=story[franchise.id].font
  body.style.setProperty('--accent',accent)
  body.style.setProperty('--base',base)
  body.style.setProperty('--scenery','url("'+media({imdb},'background')+'")')
@@ -236,6 +240,16 @@ function resumeInfo(play,compact=false){
 function setArtwork(image,sources){
  const paths=[...new Set(sources.filter(Boolean))]
  if(image.dataset.art===paths.join(' '))return
+ if(image.complete&&image.naturalWidth&&!image.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const old=image.cloneNode()
+   old.removeAttribute('id')
+   old.className='outgoing'
+   image.parentElement.querySelector('.outgoing')?.remove()
+   image.after(old)
+   const retire=()=>{old.classList.add('fade');setTimeout(()=>old.remove(),850)}
+   image.addEventListener('load',retire,{once:true})
+   setTimeout(retire,2700)
+ }
  image.dataset.art=paths.join(' ')
  image.hidden=false
  image.dataset.fallback=paths.slice(1).join(' ')
@@ -290,6 +304,7 @@ function episodeLabel(ep){
  return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
 }
 function details(n){
+ const d=story[franchise.id]
  const grouped=new Set(n.episodes.map(ep=>ep.id.split('.')[0])).size>1
  let lastSeason
  const episodes=n.episodes.map(ep=>{
@@ -298,18 +313,25 @@ function details(n){
      '<li class="seasonHead">'+artTag([poster(n,season),ep.poster,ep.fallback,media(n,'poster')])+'Season '+season+'</li>':''
    lastSeason=season
    const title=episodeLabel(ep)
-   return heading+`<li><div class="episodeLine">${artTag([ep.still,ep.fallback,media(n,'background')])}<div>${ep.sources.length?'✓ ':''}${escape(title)}${resumeInfo(ep)}</div></div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources,false,undefined,ep)}</div></li>`
+   return heading+`<li data-episode="${escape(ep.id)}"><div class="episodeLine">${artTag([ep.still,ep.fallback,media(n,'background')])}<div>${ep.sources.length?'✓ ':''}${escape(title)}<small class="episodeDate">${escape(period(d,n,ep.id))} ${credit(d,n,ep.id)}</small>${resumeInfo(ep)}</div></div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources,false,undefined,ep)}</div></li>`
  }).join('')
  const cast=(n.introduces||[]).map(c=>`<li>${escape(c.name)}${c.actor?' · '+escape(c.actor):''}</li>`).join('')
  const state=n.seen?'✓ Watched':n===next?'Up next':'Unwatched'
  pop(n.title,`<p>${[state,...desc(n)].map(escape).join(' · ')}</p>
+   <div class="storyInfo">Story · ${escape(period(d,n))} ${credit(d,n,null,true)}</div><p>${escape(events(d,n).join(" · "))}</p>
    ${resumeInfo(n.state)}<div class="providers">${serviceButtons(n.title,n.links,n.services,false,undefined,n.state)}</div>
    ${episodes?`<h3>Episodes</h3><ol class="episodes">${episodes}</ol>`:''}
    ${cast?`<h3>Character debuts</h3><ul>${cast}</ul>`:''}`)
 }
-function choose(){
- franchise=catalog.find(p=>p.id===pack.value)
- $('#pick span').textContent=pack.selectedOptions[0].text
+function choose(p){
+ franchise=p
+ markComplete(p,complete(p))
+ $('#timeRows').replaceChildren()
+ $('#timelineGraph').replaceChildren()
+ $('#timeline h1').textContent=p.name
+ $('#eraGuide').textContent=''
+ $('#returnOrder').href=watchURL(p)
+ $('#branchMap').replaceChildren()
  applyTheme()
  route=selectedRoute(franchise)
  filter='All titles'
@@ -333,6 +355,9 @@ function display(r){
  render()
 }
 function updateSettings(){
+ $('#hideDone').checked=session.hideDone
+ for(const b of $$('[data-order]'))b.setAttribute('aria-pressed',String(session.order===b.dataset.order))
+ $('#hiddenList').innerHTML=sorted.filter(hidden).map(p=>'<div>'+escape(p.name)+'<button data-visibility="'+p.id+'">Restore</button></div>').join('')
  for(const b of $$('#settings [data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===mode))
  for(const b of $$('#serviceChoice button'))b.setAttribute('aria-pressed',String(b.dataset.service===preferred))
 }
@@ -346,7 +371,7 @@ async function saveChoice(field,value){
    if(isView)mode=choice
    else preferred=choice
    updateSettings()
-   if(ready&&screenName!=='home')render()
+   if(ready&&screenName==='watch')render()
  }
  const controls=$$('#settings .choices button,#road,#shelf')
  controls.forEach(b=>b.disabled=true)
@@ -386,6 +411,8 @@ function renderUpNext(){
  const play=ep||next?.state
  $('#resume').innerHTML=resumeInfo(play)
  const title=ep?next.title+' '+episodeLabel(ep):next?.title
+ const d=story[franchise.id]
+ $('#storyMeta').innerHTML=next?'Story · '+escape(period(d,next,ep?.id))+' '+credit(d,next,ep?.id):''
  const episode=$('#episode')
  episode.hidden=!ep
  episode.innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):''
@@ -405,6 +432,8 @@ function renderUpNext(){
  fallback.textContent=hint
 }
 function render(){
+ chronology=timelineRows(franchise,progress)
+ if(isTimeline){next=chronology.find(n=>!n.seen);renderStory();return}
  rows=steps(route).map((k,i)=>({...entry(franchise,k),pos:i+1}))
  for(const n of rows){
    n.group ||= franchise.name
@@ -420,7 +449,7 @@ function render(){
  const bg=$('.backdrop')
  setArtwork(bg,backdrop(focus,focus.state,focus.episodes.find(ep=>!ep.done)))
  $('#timeLeft').textContent=timeLabel(route.keys,progress.states)
- const logo=$('#wordmark'),title=$('#top h1 span')
+ const logo=$('#wordmark'),title=$('.hero h1 span')
  title.textContent=next?focus.title:franchise.name;title.classList.remove("sr-only");logo.hidden=true
  if(next){
   logo.onload=()=>{title.classList.add('sr-only');logo.hidden=false}
@@ -450,6 +479,7 @@ function node(n){
  <div class="nodeText"><div class="nodeLabel"><b>${num(n.pos)}</b> / <span class="${isNext?'on':''}">${n.seen?'Watched':isNext?'Up next':'Unwatched'}</span></div>
  <button class="nodeTitle" data-details="${n.pos}">${escape(n.title)}</button>
  <div class="credits">${n.year}<span class="sep"></span>${n.episodes.length?episodesButton(n):tv(n)}</div>
+ ${credit(story[franchise.id],n)}
  <div class="providers sources">${serviceButtons(n.title,n.links,n.services)}</div></div></article>`
 }
 function chapter(block,index){
@@ -471,7 +501,9 @@ function chapter(block,index){
  </div><div class="trail">${visible.map(node).join('')}</div></div></div>`
 }
 function draw(){
- if(screenName==='watch')document.body.className=mode
+ if(mode==='road')showDiagram('#branchMap',false)
+ else $('#branchMap').replaceChildren()
+ if(screenName==='watch'&&!isTimeline)document.body.className=mode
  for(const m of ['road','shelf']){$('#'+m).classList.toggle('selected',m===mode);$('#'+m).setAttribute('aria-pressed',String(m===mode))}
  $('#filter span').textContent=filter
  let blocks=[]
@@ -481,7 +513,7 @@ function draw(){
  }
  people=[]
  $('#chapters').innerHTML=blocks.map(chapter).join('')||'<p class="wrap empty">No titles in this filter.</p>'
- if(mode==='road'&&!$('#top').hidden)roads()
+ if(mode==='road'&&!isTimeline&&!$('#top').hidden)roads()
 }
 function roads(){
  for(const el of $$('.trail')){
@@ -500,7 +532,20 @@ function roads(){
  }
 }
 let timer
-window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(mode==='road'&&!$('#top').hidden)roads()},60)}
+window.onresize=()=>{
+ clearTimeout(timer)
+ timer=setTimeout(()=>{
+   if(screenName!=='watch'||!ready)return
+   if(mode==='road'&&!isTimeline)roads()
+   const diagram=$(isTimeline?'#timelineGraph .diagram':'#branchMap .diagram')
+   if(diagram){
+     const rail=diagram.querySelector('.railWindow')
+     diagram.querySelector('.pan').hidden=rail.scrollWidth<=rail.clientWidth
+     const event=diagram.querySelector('.milestones [aria-pressed=true]')
+     if(event)focusEvent(event)
+   }
+ },60)
+}
 function jump(i){
  if(!$('#n'+i)){filter='All titles';draw()}
  const el=$('#n'+i)
@@ -536,11 +581,37 @@ document.addEventListener('click',e=>{
      status.scrollIntoView({block:'nearest'})
    }else notice(msg)
  }
+ if(d.pan){
+   const rail=b.closest('.diagram').querySelector('.railWindow')
+   rail.scrollBy({left:Number(d.pan)*(rail.clientWidth-rail.querySelector('.labels').offsetWidth-24)})
+ }
+ if(d.start!==undefined)focusEvent(b)
+ if(d.tab){tab=d.tab;browse()}
+ if(d.visibility)setVisibility(d.visibility)
+ if(d.order&&session.order!==d.order)preference('order/'+d.order,()=>{session.order=d.order;session.routes={}})
+ if(d.story!==undefined){
+   const item=chronology[Number(d.story)]
+   details(item)
+   if(d.ep)content.querySelector('[data-episode="'+CSS.escape(d.ep)+'"]')?.scrollIntoView({block:'center'})
+ }
+ if(d.timeline!==undefined)location.hash=timelineURL(franchise)
+ if(d.lane!==undefined){
+   if(!isTimeline){pendingLane=d.lane;location.hash=timelineURL(franchise)}
+   else{
+     selected=d.lane===selected?'':d.lane
+     showDiagram('#timelineGraph',true)
+     showTimeline()
+   }
+ }
  if(d.route){
-   route=franchise.routes[d.route]
-   localStorage.setItem(prefix+franchise.id,d.route)
-   filter='All titles'
-   render()
+   const p=franchise
+   preference('route/'+p.id+'/'+d.route,()=>{
+     session.routes[p.id]=d.route
+     if(p!==franchise||screenName!=='watch'||isTimeline||!ready)return
+     route=p.routes[d.route]
+     filter='All titles'
+     render()
+   })
  }
  if(d.filter){dialog.close();filter=d.filter;draw()}
  if(d.jump){dialog.close();jump(d.jump)}
@@ -550,11 +621,7 @@ document.addEventListener('click',e=>{
 const library=session.library
 let screenName,featured,lastActions,slides=[],expanded=false
 const byId=id=>catalog.find(p=>p.id===id)
-const selectedRoute=p=>{
- const saved=localStorage.getItem(prefix+p.id)
- const key=saved==='story'?'chronological':saved
- return Object.hasOwn(p.routes,key)?p.routes[key]:p.routes.release
-}
+const selectedRoute=p=>p.routes[session.routes[p.id]]||p.routes[session.order]||p.routes.release
 const watchURL=p=>'#watch/'+p.id
 function saveSummary(p,data){
  const episodes={}
@@ -595,6 +662,7 @@ function renderSlide(){
  const name=node?.title||p.name
  const hero=$('.spotlight')
  $('#home').style.setProperty('--accent',accent)
+ $('#home').dataset.font=story[p.id].font
  $('.kicker').textContent=complete?'Completed':started?'Continue watching':'Discover a franchise'
  const scene=$('#scene')
  setArtwork(scene,backdrop(node||{imdb},state,ep))
@@ -611,6 +679,7 @@ function renderSlide(){
  }
  $('.episode').innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):
    node?[node.year,tv(node),node.group].filter(Boolean).map(escape).join(' · '):''
+ if(node)hero.querySelector('.episode').insertAdjacentHTML('beforeend',credit(story[p.id],node,ep?.id))
  const meta=$('#featureMeta')
  meta.href=watchURL(p)
  meta.innerHTML=escape(p.name)+'<i></i>'+(data?count+' of '+total+' titles · '+timeLabel(p.routes.release.keys,data.states):total+' titles')+svg('next',15)
@@ -673,7 +742,9 @@ function paintTray(selector,entries,poster=false){
 }
 function renderHome(){
  if(screenName!=='home')return
- const entries=catalog.map(homeEntry)
+ const entries=catalog.filter(visible).map(homeEntry)
+ $('#allHidden').hidden=!!entries.length
+ $('.spotlight').hidden=!entries.length
  const last=localStorage.getItem(prefix+'pack')
  const rank=e=>(e.p.id===last?2:0)+(e.playable?1:0)+(e.partial?4:0)
  const active=entries.filter(e=>e.started&&!e.complete).sort((a,b)=>rank(b)-rank(a))
@@ -687,7 +758,7 @@ function renderHome(){
  renderSlide()
  for(const [id,data] of [['current',active],['done',done],['explore',explore]]){
    $('#'+id).hidden=!data.length
-   $('#homeNav a[href="#'+id+'"]').hidden=!data.length
+
  }
  paintTray('#current .tray',active)
  paintTray('#done .tray',done)
@@ -696,11 +767,144 @@ function renderHome(){
  $('#all').innerHTML=(expanded?'Show fewer':'View all '+explore.length)+' '+svg('right')
  for(const tile of $$('#current .tile'))tile.classList.toggle('highlight',tile.dataset.id===featured)
 }
+const sorted=catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en'))
+const hidden=p=>session.hidden.includes(p.id)
+const complete=p=>library[p.id]?.watched.length===p.nodes.length
+const visible=p=>!hidden(p)&&!(session.hideDone&&complete(p))
+const timelineURL=p=>'#timeline/'+p.id
+let tab='all',browseTarget='watch',selected='',chronology=[]
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+const matches=(p,q)=>[p.name,...p.nodes.map(n=>n.title)].some(t=>normalize(t).includes(q))
+function browse(){
+ if(screenName!=='browse')return
+ const q=normalize($('#findPack').value)
+ const list=sorted.filter(p=>{
+   if(!matches(p,q))return false
+   if(tab==='hidden')return hidden(p)
+   if(!visible(p))return false
+   if(tab==='all')return true
+   if(tab==='finished')return complete(p)
+   if(complete(p))return false
+   return homeEntry(p).started===(tab==='started')
+ })
+ for(const b of $$('[data-tab]')){
+   b.hidden=b.dataset.tab==='finished'&&session.hideDone
+   b.setAttribute('aria-pressed',String(tab===b.dataset.tab))
+ }
+ $('#browse h1').textContent=browseTarget==='timeline'?'Choose a timeline':'Franchises'
+ $('#matchCount').textContent=list.length+' franchise'+(list.length===1?'':'s')+(tab==='hidden'?' hidden':' · A–Z')
+ const grid=$('#collection')
+ const key=[browseTarget,tab,...list.map(p=>p.id+':'+(library[p.id]?.watched.length||0))].join(',')
+ if(grid.dataset.key===key)return
+ grid.dataset.key=key
+ const focus=document.activeElement?.closest('[data-id]')?.dataset.id
+ grid.replaceChildren(...list.map(p=>{
+   const el=document.createElement('div')
+   const [c,,,imdb]=themes[p.id]
+   el.className='collectionCard'
+   el.dataset.id=p.id
+   el.style.setProperty('--tone',c)
+   const count=library[p.id]?.watched.length||0
+   const title=escape(p.name)
+   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+
+     '<button data-visibility="'+p.id+'" aria-label="'+(hidden(p)?'Restore ':'Hide ')+title+'" title="'+(hidden(p)?'Restore':'Hide')+'">'+svg(hidden(p)?'eye':'hide',17)+'</button>'
+   return el
+ }))
+ if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':'No matches. Try another search or check your visibility settings.')+'</p>'
+ if(focus)grid.querySelector('[data-id="'+focus+'"] a')?.focus({preventScroll:true})
+}
+$('#findPack').oninput=browse
+async function preference(path,apply){
+ if(saving)return
+ saving=true
+ const status=$('#settings .saved')
+ const controls=$$('#settings button,#hideDone,[data-visibility],#routes button')
+ controls.forEach(b=>b.disabled=true)
+ status.textContent='Saving…'
+ try{
+   await api(path)
+   apply()
+   status.textContent='Saved for this viewer.'
+ }catch{
+   status.textContent='Could not save your preference. Please try again.'
+   notice(status.textContent)
+ }finally{
+   saving=false
+   controls.forEach(b=>b.disabled=false)
+   updateSettings()
+   browse()
+ }
+}
+$('#hideDone').onchange=()=>{
+ const enabled=$('#hideDone').checked
+ preference('hideDone/'+(enabled?'yes':'no'),()=>{session.hideDone=enabled;tab='all'})
+}
+function setVisibility(id){
+ const p=byId(id),restore=hidden(p)
+ preference((restore?'show/':'hide/')+id,()=>{
+   session.hidden=restore?session.hidden.filter(k=>k!==id):[...session.hidden,id]
+   notice(p.name+(restore?' restored.':' hidden. Restore it in Settings.'))
+ })
+}
+function focusEvent(b){
+ const box=b.closest('.diagram'),rail=box.querySelector('.railWindow')
+ const labels=box.querySelector('.labels').offsetWidth
+ const first=box.querySelector('[data-story="'+b.dataset.start+'"]')
+ const last=box.querySelector('[data-story="'+b.dataset.end+'"]')
+ const w=rail.clientWidth-labels
+ const middle=(first.offsetLeft+last.offsetLeft)/2
+ rail.scrollLeft=Math.abs(first.offsetLeft-last.offsetLeft)<w-40?middle-w/2:first.offsetLeft-w/2
+ for(const el of box.querySelectorAll('.stop'))el.classList.toggle('eventPoint',el===first||el===last)
+ for(const el of box.querySelectorAll('[data-start]'))el.setAttribute('aria-pressed',String(el===b))
+}
+function showDiagram(target,full){
+ const box=$(target)
+ const d=story[franchise.id]
+ const left=box.querySelector('.railWindow')?.scrollLeft||0
+ const current=box.querySelector('.milestones [aria-pressed=true]')?.dataset.start
+ box.innerHTML=diagram(d,chronology,selected,full)
+ for(const point of box.querySelectorAll('.stop')){
+   point.style.left=point.dataset.x+'px'
+   point.style.top=point.dataset.y+'px'
+ }
+ const rail=box.querySelector('.railWindow')
+ if(!rail)return
+ box.querySelector('.pan').hidden=rail.scrollWidth<=rail.clientWidth
+ const marker=box.querySelector('.milestones button')
+ if(selected){
+   const dot=box.querySelector('.stop:not(.dim)')
+   if(dot)rail.scrollLeft=dot.offsetLeft-30
+ }else if(current)focusEvent(box.querySelector('[data-start="'+current+'"]'))
+ else if(left)rail.scrollLeft=left
+ else if(marker)focusEvent(marker)
+}
+function showTimeline(){
+ const d=story[franchise.id]
+ $('#timeRows').innerHTML=storyList(d,chronology,$('#findYear').value,selected)
+}
+$('#findYear').oninput=showTimeline
+function renderStory(){
+ const d=story[franchise.id]
+ $('#timeline h1').textContent=franchise.name
+ $('#returnOrder').href=watchURL(franchise)
+ const notes={
+   starwars:'BBY and ABY count years before and after the Battle of Yavin.',
+   'middle-earth':'TA means Third Age. The animated adaptations form their own track.',
+   'walking-dead':'Dates are approximate, especially around the time jumps.',
+   'power-universe':'Where the shows overlap without clear dates, the timeline follows crossover events.',
+   'game-of-thrones':'AC counts years after Aegon’s Conquest.',
+   'avatar-last-airbender':'AG counts years after the Air Nomad genocide.',
+   godfather:'Part II begins earliest and also continues Michael’s story after the first film.'
+ }
+ $('#eraGuide').textContent=(notes[franchise.id]||'')+' Story settings are approximate. Episodes share a season or era when exact dates are unknown.'
+ showDiagram('#timelineGraph',true)
+ showTimeline()
+}
 function searchHome(){
  pop('Search franchises','<input type="search" placeholder="Find a franchise" aria-label="Franchise"><div id="results"></div>')
  const input=$('.content input')
  input.oninput=()=>{
-   const matches=catalog.filter(p=>p.name.toLowerCase().includes(input.value.toLowerCase().trim()))
+   const matches=sorted.filter(p=>visible(p)&&p.name.toLowerCase().includes(input.value.toLowerCase().trim()))
    $('#results').innerHTML=matches.map(p=>'<a href="'+watchURL(p)+'">'+escape(p.name)+'</a>').join('')||'<p>No matching franchises.</p>'
  }
  input.oninput()
@@ -710,64 +914,79 @@ $('#prev').onclick=()=>selectSlide(-1)
 $('#next').onclick=()=>selectSlide(1)
 $('#all').onclick=()=>{expanded=!expanded;renderHome()}
 
+let isTimeline=false
 function navigate(){
- const id=location.hash.slice(7)
- const requested=location.hash.startsWith('#watch/')&&byId(id)
- const settings=location.hash==='#settings'||location.hash.startsWith('#settings/')
+ const [page,id]=location.hash.slice(1).split('/')
+ const requested=['watch','timeline'].includes(page)&&byId(id)
+ isTimeline=page==='timeline'&&!!requested
+ const settings=page==='settings'
  const watch=Boolean(requested)
- const home=!watch&&!settings
+ const browsing=page==='franchises'||(page==='timeline'&&!watch)
+ const home=!watch&&!settings&&!browsing
  if(dialog.open)dialog.close()
- screenName=settings?'settings':watch?'watch':'home'
+ screenName=settings?'settings':watch?'watch':browsing?'browse':'home'
  $('#settings').hidden=!settings
+ $('#browse').hidden=!browsing
  $('#home').hidden=!home
- $('#homeNav').hidden=!home
+ $('#homeNav').hidden=false
+ $('#timeline').hidden=!isTimeline
+ $('#watchlist').hidden=isTimeline
  $('footer').hidden=settings
  for(const selector of ['#top','#pick','.divider'])$(selector).hidden=!watch
- $('#search').hidden=settings
+ $('#pick').href=isTimeline?'#timeline':'#franchises'
+ $('#search').hidden=settings||browsing||isTimeline
  $('#search').disabled=watch&&!ready
  $('#search').setAttribute('aria-label',home?'Find a franchise':'Find a title')
- document.title=(settings?'Settings':watch?requested.name:'Home')+' · Watchpath'
+ $('#timelineLink').href=watch?timelineURL(requested):'#timeline'
+ const active=page==='timeline'?'timeline':watch?'browse':screenName
+ for(const a of $$('#homeNav a')){
+   if(a.dataset.page===active)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ }
+ document.title=(settings?'Settings':isTimeline?requested.name+' timeline':watch?requested.name:browsing?'Franchises':'Home')+' · Watchpath'
  if(!settings){
    $('#settingsLink').href=watch?'#settings/'+id:'#settings'
  }else{
-   const from=byId(location.hash.slice(10))
+   const from=byId(id)
    $('#back').href=from?watchURL(from):'#home'
    $('#back').lastChild.textContent=from?' Back to watchlist':' Back to home'
  }
  if(watch){
-   pack.value=id
    localStorage.setItem(prefix+'pack',id)
    featured=id
-   document.body.className=mode
-   choose()
- }else if(home){
+   document.body.className=isTimeline?'historyView':mode
+   if(page!=='timeline'||!pendingLane)selected=''
+   else selected=pendingLane
+   pendingLane=''
+   $('#findYear').value=''
+   choose(requested)
+ }else{
    revision++
    ready=false
-   document.body.className='landing'
+   document.body.className=home?'landing':browsing?'browsing':'preferences'
    for(const prop of ['--accent','--base','--scenery'])document.body.style.removeProperty(prop)
    delete document.body.dataset.texture
-   renderHome()
-   refreshCompletion()
- }else{
-   $('#settingsHeading').focus({preventScroll:true})
+   delete document.body.dataset.font
+   if(home)renderHome()
+   if(browsing){
+     browseTarget=page==='timeline'?'timeline':'watch'
+     tab='all'
+     $('#findPack').value=''
+     browse()
+   }
+   if(!settings)refreshCompletion()
+   else $('#settingsHeading').focus({preventScroll:true})
  }
  const section=['#current','#explore','#done'].includes(location.hash)&&$(location.hash)
  if(section&&!section.hidden)section.scrollIntoView()
  else window.scrollTo({top:0,behavior:'instant'})
 }
-
-const options=new Map()
+let pendingLane=''
 function markComplete(p,done){
-  const option=options.get(p.id)
-  const label=p.name+(done?'  ✓':'')
-  if(option.text!==label)option.text=label
-  if(pack.value===p.id)$('#pick span').textContent=label
-}
-for(const p of catalog.toSorted((a,b)=>a.name.localeCompare(b.name,'en'))){
-  const option=new Option(p.name,p.id)
-  options.set(p.id,option)
-  pack.add(option)
-  markComplete(p,library[p.id]?.watched.length===p.nodes.length)
+ if(screenName==='watch'&&p===franchise){
+    $('#pick span').textContent=p.name+(done?' ✓':'')
+    $('#mobilePick span').textContent=$('#pick span').textContent
+  }
 }
 let checking=false,lastCheck=0
 async function refreshCompletion(){
@@ -785,6 +1004,7 @@ async function refreshCompletion(){
         if(available)library[p.id]=summary
         markComplete(p,library[p.id]?.watched.length===p.nodes.length)
         renderHome()
+        browse()
       }
       if(failed.length===session.connected.length){
         for(const entry of Object.values(library))entry.failed=failed
@@ -798,7 +1018,7 @@ async function refreshCompletion(){
     status.textContent='Could not refresh progress. Check server access or reconnect in Settings.'
   }finally{checking=false}
 }
-pack.onchange=()=>{location.hash=watchURL(byId(pack.value))}
+
 let revision=0
 async function sync(){
   const token=++revision
@@ -829,7 +1049,7 @@ window.addEventListener('hashchange',navigate)
 navigate()
 function refresh(){
  if(document.hidden)return
- if(screenName==='home')refreshCompletion()
+ if(['home','browse'].includes(screenName))refreshCompletion()
  if(screenName==='watch')sync()
 }
 setInterval(refresh,300000)

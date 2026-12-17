@@ -9,6 +9,11 @@ const files=new Map(Object.entries({
   '/watchpath.webmanifest':['watchpath.webmanifest','application/manifest+json'],
   '/watchpath-192.png':['watchpath-192.png','image/png'], '/watchpath-512.png':['watchpath-512.png','image/png'],
   '/sw.js':['sw.js','text/javascript'], '/offline.html':['offline.html','text/html'],
+  '/atlas.mjs':['atlas.mjs','text/javascript'],
+  '/story.json':['story.json','application/json'],
+  '/cinzel.woff2':['cinzel.woff2','font/woff2'],
+  '/orbitron.woff2':['orbitron.woff2','font/woff2'],
+  '/barlowcondensed.woff2':['barlowcondensed.woff2','font/woff2'],
   '/timing.mjs':['timing.mjs','text/javascript'],
   '/title.woff2':['title.woff2','font/woff2'], '/OFL.txt':['OFL.txt','text/plain'],
   '/portraits.json':['portraits.json','application/json'],
@@ -62,13 +67,14 @@ async function handle(req,res){
   const s=session(req,res)
   if(!s)return send(401)
   if(req.url==='/session'){
-    const {view,service}=preferences(s)
-    return json({providers,view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
+    const {view,service,order,hideDone,hidden,routes}=preferences(s)
+    return json({providers,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],routes:routes||{},view:view||'map',service:service||null,library:library(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
-  const [,action,name]=req.url.split('/')
-  if(action==='view'||action==='service'){
-    return setPreference(s,action,name)?json({[action]:name}):send(400)
+  const [,action,name,route]=req.url.split('/')
+  if(['view','service','order','hideDone','hide','show','route'].includes(action)){
+    const pack=catalog.find(p=>p.id===name)
+    return setPreference(s,action,name,pack,route)?json({[action]:name}):send(400)
   }
   if(action==='logout'){logout(s,res);return json({})}
   if(['progress','cached','check'].includes(action)){

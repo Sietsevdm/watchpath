@@ -6,12 +6,17 @@
 <body class="road">
 <header><div class="wrap head">
 <a href="#home" class="brand"><svg width="35" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</a>
-<nav id="homeNav" hidden><a href="#home">Home</a><a href="#current">My franchises</a><a href="#explore">Explore</a><a href="#done">Completed</a></nav>
+<nav id="homeNav" aria-label="Main" hidden>
+<a href="#home" data-page="home"><i data-icon="home"></i>Home</a>
+<a href="#franchises" data-page="browse"><i data-icon="grid"></i>Franchises</a>
+<a id="timelineLink" href="#timeline" data-page="timeline"><i data-icon="route"></i>Timeline</a>
+<a id="settingsLink" href="#settings" data-page="settings"><i data-icon="settings"></i>Settings</a>
+</nav>
 <div class="divider" hidden></div>
-<label id="pick" hidden><span></span><i data-icon="down"></i><select id="pack" aria-label="Franchise"></select></label>
+<a href="#franchises" id="pick" hidden title="Switch franchise"><span></span><i data-icon="down"></i></a>
 <div class="push"></div>
 <button aria-label="Find a title" id="search" hidden><i data-icon="search"></i></button>
-<a id="settingsLink" href="#settings" aria-label="Settings" title="Settings" hidden><i data-icon="settings"></i></a>
+
 <button id="viewer">Accounts</button>
 </div></header>
 <dialog id="accounts" aria-labelledby="who"><h2 id="who">Connect your accounts</h2>
@@ -19,6 +24,7 @@
 <div id="people"></div>
 <p id="notice" role="alert"></p></dialog>
 <section id="home" role="main" aria-label="Home" hidden>
+<div class="wrap emptyState" id="allHidden" hidden><h1>No franchises to show</h1><a href="#settings">Manage visibility in Settings</a></div>
 <section class="spotlight">
 <img id="scene" alt="">
 <div class="wrap">
@@ -40,13 +46,28 @@
 <div class="title"><h2>Completed</h2></div>
 <div class="tray"></div></section>
 </section>
+<section id="browse" class="wrap" role="main" hidden>
+<div class="catalogHead"><div><div class="kicker">Watchpath library</div><h1>Franchises</h1></div>
+<label class="finder"><i data-icon="search"></i><input id="findPack" type="search" aria-label="Search franchises and titles" placeholder="Search franchises or titles"></label></div>
+<div id="tabs" class="pills"><button data-tab="all">All</button><button data-tab="started">In progress</button><button data-tab="new">Unstarted</button><button data-tab="finished">Completed</button><button data-tab="hidden">Hidden</button></div>
+<p role="status" id="matchCount"></p>
+<div id="collection"></div>
+</section>
 <main id="top" hidden>
 <div role="status" id="error">Loading watch orders…</div>
-<section class="hero"><img class="backdrop" alt=""><div class="wrap">
-<div class="focus"><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
+<section id="timeline" class="wrap" hidden>
+<a id="returnOrder" href="#home"><i data-icon="back"></i> Watchlist</a>
+<div class="kicker">Story timeline</div><h1></h1>
+<p id="eraGuide"></p>
+<div id="timelineGraph"></div>
+<label class="finder"><i data-icon="search"></i><input type="search" id="findYear" aria-label="Search the timeline" placeholder="Find a year, title or episode"></label>
+<div id="timeRows"></div>
+</section>
+<div id="watchlist"><section class="hero"><img class="backdrop" alt=""><div class="wrap">
+<div class="focus"><a href="#franchises" id="mobilePick"><span></span><i data-icon="right"></i></a><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
 <h1><span></span><img id="wordmark" alt=""></h1>
 <div id="episode" hidden></div>
-<div id="meta"></div>
+<div id="meta"></div><div id="storyMeta"></div>
 <div id="resume"></div><div class="actions" id="open-title"></div>
 <div id="fallback" hidden></div></div>
 <div class="tracker"><div id="percent" class="percent"></div><div class="watched"></div><div id="timeLeft"></div><div class="push"></div><button id="jump">Jump to next<i data-icon="arrow"></i></button></div>
@@ -55,7 +76,7 @@
 <div class="bar"><div class="wrap toolbar"><div id="routes"></div><div class="push"></div>
 <button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
 <div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
-<div id="chapters"></div></main>
+<div class="wrap" id="branchMap"></div><div id="chapters"></div></div></main>
 <section id="settings" role="main" aria-labelledby="settingsHeading" hidden>
 <div class="settingsWrap">
 <a href="#home" id="back"><i data-icon="back"></i> Back to watchlist</a>
@@ -73,6 +94,16 @@
 <button data-view="shelf"><i data-icon="grid"></i>Grid</button>
 </div>
 </div>
+<div class="settingBlock">
+<h2>Default watch order</h2>
+<p>Changing the default resets your individual watch orders. You can still choose another order for any franchise.</p>
+<div class="choices" role="group" aria-label="Default watch order"><button data-order="release">Release order</button><button data-order="chronological">Chronological</button></div></div>
+<div class="settingBlock">
+<h2>Franchise visibility</h2>
+<label class="toggle"><input id="hideDone" type="checkbox"> Hide completed franchises</label>
+<p>Hide a franchise on its card in Franchises. Restore it here or in the Hidden tab. Your progress stays intact.</p>
+<a href="#franchises" class="manageList">Manage franchises <i data-icon="right"></i></a>
+<div id="hiddenList"></div></div>
 <div class="settingBlock">
 <h2>Connected accounts</h2>
 <p id="linked"></p>

@@ -72,12 +72,77 @@ with tempfile.TemporaryDirectory() as d:
             assert sources('Iron Man')==['Watched on Plex']
             assert sources('The Incredible Hulk')==[]
             assert sources('WandaVision')==['Watched on Plex']
-            assert page.text_content('#top h1')=='The Incredible Hulk'
+            assert page.text_content('#watchlist h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
             assert page.locator('article .service').count()==62
             assert page.locator('article .service',has_text='Silo').count()==0
-            page.wait_for_function("() => document.querySelector('#pack option[value=harry-potter]').text.endsWith('\u2713')")
-            assert not page.locator('#pack option[value=mcu]').text_content().endswith('\u2713')
+            page.click('#homeNav [data-page=browse]')
+            page.wait_for_selector('#collection [data-id=mcu]')
+            def card(id):
+                return page.locator('#collection [data-id="'+id+'"] strong')
+            assert card('harry-potter').text_content().endswith('✓')
+            assert not card('mcu').text_content().endswith('✓')
+            assert page.evaluate("""() => {
+                const names = [...document.querySelectorAll('#collection strong')].map(o=>o.textContent.replace(' ✓',''))
+                return names.every((n,i)=>!i||names[i-1].localeCompare(n,'en')<0)
+            }""")
+            page.fill('#findPack','Better Call Saul')
+            assert page.locator('#collection a').count()==1
+            assert card('breaking-bad').text_content()=='Breaking Bad'
+            page.click('button[data-visibility=breaking-bad]')
+            page.wait_for_selector('#collection a',state='detached')
+            page.click('[data-tab=hidden]')
+            page.wait_for_selector('#collection [data-id=breaking-bad]')
+            page.click('#settingsLink')
+            page.wait_for_selector('#hiddenList button')
+            page.click('#hideDone')
+            page.wait_for_selector('.saved:text-matches("Saved")')
+            page.click('[data-order=chronological]')
+            page.wait_for_selector('[data-order=chronological][aria-pressed=true]')
+            page.reload()
+            page.wait_for_selector('[data-order=chronological][aria-pressed=true]')
+            assert page.is_checked('#hideDone')
+            page.click('.brand')
+            page.wait_for_selector('#current [data-id=mcu]')
+            assert not page.locator('#done').is_visible()
+            page.click('[data-page=browse]')
+            page.wait_for_selector('#collection [data-id=mcu]')
+            assert card('harry-potter').count()==card('breaking-bad').count()==0
+            card('starwars').click()
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
+            assert page.locator('#branchMap .fork').count()>0
+            page.click('#branchMap [data-lane=Andor]')
+            page.wait_for_selector('#timeline .storyRow')
+            assert page.locator('.storyRow').count()==5
+            page.fill('#findYear','S02E09')
+            assert '2 BBY' in page.inner_text('#timeRows')
+            page.click('#timelineGraph [data-lane=""]')
+            page.locator('#timelineGraph [data-start]').first.click()
+            assert page.locator('#timelineGraph .eventPoint').count()==2
+            page.set_viewport_size(dict(width=1260,height=800))
+            page.wait_for_timeout(150)
+            assert page.locator('#timelineGraph .eventPoint').evaluate_all("""aa=>aa.every(a=>{
+                const r=a.getBoundingClientRect(), l=document.querySelector('#timelineGraph .labels').getBoundingClientRect()
+                return r.left>=l.right && r.right<innerWidth
+            })""")
+            page.set_viewport_size(dict(width=375,height=812))
+            page.fill('#findYear','')
+            page.locator('.storyRow button').first.click()
+            assert '132 BBY' in page.inner_text('#panel')
+            page.click('#close')
+            page.click('#settingsLink')
+            page.click('[data-order=release]')
+            page.wait_for_selector('[data-order=release][aria-pressed=true]')
+            page.click('#hideDone')
+            page.wait_for_selector('.saved:text-matches("Saved")')
+            page.click('#hiddenList [data-visibility=breaking-bad]')
+            page.wait_for_selector('#hiddenList button',state='detached')
+            def choose(id):
+                page.evaluate("id=>location.hash='#watch/'+id",id)
+                page.wait_for_function("id=>document.querySelector('#returnOrder').getAttribute('href')==='#watch/'+id&&!document.querySelector('#top').classList.contains('loading')",arg=id)
+                page.wait_for_selector('#top article')
+            choose('mcu')
+            assert 'After credits' in page.locator('article').first.inner_text()
             def silo():
                 link('Silo')
                 page.fill('#people input','1234')
@@ -86,7 +151,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#viewer')
             silo()
             page.wait_for_function("() => document.querySelectorAll('article.done').length===3")
-            assert page.text_content('#top h1')=='Iron Man 2'
+            assert page.text_content('#watchlist h1')=='Iron Man 2'
             assert '30m' in page.inner_text('#resume')
             assert page.locator('#resume progress').get_attribute('value')=='24'
             assert 'Resume in Silo' in page.inner_text('#open-title')
@@ -103,10 +168,6 @@ with tempfile.TemporaryDirectory() as d:
             assert targets('The Incredible Hulk')==[['https://silo.example/item/h','_blank']]
             assert sources('Iron Man')==sources('WandaVision')==['Watched on Plex','Watched on Silo']
             assert sources('The Incredible Hulk')==['Watched on Silo']
-            assert page.evaluate('''() => {
-                const names = [...document.querySelectorAll('#pack option')].map(o=>o.text)
-                return names.every((n,i)=>!i||names[i-1].localeCompare(n,'en')<0)
-            }''')
             icon=page.locator('link[rel=icon]').get_attribute('href')
             assert page.request.get(url+icon).headers['content-type'].startswith('image/svg+xml')
             if os.environ.get('WATCHPATH_ROWS'):
@@ -163,11 +224,11 @@ with tempfile.TemporaryDirectory() as d:
                 assert result.value.ok
                 page.wait_for_selector('.saved:text-matches("Saved")')
             # The preferred provider has this series, but only Silo has the next episode.
-            page.select_option('#pack','walking-dead')
+            choose('walking-dead')
             page.wait_for_selector('#episode b:text-is("S01E03")')
             assert hero_links()==['https://silo.example/item/twd%3A1%3A3']
             assert 'Showing Silo' in page.inner_text('#fallback')
-            page.select_option('#pack','dexter')
+            choose('dexter')
             page.wait_for_selector('#episode b:text-is("S02E02")')
             dex_links=[plex+'52','https://silo.example/item/dex%3A2%3A2']
             assert hero_links()==dex_links
@@ -213,6 +274,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#results a')
             page.wait_for_selector('#top article')
             page.click('[data-route=chronological]')
+            page.wait_for_selector('[data-route=chronological][aria-pressed=true]')
             assert 'Fear the Walking Dead' in page.locator('#top article .nodeTitle').first.text_content()
             page.click('.brand')
             page.click('#current [data-id=dexter]')
@@ -226,7 +288,7 @@ with tempfile.TemporaryDirectory() as d:
                     order=p['routes']['chronological']
                     assert order['name']=='Chronological'
                     assert sorted(order['keys'])==sorted(n['key'] for n in p['nodes'])
-                    page.select_option('#pack',p['id'])
+                    choose(p['id'])
                     page.wait_for_selector('article')
                     theme=page.evaluate('''() => {
                         const css=getComputedStyle(document.body)
@@ -243,17 +305,21 @@ with tempfile.TemporaryDirectory() as d:
                         assert sources('Dexter (Season 2)')==['Watched on Silo']
                     for key,r in p['routes'].items():
                         page.locator('[data-route="'+key+'"]').click()
+                        page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]')
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
-                            assert page.text_content('#top h1')=='Harry Potter'
+                            assert page.text_content('#watchlist h1')=='Harry Potter'
                             assert page.inner_text('#percent')=='100%'
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
                         assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
             assert len({t[0] for t in themes.values()})==size
             assert len({t[2] for t in themes.values()})==size
-            page.select_option('#pack','mcu')
+            choose('mcu')
+            page.wait_for_selector('[data-route=essentials][aria-pressed=true]')
+            page.click('[data-route=release]')
+            page.wait_for_selector('[data-route=release][aria-pressed=true]')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
             cookies=page.context.cookies()
@@ -281,7 +347,7 @@ with tempfile.TemporaryDirectory() as d:
             episodes()
             assert page.locator('article.done').count()==3
             assert page.locator('#resume progress').get_attribute('value')=='24'
-            assert page.locator('#pack option[value=harry-potter]').text_content().endswith('\u2713')
+            assert page.locator('#homeNav').is_visible()
             assert sources('WandaVision')==['Watched on Plex','Watched on Silo']
             Path(d,'down').unlink()
             page.reload()
@@ -301,7 +367,9 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#viewer')
             click('Disconnect Plex')
             check_logos('Silo')
-            assert page.locator('#pack option[value=harry-potter]').text_content()=='Harry Potter'
+            page.click('[data-page=browse]')
+            page.wait_for_selector('#collection [data-id=harry-potter]')
+            assert card('harry-potter').text_content()=='Harry Potter'
             page.click('#viewer')
             click('Sign out of Watchpath')
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
@@ -326,7 +394,18 @@ with tempfile.TemporaryDirectory() as d:
                 assert session['view']==expected,(provider,session['view'])
                 assert session['service']==service
                 assert ctx.post('/service/unknown',headers={'X-Version':version}).status==400
+                assert ctx.post('/hide/invalid',headers={'X-Version':version}).status==400
+                assert ctx.post('/route/mcu/invalid',headers={'X-Version':version}).status==400
+                assert ctx.post('/order/invalid',headers={'X-Version':version}).status==400
+                if provider=='Plex' and expected=='grid' and service=='Plex':
+                    assert session['order']=='chronological' and session['hideDone']
+                    assert session['hidden']==['ncis']
+                else:
+                    assert session['order']=='release' and not session['hideDone'] and not session['hidden']
                 if change:
+                    post('order/chronological')
+                    post('hideDone/yes')
+                    post('hide/ncis')
                     assert post('view/'+change)['view']==change
                     assert post('service/Plex')['service']=='Plex'
                 post('logout')
@@ -349,7 +428,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

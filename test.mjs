@@ -1,3 +1,4 @@
+import {period,timelineRows,diagram,storyList} from './atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {steps,entry,enrich,remaining} from './timing.mjs'
@@ -59,3 +60,32 @@ plex.items.show[1][1]=true
 assert.equal(remaining(order.keys,read().states).time,0)
 assert.equal(read().states.film.resume,null)
 console.log('Playback positions, cross-service completion and watch time passed')
+
+const stories=JSON.parse(readFileSync('story.json'))
+for(const p of catalog){
+  const story=stories[p.id]
+  const data=enrich(p,combine(p.nodes,[]),guide)
+  const timeline=timelineRows(p,data)
+  const chrono=steps(p.routes.chronological)
+  for(const [a,b] of story.events||[]){
+    assert(chrono.includes(a)&&chrono.includes(b),p.id+' '+a+' '+b)
+  }
+  for(const n of timeline){
+    assert(period(story,n),n.key)
+    if(story.tracks)assert(story.tracks[n.base||n.key],n.key)
+  }
+  for(const [k,value] of Object.entries(story.credits||{})){
+    const [key,ep]=k.split('@')
+    const n=p.nodes.find(n=>n.key===key)
+    assert(n&&(!ep||guide[n.imdb]?.[ep]),k)
+    assert(['none','mid','after','both','audio'].includes(value))
+  }
+  const graph=diagram(story,timeline,'',true)
+  assert.equal(graph.match(/data-story=/g)?.length,timeline.length,p.name)
+  const html=storyList(story,timeline,'','')
+  assert(!html.includes('undefined'),p.id)
+  assert.equal(html.match(/class="storyRow"/g)?.length,timeline.length,p.name)
+}
+assert.equal(period(stories.starwars,{key:'andor'},'2.9'),'2 BBY')
+assert.equal(period(stories['walking-dead'],{key:'twd-9'},'9.6'),'c. 2020')
+console.log('Story dates, credit references and graph nodes passed for every franchise')

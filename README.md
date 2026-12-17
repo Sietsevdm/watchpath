@@ -1,6 +1,23 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 38 franchises, 88 routes and 567 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 52 franchises, 119 routes and 701 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+
+## Find a franchise
+
+Use **Home**, **Franchises**, **Timeline** and **Settings** in the permanent navigation bar. On phones the bar sits at the bottom of the screen.
+
+- **Franchises** replaces the dropdown. Search by franchise, movie or show, including spin-offs. For example, searching for *Better Call Saul* finds Breaking Bad. Filter by progress or open **Hidden** to restore a franchise.
+- Select the eye on a card to hide it from Home, search and browsing. The **Hidden** tab and **Settings → Franchise visibility** let you restore it. Hidden titles keep all progress. Saved links still work.
+- **Settings → Hide completed franchises** hides completed entries from the franchise browser and Home. Turn it off to see them again.
+- **Settings → Default watch order** sets Release or Chronological for this viewer. Changing the default resets individual order choices. Choosing another order on a franchise saves that override for the viewer. Earlier browser-only order choices are superseded by these viewer settings.
+
+## Story paths and credits
+
+Open **Timeline** from a watchlist to explore that franchise, or from Home to choose one. Search by story year, title or episode code such as `S02E09`. Expand an episode timeline to see where each episode fits. Library matches link to details and streaming services. Entries from the public guide alone have no streaming link.
+
+The numbered points always follow **Chronological**, even on a release-order map. Select a point to open its title, a track name to focus on one story, or an event below the map to locate a crossover. Scroll horizontally or use the arrows. Dashed connectors show selected crossovers and branches. Separate tracks can represent alternate continuities. Dates can be approximate or cover a whole season. See [timeline sources](TIMELINES.md).
+
+Credit labels indicate bonuses during the credits, after them, both or audio only. They can include clips, photos and other extras. **Credits unverified** means the film has no confirmed information here. Episode coverage is selective. A missing label does not guarantee that you can skip the credits. Editions may vary. [Credit research and sources](CREDITS.md) may contain spoilers.
 
 ## Home
 
@@ -13,7 +30,7 @@ After sign-in the homepage shows your combined Plex and Silo progress. **Continu
 - A progress bar and **Resume in Plex** or **Resume in Silo** show where a player stopped. Select the service with the saved position to open that movie or episode. The player controls resuming and may ask you to press Play. Watchpath never copies positions between services.
 - When both players report a position, the summary uses the furthest one. Completion on either service takes precedence. Partial playback reduces the time left without adding a checkmark.
 - Home shows time left for the full franchise after its first sync. Inside a franchise the total follows the chosen order. It counts each movie or episode once, even when a season is split into several steps. **≈** means some runtimes come from the catalog. **At least** means some runtimes are missing. **Time unavailable** means there is no usable total.
-- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Franchise transitions and path animations respect the device’s reduced motion setting.
+- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Hero movement, franchise transitions and path animations respect the device’s reduced motion setting.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -125,7 +142,7 @@ Choose Sign in, open the approval link and approve in Plex or Silo. Return to Wa
 
 ### Settings and Up Next
 
-Open the **Settings** gear beside your account to choose a preferred streaming service, change the watchlist view or manage your connections. Preferences save automatically. No new Portainer variables are required.
+Open **Settings** in the navigation bar to choose a preferred streaming service, change the watchlist view or manage your connections. Preferences save automatically. No new Portainer variables are required.
 
 **Map** is the default. Switch to **Grid** for a compact poster view. Both use the same dark theme, accent colour and background artwork for each franchise. Use **Jump to next** to find the first unwatched title in the current order.
 
@@ -133,7 +150,7 @@ Open the **Settings** gear beside your account to choose a preferred streaming s
 
 **Preferred streaming service** puts your choice first and highlights it in Up Next. When both services are connected, the initial choice is Plex. If the preferred service lacks the movie or episode, or its latest refresh failed, a matching link from the other service takes priority. This leaves your saved choice intact. A player sign-in or playback error after opening a link cannot trigger a fallback.
 
-Watchpath saves both preferences on the existing `progress` volume and keeps your previous layout when upgrading. With Silo connected, the selected household viewer owns the preferences. With Plex alone, they follow the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
+Watchpath saves viewer preferences on the existing `progress` volume and keeps your previous layout when upgrading. With Silo connected, the selected household viewer owns the preferences. With Plex alone, they follow the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
 
 - Each movie or series has a button for every connected service. A dimmed button means Watchpath has no matching link in that service. A tick on a button shows that the service reported watch history.
 - Select a poster, title or episode count to open details. Series show all matched episodes in season order, with separate Plex and Silo links when both are available. Older saved progress gains episode links after the first successful refresh.
@@ -147,15 +164,15 @@ Watchpath displays saved progress while refreshing. An unavailable provider keep
 
 ## Franchise orders
 
-**Release order** is the default. **Chronological** follows the story timeline. **Series by series**, where available, keeps each show together. The picker is alphabetical. Earlier Story order selections carry over automatically.
+**Release order** is the default. **Chronological** follows the story timeline. **Series by series**, where available, keeps each show together. The franchise browser is alphabetical.
 
-Eight timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Witcher, The Vampire Diaries, Arrowverse and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
+Nine timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Witcher, The Vampire Diaries, Arrowverse, NCIS and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
 
 New franchises require a documented story-order difference from release order. Older franchises remain available. See [timeline notes and sources](TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
 
 ## Progress rules
 
-- A ✓ beside a franchise in the dropdown means every catalog entry is watched across the connected services. Finishing a shorter route alone does not qualify. Saved marks appear on load while Watchpath checks other franchises in the background.
+- A ✓ beside a franchise in the franchise browser means every catalog entry is watched across the connected services. Finishing a shorter route alone does not qualify. Saved marks appear on load while Watchpath checks other franchises in the background.
 
 - The large check on a poster reflects combined completion. Both service buttons can show ticks on a partially watched season if each service reports at least one watched episode. Synced history can appear on both services even if you only played the title once.
 
@@ -178,4 +195,4 @@ GPL-3.0. Catalog adapted from [tjklint and contributors](https://github.com/tjkl
 
 [TVmaze](https://www.tvmaze.com/) supplies cast photos, season artwork and episode metadata. TVmaze data was filtered and reformatted into episode numbers, runtimes and artwork references in `episodes.json` and the corresponding catalog fields. These adapted data remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) per [TVmaze’s terms](https://www.tvmaze.com/api#licensing). Movie runtime estimates use [Cinemeta](https://v3-cinemeta.strem.io/).
 
-The bundled Big Shoulders Display font is distributed under the [SIL Open Font License](OFL.txt).
+The display fonts are bundled locally under the SIL Open Font License. See the licenses for [Big Shoulders Display](OFL.txt), [Cinzel](cinzel-OFL.txt), [Orbitron](orbitron-OFL.txt) and [Barlow Condensed](barlowcondensed-OFL.txt).
