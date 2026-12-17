@@ -1,4 +1,4 @@
-import json, tempfile, subprocess, time, os
+import hashlib, json, tempfile, subprocess, time, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('article.done')
             def sources(title):
                 row=page.locator('article.node').filter(has=page.locator('.nodeTitle',has_text=title)).first
-                return row.locator('.sources img[alt^=Watched]').evaluate_all('imgs=>imgs.map(i=>i.alt)')
+                return row.locator('.sources img[alt^=Watched]').evaluate_all('imgs=>imgs.map(i=>i.alt).sort()')
             assert sources('Iron Man')==['Watched on Plex']
             assert sources('The Incredible Hulk')==[]
             assert sources('WandaVision')==['Watched on Plex']
@@ -105,7 +105,7 @@ with tempfile.TemporaryDirectory() as d:
                 assert eps.count()==2
                 for i in [0,1]:
                     row=eps.nth(i)
-                    assert row.locator('a').evaluate_all("aa=>aa.map(a=>a.href)")==[plex+str(i+31),'https://silo.example/item/episode%3Awv-'+str(i+1)]
+                    assert row.locator('a').evaluate_all("aa=>aa.map(a=>a.href).sort()")==[plex+str(i+31),'https://silo.example/item/episode%3Awv-'+str(i+1)]
                     assert row.locator('.played span').inner_text()==['Plex','Silo'][i]
                 page.click('#close')
             episodes()
@@ -133,16 +133,59 @@ with tempfile.TemporaryDirectory() as d:
             other.goto(url)
             other.wait_for_selector('dialog[open]')
             assert not other.locator('main').is_visible()
+            def hero_links():
+                return page.locator('#open-title a').evaluate_all("aa=>aa.map(a=>a.href)")
+            def save_option(field,value,selector):
+                with page.expect_response(url+'/'+field+'/'+value) as result:
+                    page.click(selector)
+                assert result.value.ok
+                page.wait_for_selector('.saved:text-matches("Saved")')
+            # The preferred provider has this series, but only Silo has the next episode.
+            page.select_option('#pack','walking-dead')
+            page.wait_for_selector('#episode b:text-is("S01E03")')
+            assert hero_links()==['https://silo.example/item/twd%3A1%3A3']
+            assert 'Showing Silo' in page.inner_text('#fallback')
+            page.select_option('#pack','dexter')
+            page.wait_for_selector('#episode b:text-is("S02E02")')
+            dex_links=[plex+'52','https://silo.example/item/dex%3A2%3A2']
+            assert hero_links()==dex_links
+            assert 'Waiting to Exhale' in page.inner_text('#episode')
+            page.click('#settingsLink')
+            page.wait_for_selector('#settingsHeading')
+            assert page.evaluate('document.documentElement.scrollWidth<=375')
+            save_option('service','Plex','[data-service=Plex]')
+            save_option('service','Silo','[data-service=Silo]')
+            save_option('view','grid','[data-view=shelf]')
+            page.reload()
+            page.wait_for_selector('#settings [data-service=Silo][aria-pressed=true]')
+            page.wait_for_selector('#settings [data-view=shelf][aria-pressed=true]')
+            page.click('#manage')
+            click('Back to watchlist')
+            save_option('view','map','[data-view=road]')
+            page.click('#back')
+            page.wait_for_selector('body.road #episode b:text-is("S02E02")')
+            assert hero_links()==dex_links[::-1]
+            assert not page.locator('#fallback').is_visible()
+            themes={}
             for mode in ('map','grid'):
                 if mode=='grid':
                     toggle(mode)
                 for p in json.loads(Path('catalog.json').read_text()):
                     page.select_option('#pack',p['id'])
                     page.wait_for_selector('article')
+                    theme=page.evaluate('''() => {
+                        const css=getComputedStyle(document.body)
+                        return ['--accent','--base','--scenery'].map(k=>css.getPropertyValue(k)).concat([
+                            css.backgroundColor,getComputedStyle(document.querySelector('#nextTag')).backgroundColor,
+                            getComputedStyle(document.querySelector('.brand svg')).color
+                        ])
+                    }''')
+                    assert all(theme)
+                    assert themes.setdefault(p['id'],theme)==theme
                     if p['id']=='dexter':
                         assert page.locator('article.done').count()==1
                         assert sources('Dexter (Season 1)')==['Watched on Plex']
-                        assert sources('Dexter (Season 2)')==[]
+                        assert sources('Dexter (Season 2)')==['Watched on Silo']
                     for key,r in p['routes'].items():
                         page.locator('[data-route="'+key+'"]').click()
                         assert page.locator('article').count()==len(r['keys'])
@@ -153,6 +196,8 @@ with tempfile.TemporaryDirectory() as d:
                         else:
                             assert 'UP NEXT' in page.inner_text('#label')
                         assert page.evaluate('document.documentElement.scrollWidth<=375'),(p['id'],key)
+            assert len({t[0] for t in themes.values()})==23
+            assert len({t[2] for t in themes.values()})==23
             page.select_option('#pack','mcu')
             page.wait_for_selector('article.done')
             page.wait_for_selector('#error:empty',state='attached')
@@ -204,7 +249,7 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#people button:text-is("Sign in with Plex")')
             assert not list(vault.glob('*.session'))
             # Each sign-in uses a fresh cookie jar, including for returning viewers.
-            def test_view(provider,expected,change=None,profile=0):
+            def test_view(provider,expected,change=None,profile=0,service=None):
                 ctx=pw.request.new_context(base_url=url,extra_http_headers={'X-Watchpath':'1'})
                 def post(path,**headers):
                     res=ctx.post('/'+path,headers={'X-Version':version,**headers})
@@ -221,24 +266,32 @@ with tempfile.TemporaryDirectory() as d:
                 session=post('session')
                 version=session['version']
                 assert session['view']==expected,(provider,session['view'])
+                assert session['service']==service
+                assert ctx.post('/service/unknown',headers={'X-Version':version}).status==400
                 if change:
                     assert post('view/'+change)['view']==change
+                    assert post('service/Plex')['service']=='Plex'
                 post('logout')
                 ctx.dispose()
-            test_view('Silo','grid',profile=1)
+            test_view('Silo','grid',profile=1,service='Silo')
             test_view('Silo','map',profile=0)
             test_view('Plex','map','grid')
             Path(d,'other-viewer').touch()
             test_view('Plex','map')
             Path(d,'other-viewer').unlink()
-            test_view('Plex','grid')
+            test_view('Plex','grid',service='Plex')
             assert not list(vault.glob('*.session'))
+            # Legacy plain-text layouts must still load after an upgrade.
+            identity=b'["Plex","http://plex.test","42"]'
+            old_view=vault/(hashlib.sha256(identity).hexdigest()+'.view')
+            old_view.write_text('grid')
+            test_view('Plex','grid')
             assert not errors,errors
             browser.close()
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==2
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed both layouts, viewer preferences, episode links, read-only sync, restart, isolation, outage, logout and all routes')
+        print('Passed Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()

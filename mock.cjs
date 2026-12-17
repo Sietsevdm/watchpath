@@ -30,8 +30,18 @@ global.fetch=async (url,{method,headers,body})=>{
     if(path==='/catalog'){
       if(fs.existsSync('offline'))throw Error()
       if(!u.searchParams.get('cursor'))return respond({items:[{type:'movie',content_id:'im',tmdb_id:'1726',user_state:{played:true}}],page:{has_more:true,next_cursor:'a'}})
-      return respond({items:[{type:'movie',content_id:'movie:iron-man-2',tmdb_id:'10138',user_state:{played:false}},{type:'movie',content_id:'h',tmdb_id:'1724',user_state:{played:true}},{type:'series',content_id:'wv',tmdb_id:'85271'}]})
+      return respond({items:[{type:'movie',content_id:'movie:iron-man-2',tmdb_id:'10138',user_state:{played:false}},{type:'movie',content_id:'h',tmdb_id:'1724',user_state:{played:true}},{type:'series',content_id:'wv',tmdb_id:'85271'},
+        {type:'series',content_id:'dex',imdb_id:'tt0773262'},
+        {type:'series',content_id:'twd',imdb_id:'tt1520211'}]})
     }
+    if(path==='/catalog/series/dex/seasons')return respond({items:[{season_number:2}]})
+    if(path==='/catalog/series/dex/seasons/2/episodes')return respond({items:[1,2].map(n=>({
+      episode_number:n,content_id:'dex:2:'+n,user_data:{played:n===1}
+    }))})
+    if(path==='/catalog/series/twd/seasons')return respond({items:[{season_number:1}]})
+    if(path==='/catalog/series/twd/seasons/1/episodes')return respond({items:[1,2,3].map(n=>({
+      episode_number:n,content_id:'twd:1:'+n,user_data:{played:n===2},title:n===3?'Tell It to the Frogs':'Episode '+n
+    }))})
     if(path==='/catalog/series/wv/seasons')return respond({items:[{season_number:1}]})
     if(path.endsWith('/episodes'))return respond({items:[1,2].map(n=>({episode_number:n,content_id:'episode:wv-'+n,title:'Wanda '+n,user_data:{played:n===2}}))})
   }
@@ -44,8 +54,14 @@ global.fetch=async (url,{method,headers,body})=>{
     }))
     return media({size:Metadata.length,Metadata})
   }
-  if(path==='/library/sections/2/all')return media({size:2,Metadata:[{ratingKey:9,Guid:[{id:'imdb://tt0773262'}]},{ratingKey:8,Guid:[{id:'tvdb://362392'}]}]})
-  if(path==='/library/metadata/9/allLeaves')return media({size:2,Metadata:[{parentIndex:1,index:1,ratingKey:50,viewCount:1},{parentIndex:2,index:1,ratingKey:51,viewCount:0}]})
+  if(path==='/library/sections/2/all')return media({size:3,Metadata:[{ratingKey:10,Guid:[{id:'imdb://tt1520211'}]},{ratingKey:9,Guid:[{id:'imdb://tt0773262'}]},{ratingKey:8,Guid:[{id:'tvdb://362392'}]}]})
+  if(path==='/library/metadata/9/allLeaves')return media({size:4,Metadata:[
+    {parentIndex:1,index:1,ratingKey:50,viewCount:1},{parentIndex:2,index:10,ratingKey:60,viewCount:0},
+    {parentIndex:2,index:1,ratingKey:51,viewCount:0},{parentIndex:2,index:2,ratingKey:52,viewCount:0,title:'Waiting to Exhale'}
+  ]})
+  if(path==='/library/metadata/10/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({
+    parentIndex:1,index,ratingKey:70+index,viewCount:index===1?1:0
+  }))})
   if(path==='/library/metadata/8/allLeaves')return media({size:2,Metadata:[1,2].map(index=>({parentIndex:1,index,ratingKey:30+index,title: "Episode "+index,viewCount:index===1?1:0}))})
   throw Error()
 }

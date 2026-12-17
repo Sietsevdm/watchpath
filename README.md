@@ -100,11 +100,17 @@ See [Portainer Git sources](https://docs.portainer.io/user/app-delivery/sources/
 
 Choose Sign in, open the approval link and approve in Plex or Silo. Return to Watchpath. If prompted, select the existing Silo household viewer and enter its PIN if required. To add the other service, click the connected service name in the header. Connect only accounts belonging to the same person. Plex uses the authenticated account, without a separate Plex Home managed-user switcher.
 
-### Choose a view and open titles
+### Settings and Up Next
 
-**Map** is the default. Follow the path through each chapter or switch to **Grid** for a compact poster view. Use **Jump to next** to find the first unwatched title in the current order. Search and filter work in both views.
+Open the **Settings** gear beside your account to choose a preferred streaming service, change the watchlist view or manage your connections. Preferences save automatically. No new Portainer variables are required.
 
-Watchpath saves the choice on the existing `progress` volume. With Silo connected, the selected household viewer owns the preference. With Plex alone, the preference follows the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
+**Map** is the default. Switch to **Grid** for a compact poster view. Both use the same dark theme, accent colour and background artwork for each franchise. Use **Jump to next** to find the first unwatched title in the current order.
+
+**Up Next** shows the first unwatched movie or series in the selected order. For a series, Watchpath checks the episodes available for that entry in season and episode order. It skips any episode watched on either service. The episode code and title appear beneath the series logo, and the buttons open that exact episode. If there are no episode records, a series link can still be available.
+
+**Preferred streaming service** puts your choice first and highlights it in Up Next. When both services are connected, the initial choice is Plex. If the preferred service lacks the movie or episode, or its latest refresh failed, a matching link from the other service takes priority. This leaves your saved choice intact. A player sign-in or playback error after opening a link cannot trigger a fallback.
+
+Watchpath saves both preferences on the existing `progress` volume and keeps your previous layout when upgrading. With Silo connected, the selected household viewer owns the preferences. With Plex alone, they follow the Plex account. Older Plex sessions and sign-ins where Plex did not return an account ID remember the choice for that session only. Sign in to Plex again to link a new choice to your account.
 
 - Each movie or series has a button for every connected service. A dimmed button means Watchpath has no matching link in that service. A tick on a button shows that the service reported watch history.
 - Select a poster, title or episode count to open details. Series show all matched episodes in season order, with separate Plex and Silo links when both are available. Older saved progress gains episode links after the first successful refresh.
@@ -135,7 +141,7 @@ The alphabetical picker includes Power Universe, Dexter and The Walking Dead Uni
 
 Use Node 24 or newer. Set the environment variables and run `node server.mjs`. HOST and PORT override the default 0.0.0.0 and 8098. Run `node bundle.mjs` after source changes. Both generated stacks embed gzip/base64 source and expand it into temporary storage on startup.
 
-Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers both views, saved layout choices across sign-ins, episode links, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
+Run `python smoke.py` with Python Playwright and Edge installed. It exercises the bundle on loopback port 18099 using mock.cjs instead of provider network access. The test covers matching themes in both views, saved layout and service choices across sign-ins, exact Up Next episode links, automatic fallback, account isolation, split episodes, duplicate movies, read-only calls, disconnection, restart and outage handling, and mobile layouts for all orders. Live server compatibility still requires testing with actual accounts.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).
 

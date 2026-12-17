@@ -13,7 +13,7 @@ const files=new Map(Object.entries({
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
 const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
-import {session,save,logout,connect,preference,setPreference} from './sessions.mjs'
+import {session,save,logout,connect,preferences,setPreference} from './sessions.mjs'
 
 function completed(s){
   const ids=[]
@@ -39,10 +39,15 @@ async function handle(req,res){
   if(req.method!=='POST'||req.headers['x-watchpath']!=='1'||req.headers['sec-fetch-site']==='cross-site')return send(403)
   const s=session(req,res)
   if(!s)return send(401)
-  if(req.url==='/session')return json({providers,view:preference(s)||'map',completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
+  if(req.url==='/session'){
+    const {view,service}=preferences(s)
+    return json({providers,view:view||'map',service:service||null,completed:completed(s),connected:[...s.accounts.keys()],version:s.version})
+  }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name]=req.url.split('/')
-  if(action==='view')return setPreference(s,name)?json({view:name}):send(400)
+  if(action==='view'||action==='service'){
+    return setPreference(s,action,name)?json({[action]:name}):send(400)
+  }
   if(action==='logout'){logout(s,res);return json({})}
   if(['progress','cached','check'].includes(action)){
     const pack=catalog.find(p=>p.id===name)

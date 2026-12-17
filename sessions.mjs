@@ -68,20 +68,32 @@ function preferencePath(s){
   const id=JSON.stringify([a.provider,bases[a.provider],String(viewer)])
   return join(dir,createHash('sha256').update(id).digest('hex')+'.view')
 }
-export function preference(s){
+export function preferences(s){
   const file=preferencePath(s)
-  if(!file)return
+  if(!file)return {}
   try{
-    const view=readFileSync(file,'utf8')
-    if(view==='map'||view==='grid')return view
-  }catch(e){if(e.code!=='ENOENT')throw e}
+    const text=readFileSync(file,'utf8')
+    // Earlier installations stored only the layout as plain text.
+    if(text==='map'||text==='grid')return {view:text}
+    const {view,service}=JSON.parse(text)
+    return {view,service}
+  }catch(e){
+    if(e.code==='ENOENT'||e instanceof SyntaxError)return {}
+    throw e
+  }
 }
-export function setPreference(s,view){
+function writePreferences(s,prefs){
   const file=preferencePath(s)
-  if(!file||!['map','grid'].includes(view))return false
-  writeFileSync(file+'.tmp',view,{mode:0o600})
+  if(!file)return false
+  writeFileSync(file+'.tmp',JSON.stringify(prefs),{mode:0o600})
   renameSync(file+'.tmp',file)
   return true
+}
+export function setPreference(s,field,value){
+  if(field==='view'&&!['map','grid'].includes(value))return false
+  if(field==='service'&&(!['Plex','Silo'].includes(value)||!bases[value]))return false
+  if(field!=='view'&&field!=='service')return false
+  return writePreferences(s,{...preferences(s),[field]:value})
 }
 
 export function connect(s,a,res){
@@ -93,9 +105,9 @@ export function connect(s,a,res){
   }
   s.until=Date.now()+lifetime*1000
   s.version=randomUUID()
-  const previous=preference(s)
+  const previous=preferences(s)
   s.accounts.set(a.provider,a)
-  if(previous&&!preference(s))setPreference(s,previous)
+  if(Object.keys(previous).length&&!Object.keys(preferences(s)).length)writePreferences(s,previous)
   s.pending=null
   save(s)
   res.setHeader('Set-Cookie','watchpath='+s.key+'; Max-Age='+lifetime+cookieFlags)

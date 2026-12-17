@@ -105,7 +105,7 @@ try{
       viewer.append(providerLogo(name),label)
     })
     $('main').hidden=false
-    for(const selector of ['#pick','.divider','#search','footer'])$(selector).hidden=false
+    for(const selector of ['#pick','.divider','#search','#settingsLink','footer'])$(selector).hidden=false
     await start()
   }else $('#viewer').click()
 }catch{
@@ -120,7 +120,10 @@ const icons={Plex:'/plex.svg',Silo:'/silo.webp'}
 const [catalog,portraits]=await Promise.all(['/catalog.json','/portraits.json'].map(async url=>(await fetch(url)).json()))
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
-const drawings={down:'M6 9l6 6 6-6',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',arrow:'M12 3v17m-6-6 6 6 6-6',filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',route:'M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 5h10a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h10M21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',x:'M5 5l14 14M5 19 19 5',check:'M4 12l5 5L20 6'}
+const drawings={
+ settings:'M9 4l1-2h4l1 2 2 1 2.3-.1 2 3.5L20 10.5v3l1.3 2.1-2 3.5L17 19l-2 1-1 2h-4l-1-2-2-1-2.3.1-2-3.5L4 13.5v-3L2.7 8.4l2-3.5L7 5z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ back:'M20 12H4m7-7-7 7 7 7',
+ down:'M6 9l6 6 6-6',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',arrow:'M12 3v17m-6-6 6 6 6-6',filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',route:'M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 5h10a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h10M21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',x:'M5 5l14 14M5 19 19 5',check:'M4 12l5 5L20 6'}
 const svg=(kind,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${kind==='check'?3.3:2}" stroke-linecap="round" stroke-linejoin="round"><path d="${drawings[kind]}"/></svg>`
 $$('[data-icon]').forEach(x=>x.innerHTML=svg(x.dataset.icon,x.dataset.icon==='search'?22:18))
 const media=(n,t)=>`https://images.metahub.space/${t}/${t==='background'?'large':'medium'}/${n.imdb}/img`
@@ -135,6 +138,7 @@ dialog.onclick=e=>{
  if(e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom)dialog.close()
 }
 let mode=session.view==='grid'?'shelf':'road'
+let preferred=session.providers.includes(session.service)?session.service:services[0]
 let franchise=catalog[0],route,rows,next,filter='All titles',people=[]
 let noticeId
 function notice(t){
@@ -144,14 +148,52 @@ function notice(t){
 }
 const tv=n=>n.type==='movie'?'Movie':'Series'
 const desc=n=>[n.year,tv(n),n.group,n.counts?n.counts.join(' / ')+' episodes':''].filter(Boolean)
-const palette={"alien-predator": "#9bd22e", "avatar-last-airbender": "#f2b134", "conjuring": "#91b6c4", "dcau": "#d6457a", "dceu": "#c9a43a", "fast-and-furious": "#14c8a8", "final-destination": "#699bf4", "harry-potter": "#d4af37", "hunger-games": "#f06e28", "james-bond": "#b9c2c9", "john-wick": "#ff4fa3", "jurassic-park": "#ff6458", "mcu": "#e62429", "middle-earth": "#c9a45c", "mission-impossible": "#ff5f1f", "startrek": "#4aa8ff", "starwars": "#ffd23f", "the-boys": "#ff5b61", "transformers": "#22b8e8", "xmen": "#a98cff", "dexter": "#ff6166", "power-universe": "#e5bd78", "walking-dead": "#c3c39c"}
+// Accent, dark background, texture and signature backdrop for each franchise.
+const themes={
+ 'alien-predator':['#a6e843','#080f0a','grid','tt0078748'],
+ 'avatar-last-airbender':['#ffc16b','#101420','mist','tt0417299'],
+ 'conjuring':['#a0c2cf','#081114','mist','tt1457767'],
+ 'dcau':['#fd7692','#120a16','dots','tt0103359'],
+ 'dceu':['#edc77f','#100f0e','grid','tt12361974'],
+ 'fast-and-furious':['#46ebd8','#051318','lines','tt1596343'],
+ 'final-destination':['#86bafc','#080d19','mist','tt0195714'],
+ 'harry-potter':['#edc37c','#0a1019','stars','tt0304141'],
+ 'hunger-games':['#ff9c59','#150d0b','stars','tt1951264'],
+ 'james-bond':['#d7dcde','#0c1015','lines','tt1074638'],
+ 'john-wick':['#ff73b8','#100920','lines','tt10366206'],
+ 'jurassic-park':['#ff8d60','#0c120d','mist','tt0107290'],
+ 'mcu':['#ff4e54','#0f090c','dots','tt4154796'],
+ 'middle-earth':['#dfbf7b','#0e130f','mist','tt0120737'],
+ 'mission-impossible':['#ff7049','#100d10','lines','tt4912910'],
+ 'startrek':['#74c8ff','#07101f','stars','tt0796366'],
+ 'starwars':['#ffdb4f','#060a15','stars','tt0080684'],
+ 'the-boys':['#ff6969','#130e0d','dots','tt1190634'],
+ 'transformers':['#59d8fa','#071219','grid','tt0418279'],
+ 'xmen':['#b8a5ff','#0c0b1a','grid','tt1877832'],
+ 'dexter':['#ff5b58','#15080b','mist','tt0773262'],
+ 'power-universe':['#f4cb82','#120f0a','lines','tt3281796'],
+ 'walking-dead':['#c5cb98','#0e100c','mist','tt1520211']
+}
+function applyTheme(){
+ const [accent,base,texture,imdb]=themes[franchise.id]||themes.mcu
+ const body=document.body
+ body.dataset.texture=texture
+ body.style.setProperty('--accent',accent)
+ body.style.setProperty('--base',base)
+ body.style.setProperty('--scenery','url("'+media({imdb},'background')+'")')
+}
 
 document.addEventListener('error',e=>{
  if(e.target.matches?.('.cover img,.chapterBg img,.portrait img'))e.target.hidden=true
 },true)
 
+// Rank exact matches ahead of missing titles, and live results ahead of stale ones.
+function serviceOrder(links){
+ const rank=name=>(links[name]?(progress.failed.includes(name)?2:0):4)+(name===preferred?0:1)
+ return services.toSorted((a,b)=>rank(a)-rank(b))
+}
 function serviceButtons(title,links={},sources=[],hero=false){
- return services.map(name=>{
+ return serviceOrder(links).map(name=>{
   const played=sources.includes(name)
   const href=links[name]
   const label=escape(`${title} · ${name}`)
@@ -165,11 +207,16 @@ function serviceButtons(title,links={},sources=[],hero=false){
   return `<a class="service${played?' played':''}" title="${action}" aria-label="${action}" target="_blank" rel="noopener noreferrer" href="${escape(href)}">${contents}</a>`
  }).join('')
 }
+function episodeCode(ep){
+ const [season,number]=ep.id.split('.')
+ return 'S'+num(season)+'E'+num(number)
+}
+function episodeLabel(ep){
+ return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
+}
 function details(n){
  const episodes=n.episodes.map(ep=>{
-   const [season,number]=ep.id.split('.')
-   const code='S'+num(season)+'E'+num(number)
-   const title=ep.title?`${code} · ${ep.title}`:code
+   const title=episodeLabel(ep)
    return `<li><div>${ep.sources.length?'✓ ':''}${escape(title)}</div><div class="providers">${serviceButtons(n.title+' '+title,ep.links,ep.sources)}</div></li>`
  }).join('')
  const cast=(n.introduces||[]).map(c=>`<li>${escape(c.name)}${c.actor?' · '+escape(c.actor):''}</li>`).join('')
@@ -182,7 +229,7 @@ function details(n){
 function choose(){
  franchise=catalog.find(p=>p.id===pack.value)
  $('#pick span').textContent=pack.selectedOptions[0].text
- document.body.style.setProperty('--tone',palette[franchise.id]||'#e6242f')
+ applyTheme()
  const saved=localStorage.getItem(prefix+franchise.id)
  route=Object.hasOwn(franchise.routes,saved)?franchise.routes[saved]:franchise.routes.release||Object.values(franchise.routes)[0]
  filter='All titles'
@@ -197,25 +244,96 @@ function display(r){
  const before=progress
  progress=r
  markComplete(franchise,franchise.nodes.every(n=>r.watched.includes(n.key)))
- if(ready&&['sources','links','watched','counts','episodeList'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
+ if(ready&&['sources','links','watched','counts','episodeList','failed'].every(k=>JSON.stringify(before[k])===JSON.stringify(r[k])))return
  ready=true
  $('main').classList.remove('loading')
  $('#search').disabled=false
  render()
 }
-async function setMode(value){
- if(mode===value||saving)return
+function updateSettings(){
+ for(const b of $$('#settings [data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===mode))
+ for(const b of $$('#serviceChoice button'))b.setAttribute('aria-pressed',String(b.dataset.service===preferred))
+}
+async function saveChoice(field,value){
+ const isView=field==='view'
+ if(saving||(isView?mode:session.service)===value)return
  saving=true
- const previous=mode
- mode=value
- draw()
+ const previous=isView?mode:preferred
+ const status=$('#settings .saved')
+ const apply=choice=>{
+   if(isView)mode=choice
+   else preferred=choice
+   updateSettings()
+   if(ready)render()
+ }
+ const controls=$$('#settings .choices button,#road,#shelf')
+ controls.forEach(b=>b.disabled=true)
+ status.textContent='Saving…'
+ apply(value)
  try{
-  await api('view/'+(value==='road'?'map':'grid'))
+   await api(field+'/'+(isView?(value==='road'?'map':'grid'):value))
+   if(!isView)session.service=value
+   status.textContent='Saved for this viewer.'
  }catch{
-  mode=previous
-  draw()
-  notice('Could not save your view. Please try again.')
- }finally{saving=false}
+   apply(previous)
+   status.textContent='Could not save your preference. Please try again.'
+   if($('#settings').hidden)notice(status.textContent)
+ }finally{
+   saving=false
+   controls.forEach(b=>b.disabled=false)
+ }
+}
+function setupSettings(){
+ for(const name of session.providers){
+   const b=document.createElement('button')
+   b.dataset.service=name
+   b.append(providerLogo(name),name)
+   if(!services.includes(name))b.append(' (not connected)')
+   b.onclick=()=>saveChoice('service',name)
+   $('#serviceChoice').append(b)
+ }
+ for(const b of $$('#settings [data-view]'))b.onclick=()=>saveChoice('view',b.dataset.view)
+ $('#manage').onclick=()=>$('#viewer').click()
+ $('#linked').textContent=services.join(' and ')+(services.length>1?' are':' is')+' connected. Watchpath only reads playback history.'
+ updateSettings()
+ let priorScroll=0
+ function navigate(){
+   const settings=location.hash==='#settings'
+   const showingSettings=!$('#settings').hidden
+   if(settings===showingSettings)return
+   if(settings)priorScroll=window.scrollY
+   $('#settings').hidden=!settings
+   for(const selector of ['#top','#pick','.divider','#search','footer'])$(selector).hidden=settings
+   document.title=settings?'Settings · Watchpath':'Watchpath · Franchise tracker'
+   if(settings){
+     $('#settingsHeading').focus({preventScroll:true})
+   }else if(ready&&mode==='road')roads()
+   window.scrollTo({top:settings?0:priorScroll,behavior:'instant'})
+ }
+ window.addEventListener('hashchange',navigate)
+ navigate()
+}
+function renderUpNext(){
+ const ep=next?.episodes.find(e=>e.sources.length===0)
+ const target=ep||next
+ const title=ep?next.title+' '+episodeLabel(ep):next?.title
+ const episode=$('#episode')
+ episode.hidden=!ep
+ episode.innerHTML=ep?'<b>'+escape(episodeCode(ep))+'</b>'+escape(ep.title||''):''
+ $('#meta').innerHTML=next?[next.year,tv(next),next.group].filter(Boolean).map(escape).join('<u></u>'):''
+ const actions=$('#open-title')
+ actions.innerHTML=target?serviceButtons(title,target.links,target.sources||target.services,true):''
+ if(next?.episodes.length)actions.insertAdjacentHTML('beforeend',episodesButton(next))
+ const fallback=$('#fallback')
+ const primary=target&&serviceOrder(target.links).find(name=>target.links[name])
+ let hint=''
+ if(primary&&preferred!==primary){
+   hint=preferred+' is unavailable for this '+(ep?'episode':'title')+'. Showing '+primary+' instead.'
+ }else if(ep&&!primary){
+   hint='No direct link for this episode yet. Check again after the library refreshes.'
+ }
+ fallback.hidden=!hint
+ fallback.textContent=hint
 }
 function render(){
  rows=route.keys.map((k,i)=>({...franchise.nodes.find(n=>n.key===k),pos:i+1}))
@@ -239,11 +357,9 @@ function render(){
   logo.onerror=()=>{title.classList.remove("sr-only");logo.hidden=true}
   logo.src=media(focus,'logo')
  }else{logo.onload=null;logo.removeAttribute('src')}
- $('#open-title').innerHTML=next?serviceButtons(next.title,next.links,next.services,true):''
- if(next&&next.episodes.length)$('#open-title').insertAdjacentHTML('beforeend',episodesButton(next))
+ renderUpNext()
  $('.eyebrow').hidden=!next;$('.actions').hidden=!next;$('#jump').hidden=!next
  $('#number').innerHTML=num(focus.pos)+' <b>/</b> '+num(rows.length)
- $('#meta').innerHTML=next?desc(focus).map(escape).join('<u></u>'):''
  $('.percent').innerHTML=`${Math.round(count/rows.length*100)}<span>%</span>`
  $('.watched').innerHTML=`<b>${count}</b> of ${rows.length} watched`
  $('.segments').innerHTML=rows.map(n=>`<button data-jump="${n.pos}" aria-label="${escape(n.title)}" title="${num(n.pos)} · ${escape(n.title)}" class="${n.seen?'seen':n===next?'next':''}"></button>`).join('')
@@ -284,13 +400,6 @@ function chapter(block,index){
 }
 function draw(){
  document.body.className=mode
- if(mode==='road'&&franchise.id!=='mcu'){
-  document.body.style.setProperty('--accent','var(--tone)')
-  document.body.style.setProperty('--action','var(--tone)')
-  document.body.style.setProperty('--contrast','#0c0c11')
- }else{
-  for(const key of ['--accent','--action','--contrast'])document.body.style.removeProperty(key)
- }
  for(const m of ['road','shelf']){$('#'+m).classList.toggle('selected',m===mode);$('#'+m).setAttribute('aria-pressed',String(m===mode))}
  $('#filter span').textContent=filter
  let blocks=[]
@@ -300,7 +409,7 @@ function draw(){
  }
  people=[]
  $('#chapters').innerHTML=blocks.map(chapter).join('')||'<p class="wrap empty">No titles in this filter.</p>'
- if(mode==='road')roads()
+ if(mode==='road'&&!$('#top').hidden)roads()
 }
 function roads(){
  for(const el of $$('.trail')){
@@ -319,7 +428,7 @@ function roads(){
  }
 }
 let timer
-window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(mode==='road')roads()},60)}
+window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(mode==='road'&&!$('#top').hidden)roads()},60)}
 function jump(i){
  if(!$('#n'+i)){filter='All titles';draw()}
  const el=$('#n'+i)
@@ -335,8 +444,8 @@ $('#search').onclick=()=>{
  input.oninput=()=>$('#results').innerHTML=rows.filter(n=>n.title.toLowerCase().includes(input.value.toLowerCase())).map(n=>`<button data-jump="${n.pos}">${num(n.pos)} · ${escape(n.title)}</button>`).join('')||'<p>No results</p>'
  input.focus();input.oninput()
 }
-$('#road').onclick=()=>setMode('road')
-$('#shelf').onclick=()=>setMode('shelf')
+$('#road').onclick=()=>saveChoice('view','road')
+$('#shelf').onclick=()=>saveChoice('view','shelf')
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
@@ -422,6 +531,7 @@ async function sync(){
     error.textContent=(ready?'Showing saved progress. ':'')+'Refresh failed. Check server access or reconnect via the account menu.'
   }
 }
+setupSettings()
 choose()
 setInterval(()=>{if(!document.hidden)sync()},300000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})

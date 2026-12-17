@@ -8,6 +8,7 @@
 <label id="pick" hidden><span></span><i data-icon="down"></i><select id="pack" aria-label="Franchise"></select></label>
 <div class="push"></div>
 <button aria-label="Find a title" id="search" hidden><i data-icon="search"></i></button>
+<a id="settingsLink" href="#settings" aria-label="Settings" title="Settings" hidden><i data-icon="settings"></i></a>
 <button id="viewer">Accounts</button>
 </div></header>
 <dialog id="accounts" aria-labelledby="who"><h2 id="who">Connect your accounts</h2>
@@ -19,8 +20,10 @@
 <section class="hero"><img class="backdrop" alt=""><div class="wrap">
 <div class="focus"><div id="label" class="eyebrow"><strong id="nextTag">Up next</strong><span id="number"></span></div>
 <h1><span></span><img id="wordmark" alt=""></h1>
+<div id="episode" hidden></div>
 <div id="meta"></div>
-<div class="actions" id="open-title"></div></div>
+<div class="actions" id="open-title"></div>
+<div id="fallback" hidden></div></div>
 <div class="tracker"><div id="percent" class="percent"></div><div class="watched"></div><div class="push"></div><button id="jump">Jump to next<i data-icon="arrow"></i></button></div>
 <div class="segments"></div>
 </div></section>
@@ -28,6 +31,30 @@
 <button id="filter" title="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
 <div class="switch"><button id="road" title="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" title="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
 <div id="chapters"></div></main>
+<section id="settings" role="main" aria-labelledby="settingsHeading" hidden>
+<div class="settingsWrap">
+<a href="#top" id="back"><i data-icon="back"></i> Back to watchlist</a>
+<h1 id="settingsHeading" tabindex="-1">Settings</h1>
+<div class="settingBlock">
+<h2>Preferred streaming service</h2>
+<p>Up Next uses this service first. If the movie or episode is missing, Watchpath offers the other service.</p>
+<div class="choices" id="serviceChoice" role="group" aria-label="Preferred streaming service"></div>
+</div>
+<div class="settingBlock">
+<h2>Watchlist view</h2>
+<p>Each franchise has its own dark theme in both views.</p>
+<div class="choices" role="group" aria-label="Watchlist view">
+<button data-view="road"><i data-icon="route"></i>Map</button>
+<button data-view="shelf"><i data-icon="grid"></i>Grid</button>
+</div>
+</div>
+<div class="settingBlock">
+<h2>Connected accounts</h2>
+<p id="linked"></p>
+<button id="manage">Manage connections <i data-icon="arrow"></i></button>
+</div>
+<p class="saved" role="status">Changes save automatically for this viewer.</p>
+</div></section>
 <footer hidden class="wrap">Cast photos from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></footer>
 <dialog id="panel" aria-labelledby="heading"><div class="topline"><h2 id="heading"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div class="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
