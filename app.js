@@ -252,7 +252,7 @@ document.addEventListener('load',e=>{
  const image=e.target
  if(!image.matches?.('img[data-fallback]'))return
  image.classList.add('readyArt')
- if(!image.matches('.cover>img,.art>img,.land>img,.detailPoster>img,.still>img'))return
+ if(!image.matches('.cover>img,.art>img,.detailPoster>img,.still>img'))return
  const target=image.closest('.cover,.homeCard,.collectionCard,.detailPoster,.queued')
  if(target&&image.currentSrc)target.style.setProperty('--artwork','url("'+image.currentSrc+'")')
 },true)
@@ -311,7 +311,12 @@ function brandMark(p){
  }[p.id]
  if(main)return '<span class="emblem '+p.id+'">'+main+'</span>'
  const n=p.nodes.find(n=>n.title.split(' (')[0]===p.name)||p.nodes[0]
- return '<span class="franchiseLogo">'+artTag([media(n,'logo')])+'</span>'
+ return '<span class="franchiseLogo">'+artTag([media(n,'logo')])+'</span><span class="emblem fallback">'+escape(p.name)+'</span>'
+}
+function franchiseArt(p,checked=false){
+ const background=media({imdb:themes[p.id][3]},'background')
+ const badge=checked?'<i class="badge">'+svg('check')+'</i>':''
+ return '<div class="art" aria-hidden="true">'+artTag([background])+brandMark(p)+badge+'</div>'
 }
 function serviceOrder(links,failed=progress?.failed||[]){
  const rank=name=>(links[name]?(failed.includes(name)?2:0):4)+(name===preferred?0:1)
@@ -1134,37 +1139,27 @@ function toggleFavourite(id){
    saved?.focus({preventScroll:true})
  })
 }
-function paintTray(selector,entries,poster=false){
+function paintTray(selector,entries,explore=false){
  const el=$(selector)
  const key=entries.map(e=>[e.p.id,e.count,e.ep?.id,e.data&&timeLabel(e.p.routes.release.keys,e.data.states)].join(':')).join(',')
  if(el.dataset.key===key)return
  el.dataset.key=key
- el.replaceChildren(...entries.map(({p,count,total,complete,node,data,ep})=>{
+ el.replaceChildren(...entries.map(({p,count,total,complete,data,ep})=>{
    const a=document.createElement('a')
    a.href=watchURL(p)
    a.dataset.id=p.id
-   a.dataset.tip=p.name
-   a.className=poster?'poster':'tile'
+   a.className='tile'
    if(!data)a.classList.add('pendingProgress')
-   const [accent,,,imdb]=themes[p.id]
-   a.style.setProperty('--c',accent)
-   const image=document.createElement('img')
-   image.loading='lazy'
-   image.alt=''
-   image.dataset.fallback=''
-   image.src='https://images.metahub.space/'+(poster?'poster':'background')+'/medium/'+imdb+'/img'
-   if(poster){
-     a.innerHTML='<div class="art"></div><span class="titleCount">'+total+' titles</span>'
+   a.style.setProperty('--tone',themes[p.id][0])
+   const art='<span class="sr-only">'+escape(p.name)+'</span>'+franchiseArt(p,complete)
+   if(explore){
+     a.innerHTML=art+'<span class="titleCount">'+total+' titles</span>'
    }else{
      const percent=Math.round(count/total*100)
      const detail=ep?'Next '+escape(episodeCode(ep)):percent+'%'
-     a.innerHTML='<div class="land">'+(complete?'<i class="badge">'+svg('check')+'</i>':'')+
-       '</div><div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
+     a.innerHTML=art+'<div class="stats">'+count+' of '+total+' titles <b>'+detail+'</b></div><div class="line"><div></div></div>'
      a.querySelector('.line div').style.width=percent+'%'
    }
-   a.firstElementChild.prepend(image)
-   // A screen reader always has the name. Show it only if the artwork fails.
-   a.firstElementChild.insertAdjacentHTML('beforeend','<span class="sr-only posterName">'+escape(p.name)+'</span>')
    if(data&&!complete){
      const time=document.createElement('small')
      time.className='duration'
@@ -1243,13 +1238,12 @@ function browse(){
  const focus=document.activeElement?.closest('[data-id]')?.dataset.id
  grid.replaceChildren(...list.map(p=>{
    const el=document.createElement('div')
-   const [c,,,imdb]=themes[p.id]
    el.className='collectionCard'+(library[p.id]?'':' pendingProgress')
    el.dataset.id=p.id
-   el.style.setProperty('--tone',c)
+   el.style.setProperty('--tone',themes[p.id][0])
    const count=library[p.id]?.watched.length||0
    const title=escape(p.name)
-   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'"><div class="art">'+artTag([media({imdb},'background')])+brandMark(p)+'</div><strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+visibilityButton(p)
+   el.innerHTML='<a href="'+(browseTarget==='timeline'?timelineURL(p):watchURL(p))+'">'+franchiseArt(p)+'<strong>'+title+(complete(p)?' ✓':'')+'</strong><small>'+count+' / '+p.nodes.length+' watched</small><progress max="'+p.nodes.length+'" value="'+count+'"></progress></a>'+star(p)+visibilityButton(p)
    return el
  }))
  if(!list.length)grid.innerHTML='<p>'+(tab==='hidden'?'No hidden franchises match.':tab==='favourites'&&!q?'Select the star on a franchise to pin it to Home.':'No matches. Try another search or check your visibility settings.')+'</p>'

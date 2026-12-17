@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as d:
             page.route('https://images.metahub.space/background/large/**',
                 lambda r:r.fulfill(content_type='image/svg+xml',headers={'Access-Control-Allow-Origin':'*'},
                 body='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="white"/></svg>'))
-            page.route('https://images.metahub.space/poster/medium/tt6644200/img',
+            page.route('https://images.metahub.space/logo/medium/tt6644200/img',
                        lambda route:route.fulfill(content_type='image/png',body=Path('watchpath-192.png').read_bytes()))
             page.goto(url)
             page.wait_for_function('''() => {
@@ -62,27 +62,31 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#homeStatus:empty',state='attached')
             assert page.evaluate('document.documentElement.scrollWidth<=375')
             assert page.locator('#home').is_visible()
-            assert not page.locator('#home .emblem,#home .tag,#home .franchiseLogo,#home .poster b').count()
-            poster=page.locator('#library [data-id=quiet-place]')
-            poster.scroll_into_view_if_needed()
-            poster.locator('img.readyArt').wait_for()
-            poster.hover()
+            assert page.locator('#current [data-id=mcu] .emblem.mcu').is_visible()
+            assert page.locator('#done [data-id=harry-potter] .art .badge').is_visible()
+            tile=page.locator('#library [data-id=quiet-place]')
+            tile.scroll_into_view_if_needed()
+            tile.locator('.art>img.readyArt').wait_for()
+            logo=tile.locator('.franchiseLogo img')
+            tile.locator('.franchiseLogo img.readyArt').wait_for()
+            assert logo.evaluate('el=>getComputedStyle(el).objectFit')=='contain'
+            assert tile.locator('.fallback').is_hidden()
+            assert page.get_by_role('link',name='A Quiet Place').count()==1
+            tile.hover()
             page.wait_for_function("""() => ['favourite','visibility'].every(attr=>{
                 const button=document.querySelector('#library [data-'+attr+'=quiet-place]')
                 return button && getComputedStyle(button).opacity==='1'
             })""")
-            assert poster.get_attribute('data-tip')=='A Quiet Place'
-            assert poster.locator('.posterName').evaluate('el=>getComputedStyle(el).clipPath!=="none"')
-            assert page.get_by_role('link',name='A Quiet Place').count()==1
-            fallback=page.locator('#library [data-id=alien-predator] .posterName')
-            fallback.wait_for(state='attached')
-            page.locator('#library [data-id=alien-predator] img').evaluate("""image=>{
-                image.hidden=false
-                image.loading='eager'
-                image.src='/missing-poster.jpg'
-            }""")
-            page.wait_for_function("() => document.querySelector('#library [data-id=alien-predator] img').hidden")
-            assert fallback.bounding_box()['width']>40
+            tile.focus()
+            assert not tile.locator('xpath=ancestor-or-self::*[@data-tip or @title]').count()
+            assert not page.locator('#watchTip').count()
+            # A missing backdrop must not obscure the logo, and a missing logo gets a wordmark.
+            tile.locator('.art>img').evaluate("image=>image.src='/missing-background.jpg'")
+            tile.locator('.art>img[hidden]').wait_for(state='attached')
+            assert logo.is_visible() and tile.locator('.fallback').is_hidden()
+            logo.evaluate("image=>image.src='/missing-logo.png'")
+            tile.locator('.fallback').wait_for()
+            assert tile.locator('.fallback').inner_text().lower()=='a quiet place'
             page.wait_for_function("""() => {
                 const css=getComputedStyle(document.querySelector('#scene'))
                 return css.animationName==='none' && css.transform==='none' && css.getPropertyValue('--copy-opacity')==='0.38'
@@ -96,6 +100,15 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#all')
             assert page.locator('#home [data-id]').count()==size
             assert page.locator('#home [data-visibility]').count()==size
+            assert not page.locator('#home .tile:is([title],[data-tip]),#home .tile :is([title],[data-tip])').count()
+            def artwork(section):
+                return page.locator(section+' [data-id]').evaluate_all("""cards=>Object.fromEntries(cards.map(card=>{
+                    const art=card.querySelector('.art')
+                    const logo=art.querySelector('.franchiseLogo img')
+                    return [card.dataset.id,[art.querySelector(':scope>img').src,logo?.src||art.querySelector('.emblem').textContent]]
+                }))""")
+            home_art=artwork('#home')
+            assert len(home_art)==size
             page.click('#library [data-visibility=quiet-place]')
             page.wait_for_selector('#library [data-id=quiet-place]',state='detached')
             page.click('#toast button:text-is("Undo")')
@@ -198,6 +211,7 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('article .service',has_text='Silo').count()==0
             page.click('#homeNav [data-page=browse]')
             page.wait_for_selector('#collection [data-id=mcu]')
+            assert artwork('#collection')==home_art
             def card(id):
                 return page.locator('#collection [data-id="'+id+'"] strong')
             assert card('harry-potter').text_content().endswith('✓')
@@ -362,7 +376,7 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#savePack .star')
             page.wait_for_selector('#savePack [aria-pressed=true]')
             page.click('.brand')
-            page.wait_for_selector('#favourites [data-id=mcu]')
+            page.wait_for_selector('#favourites [data-id=mcu] .emblem.mcu')
             assert not page.locator('#current [data-id=mcu]').count()
             page.click('#favourites [data-visibility=mcu]')
             page.wait_for_selector('#home [data-id=mcu]',state='detached')
@@ -762,7 +776,7 @@ with tempfile.TemporaryDirectory() as d:
         allowed={'POST /auth/refresh','POST /pins','POST /auth/device/start','POST /auth/device/poll','POST /profiles/2/verify-pin'}
         assert Path(d,'calls').read_text().count('GET /library/metadata/9/allLeaves')==4
         assert all(c.startswith('GET ') or c in allowed for c in Path(d,'calls').read_text().splitlines())
-        print('Passed artwork-only Home cards, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
+        print('Passed matching Home and Franchises artwork, logo fallbacks, per-viewer hiding and restore, still banner, gradients, manual sync, swipe dismissal, tooltips, chapter jumps, loading state, poster lighting, per-viewer section persistence, title details, motion preferences, favourites, zoom, comparison, Next 5, franchise search, timelines, branches, viewer-specific visibility and orders, PWA, playback positions, runtime, artwork isolation, Settings, viewer isolation, Up Next, exact episode links, service fallback, read-only sync, restart, outage, logout and all routes and themes in both layouts')
     finally:
         proc.terminate()
         proc.wait()
