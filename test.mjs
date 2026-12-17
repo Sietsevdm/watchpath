@@ -2,18 +2,19 @@ import {period,timelineRows,diagram,storyList} from './atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {steps,entry,enrich,remaining} from './timing.mjs'
-import {combine} from './providers.mjs'
+import {collect,combine} from './providers.mjs'
 
 const catalog=JSON.parse(readFileSync('catalog.json'))
 const guide=JSON.parse(readFileSync('episodes.json'))
+// These existing franchises have the same order with only live-action titles.
+const sameOrder=new Set(['james-bond','jurassic-park','avatar-last-airbender','mission-impossible','the-boys','matrix','resident-evil'])
 let split=0,covered=0
 for(const p of catalog){
   const {chronological,release}=p.routes
   const keys=p.nodes.map(n=>n.key)
   assert.equal(new Set(keys).size,keys.length,p.name)
   for(const order of [chronological,release])assert.deepEqual([...order.keys].sort(),[...keys].sort(),p.name)
-  // Older packs may have identical release and story orders.
-  if(p.theme)assert.notDeepEqual(chronological.keys,release.keys,p.name)
+  if(!sameOrder.has(p.id))assert.notDeepEqual(chronological.keys,release.keys,p.name)
   for(const r of Object.values(p.routes)){
     assert.equal(new Set(r.keys).size,r.keys.length,p.name)
     assert(r.keys.every(k=>keys.includes(k)),p.name)
@@ -62,8 +63,14 @@ assert.equal(read().states.film.resume,null)
 console.log('Playback positions, cross-service completion and watch time passed')
 
 const stories=JSON.parse(readFileSync('story.json'))
+assert.deepEqual(new Set(Object.keys(stories)),new Set(catalog.map(p=>p.id)))
+const shows=new Set(catalog.flatMap(p=>p.nodes.filter(n=>n.type==='tv').map(n=>n.imdb)))
+for(const imdb of Object.keys(guide))assert(shows.has(imdb),imdb)
 for(const p of catalog){
   const story=stories[p.id]
+  for(const field of ['tracks','dates','seasons','episodes']){
+    for(const key of Object.keys(story[field]||{}))assert(p.nodes.some(n=>n.key===key),p.id+' '+field+' '+key)
+  }
   const data=enrich(p,combine(p.nodes,[]),guide)
   const timeline=timelineRows(p,data)
   const chrono=steps(p.routes.chronological)
@@ -89,3 +96,42 @@ for(const p of catalog){
 assert.equal(period(stories.starwars,{key:'andor'},'2.9'),'2 BBY')
 assert.equal(period(stories['walking-dead'],{key:'twd-9'},'9.6'),'c. 2020')
 console.log('Story dates, credit references and graph nodes passed for every franchise')
+
+const findNode=(id,key)=>catalog.find(p=>p.id===id).nodes.find(n=>n.key===key)
+const cachedShow=async(provider,n,source,ids)=>{
+  const cache={
+    until:Date.now()+60000,
+    index:new Map([['1imdb://'+source.imdb,new Map([['show',{}]])]]),
+    shows:new Map([[JSON.stringify(['show',provider==='Plex'?undefined:source.seasons]),
+      ids.map(id=>[id,true,'play-'+id,'Title',{}])]])
+  }
+  return {provider,...await collect({provider,cache},[n])}
+}
+const prequel=findNode('spartacus','tt1758429-1')
+const specials=await cachedShow('Plex',prequel,prequel.alternate,['0.1','0.6','0.7','1.1'])
+const standalone=await cachedShow('Silo',prequel,prequel,['1.1','1.2'])
+const linked=combine([prequel],[specials,standalone])
+assert.deepEqual(linked.episodeList[prequel.key].map(e=>e.id),['1.1','1.2','1.6'])
+assert.match(linked.episodeList[prequel.key][0].links.Plex,/play-0\.1$/)
+assert.match(linked.episodeList[prequel.key][0].links.Silo,/play-1\.1$/)
+const pilot=findNode('inspector-morse','tt2701582-0')
+const pilotRows=await cachedShow('Silo',pilot,pilot,['0.1','0.2','1.1'])
+assert.deepEqual(pilotRows.items[pilot.key].map(row=>row[0]),['0.1'])
+const shorts=findNode('startrek','short-treks')
+const ids=['1.1','1.2','1.3','1.4','2.1','2.2','2.3','2.6']
+const recent=await cachedShow('Plex',shorts,shorts,[...ids,'2.4','2.5'])
+assert.deepEqual(recent.items[shorts.key].map(row=>row[0]),ids)
+const saved={provider:'Silo',links:{},items:{[shorts.key]:[['1.8',true],['1.9',true],['2.4',false],['2.5',false]]}}
+const cleaned=combine([shorts],[saved,recent])
+assert.deepEqual(cleaned.counts[shorts.key],[8,8])
+assert.deepEqual(cleaned.sources[shorts.key],['Plex'])
+assert.deepEqual(cleaned.watched,[shorts.key])
+const oneSeason=await cachedShow('Silo',shorts,shorts,Array.from({length:10},(_,i)=>'1.'+(i+1)))
+assert.deepEqual(oneSeason.items[shorts.key].map(row=>row[0]),ids)
+const both=combine([shorts],[oneSeason,recent])
+assert.deepEqual(both.counts[shorts.key],[8,8])
+assert.match(both.episodeList[shorts.key].at(-1).links.Silo,/play-1\.10$/)
+const shortHtml=storyList(stories.startrek,[{...shorts,episodes:[],pos:1}],'','')
+assert.doesNotMatch(shortHtml,/S02E0[45]/)
+assert.match(shortHtml,/S02E06/)
+console.log('Live-action episode filters, saved progress and special numbering passed')

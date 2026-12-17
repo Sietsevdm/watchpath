@@ -175,9 +175,8 @@ const desc=n=>[n.year,tv(n),n.group,n.counts?n.counts.join(' / ')+' episodes':''
 // Accent, dark background, texture and signature backdrop for each franchise.
 const themes={
  'alien-predator':['#a6e843','#080f0a','grid','tt0078748'],
- 'avatar-last-airbender':['#ffc16b','#101420','mist','tt0417299'],
+ 'avatar-last-airbender':['#ffc16b','#101420','mist','tt9018736'],
  'conjuring':['#a0c2cf','#081114','mist','tt1457767'],
- 'dcau':['#fd7692','#120a16','dots','tt0103359'],
  'dceu':['#edc77f','#100f0e','grid','tt12361974'],
  'fast-and-furious':['#46ebd8','#051318','lines','tt1596343'],
  'final-destination':['#86bafc','#080d19','mist','tt0195714'],
@@ -240,7 +239,7 @@ function resumeInfo(play,compact=false){
 function setArtwork(image,sources){
  const paths=[...new Set(sources.filter(Boolean))]
  if(image.dataset.art===paths.join(' '))return
- if(image.complete&&image.naturalWidth&&!image.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(image.id==='scene'&&image.complete&&image.naturalWidth&&!image.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const old=image.cloneNode()
    old.removeAttribute('id')
    old.className='outgoing'
@@ -267,7 +266,7 @@ function backdrop(n,state,episode){
 }
 function brandMark(p){
  const main={
-  mcu:'Marvel',starwars:'Star Wars',dceu:'DC',dcau:'DC', 'alien-predator':'Alien × Predator',
+  mcu:'Marvel',starwars:'Star Wars',dceu:'DC', 'alien-predator':'Alien × Predator',
   'middle-earth':'Middle-earth',monsterverse:'MonsterVerse',arrowverse:'Arrowverse',
   'james-bond':'007', 'power-universe':'Power', 'walking-dead':'The Walking Dead'
  }[p.id]
@@ -889,11 +888,11 @@ function renderStory(){
  $('#returnOrder').href=watchURL(franchise)
  const notes={
    starwars:'BBY and ABY count years before and after the Battle of Yavin.',
-   'middle-earth':'TA means Third Age. The animated adaptations form their own track.',
+   'middle-earth':'TA means Third Age. The Rings of Power takes place in the Second Age.',
    'walking-dead':'Dates are approximate, especially around the time jumps.',
    'power-universe':'Where the shows overlap without clear dates, the timeline follows crossover events.',
    'game-of-thrones':'AC counts years after Aegon’s Conquest.',
-   'avatar-last-airbender':'AG counts years after the Air Nomad genocide.',
+   'avatar-last-airbender':'The film and the series tell separate versions of Aang’s story.',
    godfather:'Part II begins earliest and also continues Michael’s story after the first film.'
  }
  $('#eraGuide').textContent=(notes[franchise.id]||'')+' Story settings are approximate. Episodes share a season or era when exact dates are unknown.'

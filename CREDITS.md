@@ -1,12 +1,12 @@
 # Credit indicators
 
-The app shows spoiler-free timing information. Some sources linked below reveal plot details. A bonus can be a story scene, an audio cue, outtakes, footage or a teaser. Different cuts can have different extras. The Endgame label is for the original theatrical release. Killer of Killers reflects the updated streaming version.
+The app shows spoiler-free timing information. Some sources linked below reveal plot details. A bonus can be a story scene, an audio cue, outtakes, footage or a teaser. Different cuts can have different extras. The Endgame label is for the original theatrical release.
 
 Watchpath stores these labels in `story.json` and makes no live requests to a credit database. A missing label means no decision has been recorded. The app displays **Credits unverified** for these films in their details.
 
 ## Selected episodes
 
-See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_and_post-credits_scenes_in_the_Marvel_Cinematic_Universe) for WandaVision, The Falcon and the Winter Soldier, Loki, What If…?, Hawkeye, Moon Knight, Ms. Marvel and She-Hulk. For Star Wars see [Andor S01E12](https://www.gamesradar.com/andor-post-credits-scene-spoilers-death-star-wars/) and [The Mandalorian S02E08](https://www.deseret.com/entertainment/2020/12/18/22188580/star-wars-mandalorian-end-credits-scene/).
+See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_and_post-credits_scenes_in_the_Marvel_Cinematic_Universe) for WandaVision, The Falcon and the Winter Soldier, Loki, Hawkeye, Moon Knight, Ms. Marvel and She-Hulk. For Star Wars see [Andor S01E12](https://www.gamesradar.com/andor-post-credits-scene-spoilers-death-star-wars/) and [The Mandalorian S02E08](https://www.deseret.com/entertainment/2020/12/18/22188580/star-wars-mandalorian-end-credits-scene/).
 
 ## Films
 
@@ -26,15 +26,12 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Alien & Predator | Predator (1987) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/predator-1987/) |
 | Alien & Predator | Predator 2 (1990) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/predator/predator-2/) |
 | Alien & Predator | Predator: Badlands (2025) | No bonus reported | [aftercredits.com](https://aftercredits.com/2025/11/predator-badlands-2025/) |
-| Alien & Predator | Predator: Killer of Killers (2025) | After | [avpgalaxy.net](https://www.avpgalaxy.net/2025/07/25/spoilers-new-extended-ending-for-predator-killer-of-killers/) |
 | Alien & Predator | Predators (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/predators-2010/) |
 | Alien & Predator | Prey (2022) | During | [denofgeek.com](https://www.denofgeek.com/movies/prey-post-credits-scene-explained/) |
 | Alien & Predator | Prometheus (2012) | After | [aftercredits.com](https://aftercredits.com/2012/06/prometheus-2012/) |
 | Alien & Predator | The Predator (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/09/predator-the-2018/) |
-| Avatar: The Last Airbender | Avatar Aang: The Last Airbender (2026) | No bonus reported | [tldrmoviereviews.com](https://tldrmoviereviews.com/2026/08/15/avatar-aang-the-last-airbender-movie-review/) |
 | Avatar: The Last Airbender | The Last Airbender (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/07/last-airbender-the-2010/) |
 | Breaking Bad | El Camino: A Breaking Bad Movie (2019) | No bonus reported | [thewrap.com](https://www.thewrap.com/does-el-camino-a-breaking-bad-movie-have-a-post-credits-scene/) |
-| DC Animated Universe | Batman: Mask of the Phantasm (1993) | No bonus reported | [fametown.com](https://fametown.com/en/movie/batman-mask-of-the-phantasm-1993/) |
 | DC Extended Universe | Aquaman (2018) | During | [aftercredits.com](https://aftercredits.com/2018/12/aquaman-2018/) |
 | DC Extended Universe | Aquaman and the Lost Kingdom (2023) | During | [aftercredits.com](https://aftercredits.com/2023/12/aquaman-and-the-lost-kingdom-2023/) |
 | DC Extended Universe | Batman v Superman: Dawn of Justice (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2016/03/batman-v-superman-dawn-of-justice-2016/) |
@@ -51,6 +48,11 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | DC Extended Universe | Wonder Woman (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/06/wonder-woman-2017/) |
 | DC Extended Universe | Wonder Woman 1984 (2020) | During | [aftercredits.com](https://aftercredits.com/2020/12/wonder-woman-1984-2020/) |
 | DC Extended Universe | Zack Snyder's Justice League (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/03/zack-snyders-justice-league-2021/) |
+| Dune | Dune (1984) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/dune/dune-1984/) |
+| Dune | Dune (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/10/dune-2021/) |
+| Dune | Dune: Part Three (2026) | No bonus reported | [epicstream.com](https://epicstream.com/article/does-dune-part-3-have-a-post-credits-scene) |
+| Dune | Dune: Part Two (2024) | No bonus reported | [aftercredits.com](https://aftercredits.com/2024/02/dune-part-two-2024/) |
+| Fargo | Fargo (1996) | No bonus reported | [fametown.com](https://fametown.com/en/movie/fargo-1996/) |
 | Fast & Furious | 2 Fast 2 Furious (2003) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/03/2-fast-2-furious-2003/) |
 | Fast & Furious | F9 (2021) | During | [aftercredits.com](https://aftercredits.com/2021/06/f9-the-fast-saga-2021/) |
 | Fast & Furious | Fast & Furious (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/06/fast-furious-2009/) |
@@ -68,6 +70,10 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Final Destination | Final Destination 5 (2011) | During | [aftercredits.com](https://aftercredits.com/2011/08/final-destination-5-2011/) |
 | Final Destination | Final Destination Bloodlines (2025) | No bonus reported | [aftercredits.com](https://aftercredits.com/2025/05/final-destination-bloodlines-2025/) |
 | Final Destination | The Final Destination (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/06/final-destination-the-2009/) |
+| Hannibal Lecter | Hannibal (2001) | Audio after | [aftercredits.com](https://aftercredits.com/2011/08/hannibal-2001/) |
+| Hannibal Lecter | Hannibal Rising (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/06/hannibal-rising-2007/) |
+| Hannibal Lecter | Manhunter (1986) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/manhunter-1986/) |
+| Hannibal Lecter | The Silence of the Lambs (1991) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/silence-of-the-lambs-the-1991/) |
 | Harry Potter | Fantastic Beasts and Where to Find Them (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2016/11/fantastic-beasts-find-2016/) |
 | Harry Potter | Fantastic Beasts: The Crimes of Grindelwald (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/11/fantastic-beasts-the-crimes-of-grindelwald-2018/) |
 | Harry Potter | Fantastic Beasts: The Secrets of Dumbledore (2022) | No bonus reported | [aftercredits.com](https://aftercredits.com/2022/04/fantastic-beasts-the-secrets-of-dumbledore-2022/) |
@@ -177,14 +183,12 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Marvel Cinematic Universe | Thor: The Dark World (2013) | During and after | [aftercredits.com](https://aftercredits.com/2013/11/thor-the-dark-world-2013/) |
 | Marvel Cinematic Universe | Thunderbolts* (2025) | During and after | [aftercredits.com](https://aftercredits.com/2025/05/thunderbolts-2025/) |
 | Marvel Cinematic Universe | Werewolf by Night (2022) | No bonus reported | [thewrap.com](https://www.thewrap.com/werewolf-by-night-credits-scene-explained/) |
-| Middle-earth | The Hobbit (1977) | No bonus reported | [fametown.com](https://fametown.com/en/movie/the-hobbit-1977/) |
 | Middle-earth | The Hobbit: An Unexpected Journey (2012) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/12/hobbit-an-unexpected-journey-the-2012/) |
 | Middle-earth | The Hobbit: The Battle of the Five Armies (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/12/hobbit-battle-five-armies-2014/) |
 | Middle-earth | The Hobbit: The Desolation of Smaug (2013) | No bonus reported | [aftercredits.com](https://aftercredits.com/2013/12/hobbit-the-desolation-of-smaug-the-2013/) |
 | Middle-earth | The Lord of the Rings: The Fellowship of the Ring (2001) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
 | Middle-earth | The Lord of the Rings: The Return of the King (2003) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
 | Middle-earth | The Lord of the Rings: The Two Towers (2002) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/lord-of-the-rings-recap/) |
-| Middle-earth | The Lord of the Rings: The War of the Rohirrim (2024) | During | [aftercredits.com](https://aftercredits.com/2024/12/the-lord-of-the-rings-the-war-of-the-rohirrim-2024/) |
 | Mission: Impossible | Mission: Impossible (1996) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/mission-impossible-recap/) |
 | Mission: Impossible | Mission: Impossible - Dead Reckoning Part One (2023) | After | [aftercredits.com](https://aftercredits.com/2023/07/mission-impossible-dead-reckoning-part-one-2023/) |
 | Mission: Impossible | Mission: Impossible - Fallout (2018) | No bonus reported | [aftercredits.com](https://aftercredits.com/2018/07/mission-impossible-fallout-2018/) |
@@ -198,6 +202,12 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | MonsterVerse | Godzilla X Kong: The New Empire (2024) | No bonus reported | [aftercredits.com](https://aftercredits.com/2024/03/godzilla-x-kong-the-new-empire-2024/) |
 | MonsterVerse | Godzilla: King of the Monsters (2019) | During and after | [aftercredits.com](https://aftercredits.com/2019/05/godzilla-king-of-the-monsters-2019/) |
 | MonsterVerse | Kong: Skull Island (2017) | During and after | [aftercredits.com](https://aftercredits.com/2017/03/kong-skull-island-2017/) |
+| Paranormal Activity | Paranormal Activity (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/paranormal-activity-2007/) |
+| Paranormal Activity | Paranormal Activity 2 (2010) | During | [aftercredits.com](https://aftercredits.com/2011/10/paranormal-activity-2-2010/) |
+| Paranormal Activity | Paranormal Activity 3 (2011) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/10/paranormal-activity-3-2011/) |
+| Paranormal Activity | Paranormal Activity 4 (2012) | After | [aftercredits.com](https://aftercredits.com/2012/10/paranormal-activity-4-2012/) |
+| Paranormal Activity | Paranormal Activity: The Ghost Dimension (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/10/paranormal-activity-the-ghost-dimension-2015/) |
+| Paranormal Activity | Paranormal Activity: The Marked Ones (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/01/paranormal-activity-the-marked-ones-2014/) |
 | Planet of the Apes | Battle for the Planet of the Apes (1973) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/planet-of-the-apes/battle-for-the-planet-of-the-apes/) |
 | Planet of the Apes | Beneath the Planet of the Apes (1970) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/planet-of-the-apes/beneath-the-planet-of-the-apes/) |
 | Planet of the Apes | Conquest of the Planet of the Apes (1972) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/planet-of-the-apes/conquest-of-the-planet-of-the-apes/) |
@@ -211,12 +221,9 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Resident Evil | Resident Evil (2002) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/resident-evil/resident-evil-2002/) |
 | Resident Evil | Resident Evil: Afterlife (2010) | During | [aftercredits.com](https://aftercredits.com/2011/08/resident-evil-afterlife-2010/) |
 | Resident Evil | Resident Evil: Apocalypse (2004) | During | [ordertowatch.com](https://ordertowatch.com/guides/resident-evil-recap/) |
-| Resident Evil | Resident Evil: Death Island (2023) | No bonus reported | [fametown.com](https://fametown.com/en/movie/resident-evil-death-island-2023/) |
-| Resident Evil | Resident Evil: Degeneration (2008) | No bonus reported | [fametown.com](https://fametown.com/en/movie/resident-evil-degeneration-2008/) |
 | Resident Evil | Resident Evil: Extinction (2007) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/resident-evil-extinction-2007/) |
 | Resident Evil | Resident Evil: Retribution (2012) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/09/resident-evil-retribution-2012/) |
 | Resident Evil | Resident Evil: The Final Chapter (2016) | After | [aftercredits.com](https://aftercredits.com/2017/01/resident-evil-final-chapter-2016/) |
-| Resident Evil | Resident Evil: Vendetta (2017) | No bonus reported | [fametown.com](https://fametown.com/en/movie/resident-evil-vendetta-2017/) |
 | Saw | Jigsaw (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/10/jigsaw-2017/) |
 | Saw | Saw (2004) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/saw-2004/) |
 | Saw | Saw 3D (2010) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/saw-3d-2010/) |
@@ -249,13 +256,14 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Star Wars | Star Wars: Episode IV - A New Hope (1977) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/star-wars-recap/) |
 | Star Wars | Star Wars: Episode V - The Empire Strikes Back (1980) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/empire-strikes-back-the-1980/) |
 | Star Wars | Star Wars: Episode VI - Return of the Jedi (1983) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/guides/star-wars-recap/) |
-| Star Wars | Star Wars: The Clone Wars (2008) | After | [aftercredits.com](https://aftercredits.com/2013/12/star-wars-the-clone-wars-2008/) |
 | Star Wars | Star Wars: The Force Awakens (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/12/star-wars-the-force-awakens-2015/) |
 | Star Wars | Star Wars: The Last Jedi (2017) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/12/star-wars-last-jedi-2017/) |
 | Star Wars | Star Wars: The Rise of Skywalker (2019) | No bonus reported | [aftercredits.com](https://aftercredits.com/2019/12/star-wars-the-rise-of-skywalker-2019/) |
 | Star Wars | The Mandalorian and Grogu (2026) | No bonus reported | [aftercredits.com](https://aftercredits.com/2026/05/star-wars-the-mandalorian-and-grogu-2026/) |
 | Stargate | Stargate (1994) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/stargate-1994/) |
 | Stargate | Stargate: Continuum (2008) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/stargate/stargate-continuum/) |
+| Ted | Ted (2012) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/06/ted-2012/) |
+| Ted | Ted 2 (2015) | After | [aftercredits.com](https://aftercredits.com/2015/06/ted-2-2015/) |
 | Terminator | Terminator 2: Judgment Day (1991) | No bonus reported | [mediastinger.com](https://mediastinger.com/terminator-2-judgment-day-1991-no-extras-during-or-after-the-credits/) |
 | Terminator | Terminator 3: Rise of the Machines (2003) | No bonus reported | [ordertowatch.com](https://ordertowatch.com/terminator/terminator-3-rise-of-the-machines/) |
 | Terminator | Terminator Genisys (2015) | During | [aftercredits.com](https://aftercredits.com/2015/06/terminator-genisys-2015/) |
@@ -282,21 +290,24 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | The Hunger Games | The Hunger Games: Mockingjay - Part 2 (2015) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/11/hunger-games-mockingjay-part-2-the-2015/) |
 | The Hunger Games | The Hunger Games: Sunrise on the Reaping (2026) | No bonus reported | [aftercredits.com](https://aftercredits.com/2026/11/hunger-games-sunrise-on-the-reaping-the-2026/) |
 | The Hunger Games | The Hunger Games: The Ballad of Songbirds & Snakes (2023) | No bonus reported | [aftercredits.com](https://aftercredits.com/2023/11/hunger-games-the-ballad-of-songbirds-snakes-the-2023/) |
-| The Matrix | The Animatrix (2003) | No bonus reported | [fametown.com](https://fametown.com/en/movie/the-animatrix-2003/) |
 | The Matrix | The Matrix (1999) | After | [aftercredits.com](https://aftercredits.com/2019/09/matrix-the-1999/) |
 | The Matrix | The Matrix Reloaded (2003) | After | [aftercredits.com](https://aftercredits.com/2013/03/matrix-reloaded-the-2003/) |
 | The Matrix | The Matrix Resurrections (2021) | After | [aftercredits.com](https://aftercredits.com/2021/12/matrix-resurrections-the-2021/) |
 | The Matrix | The Matrix Revolutions (2003) | After | [aftercredits.com](https://aftercredits.com/2013/03/matrix-reloaded-the-2003/) |
+| The Omen | Damien: Omen II (1978) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/01/damien-omen-ii-1978/) |
+| The Omen | The Final Conflict (1981) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/01/final-conflict-1981/) |
+| The Omen | The First Omen (2024) | No bonus reported | [aftercredits.com](https://aftercredits.com/2024/04/first-omen-the-2024/) |
+| The Omen | The Omen (1976) | No bonus reported | [aftercredits.com](https://aftercredits.com/2015/01/omen-1976/) |
 | The Purge | The First Purge (2018) | During | [aftercredits.com](https://aftercredits.com/2018/07/first-purge-the-2018/) |
 | The Purge | The Forever Purge (2021) | No bonus reported | [aftercredits.com](https://aftercredits.com/2021/07/forever-purge-the-2021/) |
 | The Purge | The Purge (2013) | During | [aftercredits.com](https://aftercredits.com/2013/06/purge-the-2013/) |
 | The Purge | The Purge: Anarchy (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/07/purge-anarchy-2014/) |
 | The Purge | The Purge: Election Year (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2016/07/purge-election-year-2016/) |
 | The Sopranos | The Many Saints of Newark (2021) | During | [aftercredits.com](https://aftercredits.com/2021/10/many-saints-of-newark-the-2021/) |
-| The Witcher | The Witcher: Sirens of the Deep (2025) | No bonus reported | [whatsafterthemovie.com](https://www.whatsafterthemovie.com/movies/the-witcher-sirens-of-the-deep) |
+| The Thing | The Thing (1982) | No bonus reported | [aftercredits.com](https://aftercredits.com/2013/02/thing-the-1982/) |
+| The Thing | The Thing (2011) | During | [aftercredits.com](https://aftercredits.com/2011/10/thing-the-2011/) |
 | Transformers | Bumblebee (2018) | During | [aftercredits.com](https://aftercredits.com/2018/12/bumblebee-2018/) |
 | Transformers | Transformers (2007) | During | [aftercredits.com](https://aftercredits.com/2011/11/transformers-2007/) |
-| Transformers | Transformers One (2024) | During and after | [aftercredits.com](https://aftercredits.com/2024/09/transformers-one-2024/) |
 | Transformers | Transformers: Age of Extinction (2014) | No bonus reported | [aftercredits.com](https://aftercredits.com/2014/06/transformers-age-extinction-2014/) |
 | Transformers | Transformers: Dark of the Moon (2011) | During | [aftercredits.com](https://aftercredits.com/2011/07/transformers-dark-of-the-moon-2011/) |
 | Transformers | Transformers: Revenge of the Fallen (2009) | During | [aftercredits.com](https://aftercredits.com/2011/11/transformers-revenge-of-the-fallen-2009/) |
@@ -307,6 +318,9 @@ See the [Marvel credit scene index](https://en.wikipedia.org/wiki/Mid-credits_an
 | Underworld | Underworld: Blood Wars (2016) | No bonus reported | [aftercredits.com](https://aftercredits.com/2017/01/underworld-blood-wars-2016/) |
 | Underworld | Underworld: Evolution (2006) | No bonus reported | [aftercredits.com](https://aftercredits.com/2012/10/underworld-evolution-2006/) |
 | Underworld | Underworld: Rise of the Lycans (2009) | No bonus reported | [aftercredits.com](https://aftercredits.com/2011/11/underworld-rise-of-the-lycans-2009/) |
+| X Trilogy | MaXXXine (2024) | During and after | [aftercredits.com](https://aftercredits.com/2024/07/maxxxine-2024/) |
+| X Trilogy | Pearl (2022) | During and after | [aftercredits.com](https://aftercredits.com/2022/09/pearl-2022/) |
+| X Trilogy | X (2022) | After | [aftercredits.com](https://aftercredits.com/2022/03/x-2022/) |
 | X-Men | Dark Phoenix (2019) | No bonus reported | [aftercredits.com](https://aftercredits.com/2019/06/dark-phoenix-2019/) |
 | X-Men | Deadpool & Wolverine (2024) | During and after | [aftercredits.com](https://aftercredits.com/2024/07/deadpool-wolverine-2024/) |
 | X-Men | Deadpool (2016) | During and after | [aftercredits.com](https://aftercredits.com/2016/02/deadpool-2016/) |

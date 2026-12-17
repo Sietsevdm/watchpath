@@ -82,7 +82,7 @@ export function enrich(pack,data,guide={}){
     }
     state.left=state.done?0:remaining
     const next=list.find(e=>!e.done)||list[0]
-    const season=next?.id.split('.')[0]||(n.base?Math.floor(n.from/100):n.seasons?.[0]||1)
+    const season=next?.id.split('.')[0]||(n.base?Math.floor(n.from/100):n.seasons?.[0]??1)
     state.season=season
     state.poster=next?.poster
     state.cover=poster(n,season)

@@ -118,14 +118,13 @@ h2,h3{margin:0}
 .tick{position:absolute;background:var(--accent);color:var(--contrast);width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 0 0 3px var(--base);top:-7px;right:-7px;z-index:2}
 .ribbon{color:var(--contrast);background:var(--accent);letter-spacing:1.4px;line-height:1;font-size:13px;position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);white-space:nowrap;padding:6px 11px;border-radius:4px}
 .road .node{height:208px;display:flex;align-items:center;gap:24px}
-.road .node:nth-of-type(even){flex-direction:row-reverse}
+.road .node:nth-of-type(even){flex-direction:row-reverse;--poster-angle:4deg}
 .road .node:nth-of-type(even) .nodeText{text-align:right}
 .road .node:nth-of-type(even) .nodeLabel,.road .node:nth-of-type(even) .credits{justify-content:flex-end}
 .road .node:nth-of-type(odd){padding-left:calc(27% - 53px)}
 .road .node:nth-of-type(even){padding-right:calc(27% - 53px)}
-.road .cover{width:106px;flex:none;transform:rotate(-4deg)}
-.road .node:nth-of-type(even) .cover{transform:rotate(4deg)}
-.road .cover:hover{transform:rotate(0) scale(1.03)}
+.road .cover{width:106px;flex:none;transform:rotate(var(--poster-angle,-4deg))}
+.road .cover:is(:hover,:focus-visible){transform:rotate(0) scale(1.03)}
 .road .seen .cover:before{border:2px solid var(--accent)}
 .nodeTitle{display:block;font-size:clamp(22px,2.1vw,33px);letter-spacing:.1px;line-height:1.1;margin:7px 0 10px;text-align:inherit}
 .nodeText{max-width:58%;min-width:0}
@@ -380,9 +379,8 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 /* Cinematic homepage */
 .landing{--base:#090b10}
 .landing .brand svg{color:#ff4e54}
-.landing .head{height:83px}
 #homeNav{display:flex;margin-left:20px}
-#home .wrap,.landing .head{width:min(89%,1500px)}
+#home .wrap,.head{width:min(89%,1500px)}
 #homeStatus{margin-top:-28px;margin-bottom:32px;font-size:13px;color:#c5c8cf}
 #homeStatus:empty{display:none}
 #results a{display:block;color:white;text-decoration:none;padding:10px}
@@ -402,11 +400,9 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .title h2{color:white}
 @media(max-width:1050px){
   #homeNav{margin-left:0;gap:14px}
-  .landing .head{gap:12px;width:92%}
-  .landing #viewer span{display:none}
+  .head{width:92%}
 }
 @media(max-width:740px){
- .landing .head{height:64px;gap:8px}
  #home .wrap{width:91%}
  #home .actions{flex-wrap:nowrap}
  #home .actions a{white-space:normal}
@@ -527,7 +523,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home .starwars{color:#ffdc55;letter-spacing:-.06em;font-family:Impact,sans-serif}
 #home .emblem.mcu{letter-spacing:-.045em;font-size:min(11cqw,38px)}
 #home .land .mcu{width:auto;height:auto;background:#d9222a;padding:3px 6px;font-size:min(6cqw,32px)}
-#home .land .dcau,#home .land .dceu{border:3px solid white;padding:4px;aspect-ratio:1;border-radius:50%;width:auto;height:auto}
+#home .land .dceu{border:3px solid white;padding:4px;aspect-ratio:1;border-radius:50%;width:auto;height:auto}
 #home .land .james-bond{font-style:italic;font-size:min(10cqw,42px)}
 .seasonTag{position:absolute;bottom:7px;left:6px;border-radius:4px;background:#090a0cdc;padding:3px 6px;font:800 14px/1.2 var(--big);letter-spacing:1px;color:#fff}
 .next .seasonTag{bottom:15px}
@@ -557,7 +553,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
  #home .episode{font-size:18px}
 }
 @media(prefers-reduced-motion:no-preference){
- .arrive .hero,.arrive #chapters,.landing #home{animation:appear .38s ease-out both}
+ .arrive #chapters,.landing #home{animation:appear .38s ease-out both}
  .track .lit{animation:illuminate 1.15s ease-out both;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--accent))}
  .tick{animation:checkIn .36s ease-out both}
  @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -582,9 +578,9 @@ body[data-font] #pick{font-size:16px}
 body[data-font=future] #pick{font-size:13px}
 body[data-font=classic] #pick{font-size:14px}
 body[data-font=future] .hero h1,body[data-font=classic] .hero h1{font-size:clamp(30px,4vw,64px);overflow-wrap:anywhere}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:90px;scrollbar-gutter:stable}
 header{position:fixed;z-index:10;background:linear-gradient(#06080df5,#07090ce0);backdrop-filter:blur(19px);border-bottom:1px solid #ffffff0f}
-.head,.landing .head{height:68px;gap:21px}
+.head{height:68px;gap:21px}
 #homeNav{display:flex;gap:24px;margin-left:12px}
 #homeNav a,#homeNav #settingsLink{display:inline-flex;align-items:center;gap:6px;padding:8px 0;color:#bdc0cc;white-space:nowrap;font-size:14px}
 #homeNav a:first-child:after{display:none}
@@ -604,11 +600,10 @@ header{position:fixed;z-index:10;background:linear-gradient(#06080df5,#07090ce0)
 #storyMeta .extra:not(.none,.unknown){border:1px solid currentColor;padding:3px 7px;border-radius:4px}
 .road .node{height:235px}
 .node .extra{margin-top:5px}
-#home .outgoing,.hero .outgoing{position:absolute;right:0;top:0;width:85%;height:100%;object-fit:cover;object-position:55% 26%;z-index:-3;transition:opacity .8s;pointer-events:none}
-#home .outgoing{z-index:-2;width:79%;object-position:50% 12%}
+#home .outgoing{position:absolute;right:0;top:0;width:79%;height:100%;object-fit:cover;object-position:50% 12%;z-index:-2;transition:opacity .8s;pointer-events:none}
 .outgoing.fade{opacity:0}
 @media(prefers-reduced-motion:no-preference){
- .backdrop,#scene{animation:drift 26s ease-in-out infinite alternate}
+ #scene{animation:drift 26s ease-in-out infinite alternate}
  @keyframes drift{from{transform:scale(1.015)}to{transform:scale(1.085) translate(-1.1%,.7%)}}
  .browsing #browse,.historyView #timeline{animation:appear .38s ease-out}
 }
@@ -682,7 +677,7 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 .storyRow details :is(div,button){font-size:14px;border-top:1px solid #ffffff13}
 .storyRow details time{font-size:13px}
 @media(max-width:1140px){
- .head,.landing .head{gap:12px}
+ .head{gap:12px}
  #homeNav{margin-left:0;gap:16px}
  #viewer span{display:none}
  #collection{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -695,17 +690,16 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
  body{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
  html{scroll-padding-bottom:85px}
  #toast{bottom:86px}
- .head,.landing .head{height:60px}
+ .head{height:60px}
  .catalogHead{align-items:flex-start;flex-direction:column}
  #collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
  #browse,#timeline{padding-top:91px}
 }
 @media(max-width:760px){
- .head,.landing .head{gap:6px}
+ .head{gap:6px}
  #pick{position:static;max-width:38vw;gap:2px}
  body[data-font] #pick{font:600 12px system-ui}
  .road .node{height:206px}
- .hero .outgoing{width:100%;height:308px;object-position:center 25%}
  #home .outgoing{width:100%;height:340px;object-position:55% center}
  .pills button{padding:6px 11px;font-size:13px}
  .collectionCard strong{font-size:14px}

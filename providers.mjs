@@ -202,17 +202,24 @@ async function episodes(a,id,seasons){
   }
   return rows
 }
+function catalogEpisode(n,id){
+  const canonical=n.episodeAliases?.[id]||id
+  return n.excludeEpisodes?.includes(canonical)?null:canonical
+}
 export async function collect(a,nodes){
   if(!a.cache||a.cache.until<Date.now())a.cache={until:Date.now()+300000,index:await library(a),shows:new Map()}
   const {index,shows}=a.cache
   const result={},links={},movies={},images={}
   for(const n of nodes){
     const tv=n.type!=='movie'
-    const ids=['imdb://'+n.imdb,...(n.tmdb?['tmdb://'+n.tmdb]:[]),...(n.tvdb?['tvdb://'+n.tvdb]:[])]
-    const matches=ids.map(id=>index.get(Number(tv)+id)).find(Boolean)
+    // Some libraries file a standalone prequel as specials of the main show.
+    const lookup=source=>['imdb','tmdb','tvdb'].filter(k=>source[k])
+      .map(k=>index.get(Number(tv)+k+'://'+source[k])).find(Boolean)
+    const direct=lookup(n)
+    const source=direct?n:n.alternate
+    const matches=direct||(source&&lookup(source))
     if(!matches)continue
-    const first=matches.keys().next().value
-    links[n.key]=titleLink(a,first)
+    if(direct)links[n.key]=titleLink(a,matches.keys().next().value)
     if(!tv){
       const versions=[...matches].sort((a,b)=>b[1].stream.position-a[1].stream.position)
       const played=versions.find(([,m])=>m.played)
@@ -224,17 +231,19 @@ export async function collect(a,nodes){
     const rows=[]
     for(const key of matches.keys()){
       // Plex returns every season in a single paginated feed.
-      const seasons=a.provider==='Plex'?undefined:n.seasons
+      const seasons=a.provider==='Plex'?undefined:source.seasons
       const k=JSON.stringify([key,seasons])
       if(!shows.has(k))shows.set(k,await episodes(a,key,seasons))
       for(const row of shows.get(k)){
-        const season=Number(row[0].split('.')[0])
-        if(n.seasons?.length?n.seasons.includes(season):season!==0){
-          if(!rows.length||row[1])links[n.key]=titleLink(a,key)
-          const stream={...row[4]}
-          for(const field of ['poster','still','background'])stream[field]=artwork(a,images,stream[field])
-          rows.push([...row.slice(0,4),stream])
-        }
+        const [season,episode]=row[0].split('.').map(Number)
+        if(source.seasons?.length?!source.seasons.includes(season):season===0)continue
+        if(source.lastEpisode&&(episode<1||episode>source.lastEpisode))continue
+        const id=catalogEpisode(n,direct?row[0]:n.seasons[0]+'.'+episode)
+        if(!id)continue
+        if(!rows.length||row[1])links[n.key]=titleLink(a,key)
+        const stream={...row[4]}
+        for(const field of ['poster','still','background'])stream[field]=artwork(a,images,stream[field])
+        rows.push([id,...row.slice(1,4),stream])
       }
     }
     result[n.key]=rows
@@ -247,9 +256,14 @@ export function combine(nodes,results){
   results.sort((a,b)=>a.provider.localeCompare(b.provider))
   for(const n of nodes){
     links[n.key]=Object.fromEntries(results.filter(r=>r.links[n.key]).map(r=>[r.provider,r.links[n.key]]))
-    const values=results.map(r=>r.items[n.key])
-    const contributors=results.filter(({items})=>{
-      const value=items[n.key]
+    // A saved snapshot can predate an episode's removal from the catalog.
+    const values=results.map(r=>{
+      const value=r.items[n.key]
+      if(!Array.isArray(value)||(!n.excludeEpisodes&&!n.episodeAliases))return value
+      return value.map(([id,...rest])=>[catalogEpisode(n,id),...rest]).filter(([id])=>id)
+    })
+    const contributors=results.filter((_,i)=>{
+      const value=values[i]
       return value===true || (Array.isArray(value)&&value.some(([,played])=>played))
     })
     if(contributors.length)sources[n.key]=contributors.map(r=>r.provider)
@@ -260,8 +274,8 @@ export function combine(nodes,results){
       continue
     }
     const all=new Set(),done=new Set(),episodesById=new Map()
-    for(const {provider,items,machineIdentifier} of results){
-      for(const [id,played,key,title,stream] of items[n.key]||[]){
+    for(const [i,{provider,machineIdentifier}] of results.entries()){
+      for(const [id,played,key,title,stream] of values[i]||[]){
         all.add(id)
         if(played)done.add(id)
         // Previously cached rows may lack their provider ID until refreshed.

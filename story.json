@@ -643,71 +643,6 @@
       }
     }
   },
-  "narcos": {
-    "font": "bold",
-    "dates": {
-      "tt2707408-1": "1970s–1992",
-      "tt2707408-2": "1992–93",
-      "tt2707408-3": "1990s · Cali",
-      "tt8714904-1": "1980–85",
-      "tt8714904-2": "1985–89",
-      "tt8714904-3": "1990s · Juárez"
-    },
-    "tracks": {
-      "tt2707408-1": "Colombia",
-      "tt2707408-2": "Colombia",
-      "tt2707408-3": "Colombia",
-      "tt8714904-1": "Mexico",
-      "tt8714904-2": "Mexico",
-      "tt8714904-3": "Mexico"
-    },
-    "episodes": {
-      "tt2707408-1": [
-        [
-          101,
-          102,
-          "1970s–80s"
-        ],
-        [
-          103,
-          107,
-          "1980s"
-        ],
-        [
-          108,
-          110,
-          "1990–92"
-        ]
-      ]
-    },
-    "events": [
-      [
-        "tt2707408-1",
-        "tt8714904-1",
-        "Colombia and Guadalajara"
-      ]
-    ],
-    "seasons": {
-      "tt2707408-1": {
-        "1": 10
-      },
-      "tt2707408-2": {
-        "2": 10
-      },
-      "tt2707408-3": {
-        "3": 10
-      },
-      "tt8714904-1": {
-        "1": 10
-      },
-      "tt8714904-2": {
-        "2": 10
-      },
-      "tt8714904-3": {
-        "3": 10
-      }
-    }
-  },
   "quiet-place": {
     "font": "classic",
     "dates": {
@@ -766,7 +701,6 @@
       "falcon-winter-soldier": "2024",
       "loki-s1": "Outside time",
       "black-widow": "2016",
-      "what-if-s1": "Multiverse",
       "shang-chi": "2024",
       "eternals": "2024",
       "hawkeye": "2024",
@@ -784,18 +718,14 @@
       "secret-invasion": "c. 2026",
       "loki-s2": "Outside time",
       "the-marvels": "c. 2026",
-      "what-if-s2": "Multiverse",
       "echo": "2025",
       "deadpool-wolverine": "Multiverse",
       "agatha": "2026",
-      "what-if-s3": "Multiverse",
       "brave-new-world": "c. 2027",
       "daredevil-born-again-s1": "Late 2020s",
       "thunderbolts": "Late 2020s",
       "ironheart": "After Wakanda Forever",
       "fantastic-four": "1960s · Earth 828",
-      "eyes-of-wakanda": "Across centuries",
-      "marvel-zombies": "Alternate Earth",
       "wonder-man": "Late 2020s",
       "daredevil-born-again-s2": "Late 2020s",
       "punisher-one-last-kill": "Late 2020s",
@@ -851,7 +781,6 @@
       "daredevil-born-again-s1": "Earth 616",
       "thunderbolts": "Earth 616",
       "ironheart": "Earth 616",
-      "eyes-of-wakanda": "Earth 616",
       "wonder-man": "Earth 616",
       "daredevil-born-again-s2": "Earth 616",
       "punisher-one-last-kill": "Earth 616",
@@ -859,11 +788,7 @@
       "visionquest": "Earth 616",
       "loki-s1": "TVA",
       "loki-s2": "TVA",
-      "what-if-s1": "Multiverse",
-      "what-if-s2": "Multiverse",
       "deadpool-wolverine": "Multiverse",
-      "what-if-s3": "Multiverse",
-      "marvel-zombies": "Multiverse",
       "fantastic-four": "Earth 828"
     },
     "events": [
@@ -871,11 +796,6 @@
         "endgame",
         "loki-s1",
         "TVA branch"
-      ],
-      [
-        "loki-s1",
-        "what-if-s1",
-        "Multiverse"
       ],
       [
         "endgame",
@@ -892,9 +812,6 @@
       },
       "loki-s1": {
         "1": 6
-      },
-      "what-if-s1": {
-        "1": 9
       },
       "hawkeye": {
         "1": 6
@@ -914,29 +831,17 @@
       "loki-s2": {
         "2": 6
       },
-      "what-if-s2": {
-        "2": 9
-      },
       "echo": {
         "1": 5
       },
       "agatha": {
         "1": 9
       },
-      "what-if-s3": {
-        "3": 8
-      },
       "daredevil-born-again-s1": {
         "1": 9
       },
       "ironheart": {
         "1": 6
-      },
-      "eyes-of-wakanda": {
-        "1": 4
-      },
-      "marvel-zombies": {
-        "1": 4
       },
       "wonder-man": {
         "1": 8
@@ -992,7 +897,6 @@
       "falcon-winter-soldier@1.5": "mid",
       "falcon-winter-soldier@1.6": "mid",
       "loki-s1@1.4": "mid",
-      "what-if-s1@1.9": "mid",
       "hawkeye@1.6": "mid",
       "moon-knight@1.6": "mid",
       "ms-marvel@1.1": "mid",
@@ -1014,18 +918,9 @@
       "acolyte": "132 BBY",
       "phantom-menace": "32 BBY",
       "attack-of-the-clones": "22 BBY",
-      "clone-wars-movie": "22 BBY",
-      "clone-wars-s1-6": "22–19 BBY",
-      "clone-wars-s7": "19 BBY",
       "revenge-of-the-sith": "19 BBY",
-      "tales-of-the-jedi": "Republic era",
-      "bad-batch": "19–18 BBY",
-      "maul-shadow-lord": "c. 18 BBY",
-      "tales-of-the-empire": "Imperial era",
-      "tales-of-the-underworld": "Multiple eras",
       "solo": "13–10 BBY",
       "obi-wan-kenobi": "9 BBY",
-      "rebels": "5–1 BBY",
       "andor": "5–1 BBY",
       "rogue-one": "0 BBY",
       "a-new-hope": "0 BBY",
@@ -1038,7 +933,6 @@
       "skeleton-crew": "New Republic",
       "ahsoka": "New Republic",
       "mandalorian-and-grogu": "New Republic",
-      "resistance": "34–35 ABY",
       "force-awakens": "34 ABY",
       "last-jedi": "34 ABY",
       "rise-of-skywalker": "35 ABY"
@@ -1057,15 +951,6 @@
       "force-awakens": "Saga",
       "last-jedi": "Saga",
       "rise-of-skywalker": "Saga",
-      "clone-wars-movie": "Clone Wars",
-      "clone-wars-s1-6": "Clone Wars",
-      "clone-wars-s7": "Clone Wars",
-      "bad-batch": "Clone Wars",
-      "tales-of-the-jedi": "Anthologies",
-      "maul-shadow-lord": "Anthologies",
-      "tales-of-the-empire": "Anthologies",
-      "tales-of-the-underworld": "Anthologies",
-      "rebels": "Rebels",
       "andor": "Andor",
       "mandalorian-s1": "New Republic",
       "mandalorian-s2": "New Republic",
@@ -1073,8 +958,7 @@
       "mandalorian-s3": "New Republic",
       "skeleton-crew": "New Republic",
       "ahsoka": "New Republic",
-      "mandalorian-and-grogu": "New Republic",
-      "resistance": "Resistance"
+      "mandalorian-and-grogu": "New Republic"
     },
     "episodes": {
       "andor": [
@@ -1103,48 +987,9 @@
           212,
           "1 BBY"
         ]
-      ],
-      "rebels": [
-        [
-          101,
-          199,
-          "5–4 BBY"
-        ],
-        [
-          201,
-          299,
-          "4–3 BBY"
-        ],
-        [
-          301,
-          399,
-          "2 BBY"
-        ],
-        [
-          401,
-          499,
-          "1 BBY"
-        ]
-      ],
-      "resistance": [
-        [
-          101,
-          199,
-          "34 ABY"
-        ],
-        [
-          201,
-          299,
-          "34–35 ABY"
-        ]
       ]
     },
     "events": [
-      [
-        "andor@207-209",
-        "rebels@318-399",
-        "Mon Mothma’s escape"
-      ],
       [
         "andor@210-212",
         "rogue-one",
@@ -1159,53 +1004,14 @@
         "book-of-boba-fett",
         "mandalorian-s3",
         "Din Djarin returns"
-      ],
-      [
-        "resistance@101-119",
-        "force-awakens",
-        "The First Order"
       ]
     ],
     "seasons": {
       "acolyte": {
         "1": 8
       },
-      "clone-wars-s1-6": {
-        "1": 22,
-        "2": 22,
-        "3": 22,
-        "4": 22,
-        "5": 20,
-        "6": 13
-      },
-      "clone-wars-s7": {
-        "7": 12
-      },
-      "tales-of-the-jedi": {
-        "1": 6
-      },
-      "bad-batch": {
-        "1": 16,
-        "2": 16,
-        "3": 15
-      },
-      "maul-shadow-lord": {
-        "1": 10
-      },
-      "tales-of-the-empire": {
-        "1": 6
-      },
-      "tales-of-the-underworld": {
-        "1": 6
-      },
       "obi-wan-kenobi": {
         "1": 6
-      },
-      "rebels": {
-        "1": 13,
-        "2": 20,
-        "3": 21,
-        "4": 15
       },
       "andor": {
         "1": 12,
@@ -1228,16 +1034,11 @@
       },
       "ahsoka": {
         "1": 8
-      },
-      "resistance": {
-        "1": 20,
-        "2": 18
       }
     },
     "credits": {
       "phantom-menace": "audio",
       "attack-of-the-clones": "none",
-      "clone-wars-movie": "after",
       "revenge-of-the-sith": "none",
       "solo": "none",
       "rogue-one": "none",
@@ -1300,31 +1101,23 @@
       "rings-of-power-s1": "Second Age",
       "rings-of-power-s2": "Second Age",
       "rings-of-power-s3": "Second Age",
-      "war-of-the-rohirrim": "TA 2758–59",
       "unexpected-journey": "TA 2941",
       "desolation-of-smaug": "TA 2941",
       "battle-of-the-five-armies": "TA 2941",
       "fellowship-of-the-ring": "TA 3018",
       "two-towers": "TA 3019",
-      "return-of-the-king": "TA 3019",
-      "tt0077687": "TA 2941",
-      "tt0077869": "TA 3018–19",
-      "tt0079802": "TA 3019"
+      "return-of-the-king": "TA 3019"
     },
     "tracks": {
       "rings-of-power-s1": "Second Age",
       "rings-of-power-s2": "Second Age",
       "rings-of-power-s3": "Second Age",
-      "war-of-the-rohirrim": "Film saga",
       "unexpected-journey": "Film saga",
       "desolation-of-smaug": "Film saga",
       "battle-of-the-five-armies": "Film saga",
       "fellowship-of-the-ring": "Film saga",
       "two-towers": "Film saga",
-      "return-of-the-king": "Film saga",
-      "tt0077687": "Animated",
-      "tt0077869": "Animated",
-      "tt0079802": "Animated"
+      "return-of-the-king": "Film saga"
     },
     "seasons": {
       "rings-of-power-s1": {
@@ -1338,14 +1131,12 @@
       }
     },
     "credits": {
-      "war-of-the-rohirrim": "mid",
       "unexpected-journey": "none",
       "desolation-of-smaug": "none",
       "battle-of-the-five-armies": "none",
       "fellowship-of-the-ring": "none",
       "two-towers": "none",
-      "return-of-the-king": "none",
-      "tt0077687": "none"
+      "return-of-the-king": "none"
     }
   },
   "conjuring": {
@@ -1498,76 +1289,7 @@
       "jurassic-world-fallen-kingdom": "2018",
       "jurassic-world-dominion": "2022",
       "jurassic-world-rebirth": "2027",
-      "battle-at-big-rock": "2019",
-      "jurassic-world-camp-cretaceous-s1": "2015",
-      "jurassic-world-camp-cretaceous-s2": "2015",
-      "jurassic-world-camp-cretaceous-s3": "2015",
-      "jurassic-world-camp-cretaceous-s4": "2015–16",
-      "jurassic-world-camp-cretaceous-s5": "2016",
-      "jurassic-world-chaos-theory-s1": "c. 2022",
-      "jurassic-world-chaos-theory-s2": "c. 2022",
-      "jurassic-world-chaos-theory-s3": "c. 2022",
-      "jurassic-world-chaos-theory-s4": "c. 2022"
-    },
-    "tracks": {
-      "jurassic-park": "Films",
-      "the-lost-world-jurassic-park": "Films",
-      "jurassic-park-iii": "Films",
-      "jurassic-world": "Films",
-      "jurassic-world-fallen-kingdom": "Films",
-      "jurassic-world-dominion": "Films",
-      "jurassic-world-rebirth": "Films",
-      "battle-at-big-rock": "Films",
-      "jurassic-world-camp-cretaceous-s1": "Camp Cretaceous",
-      "jurassic-world-camp-cretaceous-s2": "Camp Cretaceous",
-      "jurassic-world-camp-cretaceous-s3": "Camp Cretaceous",
-      "jurassic-world-camp-cretaceous-s4": "Camp Cretaceous",
-      "jurassic-world-camp-cretaceous-s5": "Camp Cretaceous",
-      "jurassic-world-chaos-theory-s1": "Chaos Theory",
-      "jurassic-world-chaos-theory-s2": "Chaos Theory",
-      "jurassic-world-chaos-theory-s3": "Chaos Theory",
-      "jurassic-world-chaos-theory-s4": "Chaos Theory"
-    },
-    "events": [
-      [
-        "jurassic-world",
-        "jurassic-world-camp-cretaceous-s1",
-        "Isla Nublar"
-      ],
-      [
-        "jurassic-world-camp-cretaceous-s5",
-        "jurassic-world-chaos-theory-s1",
-        "Six years later"
-      ]
-    ],
-    "seasons": {
-      "jurassic-world-camp-cretaceous-s1": {
-        "1": 8
-      },
-      "jurassic-world-camp-cretaceous-s2": {
-        "2": 8
-      },
-      "jurassic-world-camp-cretaceous-s3": {
-        "3": 10
-      },
-      "jurassic-world-camp-cretaceous-s4": {
-        "4": 11
-      },
-      "jurassic-world-camp-cretaceous-s5": {
-        "5": 12
-      },
-      "jurassic-world-chaos-theory-s1": {
-        "1": 10
-      },
-      "jurassic-world-chaos-theory-s2": {
-        "2": 10
-      },
-      "jurassic-world-chaos-theory-s3": {
-        "3": 10
-      },
-      "jurassic-world-chaos-theory-s4": {
-        "4": 9
-      }
+      "battle-at-big-rock": "2019"
     },
     "credits": {
       "jurassic-park": "audio",
@@ -1583,68 +1305,25 @@
   "avatar-last-airbender": {
     "font": "classic",
     "dates": {
-      "atla-book-1": "99 AG",
-      "atla-book-2": "100 AG",
-      "atla-book-3": "100 AG",
       "the-last-airbender": "Aang era",
-      "korra-book-1": "170 AG",
-      "korra-book-2": "171 AG",
-      "korra-book-3": "171 AG",
-      "korra-book-4": "174 AG",
       "live-action-s1": "Aang era",
-      "live-action-s2": "Aang era",
-      "avatar-aang": "After the war",
-      "seven-havens-book-1": "After Korra"
-    },
-    "tracks": {
-      "atla-book-1": "Aang",
-      "atla-book-2": "Aang",
-      "atla-book-3": "Aang",
-      "avatar-aang": "Aang",
-      "the-last-airbender": "Live action",
-      "live-action-s1": "Live action",
-      "live-action-s2": "Live action",
-      "korra-book-1": "Korra",
-      "korra-book-2": "Korra",
-      "korra-book-3": "Korra",
-      "korra-book-4": "Korra",
-      "seven-havens-book-1": "Next Avatar"
+      "live-action-s2": "Aang era"
     },
     "seasons": {
-      "atla-book-1": {
-        "1": 20
-      },
-      "atla-book-2": {
-        "2": 20
-      },
-      "atla-book-3": {
-        "3": 21
-      },
-      "korra-book-1": {
-        "1": 12
-      },
-      "korra-book-2": {
-        "2": 14
-      },
-      "korra-book-3": {
-        "3": 13
-      },
-      "korra-book-4": {
-        "4": 13
-      },
       "live-action-s1": {
         "1": 8
       },
       "live-action-s2": {
         "2": 7
-      },
-      "seven-havens-book-1": {
-        "1": 13
       }
     },
     "credits": {
-      "the-last-airbender": "none",
-      "avatar-aang": "none"
+      "the-last-airbender": "none"
+    },
+    "tracks": {
+      "the-last-airbender": "Film",
+      "live-action-s1": "Series",
+      "live-action-s2": "Series"
     }
   },
   "startrek": {
@@ -1655,7 +1334,6 @@
       "short-treks": "Multiple eras",
       "strange-new-worlds": "2259 onward",
       "tos": "2265–69",
-      "tas": "2269–70",
       "motion-picture": "2270s",
       "wrath-of-khan": "2285",
       "search-for-spock": "2285",
@@ -1670,8 +1348,6 @@
       "first-contact": "2373 · 2063",
       "insurrection": "2375",
       "nemesis": "2379",
-      "lower-decks": "2380s",
-      "prodigy": "2383 onward",
       "picard": "2399–2402",
       "discovery-s3-5": "3188 onward",
       "starfleet-academy": "32nd century",
@@ -1685,7 +1361,6 @@
       "short-treks": "Prime",
       "strange-new-worlds": "Prime",
       "tos": "Prime",
-      "tas": "Prime",
       "motion-picture": "Prime",
       "wrath-of-khan": "Prime",
       "search-for-spock": "Prime",
@@ -1698,8 +1373,6 @@
       "first-contact": "Prime",
       "insurrection": "Prime",
       "nemesis": "Prime",
-      "lower-decks": "Prime",
-      "prodigy": "Prime",
       "picard": "Prime",
       "ds9": "Deep Space Nine",
       "voyager": "Voyager",
@@ -1757,10 +1430,6 @@
         "2": 26,
         "3": 24
       },
-      "tas": {
-        "1": 16,
-        "2": 6
-      },
       "tng": {
         "1": 26,
         "2": 22,
@@ -1787,17 +1456,6 @@
         "5": 26,
         "6": 26,
         "7": 26
-      },
-      "lower-decks": {
-        "1": 10,
-        "2": 10,
-        "3": 10,
-        "4": 10,
-        "5": 10
-      },
-      "prodigy": {
-        "1": 19,
-        "2": 20
       },
       "picard": {
         "1": 10,
@@ -1966,9 +1624,7 @@
       "deadpool-2": "Late 2010s",
       "dark-phoenix": "1992",
       "new-mutants": "Modern day",
-      "x-men-97": "1997",
-      "deadpool-wolverine": "2024 · multiverse",
-      "x-men-97-s2": "After 1997"
+      "deadpool-wolverine": "2024 · multiverse"
     },
     "tracks": {
       "x-men": "Original",
@@ -1984,9 +1640,7 @@
       "logan": "Revised",
       "deadpool-2": "Revised",
       "dark-phoenix": "Revised",
-      "new-mutants": "Revised",
-      "x-men-97": "Animated",
-      "x-men-97-s2": "Animated"
+      "new-mutants": "Revised"
     },
     "events": [
       [
@@ -2005,14 +1659,6 @@
         "Multiverse"
       ]
     ],
-    "seasons": {
-      "x-men-97": {
-        "1": 10
-      },
-      "x-men-97-s2": {
-        "2": 9
-      }
-    },
     "credits": {
       "x-men": "none",
       "last-stand": "after",
@@ -2054,7 +1700,6 @@
     "dates": {
       "the-boys-s1": "Late 2010s",
       "the-boys-s2": "After season 1",
-      "diabolical": "Anthology",
       "the-boys-s3": "After season 2",
       "gen-v-s1": "After season 3",
       "the-boys-s4": "After Gen V",
@@ -2067,7 +1712,6 @@
       "the-boys-s3": "The Boys",
       "the-boys-s4": "The Boys",
       "the-boys-s5": "The Boys",
-      "diabolical": "Diabolical",
       "gen-v-s1": "Gen V",
       "gen-v-s2": "Gen V"
     },
@@ -2095,9 +1739,6 @@
       "the-boys-s2": {
         "2": 8
       },
-      "diabolical": {
-        "1": 8
-      },
       "the-boys-s3": {
         "3": 8
       },
@@ -2124,8 +1765,7 @@
       "age-of-extinction": "Five years later",
       "the-last-knight": "After Extinction",
       "bumblebee": "1987",
-      "rise-of-the-beasts": "1994",
-      "transformers-one": "Ancient Cybertron"
+      "rise-of-the-beasts": "1994"
     },
     "tracks": {
       "transformers": "Original films",
@@ -2134,8 +1774,7 @@
       "age-of-extinction": "Original films",
       "the-last-knight": "Original films",
       "bumblebee": "Reboot",
-      "rise-of-the-beasts": "Reboot",
-      "transformers-one": "Animated"
+      "rise-of-the-beasts": "Reboot"
     },
     "credits": {
       "transformers": "mid",
@@ -2144,8 +1783,7 @@
       "age-of-extinction": "none",
       "the-last-knight": "mid",
       "bumblebee": "mid",
-      "rise-of-the-beasts": "mid",
-      "transformers-one": "both"
+      "rise-of-the-beasts": "mid"
     }
   },
   "dceu": {
@@ -2260,7 +1898,6 @@
       "the-predator": "2018",
       "prey": "1719",
       "alien-romulus": "2142",
-      "predator-killer-of-killers": "841–1942",
       "alien-earth": "2120",
       "predator-badlands": "Far future"
     },
@@ -2278,7 +1915,6 @@
       "predators": "Predator",
       "the-predator": "Predator",
       "prey": "Predator",
-      "predator-killer-of-killers": "Predator",
       "predator-badlands": "Predator",
       "avp": "AVP",
       "avp-requiem": "AVP"
@@ -2312,88 +1948,10 @@
       "alien-romulus": "none",
       "predator-badlands": "none",
       "prey": "mid",
-      "predator-killer-of-killers": "after",
       "aliens": "audio",
       "predator-2": "none",
       "alien-resurrection": "none",
       "alien-3": "none"
-    }
-  },
-  "dcau": {
-    "font": "bold",
-    "dates": {
-      "btas": "Gotham era",
-      "mask-of-the-phantasm": "Early Gotham",
-      "stas": "Metropolis era",
-      "tnba": "Later Gotham",
-      "subzero": "Gotham era",
-      "batman-beyond": "Future Gotham",
-      "static-shock": "Dakota era",
-      "return-of-the-joker": "Future Gotham",
-      "zeta-project": "Future Gotham",
-      "justice-league": "League era",
-      "mystery-of-the-batwoman": "Later Gotham",
-      "jlu": "League era",
-      "fatal-five": "League era"
-    },
-    "tracks": {
-      "btas": "Gotham",
-      "mask-of-the-phantasm": "Gotham",
-      "tnba": "Gotham",
-      "subzero": "Gotham",
-      "mystery-of-the-batwoman": "Gotham",
-      "stas": "Justice League",
-      "static-shock": "Justice League",
-      "justice-league": "Justice League",
-      "jlu": "Justice League",
-      "fatal-five": "Justice League",
-      "batman-beyond": "Beyond",
-      "return-of-the-joker": "Beyond",
-      "zeta-project": "Beyond"
-    },
-    "seasons": {
-      "btas": {
-        "1": 60,
-        "2": 10,
-        "3": 10,
-        "4": 5
-      },
-      "stas": {
-        "1": 13,
-        "2": 28,
-        "3": 13
-      },
-      "tnba": {
-        "1": 13,
-        "2": 11
-      },
-      "batman-beyond": {
-        "1": 13,
-        "2": 26,
-        "3": 13
-      },
-      "static-shock": {
-        "1": 13,
-        "2": 11,
-        "3": 15,
-        "4": 13
-      },
-      "zeta-project": {
-        "1": 12,
-        "2": 14
-      },
-      "justice-league": {
-        "1": 26,
-        "2": 26
-      },
-      "jlu": {
-        "1": 13,
-        "2": 13,
-        "3": 13
-      }
-    },
-    "credits": {
-      "mask-of-the-phantasm": "none"
     }
   },
   "power-universe": {
@@ -2873,14 +2431,12 @@
       "tt5034838": "2024",
       "tt14539740": "After GvK",
       "tt17220216-1": "1950s · 2015",
-      "tt17220216-2": "Two periods",
-      "tt13929756-1": "1990s"
+      "tt17220216-2": "Two periods"
     },
     "tracks": {
       "tt0831387": "Godzilla",
       "tt3741700": "Godzilla",
       "tt3731562": "Kong",
-      "tt13929756-1": "Kong",
       "tt5034838": "Titans",
       "tt14539740": "Titans",
       "tt17220216-1": "Monarch",
@@ -2909,9 +2465,6 @@
       },
       "tt17220216-2": {
         "2": 10
-      },
-      "tt13929756-1": {
-        "1": 8
       }
     },
     "credits": {
@@ -2927,23 +2480,14 @@
     "dates": {
       "tt0133093": "Simulated 1999",
       "tt0234215": "Six months later",
-      "tt0328832": "Multiple eras",
       "tt0242653": "After Reloaded",
       "tt10838180": "Decades later"
-    },
-    "tracks": {
-      "tt0133093": "Matrix",
-      "tt0234215": "Matrix",
-      "tt0242653": "Matrix",
-      "tt10838180": "Matrix",
-      "tt0328832": "Animatrix"
     },
     "credits": {
       "tt0133093": "after",
       "tt0234215": "after",
       "tt0242653": "after",
-      "tt10838180": "after",
-      "tt0328832": "none"
+      "tt10838180": "after"
     }
   },
   "terminator": {
@@ -3373,17 +2917,13 @@
       "tt5180504-2": "c. 1263",
       "tt5180504-3": "c. 1267",
       "tt5180504-4": "After Thanedd",
-      "tt11657662": "1165",
-      "tt12785720-1": "Conjunction era",
-      "tt15495150": "Between S1E5–6"
+      "tt12785720-1": "Conjunction era"
     },
     "tracks": {
       "tt5180504-1": "Geralt",
       "tt5180504-2": "Geralt",
       "tt5180504-3": "Geralt",
       "tt5180504-4": "Geralt",
-      "tt15495150": "Geralt",
-      "tt11657662": "Prequels",
       "tt12785720-1": "Prequels"
     },
     "seasons": {
@@ -3402,9 +2942,6 @@
       "tt12785720-1": {
         "1": 4
       }
-    },
-    "credits": {
-      "tt15495150": "none"
     }
   },
   "battlestar": {
@@ -3460,40 +2997,14 @@
       "tt0432021": "Years later",
       "tt1220634": "After Extinction",
       "tt1855325": "After Afterlife",
-      "tt2592614": "After Retribution",
-      "tt1174954": "2005",
-      "tt1753496": "2011",
-      "tt5776208": "2014",
-      "tt13173144-1": "2006",
-      "tt26674627": "2015"
-    },
-    "tracks": {
-      "tt0120804": "Live action",
-      "tt0318627": "Live action",
-      "tt0432021": "Live action",
-      "tt1220634": "Live action",
-      "tt1855325": "Live action",
-      "tt2592614": "Live action",
-      "tt1174954": "CG",
-      "tt1753496": "CG",
-      "tt5776208": "CG",
-      "tt13173144-1": "CG",
-      "tt26674627": "CG"
-    },
-    "seasons": {
-      "tt13173144-1": {
-        "1": 4
-      }
+      "tt2592614": "After Retribution"
     },
     "credits": {
       "tt0432021": "none",
       "tt1220634": "mid",
       "tt1855325": "none",
       "tt2592614": "after",
-      "tt5776208": "none",
-      "tt26674627": "none",
       "tt0120804": "none",
-      "tt1174954": "none",
       "tt0318627": "mid"
     }
   },
@@ -3642,9 +3153,7 @@
       "tt6045840-4": "c. 2021–22",
       "tt8712204-1": "c. 2019–20",
       "tt8712204-2": "c. 2020–21",
-      "tt8712204-3": "c. 2021–22",
-      "tt4406248-1": "2015",
-      "tt4406248-2": "2016"
+      "tt8712204-3": "c. 2021–22"
     },
     "tracks": {
       "tt2193021-1": "Arrow",
@@ -3683,9 +3192,7 @@
       "tt6045840-4": "Black Lightning",
       "tt8712204-1": "Batwoman",
       "tt8712204-2": "Batwoman",
-      "tt8712204-3": "Batwoman",
-      "tt4406248-1": "Vixen",
-      "tt4406248-2": "Vixen"
+      "tt8712204-3": "Batwoman"
     },
     "events": [
       [
@@ -3870,13 +3377,507 @@
       },
       "tt8712204-3": {
         "3": 13
+      }
+    }
+  },
+  "ted": {
+    "font": "bold",
+    "dates": {
+      "tt1637725": "2012",
+      "tt2637276": "2015",
+      "tt14824792-1": "1993",
+      "tt14824792-2": "1994"
+    },
+    "seasons": {
+      "tt14824792-1": {
+        "1": 7
       },
-      "tt4406248-1": {
+      "tt14824792-2": {
+        "2": 8
+      }
+    },
+    "credits": {
+      "tt1637725": "none",
+      "tt2637276": "after"
+    }
+  },
+  "hannibal": {
+    "font": "classic",
+    "dates": {
+      "tt0091474": "1980s",
+      "tt0102926": "Early 1990s",
+      "tt0212985": "Ten years later",
+      "tt0289765": "1980s",
+      "tt0367959": "1940s–50s",
+      "tt2243973-1": "Modern retelling",
+      "tt2243973-2": "Modern retelling",
+      "tt2243973-3": "Modern retelling",
+      "tt2177268-1": "After Silence"
+    },
+    "tracks": {
+      "tt0091474": "Manhunter",
+      "tt0102926": "Lecter films",
+      "tt0212985": "Lecter films",
+      "tt0289765": "Lecter films",
+      "tt0367959": "Lecter films",
+      "tt2243973-1": "Hannibal TV",
+      "tt2243973-2": "Hannibal TV",
+      "tt2243973-3": "Hannibal TV",
+      "tt2177268-1": "Clarice"
+    },
+    "credits": {
+      "tt0091474": "none",
+      "tt0102926": "none",
+      "tt0212985": "audio",
+      "tt0367959": "none"
+    },
+    "seasons": {
+      "tt2243973-1": {
+        "1": 13
+      },
+      "tt2243973-2": {
+        "2": 13
+      },
+      "tt2243973-3": {
+        "3": 13
+      },
+      "tt2177268-1": {
+        "1": 13
+      }
+    },
+    "events": [
+      [
+        "tt0102926",
+        "tt2177268-1",
+        "Clarice’s next case"
+      ]
+    ]
+  },
+  "x-trilogy": {
+    "font": "bold",
+    "dates": {
+      "tt13560574": "1979",
+      "tt18925334": "1918",
+      "tt22048412": "1985"
+    },
+    "credits": {
+      "tt13560574": "after",
+      "tt18925334": "both",
+      "tt22048412": "both"
+    }
+  },
+  "the-omen": {
+    "font": "classic",
+    "dates": {
+      "tt0075005": "1971–76",
+      "tt0077394": "Damien’s teens",
+      "tt0082377": "Damien as an adult",
+      "tt0102585": "After The Final Conflict",
+      "tt0466909": "2000s",
+      "tt4337944-1": "Alternate adulthood",
+      "tt5672290": "1971"
+    },
+    "tracks": {
+      "tt0075005": "Original",
+      "tt0077394": "Original",
+      "tt0082377": "Original",
+      "tt0102585": "Original",
+      "tt0466909": "Remake",
+      "tt4337944-1": "Damien TV",
+      "tt5672290": "Original"
+    },
+    "credits": {
+      "tt0075005": "none",
+      "tt0077394": "none",
+      "tt0082377": "none",
+      "tt5672290": "none"
+    },
+    "seasons": {
+      "tt4337944-1": {
+        "1": 10
+      }
+    },
+    "events": [
+      [
+        "tt0075005",
+        "tt4337944-1",
+        "Alternate sequel"
+      ]
+    ]
+  },
+  "the-thing": {
+    "font": "future",
+    "dates": {
+      "tt0044121": "1950s",
+      "tt0084787": "1982 · U.S. camp",
+      "tt0905372": "1982 · Norwegian camp"
+    },
+    "tracks": {
+      "tt0044121": "Arctic adaptation",
+      "tt0084787": "Antarctica",
+      "tt0905372": "Antarctica"
+    },
+    "credits": {
+      "tt0084787": "none",
+      "tt0905372": "mid"
+    }
+  },
+  "paranormal-activity": {
+    "font": "bold",
+    "dates": {
+      "tt1179904": "2006",
+      "tt1536044": "2006",
+      "tt1778304": "1988",
+      "tt2109184": "2011",
+      "tt2473682": "2012",
+      "tt2473510": "2013",
+      "tt10515988": "2021"
+    },
+    "tracks": {
+      "tt1179904": "Katie & Kristi",
+      "tt1536044": "Katie & Kristi",
+      "tt1778304": "Katie & Kristi",
+      "tt2109184": "Katie & Kristi",
+      "tt2473682": "The Marked Ones",
+      "tt2473510": "Katie & Kristi",
+      "tt10515988": "Next of Kin"
+    },
+    "credits": {
+      "tt1179904": "none",
+      "tt1536044": "mid",
+      "tt1778304": "none",
+      "tt2109184": "after",
+      "tt2473682": "none",
+      "tt2473510": "none"
+    },
+    "events": [
+      [
+        "tt1179904",
+        "tt2473682",
+        "The 2006 connection"
+      ]
+    ]
+  },
+  "fargo": {
+    "font": "bold",
+    "dates": {
+      "tt2802850-4": "1950",
+      "tt2802850-2": "1979",
+      "tt0116282": "1987",
+      "tt2802850-1": "2006–07",
+      "tt2802850-3": "2010–11",
+      "tt2802850-5": "2019"
+    },
+    "tracks": {
+      "tt2802850-4": "Fargo",
+      "tt2802850-2": "Fargo",
+      "tt0116282": "Film",
+      "tt2802850-1": "Fargo",
+      "tt2802850-3": "Fargo",
+      "tt2802850-5": "Fargo"
+    },
+    "events": [
+      [
+        "tt0116282",
+        "tt2802850-1",
+        "North Dakota connection"
+      ]
+    ],
+    "seasons": {
+      "tt2802850-4": {
+        "4": 11
+      },
+      "tt2802850-2": {
+        "2": 10
+      },
+      "tt2802850-1": {
+        "1": 10
+      },
+      "tt2802850-3": {
+        "3": 10
+      },
+      "tt2802850-5": {
+        "5": 10
+      }
+    },
+    "credits": {
+      "tt0116282": "none"
+    }
+  },
+  "spartacus": {
+    "font": "classic",
+    "dates": {
+      "tt1758429-1": "Before the revolt",
+      "tt1442449-1": "c. 73 BC",
+      "tt1442449-2": "73–72 BC",
+      "tt1442449-3": "72–71 BC",
+      "tt29921437-1": "After Vesuvius"
+    },
+    "tracks": {
+      "tt1758429-1": "Prequel",
+      "tt1442449-1": "Spartacus",
+      "tt1442449-2": "Spartacus",
+      "tt1442449-3": "Spartacus",
+      "tt29921437-1": "House of Ashur"
+    },
+    "events": [
+      [
+        "tt1758429-1",
+        "tt1442449-1",
+        "House of Batiatus"
+      ],
+      [
+        "tt1442449-2",
+        "tt29921437-1",
+        "Alternate outcome at Vesuvius"
+      ]
+    ],
+    "seasons": {
+      "tt1758429-1": {
         "1": 6
       },
-      "tt4406248-2": {
-        "2": 6
+      "tt1442449-1": {
+        "1": 13
+      },
+      "tt1442449-2": {
+        "2": 10
+      },
+      "tt1442449-3": {
+        "3": 10
+      },
+      "tt29921437-1": {
+        "1": 10
       }
+    }
+  },
+  "dune": {
+    "font": "future",
+    "dates": {
+      "tt10466872-1": "10,000 years earlier",
+      "tt1160419": "10,191 AG",
+      "tt15239678": "After Part One",
+      "tt31378509": "17 years later",
+      "tt0087182": "10,191 AG",
+      "tt0142032-1": "Atreides era",
+      "tt0287839-1": "After Dune"
+    },
+    "tracks": {
+      "tt10466872-1": "Sisterhood",
+      "tt1160419": "Villeneuve",
+      "tt15239678": "Villeneuve",
+      "tt31378509": "Villeneuve",
+      "tt0087182": "Lynch",
+      "tt0142032-1": "Miniseries",
+      "tt0287839-1": "Miniseries"
+    },
+    "events": [
+      [
+        "tt10466872-1",
+        "tt1160419",
+        "Rise of the Sisterhood"
+      ]
+    ],
+    "seasons": {
+      "tt10466872-1": {
+        "1": 6
+      },
+      "tt0142032-1": {
+        "1": 3
+      },
+      "tt0287839-1": {
+        "1": 3
+      }
+    },
+    "credits": {
+      "tt1160419": "none",
+      "tt15239678": "none",
+      "tt31378509": "none",
+      "tt0087182": "none"
+    }
+  },
+  "inspector-morse": {
+    "font": "classic",
+    "dates": {
+      "tt2701582-0": "1965",
+      "tt2701582-1": "1965",
+      "tt2701582-2": "1966",
+      "tt2701582-3": "Spring 1967",
+      "tt2701582-4": "Summer–autumn 1967",
+      "tt2701582-5": "1968",
+      "tt2701582-6": "1969",
+      "tt2701582-7": "1970",
+      "tt2701582-8": "1971",
+      "tt2701582-9": "1972",
+      "tt0092379-1": "c. 1987",
+      "tt0092379-2": "1987–88",
+      "tt0092379-3": "c. 1989",
+      "tt0092379-4": "c. 1990",
+      "tt0092379-5": "c. 1991",
+      "tt0092379-6": "c. 1992",
+      "tt0092379-7": "c. 1993",
+      "tt0092379-0": "1995–2000",
+      "tt0874608-1": "2006–07",
+      "tt0874608-2": "c. 2008",
+      "tt0874608-3": "c. 2009",
+      "tt0874608-4": "c. 2010",
+      "tt0874608-5": "c. 2011",
+      "tt0874608-6": "c. 2012",
+      "tt0874608-7": "c. 2013",
+      "tt0874608-8": "c. 2014",
+      "tt0874608-9": "c. 2015"
+    },
+    "tracks": {
+      "tt2701582-0": "Endeavour",
+      "tt2701582-1": "Endeavour",
+      "tt2701582-2": "Endeavour",
+      "tt2701582-3": "Endeavour",
+      "tt2701582-4": "Endeavour",
+      "tt2701582-5": "Endeavour",
+      "tt2701582-6": "Endeavour",
+      "tt2701582-7": "Endeavour",
+      "tt2701582-8": "Endeavour",
+      "tt2701582-9": "Endeavour",
+      "tt0092379-1": "Inspector Morse",
+      "tt0092379-2": "Inspector Morse",
+      "tt0092379-3": "Inspector Morse",
+      "tt0092379-4": "Inspector Morse",
+      "tt0092379-5": "Inspector Morse",
+      "tt0092379-6": "Inspector Morse",
+      "tt0092379-7": "Inspector Morse",
+      "tt0092379-0": "Inspector Morse",
+      "tt0874608-1": "Lewis",
+      "tt0874608-2": "Lewis",
+      "tt0874608-3": "Lewis",
+      "tt0874608-4": "Lewis",
+      "tt0874608-5": "Lewis",
+      "tt0874608-6": "Lewis",
+      "tt0874608-7": "Lewis",
+      "tt0874608-8": "Lewis",
+      "tt0874608-9": "Lewis"
+    },
+    "events": [
+      [
+        "tt2701582-9",
+        "tt0092379-1",
+        "Morse in Oxford"
+      ],
+      [
+        "tt0092379-0",
+        "tt0874608-1",
+        "Lewis takes the lead"
+      ]
+    ],
+    "seasons": {
+      "tt2701582-0": {
+        "0": 1
+      },
+      "tt2701582-1": {
+        "1": 4
+      },
+      "tt2701582-2": {
+        "2": 4
+      },
+      "tt2701582-3": {
+        "3": 4
+      },
+      "tt2701582-4": {
+        "4": 4
+      },
+      "tt2701582-5": {
+        "5": 6
+      },
+      "tt2701582-6": {
+        "6": 4
+      },
+      "tt2701582-7": {
+        "7": 3
+      },
+      "tt2701582-8": {
+        "8": 3
+      },
+      "tt2701582-9": {
+        "9": 3
+      },
+      "tt0092379-1": {
+        "1": 3
+      },
+      "tt0092379-2": {
+        "2": 4
+      },
+      "tt0092379-3": {
+        "3": 4
+      },
+      "tt0092379-4": {
+        "4": 4
+      },
+      "tt0092379-5": {
+        "5": 5
+      },
+      "tt0092379-6": {
+        "6": 5
+      },
+      "tt0092379-7": {
+        "7": 3
+      },
+      "tt0092379-0": {
+        "0": 5
+      },
+      "tt0874608-1": {
+        "1": 4
+      },
+      "tt0874608-2": {
+        "2": 4
+      },
+      "tt0874608-3": {
+        "3": 4
+      },
+      "tt0874608-4": {
+        "4": 4
+      },
+      "tt0874608-5": {
+        "5": 4
+      },
+      "tt0874608-6": {
+        "6": 4
+      },
+      "tt0874608-7": {
+        "7": 6
+      },
+      "tt0874608-8": {
+        "8": 6
+      },
+      "tt0874608-9": {
+        "9": 6
+      }
+    },
+    "episodes": {
+      "tt0092379-0": [
+        [
+          1,
+          1,
+          "1995"
+        ],
+        [
+          2,
+          2,
+          "1996"
+        ],
+        [
+          3,
+          3,
+          "1997"
+        ],
+        [
+          4,
+          4,
+          "1998"
+        ],
+        [
+          5,
+          5,
+          "2000"
+        ]
+      ]
     }
   }
 }

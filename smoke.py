@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 url='http://127.0.0.1:18099'
 catalog=json.loads(Path('catalog.json').read_text(encoding='utf-8'))
 size=len(catalog)
+mcu_size=next(len(p['nodes']) for p in catalog if p['id']=='mcu')
 def stack_command(filename):
     return json.loads(Path(filename).read_text().split('command: ')[1].splitlines()[0])
 
@@ -74,7 +75,7 @@ with tempfile.TemporaryDirectory() as d:
             assert sources('WandaVision')==['Watched on Plex']
             assert page.text_content('#watchlist h1')=='The Incredible Hulk'
             assert page.locator('article.done').count()==1
-            assert page.locator('article .service').count()==62
+            assert page.locator('article .service').count()==mcu_size
             assert page.locator('article .service',has_text='Silo').count()==0
             page.click('#homeNav [data-page=browse]')
             page.wait_for_selector('#collection [data-id=mcu]')
@@ -157,6 +158,40 @@ with tempfile.TemporaryDirectory() as d:
             assert 'Resume in Silo' in page.inner_text('#open-title')
             assert 'left' in page.inner_text('#timeLeft')
             assert page.locator('svg.track path.lit').count()>0
+            def nav_bounds():
+                page.evaluate('document.fonts.ready')
+                return page.locator('.brand,#homeNav a,#viewer').evaluate_all("""els=>els.map(el=>{
+                    const r=el.getBoundingClientRect()
+                    return [r.left,r.right,r.top,r.bottom].map(Math.round)
+                })""")
+            page.mouse.move(0,0)
+            for width in [2560,1024]:
+                page.set_viewport_size(dict(width=width,height=850))
+                page.click('.brand')
+                page.wait_for_selector('#current [data-id=mcu]')
+                reference=nav_bounds()
+                for target,selector in [('browse','#browse'),('timeline','#browse h1:text-is("Choose a timeline")'),('settings','#settings')]:
+                    page.click('#homeNav [data-page='+target+']')
+                    page.wait_for_selector(selector)
+                    assert nav_bounds()==reference,(width,target,reference,nav_bounds())
+                choose('mcu')
+                assert nav_bounds()==reference,(width,'watch',reference,nav_bounds())
+                assert page.locator('.hero,.hero .backdrop').evaluate_all("""els=>els.length===2&&els.every(el=>{
+                    const css=getComputedStyle(el)
+                    return css.animationName==='none'&&css.transform==='none'
+                })""")
+            covers=page.locator('.road .trail').first.locator('.cover')
+            for i,sign in enumerate([-1,1]):
+                cover=covers.nth(i)
+                page.mouse.move(0,0)
+                page.wait_for_function("(args)=>new DOMMatrix(getComputedStyle(args.el).transform).b*args.sign>0.06",arg=dict(el=cover.element_handle(),sign=sign))
+                cover.hover()
+                page.wait_for_function("""el=>{
+                    const m=new DOMMatrix(getComputedStyle(el).transform)
+                    return m.a>1.029&&Math.abs(m.b)<0.001
+                }""",arg=cover.element_handle())
+            page.evaluate("scrollTo({top:0,behavior:'instant'})")
+            page.set_viewport_size(dict(width=375,height=812))
             assert page.locator('#open-title a').get_attribute('href')=='https://silo.example/item/movie%3Airon-man-2'
             assert sources('Iron Man 2')==[], sources('Iron Man 2')
             def targets(title):
@@ -180,7 +215,7 @@ with tempfile.TemporaryDirectory() as d:
             assert page.locator('article.done').count()==3
             assert page.locator('article.done').filter(has_text='WandaVision').count()==1
             assert page.locator('#road').get_attribute('aria-pressed')=='true'
-            assert page.locator('article .service').count()==124
+            assert page.locator('article .service').count()==2*mcu_size
             assert targets('Iron Man 2')==[['https://silo.example/item/movie%3Airon-man-2','_blank']]
             def episodes():
                 page.locator('article').filter(has_text='WandaVision').locator('.episodeButton').click()
@@ -200,12 +235,12 @@ with tempfile.TemporaryDirectory() as d:
             episodes()
             page.reload()
             page.wait_for_selector('body.shelf article.done')
-            assert page.locator('article .service').count()==124
+            assert page.locator('article .service').count()==2*mcu_size
             page.click('#filter')
             page.click('[data-filter=Watched]')
             assert page.locator('article').count()==3
             page.click('#jump')
-            assert page.locator('article').count()==62
+            assert page.locator('article').count()==mcu_size
             page.click('#search')
             page.fill('.content input','Wanda')
             page.click('#results button:first-child')

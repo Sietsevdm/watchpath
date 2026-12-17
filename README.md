@@ -1,6 +1,6 @@
 # Watchpath
 
-Read-only Plex and Silo watch orders for 52 franchises, 119 routes and 701 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
+Read-only Plex and Silo watch orders for 60 franchises, 143 routes and 704 catalog entries. Use either service or connect both in one browser. No Watchpath account or manual checkmarks.
 
 ## Find a franchise
 
@@ -30,7 +30,7 @@ After sign-in the homepage shows your combined Plex and Silo progress. **Continu
 - A progress bar and **Resume in Plex** or **Resume in Silo** show where a player stopped. Select the service with the saved position to open that movie or episode. The player controls resuming and may ask you to press Play. Watchpath never copies positions between services.
 - When both players report a position, the summary uses the furthest one. Completion on either service takes precedence. Partial playback reduces the time left without adding a checkmark.
 - Home shows time left for the full franchise after its first sync. Inside a franchise the total follows the chosen order. It counts each movie or episode once, even when a season is split into several steps. **≈** means some runtimes come from the catalog. **At least** means some runtimes are missing. **Time unavailable** means there is no usable total.
-- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Hero movement, franchise transitions and path animations respect the device’s reduced motion setting.
+- Season covers and backgrounds use season artwork or episode stills where available. Open a series to see thumbnails and service links. Missing images fall back to title artwork. Map paths light up with completion. Franchise banners use a still image. The moving banner on Home, franchise transitions and path animations respect the device’s reduced motion setting.
 
 ## Deploy directly from GitHub with Portainer
 
@@ -166,9 +166,9 @@ Watchpath displays saved progress while refreshing. An unavailable provider keep
 
 **Release order** is the default. **Chronological** follows the story timeline. **Series by series**, where available, keeps each show together. The franchise browser is alphabetical.
 
-Nine timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Witcher, The Vampire Diaries, Arrowverse, NCIS and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
+Eight timelines split seasons around key events. These are Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Vampire Diaries, Arrowverse, NCIS and Stargate. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
 
-New franchises require a documented story-order difference from release order. Older franchises remain available. See [timeline notes and sources](TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
+The catalog covers primarily English-language, live-action franchises. Animated films, shows and episodes are excluded. Live-action productions using visual effects or puppets remain. Newly added franchises require a documented difference between story and release order. Some existing franchises now have the same order in both views. See [timeline notes and sources](TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
 
 ## Progress rules
 
@@ -177,7 +177,7 @@ New franchises require a documented story-order difference from release order. O
 - The large check on a poster reflects combined completion. Both service buttons can show ticks on a partially watched season if each service reports at least one watched episode. Synced history can appear on both services even if you only played the title once.
 
 - A movie counts once if either service marks it played. Matching uses modern Plex GUIDs and Silo catalog IDs (IMDb, TMDB or TVDB). Unmatched titles stay unchecked. Playback positions alone do not count.
-- For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. For unrestricted shows, skip specials. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
+- For TV, merge visible episode numbers within each season. A check requires every returned episode to be played and every explicitly listed season to be represented. Watchpath skips specials unless the guide lists them, such as the Endeavour pilot. It recognizes Spartacus: Gods of the Arena as a standalone show or as Spartacus specials 1–6. Short Treks supports both single-season and two-season numbering. Missing episodes on both servers, different edition numbering or incomplete libraries can affect completion. Counts refer to available episodes, not an external episode guide.
 - Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.
 - All provider media reads use GET. POST is used with providers only for sign-in, device polling, PIN verification and access-token renewal. No progress, playlist, request or playback writes. Public artwork loads from images.metahub.space and static.tvmaze.com. Provider artwork is fetched through Watchpath for the connected session. Provider credentials and signed image URLs stay on the server.
 

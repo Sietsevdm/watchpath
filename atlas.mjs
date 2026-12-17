@@ -78,6 +78,7 @@ function episodes(d,n){
      const code=Number(season)*100+i
      if(n.base&&(code<n.from||code>n.to))continue
      const id=season+'.'+i
+     if(n.excludeEpisodes?.includes(id))continue
      if(!ids.has(id))ids.set(id,{id})
    }
  }
