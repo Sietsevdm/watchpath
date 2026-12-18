@@ -8,9 +8,9 @@
 
 [![Watchpath Home showing playback progress and franchise cards](docs/screenshots/home.jpg)](docs/SHOWCASE.md)
 
-**Watchpath in 27 seconds** · [Mobile trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Mobile.mp4) · [Desktop trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Desktop.mp4) · [All screenshots](docs/SHOWCASE.md)
+**Watchpath in 32 seconds** · [Mobile trailer · HQ](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Mobile-HQ.mp4) · [Desktop trailer · HQ](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Desktop-HQ.mp4) · [All screenshots](docs/SHOWCASE.md)
 
-Both trailers are silent MP4s under 8 MB. The previews use demo accounts.
+Both silent trailers use demo accounts. [Compact versions for sharing](docs/SHOWCASE.md#showcase-trailers) are 9.5 MB each.
 
 ## Find your next watch
 

@@ -4,12 +4,12 @@
 
 ## Showcase trailers
 
-Both edits run for 27 seconds. Each MP4 uses H.264 video with on-screen titles and no audio track. Download the file and share it as a video in Telegram, WhatsApp or Discord.
+Both trailers run for 32 seconds. Choose **high quality** for sharper text and motion or **compact** for smaller uploads to a chat. All four files are silent H.264 MP4s at 30 fps.
 
-| Download | Framing | File size |
+| Format | High quality · ~8 Mbps | Compact · ~2.4 Mbps |
 | --- | --- | --- |
-| [Mobile trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Mobile.mp4) | Portrait · 1080 × 1920 · 9:16 | 7.5 MB |
-| [Desktop trailer](https://raw.githubusercontent.com/Sietsevdm/watchpath/5bb692a15e80e3c2d9d62f3bc1767432d6162e2b/Watchpath-Desktop.mp4) | Widescreen · 1920 × 1080 · 16:9 | 7.5 MB |
+| Mobile · 1080 × 1920 · 9:16 | [Download mobile HQ · 31.8 MB](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Mobile-HQ.mp4) | [Download mobile · 9.5 MB](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Mobile.mp4) |
+| Desktop · 1920 × 1080 · 16:9 | [Download desktop HQ · 31.8 MB](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Desktop-HQ.mp4) | [Download desktop · 9.5 MB](https://raw.githubusercontent.com/Sietsevdm/watchpath/0c87c740df22baa8bfe019594e39ef717e039988/Watchpath-Desktop.mp4) |
 
 ## Mobile
 
