@@ -609,6 +609,7 @@ h1 .franchiseLogo img{object-position:left center}
 .art .fallback{font:800 9cqw/1 var(--big);text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000;max-width:90%;overflow-wrap:anywhere;text-wrap:balance}
 /* Keep the original silhouettes legible on dark backdrops. */
 [data-id=monsterverse] .franchiseLogo img{filter:invert(1)}
+[data-id=kingsman] .franchiseLogo img{filter:invert(.8) sepia(.85) saturate(1.75)}
 [data-id=middle-earth] .franchiseLogo img{filter:invert(.88) sepia(1) saturate(1.7)}
 [data-id=harry-potter] .franchiseLogo img{filter:invert(.8) sepia(.96) saturate(1.8)}
 [data-id=starwars] .franchiseLogo img{filter:brightness(.86) sepia(1) saturate(4)}

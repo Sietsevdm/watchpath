@@ -322,6 +322,7 @@ const titleLogo=imdb=>media({imdb},'logo')
 const franchiseLogos={
  mcu:['/marvel.svg'],dceu:['/dc.svg'],monsterverse:['/monsterverse.png'],
  'harry-potter':['/wizarding-world.svg'],
+ 'indiana-jones':['/indiana-jones.svg'],kingsman:['/kingsman.svg'],
  'middle-earth':['/lotr.svg'],starwars:[titleLogo('tt0076759')],
  'alien-predator':[titleLogo('tt0370263')],
  arrowverse:[titleLogo('tt2193021'),titleLogo('tt3107288')],

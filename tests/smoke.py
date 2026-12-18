@@ -122,8 +122,9 @@ with tempfile.TemporaryDirectory() as d:
                 assert mark.locator('.franchiseLogo img').evaluate_all("imgs=>imgs.map(i=>i.src)")==home_art[pack][1:]
                 assert mark.locator('.fallback').is_hidden()
                 assert mark.get_attribute('aria-label').startswith(next(p['name'] for p in catalog if p['id']==pack))
-            for pack,file in {'mcu':'marvel.svg','dceu':'dc.svg','monsterverse':'monsterverse.png','middle-earth':'lotr.svg','harry-potter':'wizarding-world.svg'}.items():
-                assert home_art[pack][1]==url+'/'+file
+            for pack,file in {'mcu':'marvel.svg','dceu':'dc.svg','monsterverse':'monsterverse.png','middle-earth':'lotr.svg',
+                              'harry-potter':'wizarding-world.svg','indiana-jones':'indiana-jones.svg','kingsman':'kingsman.svg'}.items():
+                assert home_art[pack][1:]==[url+'/'+file]
                 assert page.request.get(url+'/'+file).headers['content-type'].startswith('image/')
             for pack,ids in {'walking-dead':['tt1520211'],'alien-predator':['tt0370263'],'arrowverse':['tt2193021','tt3107288'],
                              'starwars':['tt0076759'],'power-universe':['tt3281796']}.items():
@@ -763,6 +764,8 @@ with tempfile.TemporaryDirectory() as d:
                     page.wait_for_selector('article')
                     check_mark('#pick',p['id'])
                     assert page.locator('#pick.finished').count()==int(p['id']=='harry-potter')
+                    if p['id'] in ('indiana-jones','kingsman'):
+                        assert page.locator('#wordmark').get_attribute('src').startswith('https://images.metahub.space/logo/')
                     theme=page.evaluate('''() => {
                         const css=getComputedStyle(document.body)
                         return ['--accent','--base','--scenery'].map(k=>css.getPropertyValue(k)).concat([

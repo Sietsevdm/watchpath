@@ -30,6 +30,8 @@ const files=new Map(Object.entries({
   '/favicon.svg':['public/assets/favicon.svg','image/svg+xml'],
   '/marvel.svg':['public/assets/marvel.svg','image/svg+xml'], '/dc.svg':['public/assets/dc.svg','image/svg+xml'],
   '/wizarding-world.svg':['public/assets/wizarding-world.svg','image/svg+xml'],
+  '/indiana-jones.svg':['public/assets/indiana-jones.svg','image/svg+xml'],
+  '/kingsman.svg':['public/assets/kingsman.svg','image/svg+xml'],
   '/lotr.svg':['public/assets/lotr.svg','image/svg+xml'], '/monsterverse.png':['public/assets/monsterverse.png','image/png'],
   '/tmdb.svg':['public/assets/tmdb.svg','image/svg+xml'], '/imdb.svg':['public/assets/imdb.svg','image/svg+xml'],
   '/plex.svg':['public/assets/plex.svg','image/svg+xml'], '/silo.webp':['public/assets/silo.webp','image/webp'],
