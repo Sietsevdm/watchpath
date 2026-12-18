@@ -1,0 +1,62 @@
+name: Watchpath catalog
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified episode additions
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog.yml']
+
+concurrency:
+  group: watchpath-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check starting revision and discovery rules
+        run: |
+          node publish-catalog.mjs
+          node tests/episodes.test.mjs
+          node tests/movies.test.mjs
+          node tests/catalog-policy.test.mjs
+      - name: Research movies and TV episodes
+        run: node scripts/scan-catalog.mjs --write
+      - name: Validate the proposed revision
+        run: |
+          node publish-catalog.mjs --write
+          node scripts/catalog-policy.mjs --episodes-only
+          node tests/validate-catalog.test.mjs
+          node tests/test.mjs
+          node tests/catalog-store.test.mjs
+          git diff --check
+      - name: Publish only eligible catalog changes
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- data/episodes.json data/catalog.json data/story.json data/research.json data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No verified episode additions."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update verified Watchpath episodes"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
