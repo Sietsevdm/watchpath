@@ -1,0 +1,56 @@
+.guideBar,.guideFacts,.guideName,.guideAction,.guideTop,.guideLinks,.evidence{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+.guideBar{
+  width:100%;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;
+  justify-content:flex-start;text-align:left;gap:10px 18px;font-weight:500
+}
+.guideName,.guideAction{gap:7px;flex-wrap:nowrap;font-weight:650}
+.guideBar .guideAction{margin-left:auto;color:var(--accent)}
+.guideBar:hover .guideAction{text-decoration:underline;text-underline-offset:4px}
+.guideName svg,.guideAction svg,.guideMore svg{flex:none}
+.guideName svg,.guideMore,.usingGuide,.placement b,.guideLinks a span{color:var(--accent)}
+.guideBar .guideName{min-width:0;overflow-wrap:anywhere}
+.reviewDate,.guideLinks,.guideFacts{color:#bec3ce;font-size:13px}
+.evidence{gap:7px;font-size:12px;font-weight:600;line-height:1.55}
+.evidence i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.evidence.approximate{color:#f2c689}
+.evidence.researched{color:#a7cef9}
+.evidence.official{color:#7ce1c3}
+#panel:has(#orderGuide){width:min(590px,94%);background:linear-gradient(150deg,var(--glow),transparent 40%),#0f1219}
+#orderGuide{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#orderGuide .guideIntro{margin:0;color:var(--fg);font-weight:600}
+#orderGuide .guideWarning{font-size:13px;margin:4px 0 16px}
+#orderGuide article{background:#ffffff04;padding:16px;border:1px solid var(--line);border-radius:11px;margin:12px 0}
+#orderGuide .chosenGuide{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:var(--glow)}
+#orderGuide h3{margin:0;line-height:1.2}
+.guideTop{justify-content:space-between;gap:8px}
+.guideTop button,.guideMore,.usingGuide{min-height:34px;font-size:13px}
+.guideTop button{border:1px solid #ffffff36;padding:6px 12px;border-radius:7px}
+.guideTop button:hover{border-color:var(--accent)}
+.guideFacts{margin-top:7px;gap:4px 14px}
+.guideFacts strong{color:var(--fg)}
+#orderGuide article p,.placement p{color:#e1e4eb;margin:12px 0 6px;line-height:1.55;font-size:14px}
+#orderGuide small,.placement small{display:block;font-size:13px;line-height:1.5}
+.guideLinks{gap:6px 16px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+#orderGuide .guideLinks a{text-decoration:none;min-height:30px;display:inline-flex;align-items:center;gap:5px}
+#orderGuide .guideLinks a:hover{color:var(--accent);text-decoration:underline}
+.placement{margin:14px 0;font-size:13px}
+.placement p{margin:5px 0}
+.placementGroup .guideFacts{margin-top:0}
+#settings .catalogLine{padding-top:16px;border-top:1px solid var(--line)}
+#catalogVersion{font-weight:500;color:#c2c7d2}
+#settings #catalogStatus{white-space:pre-line}
+#checkCatalog{background:#ffffff05;border:1px solid #ffffff21;min-height:36px;font-size:13px;border-radius:8px;padding:7px 12px}
+#checkCatalog:hover{background:#ffffff0b;border-color:#ffffff48}
+@media(max-width:760px){
+  #panel.toolsSheet[open]:has(#orderGuide){width:100%}
+}
+@media(max-width:680px){
+  .guideBar{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12px;padding:11px 0}
+  .guideBar .guideAction{grid-column:2;grid-row:1}
+  .guideBar .reviewDate{text-align:right;font-size:12px}
+  .guideBar .guideName{font-size:13px}
+  #orderGuide article{padding:13px}
+  .guideTop button,.guideMore,.guideLinks a{min-height:40px}
+}

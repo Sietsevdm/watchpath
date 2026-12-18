@@ -35,7 +35,30 @@ Back and Forward restore your position, search, filters and map zoom while the t
 
 Watchpath splits seasons around key events or story periods in ten timelines, including Star Wars, The Walking Dead Universe, Power Universe, Breaking Bad, The Vampire Diaries, Arrowverse, NCIS, Stargate, American Horror Story and Tremors. Consecutive episodes appear as one step. Select its episode count to see the individual episodes from your libraries. Home counts whole catalog entries, while the watchlist counts the steps in the selected order.
 
-The catalog covers primarily English-language, live-action franchises. Animated films, shows and episodes are excluded. Live-action productions using visual effects or puppets remain. Newly added franchises require a documented difference between story and release order. Some existing franchises now have the same order in both views. See [timeline notes and sources](../TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
+The catalog covers primarily English-language, live-action franchises. Animated films, shows and episodes are excluded. Live-action productions using visual effects or puppets remain. Newly added franchises require a documented difference between story and release order. See [timeline notes and sources](../TIMELINES.md) for the placement decisions, approximate overlaps and separate continuities.
+
+## Understand the story order
+
+Choose **Sources & notes** just below the watchlist toolbar or on the franchise timeline. The guide links to the references used for that sequence. **Verified** shows the last time the order was checked against its documented research. Refreshing the catalog does not change this date. Placement notes and linked sources may contain spoilers.
+
+| Label | Meaning |
+| --- | --- |
+| Official | A studio or rights holder documents the order. |
+| Researched | Published guides and events support the sequence. |
+| Approximate | Some dates overlap or stay uncertain. The guide suggests practical stopping points. |
+
+Select a movie, season or episode range, then open **Why here?** for its story position and placement notes. With release order selected, the explanation still shows the story position.
+
+Select **Use this order** to save an alternative for your viewer. The timeline, comparison, map, grid and Up Next follow the selected chronology. To switch back, choose **Chronological**. Your existing watched titles count in both versions.
+
+| Franchise | Alternative | What changes |
+| --- | --- | --- |
+| Marvel Cinematic Universe | 1964 detour | Visit Earth 828 by calendar year. |
+| Star Wars | Crew before Ahsoka | Move Skeleton Crew earlier in the New Republic. |
+| Star Trek | Early Kelvin | Group the alternate films with their 23rd-century setting. |
+| X-Men | By era | Follow the main setting across separate histories. |
+| Power Universe | Early Chicago | Follow Tommy after Ghost season one. |
+| The Walking Dead Universe | Overlapping arcs | Bring parallel stories forward, including The Ones Who Live. |
 
 ## Pick up where you left off
 
@@ -81,13 +104,13 @@ While Watchpath retrieves your progress, the loading screen shows the selected f
 
 Select **Next 5**, **Story paths** or a chapter name to collapse or reopen that section. **Collapse all** and **Expand all** apply to the chapters in the current filter. The compact map still shows every title matching your filter.
 
-Watchpath saves these choices for each viewer on the existing `progress` volume. They return after a refresh, a restart or signing back in with the same viewer. Map and Grid share your choices. Next 5 and Story paths are saved per franchise, chapters per watch order, and Cast, Episodes and Character debuts per title. Jumping to a title or opening a specific episode temporarily reveals it without changing your saved choices.
+Watchpath saves these choices for each viewer on the existing `progress` volume. They return after a refresh, a restart or signing back in with the same viewer. Map and Grid share your choices. Next 5 and Story paths are saved per franchise, chapters per watch order, and Why here?, Cast, Episodes and Character debuts per title. Jumping to a title or opening a specific episode temporarily reveals it without changing your saved choices.
 
 ## Story paths and credits
 
 Choose a franchise and select **Timeline** beside the watch order. On phones the same button sits next to the watch order menu. Use **Watchlist** to return to your place. Exploring the story timeline leaves your saved watch order unchanged. Search by story year, title or episode code such as `S02E09`. Expand an episode timeline to see where each episode fits. Library matches link to details and streaming services. Entries from the public guide alone have no streaming link.
 
-The numbered points always follow **Chronological**, even on a release-order map. Select a point to open its title, a track name to focus on one story, or an event below the map to locate a crossover. Scroll horizontally or use the arrows. Dashed connectors show selected crossovers and branches. Separate tracks can represent alternate continuities. Dates can be approximate or cover a whole season. See [timeline sources](../TIMELINES.md).
+The numbered points follow the selected alternative chronology or the standard **Chronological** sequence, even on a release-order map. Select a point to open its title, a track name to focus on one story, or an event below the map to locate a crossover. Scroll horizontally or use the arrows. Dashed connectors show selected crossovers and branches. Separate tracks can represent alternate continuities. Dates can be approximate or cover a whole season. See [timeline sources](../TIMELINES.md).
 
 Credit labels indicate bonuses during the credits, after them, both or audio only. They can include clips, photos and other extras. Only confirmed extras receive a badge. Episode coverage is selective. A missing label does not guarantee that you can skip the credits. Editions may vary. [Credit research and sources](../CREDITS.md) may contain spoilers.
 
@@ -131,7 +154,7 @@ Settings save automatically for your viewer. The [deployment guide](DEPLOYMENT.m
 | **Playback** | Set your preferred service and default watch order. |
 | **Franchises** | Hide completed franchises or restore individual ones. |
 | **Connections** | See each service’s status, last successful sync and visible libraries. Some servers do not expose library names. Select **Sync now** to refresh. |
-| **Data** | Check the installed version, [check for updates](DEPLOYMENT.md#update-watchpath) or install the app. |
+| **Data** | View the [catalog revision](DEPLOYMENT.md#catalog-updates), check for new watch orders, check the installed version, [check for updates](DEPLOYMENT.md#update-watchpath) or install the app. |
 
 The four totals at the top of Settings use the viewer’s synced franchises, including hidden ones. Estimated watch time uses runtimes for completed movies and episodes and saved positions for unfinished ones. Each movie or episode counts once across providers and orders. Replays do not add hours. Episodes remaining counts unwatched episodes available in linked libraries. The sync count indicates how much of the catalog is included.
 

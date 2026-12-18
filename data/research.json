@@ -1,0 +1,1915 @@
+{
+  "quiet-place": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Day One shows the start of the outbreak. The other films stay with the Abbott family as they adapt to the invasion.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/entertainment/horror-movies/a-quiet-place-timeline-explained/"
+      }
+    ],
+    "notes": {
+      "tt13433802": "The invasion begins here, before the Abbotts’ first film picks up on day 89.",
+      "tt6644200": "The family’s story spans days 89 to 473, well after the events of Day One.",
+      "tt8332922": "A flashback returns to day one, but the main story continues from day 474."
+    }
+  },
+  "alien-predator": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The two series share a calendar here. The crossover films connect them, but the far-future setting of Badlands has no precise date in this guide.",
+    "sources": [
+      {
+        "title": "AvP Central",
+        "url": "https://www.avpcentral.com/alien-vs-predator-timeline"
+      }
+    ],
+    "notes": {
+      "prey": "The hunt in 1719 predates the modern Predator stories by centuries.",
+      "predator": "The 1987 mission takes place long after Prey and ten years before Predator 2.",
+      "predator-2": "The Los Angeles hunt falls in 1997, before the 2004 crossover.",
+      "avp": "The first meeting of the two species on screen takes place in 2004.",
+      "avp-requiem": "Requiem picks up directly after the 2004 crossover.",
+      "predators": "This hunt takes place in the early 2010s, after the two crossovers.",
+      "the-predator": "This 2018 chapter closes the modern run before the jump to space exploration.",
+      "prometheus": "The 2093 expedition begins the Alien prequels, eleven years before Covenant.",
+      "alien-covenant": "The Covenant mission takes place in 2104, in the gap between Prometheus and Alien.",
+      "alien-earth": "The series takes place in 2120, two years before the Nostromo mission.",
+      "alien": "The events aboard the Nostromo in 2122 set up the later Alien stories.",
+      "alien-romulus": "The 2142 story falls twenty years after Alien and decades before Aliens.",
+      "aliens": "The action resumes in 2179, well after Romulus.",
+      "alien-3": "This film follows directly from Aliens in 2179.",
+      "alien-resurrection": "The jump to 2381 puts this well beyond the events of Alien³.",
+      "predator-badlands": "The story takes place in the distant future. Its position relative to Resurrection is an estimate."
+    }
+  },
+  "american-horror-story": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Each story follows its main setting. The two halves of Double Feature and the period episodes of American Horror Stories play separately.",
+    "sources": [
+      {
+        "title": "TV Guide · Milkmaids",
+        "url": "https://www.tvguide.com/tvshows/american-horror-stories/episodes-season-2/1030593167/"
+      },
+      {
+        "title": "Art Directors Guild · Dollhouse (PDF)",
+        "url": "https://assets.adg.org/media/submissions/2022-10-24_21-19-40/ADG_Presentation_1024Final.pdf#page=8"
+      },
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/tv/sci-fi/american-horror-story-ahs-order-release-chronological/"
+      },
+      {
+        "title": "Disney+ · Season 13",
+        "url": "https://www.disneyplus.com/explore/articles/american-horror-story-13"
+      }
+    ],
+    "notes": {
+      "tt12306692-2": "The period stories Milkmaids and Dollhouse take place long before the modern episodes.",
+      "tt12306692-2@204": "Milkmaids takes place in 1757, nearly two centuries before Freak Show.",
+      "tt1844624-4": "The 1952 carnival predates the earliest events of Death Valley.",
+      "tt1844624-10": "Death Valley begins in 1954 and Red Tide is set in 2021, so the two halves play separately.",
+      "tt1844624-10@1007-1010": "Death Valley opens in 1954 and spans multiple eras. Its earliest story puts it ahead of Red Tide.",
+      "tt12306692-2@201": "Dollhouse takes place in 1961, shortly before Asylum.",
+      "tt1844624-2": "The main story takes place in 1964, between Dollhouse and NYC.",
+      "tt1844624-11": "This season opens in 1981, before the summer of 1984.",
+      "tt1844624-9": "The camp story takes place after NYC and before the modern seasons.",
+      "tt1844624-1": "The jump to 2011 starts the modern stories and introduces the house revisited in later seasons.",
+      "tt1844624-3": "The 2013 story follows Murder House and sets up a later crossover.",
+      "tt1844624-6": "The first events fall in 2014. The later material overlaps Hotel.",
+      "tt1844624-5": "The hotel story centres on 2015, during the years covered by Roanoke.",
+      "tt1844624-7": "The election anchors the action in 2016 and 2017.",
+      "tt1844624-8": "The crossover brings together earlier stories from Murder House and Coven.",
+      "tt12306692-1": "These stories revisit earlier settings around 2021, after Apocalypse.",
+      "tt1844624-10@1001-1006": "Red Tide belongs with the 2021 stories. Death Valley’s earlier events play separately.",
+      "tt12306692-2@202-203": "These contemporary episodes follow the two period stories from this season.",
+      "tt12306692-2@205-208": "The gap skips Milkmaids, which is already covered in the 1757 section.",
+      "tt1844624-12": "The main story takes place around 2023 and 2024, alongside the third anthology season.",
+      "tt12306692-3": "These short stories roughly overlap Delicate and sit together before the next crossover.",
+      "tt1844624-13": "The season revisits earlier stories, so it follows the seasons it draws on."
+    }
+  },
+  "army-of-the-dead": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The outbreak connects the European heists with the later mission in Las Vegas.",
+    "sources": [
+      {
+        "title": "Netflix",
+        "url": "https://media.netflix.com/en/only-on-netflix/81185548"
+      }
+    ],
+    "notes": {
+      "tt13024674": "The European heists unfold as the outbreak begins, before the quarantine mission.",
+      "tt0993840": "By the time the team heads into Las Vegas, the city is already under quarantine."
+    }
+  },
+  "arrowverse": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The shared events determine when to change shows. Between crossovers, episodes from the same season stay together where possible.",
+    "sources": [
+      {
+        "title": "The Mary Sue",
+        "url": "https://www.themarysue.com/heres-a-detailed-guide-to-watching-the-arrowverse-crossovers-in-order/"
+      },
+      {
+        "title": "The Direct · Crossover specials",
+        "url": "https://thedirect.com/article/arrowverse-crossover-episodes-watch-order"
+      }
+    ],
+    "notes": {
+      "tt2193021-1": "Arrow establishes the original setting two seasons before The Flash begins.",
+      "tt2193021-2": "This season introduces Barry Allen ahead of his own series.",
+      "tt2193021-3": "The first team-up with The Flash takes place in Arrow’s eighth episode.",
+      "tt2193021-3@301-307": "These episodes bring Arrow to the first crossover with The Flash.",
+      "tt3107288-1": "The first season crosses over with Arrow’s third season in episode eight.",
+      "tt3107288-1@101-107": "Watch Barry’s first seven episodes before the two heroes meet in Flash vs. Arrow.",
+      "tt3107288-1@108": "Flash vs. Arrow starts on The Flash. The story continues in Arrow S03E08.",
+      "tt2193021-3@308-314": "Arrow S03E08 concludes the first crossover before the solo stories resume.",
+      "tt3107288-1@109-114": "Return to Central City after the Arrow half of the first crossover.",
+      "tt2193021-3@315-323": "The end of Arrow’s third season overlaps the final stretch of The Flash’s first.",
+      "tt3107288-1@115-123": "Finish Barry’s first season before the next year of crossovers.",
+      "tt2193021-4": "The eighth episode concludes Heroes Join Forces and sets up Legends of Tomorrow.",
+      "tt2193021-4@401-407": "Arrow reaches its next crossover after the first seven episodes.",
+      "tt3107288-2": "The eighth episode opens Heroes Join Forces before Arrow takes over.",
+      "tt3107288-2@201-207": "The opening episodes lead into Heroes Join Forces.",
+      "tt3107288-2@208": "The Flash opens Heroes Join Forces before the action moves to Arrow.",
+      "tt2193021-4@408": "Arrow closes the crossover that sets up Legends of Tomorrow.",
+      "tt4532368-1": "Heroes Join Forces introduces characters whose stories continue aboard the Waverider.",
+      "tt4016454-1": "Kara’s eighteenth episode brings Barry into her world during his second season.",
+      "tt4016454-1@101-117": "These episodes establish Kara’s world before Barry’s visit.",
+      "tt3107288-2@209-218": "Barry’s trip to Kara’s world fits around this part of The Flash.",
+      "tt4016454-1@118-120": "Worlds Finest starts this block and brings Barry into Kara’s story.",
+      "tt2193021-4@409-423": "Return to Arrow’s fourth season after the shared events of this period.",
+      "tt3107288-2@219-223": "These episodes finish the season before the next wave of crossovers.",
+      "tt2193021-5": "Episode eight continues Invasion! between The Flash and Legends of Tomorrow.",
+      "tt2193021-5@501-507": "Arrow pauses after episode seven so the teams can catch up before Invasion!",
+      "tt3107288-3": "The Flash opens Invasion! and later hosts the musical crossover with Supergirl.",
+      "tt3107288-3@301-307": "These episodes bring Barry’s team to the start of Invasion!",
+      "tt4532368-2": "The seventh episode closes Invasion! after the Arrow chapter.",
+      "tt4532368-2@201-206": "Stop after episode six to keep the conclusion of Invasion! with the other shows.",
+      "tt4016454-2": "Supergirl introduces Invasion! and later leads into the musical crossover with The Flash.",
+      "tt4016454-2@201-208": "The end of Supergirl S02E08 sets up the opening of Invasion! on The Flash.",
+      "tt3107288-3@308": "The Flash brings the heroes together for Invasion! before Arrow takes over.",
+      "tt2193021-5@508": "Invasion! continues here and concludes on Legends of Tomorrow.",
+      "tt4532368-2@207-217": "Episode seven concludes Invasion! before the Legends return to their own story.",
+      "tt3107288-3@309-316": "Stop before Duet so Kara’s story can reach the same crossover.",
+      "tt4016454-2@209-216": "The end of Supergirl S02E16 leads into Duet on The Flash.",
+      "tt3107288-3@317-323": "Duet picks up Kara’s story before the final run of The Flash season three.",
+      "tt4016454-2@217-222": "Resume Supergirl after the musical crossover.",
+      "tt2193021-5@509-523": "Finish Arrow’s fifth season before the next shared year.",
+      "tt2193021-6": "Episode eight is the second part of Crisis on Earth-X.",
+      "tt2193021-6@601-607": "Stop before episode eight so Crisis on Earth-X can begin on Supergirl.",
+      "tt3107288-4": "The eighth episode carries Crisis on Earth-X from Arrow to Legends of Tomorrow.",
+      "tt3107288-4@401-407": "These episodes bring Barry’s team up to Crisis on Earth-X.",
+      "tt4532368-3": "The eighth episode concludes Crisis on Earth-X.",
+      "tt4532368-3@301-307": "The Legends pause before episode eight, which closes Crisis on Earth-X.",
+      "tt4016454-3": "The eighth episode opens Crisis on Earth-X before Arrow takes over.",
+      "tt4016454-3@301-308": "Supergirl S03E08 opens Crisis on Earth-X. Continue on Arrow.",
+      "tt2193021-6@608": "The second part of Crisis on Earth-X falls between Supergirl and The Flash.",
+      "tt3107288-4@408": "The third part leads into the Legends of Tomorrow conclusion.",
+      "tt4532368-3@308-318": "Episode eight concludes Crisis on Earth-X before the Legends resume their own story.",
+      "tt4016454-3@309-323": "Return to Kara’s solo story after all four crossover episodes.",
+      "tt2193021-6@609-623": "Resume Arrow after the conclusion of Crisis on Earth-X.",
+      "tt3107288-4@409-423": "Return to Barry’s team after Crisis on Earth-X, before the next crossover year.",
+      "tt6045840-1": "Freeland’s story begins separately before Black Lightning joins the wider crossover.",
+      "tt2193021-7": "Episode nine falls between The Flash and Supergirl in Elseworlds.",
+      "tt2193021-7@701-708": "Arrow pauses before episode nine so Elseworlds can begin on The Flash.",
+      "tt3107288-5": "The ninth episode opens Elseworlds before Arrow takes over.",
+      "tt3107288-5@501-508": "The first eight episodes lead into Elseworlds.",
+      "tt4016454-4": "The ninth episode carries the conclusion of Elseworlds.",
+      "tt4016454-4@401-408": "Supergirl pauses before the final part of Elseworlds.",
+      "tt3107288-5@509": "Elseworlds opens on The Flash and continues on Arrow.",
+      "tt2193021-7@709": "The middle chapter of Elseworlds connects The Flash and Supergirl.",
+      "tt4016454-4@409-422": "Supergirl S04E09 concludes Elseworlds before Kara’s own season resumes.",
+      "tt2193021-7@710-722": "Resume Arrow after the final part of Elseworlds on Supergirl.",
+      "tt3107288-5@510-522": "Finish this season after the other two parts of Elseworlds.",
+      "tt4532368-4": "The Legends sit out Elseworlds. This season fits before Crisis on Infinite Earths.",
+      "tt6045840-2": "This season brings Freeland closer to the events of Crisis on Infinite Earths.",
+      "tt8712204-1": "The ninth episode is the second part of Crisis on Infinite Earths.",
+      "tt8712204-1@101-108": "The opening run introduces Kate’s world before her chapter of Crisis on Infinite Earths.",
+      "tt2193021-8": "Episode eight carries the fourth part of Crisis on Infinite Earths.",
+      "tt2193021-8@801-807": "Save episode eight for the fourth part of Crisis on Infinite Earths.",
+      "tt3107288-6": "Episode nine follows Batwoman and leads into Arrow during Crisis on Infinite Earths.",
+      "tt3107288-6@601-608": "Barry’s story pauses just before the third part of Crisis on Infinite Earths.",
+      "tt6045840-3": "Episode nine brings Freeland into Crisis on Infinite Earths.",
+      "tt6045840-3@301-309": "The ninth episode brings Black Lightning into the Crisis storyline.",
+      "tt4016454-5": "Episode nine opens Crisis on Infinite Earths and leads into Batwoman.",
+      "tt4016454-5@501-509": "Supergirl S05E09 opens Crisis on Infinite Earths. Switch to Batwoman next.",
+      "tt8712204-1@109": "Batwoman carries the second part of Crisis on Infinite Earths between Supergirl and The Flash.",
+      "tt3107288-6@609": "The third part of Crisis on Infinite Earths leads directly into Arrow S08E08.",
+      "tt2193021-8@808": "Arrow carries part four. The Legends of Tomorrow special concludes the event.",
+      "tt4532368-5": "Some libraries list the Crisis finale as a special. Watch it before the regular episodes of this season.",
+      "tt2193021-8@809-810": "The last two episodes close Arrow’s story after the Crisis crossover.",
+      "tt3107288-6@610-619": "Resume Barry’s story after all five parts of Crisis on Infinite Earths.",
+      "tt4016454-5@510-519": "Return to Kara’s world after the Crisis finale.",
+      "tt8712204-1@110-120": "Batwoman’s own story resumes after the Crisis crossover.",
+      "tt6045840-3@310-316": "Rejoin the Freeland story after Black Lightning’s involvement in Crisis.",
+      "tt8712204-2": "Gotham’s second season belongs with the first full year after Crisis.",
+      "tt3107288-7": "The Flash continues in the same post-Crisis period as Supergirl’s final season.",
+      "tt4016454-6": "Kara’s final season overlaps Barry’s seventh and the Legends’ sixth.",
+      "tt4532368-6": "The Legends travel through time, so this season stays with the other post-Crisis shows.",
+      "tt6045840-4": "Black Lightning’s final season closes the Freeland storyline before the remaining series wind down.",
+      "tt8712204-3": "Batwoman’s final season overlaps the eighth season of The Flash.",
+      "tt3107288-8": "The Flash reaches its eighth season alongside the final Batwoman and Legends stories.",
+      "tt4532368-7": "The last Legends season fits alongside The Flash’s penultimate season.",
+      "tt3107288-9": "The Flash closes the shared run after the other series have ended."
+    }
+  },
+  "battlestar": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Follow the reimagined series from the first Cylons to the fleet’s journey. Razor and The Plan retell events from other perspectives.",
+    "sources": [
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/tv/sci-fi/battlestar-galactica-watch-order/"
+      }
+    ],
+    "notes": {
+      "tt0799862-1": "Caprica begins 58 years before the fall of the Colonies.",
+      "tt1704292": "The First Cylon War fits between Caprica and the miniseries.",
+      "tt0314979-1": "The fall of the Colonies launches the fleet’s journey and leads into the regular series.",
+      "tt0407362-1": "The first season continues the fleet’s flight from the miniseries.",
+      "tt0407362-2": "The second season introduces the Pegasus storyline explored in Razor.",
+      "tt0991178": "Razor looks back from the Pegasus era, so it fits alongside season two.",
+      "tt0407362-3": "Return to the main series for the New Caprica era after the Pegasus story.",
+      "tt0407362-4": "The search for Earth continues from the events on New Caprica.",
+      "tt1286130": "The Plan revisits the fall and first year. Saving it for last preserves the series’ revelations."
+    }
+  },
+  "breaking-bad": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The final season of Better Call Saul spans two periods. Pause after episode nine and return after El Camino.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/better-call-saul-breaking-bad-watch-order-chronological/"
+      }
+    ],
+    "notes": {
+      "tt3032476-1": "Jimmy’s story begins in 2002, six years before Breaking Bad.",
+      "tt3032476-2": "Jimmy’s second season continues in 2002, still years before Walt’s story.",
+      "tt3032476-3": "The prequel reaches 2003, the year also covered by the start of season four.",
+      "tt3032476-4": "The story crosses into 2004, setting up the last stretch of the prequel.",
+      "tt3032476-5": "The 2004 story continues into the first nine episodes of season six.",
+      "tt3032476-6": "The first nine episodes belong to the prequel period. The last four continue beyond Breaking Bad and El Camino.",
+      "tt3032476-6@601-609": "The first nine episodes complete the prequel period. The last four jump beyond Breaking Bad.",
+      "tt0903747-1": "Walt’s story begins in 2008, after the earlier part of Better Call Saul.",
+      "tt0903747-2": "The story crosses from 2008 into 2009, several years after Jimmy’s early cases.",
+      "tt0903747-3": "The third season covers the middle stretch of Walt’s 2009 story.",
+      "tt0903747-4": "The fourth season closes the 2009 story before the final run reaches 2010.",
+      "tt0903747-5": "The final season reaches 2010 and leads straight into El Camino.",
+      "tt9243946": "Jesse’s story continues immediately after the Breaking Bad finale.",
+      "tt3032476-6@610-613": "The final four episodes return to the later period, after Breaking Bad and El Camino."
+    }
+  },
+  "bridgerton": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Charlotte’s early life opens the timeline. Her later scenes overlap the Bridgerton family’s story.",
+    "sources": [
+      {
+        "title": "Netflix",
+        "url": "https://www.netflix.com/tudum/articles/queen-charlotte-bridgerton-history"
+      }
+    ],
+    "notes": {
+      "tt14661396-1": "The 1761 storyline takes priority over the 1817 framing scenes.",
+      "tt8740790-1": "The first social season opens in 1813, decades after Charlotte’s arrival.",
+      "tt8740790-2": "The next London social season begins in 1814.",
+      "tt8740790-3": "The story moves to the 1815 social season after the events of season two.",
+      "tt8740790-4": "The fourth season follows the events of the 1815 social season."
+    }
+  },
+  "dceu": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Diana’s early adventures come first. The modern stories follow, with both versions of Justice League together and a detour through alternate timelines.",
+    "sources": [
+      {
+        "title": "Rotten Tomatoes",
+        "url": "https://editorial.rottentomatoes.com/guide/dc-movies-in-order/"
+      }
+    ],
+    "notes": {
+      "wonder-woman": "The First World War story moves Diana ahead of the modern films.",
+      "wonder-woman-1984": "The 1984 story follows Diana’s wartime years and precedes Superman’s arrival.",
+      "man-of-steel": "Superman’s modern origin sets up the confrontation in Batman v Superman.",
+      "batman-v-superman": "The confrontation takes place about eighteen months after Man of Steel.",
+      "suicide-squad": "The squad forms in the aftermath of Batman v Superman.",
+      "justice-league": "This version and the Snyder cut cover the same team-up after Batman v Superman.",
+      "zack-snyders-justice-league": "This is an alternative telling of the preceding film’s events, at the same point in time.",
+      "aquaman": "Arthur’s solo story continues after his time with the Justice League.",
+      "shazam": "The story takes place after the rise of the Justice League, during Billy’s first Christmas with his new family.",
+      "birds-of-prey": "Harley’s story continues after Suicide Squad and before her next mission with the team.",
+      "the-suicide-squad": "The new mission follows Harley’s earlier adventures and sets up Peacemaker.",
+      "peacemaker-s1": "Peacemaker’s series picks up after The Suicide Squad.",
+      "black-adam": "The modern storyline places Black Adam among the 2020s films despite its ancient prologue.",
+      "shazam-fury-of-the-gods": "Billy’s second adventure follows the events of Shazam!",
+      "the-flash": "Barry crosses multiple timelines. His earlier Justice League story provides the starting point.",
+      "blue-beetle": "Jaime’s origin fits among the later modern adventures. The exact year is uncertain.",
+      "aquaman-and-the-lost-kingdom": "The return to Atlantis builds on Arthur’s first solo film."
+    }
+  },
+  "death-race": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The prison races form one story. Death Race 2000 and 2050 follow a separate history.",
+    "sources": [
+      {
+        "title": "SlashFilm",
+        "url": "https://www.slashfilm.com/1606105/correct-order-to-watch-death-race-franchise/"
+      }
+    ],
+    "notes": {
+      "tt1500491": "The first prison race establishes the competition before the 2008 film.",
+      "tt1988591": "Inferno continues Death Race 2 and completes the lead-in to Death Race.",
+      "tt0452608": "The 2008 film follows both prequels in the prison-race story.",
+      "tt3807900": "Beyond Anarchy carries the prison-race storyline past the 2008 film.",
+      "tt0072856": "The original road race starts a separate history set in 2000.",
+      "tt5493706": "This later race belongs with Death Race 2000 in the other continuity."
+    }
+  },
+  "dexter": {
+    "verified": "2026-12-18",
+    "confidence": "official",
+    "summary": "Paramount+ places Original Sin before Dexter, followed by New Blood and Resurrection. The prequel’s framing scenes can spoil New Blood.",
+    "sources": [
+      {
+        "title": "Paramount+",
+        "url": "https://www.paramountplus.com/sneak-peak/where-to-watch-dexter-shows/"
+      }
+    ],
+    "notes": {
+      "original-sin-1": "Dexter’s early police work in 1991 determines this placement despite the later framing scenes.",
+      "dexter-1": "The original series starts in 2006, well after Dexter’s early years in Miami.",
+      "dexter-2": "Dexter’s next Miami investigation follows his 2006 case.",
+      "dexter-3": "The Miami story moves into 2008, a year after the second season.",
+      "dexter-4": "The 2009 storyline leads directly into the fifth season.",
+      "dexter-5": "Dexter’s next chapter follows the end of the fourth season.",
+      "dexter-6": "This Miami case follows the events of 2010.",
+      "dexter-7": "This season begins the final stretch of Dexter’s original Miami years.",
+      "dexter-8": "The final Miami season comes before the long gap leading to New Blood.",
+      "new-blood-1": "New Blood follows Dexter roughly a decade after the original series.",
+      "resurrection-1": "Resurrection resumes Dexter’s story shortly after the end of New Blood.",
+      "resurrection-2": "The story continues from Dexter’s return in the first Resurrection season."
+    }
+  },
+  "dumb-and-dumber": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Harry and Lloyd meet in high school before their road trip and reunite twenty years later.",
+    "sources": [
+      {
+        "title": "Netflix",
+        "url": "https://www.netflix.com/title/60027716"
+      },
+      {
+        "title": "Wikipedia · Film chronology",
+        "url": "https://en.wikipedia.org/wiki/Dumb_and_Dumber_%28franchise%29"
+      }
+    ],
+    "notes": {
+      "tt0329028": "The friends meet in 1986, eight years before the road trip.",
+      "tt0109686": "The 1994 trip falls between the high school story and the 2014 reunion.",
+      "tt2096672": "The sequel picks up twenty years after the first road trip."
+    }
+  },
+  "dune": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The early history of the Sisterhood leads into Villeneuve’s films. The 1984 film and the miniseries retell Paul’s story separately.",
+    "sources": [
+      {
+        "title": "HBO",
+        "url": "https://press.wbd.com/us/media-release/max-original-drama-series-dune-prophecy-debuts-fall"
+      },
+      {
+        "title": "Pathé · Part Three",
+        "url": "https://www.pathe.nl/en/films/dune-part-three-49620"
+      },
+      {
+        "title": "Wikipedia · Television adaptations",
+        "url": "https://en.wikipedia.org/wiki/Frank_Herbert%27s_Dune"
+      }
+    ],
+    "notes": {
+      "tt10466872-1": "The Sisterhood’s early years take place around ten thousand years before Paul Atreides.",
+      "tt1160419": "This begins the modern adaptation of the Atreides story after the long jump from Prophecy.",
+      "tt15239678": "The second film continues Paul’s journey on Arrakis from Part One.",
+      "tt31378509": "The third film follows the events of the first two in the same adaptation.",
+      "tt0087182": "David Lynch’s version returns to the start of Paul’s story in a separate adaptation.",
+      "tt0142032-1": "The miniseries starts the Atreides story again in its own television continuity.",
+      "tt0287839-1": "This sequel continues the television adaptation of Dune."
+    }
+  },
+  "fargo": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The anthology moves between decades. The film falls between seasons two and one.",
+    "sources": [
+      {
+        "title": "Mystery Tribune",
+        "url": "https://mysterytribune.com/fargo-tv-series-guide/"
+      },
+      {
+        "title": "Wikipedia · Season settings",
+        "url": "https://en.wikipedia.org/wiki/Fargo_%28TV_series%29"
+      }
+    ],
+    "notes": {
+      "tt2802850-4": "The 1950 story is the earliest, even though it aired fourth.",
+      "tt2802850-2": "The 1979 story takes place eight years before the film.",
+      "tt0116282": "The film’s 1987 setting falls between the events of 1979 and 2006.",
+      "tt2802850-1": "The first television season takes place in 2006 and 2007, well after the film.",
+      "tt2802850-3": "The story moves to 2010 and 2011, a few years after the first season.",
+      "tt2802850-5": "The 2019 setting makes this the latest of the Fargo stories."
+    }
+  },
+  "fast-and-furious": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Tokyo Drift was released third. Han’s story places it between Fast & Furious 6 and Furious 7.",
+    "sources": [
+      {
+        "title": "Rotten Tomatoes",
+        "url": "https://editorial.rottentomatoes.com/guide/fast-furious-movies-in-order/"
+      }
+    ],
+    "notes": {
+      "the-fast-and-the-furious": "The first Los Angeles races introduce the crew before Brian’s Miami story.",
+      "2-fast-2-furious": "Brian’s move to Miami follows the original film and precedes the team’s reunion.",
+      "fast-and-furious": "The fourth film reunites the original crew ahead of Fast Five, while Han’s Tokyo story is still to come.",
+      "fast-five": "The events in Rio set up the team’s next mission in Fast & Furious 6.",
+      "fast-and-furious-6": "Han’s story here leads into Tokyo Drift.",
+      "tokyo-drift": "The sixth film connects directly to the events in Tokyo, which set up Furious 7.",
+      "furious-7": "The story returns to the events of Tokyo Drift after the team’s sixth adventure.",
+      "the-fate-of-the-furious": "The eighth film continues the team’s story and sets up Hobbs & Shaw.",
+      "hobbs-and-shaw": "The two leads team up after the eighth film, before the main crew returns in F9.",
+      "f9": "The crew’s ninth adventure precedes the events of Fast X.",
+      "fast-x": "Fast X continues the story from F9 and revisits the consequences of Fast Five."
+    }
+  },
+  "final-destination": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The fifth film leads into the original. Bloodlines comes last because its main story unfolds decades after its opening scenes.",
+    "sources": [
+      {
+        "title": "TheWrap",
+        "url": "https://www.thewrap.com/final-destination-movies-in-chronological-order/"
+      }
+    ],
+    "notes": {
+      "final-destination-5": "The fifth film is a prequel whose ending links it to the original film.",
+      "final-destination": "The first film continues the chain of events set up in Final Destination 5.",
+      "final-destination-2": "The second film picks up a year after the original.",
+      "final-destination-3": "The 2005 story comes several years after the events of the first two films.",
+      "the-final-destination": "This chapter belongs in the late 2000s, before the modern events in Bloodlines.",
+      "final-destination-bloodlines": "The opening reaches back to the 1960s, but the main story takes place in the 2020s."
+    }
+  },
+  "game-of-thrones": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Westeros dates run from Aegon’s Conquest. The Targaryen civil war precedes Dunk and Egg, who live almost a century before Game of Thrones.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/entertainment/fantasy-shows/a-knight-of-the-seven-kingdoms-timeline-game-of-thrones/"
+      }
+    ],
+    "notes": {
+      "tt11198330-1": "Targaryen rule is already established when this story opens in 101 AC.",
+      "tt11198330-2": "The conflict continues from the end of the first season in 129 AC.",
+      "tt11198330-3": "The Dance of the Dragons continues long before Dunk and Egg’s travels.",
+      "tt27497448-1": "Dunk and Egg travel Westeros in 209 AC, between the Targaryen civil war and Game of Thrones.",
+      "tt0944947-1": "The main saga opens in 298 AC, almost ninety years after the knight’s adventures.",
+      "tt0944947-2": "The conflict that began in 298 AC spreads during the following year.",
+      "tt0944947-3": "The story advances through 299 AC and into the next year.",
+      "tt0944947-4": "The fourth season follows the previous year’s conflict in 300 AC.",
+      "tt0944947-5": "The story moves into roughly 301 AC, after the events in King’s Landing.",
+      "tt0944947-6": "The separate struggles in Westeros continue around 302 AC.",
+      "tt0944947-7": "The storylines converge as the Seven Kingdoms approach the final conflict.",
+      "tt0944947-8": "The final season resolves the main saga centuries after the events of House of the Dragon."
+    }
+  },
+  "grease": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The school years at Rydell High set the order, starting with the Pink Ladies in 1954.",
+    "sources": [
+      {
+        "title": "Entertainment Tonight",
+        "url": "https://www.etonline.com/rise-of-the-pink-ladies-cast-on-how-the-prequel-series-expands-the-grease-universe-exclusive-201876"
+      }
+    ],
+    "notes": {
+      "tt11127388-1": "The Pink Ladies meet during the 1954–55 school year.",
+      "tt0077631": "Danny and Sandy’s school year begins in 1958, four years after the prequel.",
+      "tt0084021": "The next group of students arrives in 1961, after the original class."
+    }
+  },
+  "hannibal": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Follow Lecter’s early life and the films, with Clarice after The Silence of the Lambs. Manhunter and the NBC series tell their own versions.",
+    "sources": [
+      {
+        "title": "Popverse",
+        "url": "https://www.thepopverse.com/hannibal-lecter-watch-how-to-order-silence-of-the-lambs-movies-shows-in-order"
+      },
+      {
+        "title": "Entertainment Tonight",
+        "url": "https://www.etonline.com/clarice-how-the-silence-of-the-lambs-spinoff-fits-into-the-hannibal-franchise-159939"
+      }
+    ],
+    "notes": {
+      "tt0367959": "Lecter’s early years in the 1940s and 1950s come before the investigations.",
+      "tt0289765": "The 1980s investigation precedes Clarice’s first meeting with Lecter.",
+      "tt0102926": "Clarice’s story begins in the early 1990s and sets up her television series.",
+      "tt2177268-1": "The series returns to Clarice after The Silence of the Lambs, before the later film Hannibal.",
+      "tt0212985": "The film picks up about a decade after The Silence of the Lambs.",
+      "tt0091474": "Manhunter adapts the Red Dragon story separately and returns to the 1980s.",
+      "tt2243973-1": "NBC’s modern retelling starts a new version of Will Graham and Lecter’s story.",
+      "tt2243973-2": "The second season continues the NBC version of the relationship between Graham and Lecter.",
+      "tt2243973-3": "The series reaches its own version of the Red Dragon story."
+    }
+  },
+  "it": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The Derry prequel leads into the two films, which are set twenty-seven years apart.",
+    "sources": [
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/tv/fantasy/it-welcome-to-derry-set-timeline/"
+      }
+    ],
+    "notes": {
+      "tt19244304-1": "The 1962 story begins twenty-seven years before the children’s summer in Derry.",
+      "tt1396484": "The 1989 story falls between the prequel and the group’s return as adults.",
+      "tt7349950": "The adult storyline takes place in 2016, twenty-seven years after the first film."
+    }
+  },
+  "indiana-jones": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The adventures follow their main expedition dates. Temple of Doom takes place one year before Raiders.",
+    "sources": [
+      {
+        "title": "Rotten Tomatoes",
+        "url": "https://editorial.rottentomatoes.com/guide/indiana-jones-in-order/"
+      }
+    ],
+    "notes": {
+      "tt0087469": "The 1935 expedition makes this second release the first adventure in story order.",
+      "tt0082971": "The search for the Ark takes place in 1936, one year after Temple of Doom.",
+      "tt0097576": "The main Grail expedition is set in 1938 despite the opening glimpse of a younger Indy.",
+      "tt0367882": "The 1957 adventure jumps nearly two decades beyond the Grail expedition.",
+      "tt1462764": "The main story takes place in 1969, despite an opening in the wartime past."
+    }
+  },
+  "insidious": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Start with the two prequels about Elise, then follow the Lambert family’s story.",
+    "sources": [
+      {
+        "title": "TheWrap",
+        "url": "https://www.thewrap.com/insidious-movies-in-order-timeline-how-to-watch/"
+      }
+    ],
+    "notes": {
+      "tt3195644": "Elise’s 2007 case takes place before the events of The Last Key.",
+      "tt5726086": "This prequel brings Elise’s story right up to the original film in 2010.",
+      "tt1591095": "The Lambert family’s story begins after the two earlier Elise cases.",
+      "tt2226417": "The second chapter follows directly from Insidious in 2010.",
+      "tt13405778": "The Lambert story resumes in 2019, nine years after Chapter 2.",
+      "tt32393988": "This story follows the period covered by The Red Door."
+    }
+  },
+  "inspector-morse": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Start with the Endeavour pilot and early Oxford cases. The Inspector Morse specials close his career before Lewis takes the lead.",
+    "sources": [
+      {
+        "title": "TheTVDB · Endeavour",
+        "url": "https://www.thetvdb.com/series/endeavour/allseasons/official"
+      },
+      {
+        "title": "TheTVDB · Morse specials",
+        "url": "https://thetvdb.com/series/inspector-morse/seasons/official/0"
+      },
+      {
+        "title": "TheTVDB · Lewis",
+        "url": "https://www.thetvdb.com/series/lewis/allseasons/official"
+      }
+    ],
+    "notes": {
+      "tt2701582-0": "The pilot introduces the young Morse in 1965, before his first full season.",
+      "tt2701582-1": "The regular series picks up in the same year as the pilot.",
+      "tt2701582-2": "Morse’s early Oxford cases continue into 1966.",
+      "tt2701582-3": "The spring 1967 cases precede the fourth season’s summer and autumn stories.",
+      "tt2701582-4": "This second stretch of 1967 picks up after the spring cases.",
+      "tt2701582-5": "The story advances to 1968 after the two seasons set in 1967.",
+      "tt2701582-6": "Morse’s next investigations close the 1960s.",
+      "tt2701582-7": "The new decade begins with Morse’s 1970 cases.",
+      "tt2701582-8": "The 1971 cases precede the prequel’s final year.",
+      "tt2701582-9": "The prequel run reaches 1972 before a jump to Morse’s later career.",
+      "tt0092379-1": "The original detective series resumes Morse’s career in the late 1980s.",
+      "tt0092379-2": "The second Oxford series follows closely after Morse’s first investigations as inspector.",
+      "tt0092379-3": "The inspector’s cases move into the closing years of the 1980s.",
+      "tt0092379-4": "The next run of cases brings Morse into the 1990s.",
+      "tt0092379-5": "These Oxford investigations take place around 1991, after the fourth series.",
+      "tt0092379-6": "The next cases fit around 1992 before the last regular series.",
+      "tt0092379-7": "The final regular series leads into five individual specials.",
+      "tt0092379-0": "These five specials continue beyond season seven and close the original series.",
+      "tt0874608-1": "Lewis returns to Oxford after the last Inspector Morse special.",
+      "tt0874608-2": "Lewis continues his own investigations after returning to Oxford.",
+      "tt0874608-3": "The 2009 investigations close the first run of Lewis cases set in the 2000s.",
+      "tt0874608-4": "The next run of Oxford cases takes Lewis into 2010.",
+      "tt0874608-5": "The investigations continue about a year after Lewis’s fourth season.",
+      "tt0874608-6": "The sixth season follows the Oxford cases of 2011.",
+      "tt0874608-7": "The next cases fit around 2013, between Lewis’s sixth and eighth seasons.",
+      "tt0874608-8": "The penultimate run follows the 2013 investigations.",
+      "tt0874608-9": "The last Lewis cases close the Oxford sequence around 2015."
+    }
+  },
+  "john-wick": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The Continental opens in the 1970s. Ballerina fits between John’s third and fourth chapters.",
+    "sources": [
+      {
+        "title": "TechRadar",
+        "url": "https://www.techradar.com/features/how-to-watch-the-john-wick-movies-in-order-chronological-where-to-stream-and-more"
+      }
+    ],
+    "notes": {
+      "the-continental": "The hotel’s 1970s story comes decades before John’s return to action.",
+      "john-wick": "John’s modern story starts long after the events at the hotel in the prequel.",
+      "chapter-2": "The sequel picks up days after John’s first film.",
+      "chapter-3": "Parabellum continues directly from the end of Chapter 2.",
+      "ballerina": "Eve’s main story takes place after Parabellum and before John’s fourth chapter.",
+      "chapter-4": "John’s fourth chapter follows the period covered by Ballerina."
+    }
+  },
+  "kingsman": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The agency’s founding during the First World War opens the story, followed by its modern missions.",
+    "sources": [
+      {
+        "title": "Cinemark",
+        "url": "https://www.cinemark.com/movie-news/articles/kings-man-prequel-trailer-news-cast"
+      }
+    ],
+    "notes": {
+      "tt6856242": "The First World War setting makes this the agency’s earliest story.",
+      "tt2802144": "The agency is already established when the modern recruits arrive.",
+      "tt4649466": "The second modern mission follows the events of The Secret Service."
+    }
+  },
+  "lonesome-dove": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Two prequels lead into the cattle drive. The television sequels and Streets of Laredo follow different versions of what comes next.",
+    "sources": [
+      {
+        "title": "Deseret News · The novels",
+        "url": "https://www.deseret.com/2008/1/12/20063946/scott-d-pierce-2nd-lonesome-dove-prequel-takes-flight/"
+      },
+      {
+        "title": "TheTVDB · TV sequels",
+        "url": "https://thetvdb.com/lists/8470"
+      }
+    ],
+    "notes": {
+      "tt0115238-1": "The early 1840s story follows the young Rangers well before the cattle drive.",
+      "tt0783328-1": "The 1850s and 1860s fill the gap between Dead Man’s Walk and Lonesome Dove.",
+      "tt0096639-1": "The late 1870s cattle drive is the shared starting point for the two sequel paths.",
+      "tt0106112-1": "This television sequel picks up after the cattle drive and leads into the Newt Call stories.",
+      "tt0108839-1": "The first Newt Call series follows the television sequel to Curtis Wells.",
+      "tt0131176-1": "The Outlaw Years returns to Curtis Wells two years after the earlier series.",
+      "tt0112041-1": "This adaptation follows the novel’s version of events after Lonesome Dove, separate from the Newt Call series."
+    }
+  },
+  "mad-max": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The original films follow Max through the collapse. Furiosa leads into Fury Road, although the years between stories remain uncertain.",
+    "sources": [
+      {
+        "title": "Parade",
+        "url": "https://parade.com/movies/every-mad-max-movie-in-order"
+      }
+    ],
+    "notes": {
+      "tt0079501": "Max’s first story begins while the old society is still functioning.",
+      "tt0082694": "The Road Warrior follows Max after the collapse.",
+      "tt0089530": "The Bartertown story comes later in Max’s travels through the wasteland.",
+      "tt12037194": "Furiosa’s early life leads into her role in Fury Road.",
+      "tt1392190": "Fury Road picks up after the events of Furiosa."
+    }
+  },
+  "mcu": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Follow each story’s main period. Some adventures overlap, Loki leaves the main timeline and The Fantastic Four takes place on a separate Earth.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/mcu-timeline-marvel-movies-tv-shows/"
+      },
+      {
+        "title": "Space.com",
+        "url": "https://www.space.com/marvel-movies-in-order"
+      }
+    ],
+    "notes": {
+      "captain-america-first-avenger": "Steve Rogers’ wartime story begins in the 1940s, before the other main adventures.",
+      "captain-marvel": "Carol’s 1995 adventure fits between the wartime story and Tony Stark’s debut.",
+      "iron-man": "Tony’s first suit begins the modern run before the overlapping events of 2011.",
+      "iron-man-2": "Tony’s second story overlaps The Incredible Hulk and Thor. These films share a short time window.",
+      "incredible-hulk": "The Hulk’s story overlaps Iron Man 2 and Thor in 2011.",
+      "thor": "Thor’s first trip to Earth belongs with the 2011 stories that lead into The Avengers.",
+      "avengers": "The team assembles in 2012 after the individual heroes’ introductions.",
+      "iron-man-3": "Tony’s next story follows the events in New York in The Avengers.",
+      "thor-dark-world": "Thor returns to Asgard after the team’s first mission.",
+      "winter-soldier": "Steve’s 2014 story follows The Avengers and sets up the next team mission.",
+      "guardians": "The Guardians meet in 2014, before their second adventure later that year.",
+      "guardians-2": "The second film takes place shortly after the first, despite the gap between releases.",
+      "age-of-ultron": "The 2015 reunion follows the heroes’ separate adventures after The Avengers.",
+      "ant-man": "Scott’s first mission takes place after Age of Ultron and before Civil War.",
+      "civil-war": "The team’s split in 2016 sets up the next solo adventures.",
+      "black-widow": "Natasha’s solo mission fits immediately after Civil War. Its credits scene looks much further ahead.",
+      "black-panther": "T’Challa returns to Wakanda after the events of Civil War.",
+      "spider-man-homecoming": "Peter’s school year follows his first appearance in Civil War.",
+      "doctor-strange": "Stephen’s training spans 2016 and 2017, overlapping the other solo stories.",
+      "thor-ragnarok": "Thor’s 2017 adventure leads towards the opening of Infinity War.",
+      "ant-man-wasp": "Scott’s main mission precedes Infinity War, while the credits overlap that film.",
+      "infinity-war": "Several stories converge in 2018 before the events of Endgame.",
+      "endgame": "The story begins after Infinity War and later jumps to 2023.",
+      "loki-s1": "The events of Endgame set this story in motion, even though much of it takes place outside time.",
+      "loki-s2": "This season follows directly from Loki’s first season, away from the main calendar.",
+      "wandavision": "Wanda’s story returns to the main timeline soon after Endgame.",
+      "shang-chi": "Shang-Chi’s modern story takes place in the period after Endgame.",
+      "deadpool-wolverine": "This adventure crosses universes. Its place near the 2024 stories is a viewing choice.",
+      "falcon-winter-soldier": "Sam and Bucky’s story follows the changes at the end of Endgame.",
+      "far-from-home": "Peter’s summer trip follows the return to ordinary life after Endgame.",
+      "no-way-home": "The story picks up directly from the end of Far From Home.",
+      "eternals": "The earliest scenes go back thousands of years. The modern story places it after Endgame.",
+      "hawkeye": "The holidays anchor Clint’s story near the end of 2024.",
+      "multiverse-of-madness": "Strange’s next adventure follows No Way Home and WandaVision.",
+      "moon-knight": "The modern story fits roughly among the 2025 titles. Its precise position is uncertain.",
+      "wakanda-forever": "This return to Wakanda comes after Endgame and introduces Riri ahead of Ironheart.",
+      "echo": "Maya’s story continues after her appearance in Hawkeye.",
+      "she-hulk": "Jennifer’s story fits in the same broad period as the other 2025 adventures.",
+      "ms-marvel": "Kamala’s introduction sets up her role in The Marvels.",
+      "the-marvels": "This order keeps Kamala’s stories together. Her team-up is set slightly later than Thor’s next solo story.",
+      "love-and-thunder": "Thor’s next solo adventure follows Endgame. Its estimated date falls earlier than The Marvels.",
+      "ironheart": "Riri’s story continues after Wakanda Forever. The exact gap is uncertain.",
+      "werewolf-by-night": "This largely self-contained special sits near the other adventures of 2025.",
+      "guardians-holiday-special": "The holiday story falls between the Guardians’ travels with Thor and their third film.",
+      "quantumania": "Scott’s next mission follows his return in Endgame.",
+      "guardians-3": "The third Guardians film picks up after the holiday special.",
+      "secret-invasion": "Fury’s story fits among the later adventures following Endgame.",
+      "agatha": "This series returns to the setting and consequences of WandaVision.",
+      "wonder-man": "The story fits broadly in the late 2020s. Its exact position is uncertain.",
+      "daredevil-born-again-s1": "This season follows the events of Echo and opens the new Daredevil run.",
+      "brave-new-world": "Sam’s first Captain America film builds on The Falcon and the Winter Soldier.",
+      "thunderbolts": "The team comes together after the earlier Black Widow and Captain America stories.",
+      "punisher-one-last-kill": "This story sits between the two Born Again seasons, following Frank’s return.",
+      "daredevil-born-again-s2": "The second season continues Matt’s story from Born Again’s first season.",
+      "brand-new-day": "Peter’s next chapter follows No Way Home. The wider timeline placement is approximate.",
+      "visionquest": "Vision’s story follows WandaVision. The precise year remains uncertain.",
+      "fantastic-four": "The retro 1960s setting belongs to Earth 828, so this guide treats it as a separate final story."
+    }
+  },
+  "middle-earth": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The Rings of Power takes place in the Second Age. Bilbo’s adventure and the Fellowship’s quest follow in the Third Age.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/how-to-watch-lord-of-the-rings-in-order-movies-shows/"
+      }
+    ],
+    "notes": {
+      "rings-of-power-s1": "The Second Age story begins long before the journeys of Bilbo and Frodo.",
+      "rings-of-power-s2": "The Second Age continues with the consequences of the first rings’ creation.",
+      "rings-of-power-s3": "This story continues the Second Age before the long leap to Bilbo’s journey.",
+      "unexpected-journey": "Bilbo sets out in Third Age 2941, generations before the Fellowship.",
+      "desolation-of-smaug": "Bilbo’s journey continues in the same year as An Unexpected Journey.",
+      "battle-of-the-five-armies": "The battle closes the 2941 adventure before the long jump to Frodo’s quest.",
+      "fellowship-of-the-ring": "The Fellowship forms in Third Age 3018, decades after Bilbo’s adventure.",
+      "two-towers": "The quest continues into the following year after the Fellowship splits up.",
+      "return-of-the-king": "The final film concludes the quest begun in The Fellowship of the Ring."
+    }
+  },
+  "monsterverse": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Monarch spans decades. Its modern storyline follows Godzilla, so Kong’s 1973 expedition still opens the order.",
+    "sources": [
+      {
+        "title": "Parade",
+        "url": "https://parade.com/movies/every-monsterverse-movie-in-order"
+      }
+    ],
+    "notes": {
+      "tt3731562": "The 1973 expedition takes place decades before Godzilla’s 2014 appearance.",
+      "tt0831387": "The events of 2014 set up the modern half of Monarch’s story.",
+      "tt17220216-1": "The 1950s scenes reach further back, but the 2015 story follows Godzilla.",
+      "tt17220216-2": "The two periods continue from Monarch’s first season and stay together before the 2019 film.",
+      "tt3741700": "The action moves to 2019, after the modern events of Monarch’s first season.",
+      "tt5034838": "The two paths meet after the earlier Kong and Godzilla stories.",
+      "tt14539740": "The next joint adventure builds on their meeting in Godzilla vs. Kong."
+    }
+  },
+  "ncis": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Origins begins in 1991. The modern teams’ seasons overlap, with a precise three-part crossover in January 2023.",
+    "sources": [
+      {
+        "title": "Wikipedia · Three-part crossover",
+        "url": "https://en.wikipedia.org/wiki/NCIS_crossover_event"
+      },
+      {
+        "title": "Paramount+",
+        "url": "https://www.paramountplus.com/shows/ncis-origins/"
+      }
+    ],
+    "notes": {
+      "tt30796986-1": "Gibbs’s first cases in the early 1990s predate the Washington team’s original series.",
+      "tt30796986-2": "Gibbs’s early cases continue into 1992 and 1993.",
+      "tt30796986-3": "Finish Gibbs’s early 1990s cases before jumping to the 2000s in Washington.",
+      "tt0364845-1": "The main team’s story begins in the early 2000s, after the cases in Origins.",
+      "tt0364845-2": "The Washington team’s cases continue around 2004–05, before the first spin-off.",
+      "tt0364845-3": "The Washington team’s cases continue around 2005–06, before the first spin-off.",
+      "tt0364845-4": "The Washington team’s cases continue around 2006–07, before the first spin-off.",
+      "tt0364845-5": "The Washington team’s cases continue around 2007–08, before the first spin-off.",
+      "tt0364845-6": "The sixth season introduces the Los Angeles team ahead of its own series.",
+      "tt0364845-7": "The Washington team’s 2009–10 cases run alongside Los Angeles season 1.",
+      "tt1378167-1": "The Los Angeles team begins its own run alongside the seventh Washington season.",
+      "tt0364845-8": "The Washington team’s 2010–11 cases run alongside Los Angeles season 2.",
+      "tt1378167-2": "The Los Angeles team’s 2010–11 cases run alongside Washington season 8.",
+      "tt0364845-9": "The Washington team’s 2011–12 cases run alongside Los Angeles season 3.",
+      "tt1378167-3": "The Los Angeles team’s 2011–12 cases run alongside Washington season 9.",
+      "tt0364845-10": "The Washington team’s 2012–13 cases run alongside Los Angeles season 4.",
+      "tt1378167-4": "The Los Angeles team’s 2012–13 cases run alongside Washington season 10.",
+      "tt0364845-11": "The Washington team’s 2013–14 cases run alongside Los Angeles season 5.",
+      "tt1378167-5": "The Los Angeles team’s 2013–14 cases run alongside Washington season 11.",
+      "tt0364845-12": "The Washington team’s 2014–15 cases run alongside New Orleans season 1 and Los Angeles season 6.",
+      "tt3560084-1": "The New Orleans team joins the parallel stories around the twelfth Washington season.",
+      "tt1378167-6": "The Los Angeles team’s 2014–15 cases run alongside Washington season 12 and New Orleans season 1.",
+      "tt1378167-7": "The Los Angeles team’s 2015–16 cases run alongside Washington season 13 and New Orleans season 2.",
+      "tt0364845-13": "The Washington team’s 2015–16 cases run alongside Los Angeles season 7 and New Orleans season 2.",
+      "tt3560084-2": "The New Orleans team’s 2015–16 cases run alongside Los Angeles season 7 and Washington season 13.",
+      "tt0364845-14": "The Washington team’s 2016–17 cases run alongside New Orleans season 3 and Los Angeles season 8.",
+      "tt3560084-3": "The New Orleans team’s 2016–17 cases run alongside Washington season 14 and Los Angeles season 8.",
+      "tt1378167-8": "The Los Angeles team’s 2016–17 cases run alongside Washington season 14 and New Orleans season 3.",
+      "tt0364845-15": "The Washington team’s 2017–18 cases run alongside New Orleans season 4 and Los Angeles season 9.",
+      "tt3560084-4": "The New Orleans team’s 2017–18 cases run alongside Washington season 15 and Los Angeles season 9.",
+      "tt1378167-9": "The Los Angeles team’s 2017–18 cases run alongside Washington season 15 and New Orleans season 4.",
+      "tt0364845-16": "The Washington team’s 2018–19 cases run alongside New Orleans season 5 and Los Angeles season 10.",
+      "tt3560084-5": "The New Orleans team’s 2018–19 cases run alongside Washington season 16 and Los Angeles season 10.",
+      "tt1378167-10": "The Los Angeles team’s 2018–19 cases run alongside Washington season 16 and New Orleans season 5.",
+      "tt0364845-17": "The Washington team’s 2019–20 cases run alongside New Orleans season 6 and Los Angeles season 11.",
+      "tt3560084-6": "The New Orleans team’s 2019–20 cases run alongside Washington season 17 and Los Angeles season 11.",
+      "tt1378167-11": "The Los Angeles team’s 2019–20 cases run alongside Washington season 17 and New Orleans season 6.",
+      "tt1378167-12": "The Los Angeles team’s 2020–21 cases run alongside New Orleans season 7 and Washington season 18.",
+      "tt3560084-7": "The New Orleans team’s 2020–21 cases run alongside Los Angeles season 12 and Washington season 18.",
+      "tt0364845-18": "The Washington team’s 2020–21 cases run alongside Los Angeles season 12 and New Orleans season 7.",
+      "tt0364845-19": "The Washington team’s 2021–22 cases run alongside Hawaiʻi season 1 and Los Angeles season 13.",
+      "tt14218674-1": "The Hawaiʻi team’s first season runs alongside the nineteenth Washington season.",
+      "tt1378167-13": "The Los Angeles team’s 2021–22 cases run alongside Washington season 19 and Hawaiʻi season 1.",
+      "tt0364845-20": "Episode ten opens the three-part crossover with Hawaiʻi and Los Angeles.",
+      "tt0364845-20@2001-2009": "Pause the Washington team after episode nine so all three teams reach the crossover together.",
+      "tt14218674-2": "The tenth episode continues the crossover that begins on NCIS and ends on Los Angeles.",
+      "tt14218674-2@201-209": "Stop after episode nine to keep the middle part of the crossover with the other two shows.",
+      "tt1378167-14": "The tenth episode concludes the crossover from NCIS and Hawaiʻi.",
+      "tt1378167-14@1401-1409": "Los Angeles reaches episode nine last here. Switch back to Washington for part one.",
+      "tt0364845-20@2010": "Too Many Cooks opens the three-part crossover and leads into Deep Fake.",
+      "tt14218674-2@210": "Deep Fake carries the case from Washington to Hawaiʻi before Los Angeles takes over.",
+      "tt1378167-14@1410": "A Long Time Coming concludes the three-part case that began in Washington.",
+      "tt0364845-20@2011-2099": "Resume Washington’s twentieth season after the Los Angeles conclusion.",
+      "tt14218674-2@211-299": "Rejoin the Hawaiʻi team after all three crossover episodes.",
+      "tt1378167-14@1411-1499": "The Los Angeles team’s final run follows the shared case.",
+      "tt18258908-1": "The Sydney team begins its run after the Los Angeles series concludes.",
+      "tt0364845-21": "The Washington team’s 2024 cases run alongside Sydney season 1 and Hawaiʻi season 3.",
+      "tt14218674-3": "The Hawaiʻi team’s 2023–24 cases run alongside Sydney season 1 and Washington season 21.",
+      "tt0364845-22": "The Washington team’s 2024–25 cases run alongside Sydney season 2.",
+      "tt18258908-2": "The Sydney team’s 2025 cases run alongside Washington season 22.",
+      "tt31512256-1": "Tony and Ziva’s return fits after their Paris storyline. Its exact relation to the other teams is approximate.",
+      "tt0364845-23": "The Washington team’s 2025–26 cases run alongside Sydney season 3.",
+      "tt18258908-3": "The Sydney team’s 2025–26 cases run alongside Washington season 23.",
+      "tt0364845-24": "The Washington team’s 2026–27 cases follow the previous year shared with Sydney."
+    }
+  },
+  "orphan": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "First Kill tells the earlier story, but it can reveal the original film’s mystery.",
+    "sources": [
+      {
+        "title": "Paramount",
+        "url": "https://www.paramountpictures.com/movies/orphan-first-kill"
+      }
+    ],
+    "notes": {
+      "tt11851548": "The 2007 events come two years before Orphan and give away part of its mystery.",
+      "tt1148204": "The original film takes place in 2009, after the events of First Kill."
+    }
+  },
+  "outlander": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The parents’ stories precede Jamie and Claire’s adventures. Time travel stays within each episode, keeping the characters’ experiences in sequence.",
+    "sources": [
+      {
+        "title": "Starz · Blood of My Blood",
+        "url": "https://starztca.starz.com/announcements/ol-bob-release"
+      },
+      {
+        "title": "Popverse · Outlander",
+        "url": "https://www.thepopverse.com/tv-outlander-watch-guide-order-season-9-8-7-6-5-4-3-2-1-blood-of-my-blood-starz-streaming"
+      },
+      {
+        "title": "Sagaspedia · Season settings",
+        "url": "https://sagaspedia.com/en/outlander/timeline/"
+      }
+    ],
+    "notes": {
+      "tt18332852-1": "The prequel follows both families before Jamie and Claire meet, across two centuries.",
+      "tt18332852-2": "The second season continues the parents’ story before the main series.",
+      "tt3006802-1": "Claire’s journey between 1945 and the 1740s starts the main storyline.",
+      "tt3006802-2": "The 1740s and twentieth-century scenes remain together as the story continues from season one.",
+      "tt3006802-3": "The story spans the years after 1746 and a parallel period in the twentieth century.",
+      "tt3006802-4": "The eighteenth-century action reaches the late 1760s, alongside the 1960s and 1970s.",
+      "tt3006802-5": "The early 1770s story continues from the settlement years of season four.",
+      "tt3006802-6": "The events of 1773 to 1776 lead into the next phase of the American Revolution.",
+      "tt3006802-7": "The wartime events overlap a separate story in the late twentieth century.",
+      "tt3006802-8": "The main storyline moves into 1779 and 1780 after the previous season’s wartime events."
+    }
+  },
+  "paranormal-activity": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The childhood story opens the timeline. Parts two and one overlap, and Next of Kin stands apart from the family story.",
+    "sources": [
+      {
+        "title": "Paramount+",
+        "url": "https://www.paramountplus.com/sneak-peak/where-to-watch-paranormal-activity-movies/"
+      },
+      {
+        "title": "It’s A Stampede! · Timeline",
+        "url": "https://itsastampede.com/2022/09/23/what-is-the-best-order-to-watch-the-paranormal-activity-movies/"
+      }
+    ],
+    "notes": {
+      "tt1778304": "The 1988 childhood footage predates the adult stories by nearly two decades.",
+      "tt1536044": "Part two begins earlier in 2006 and overlaps the first film’s ending.",
+      "tt1179904": "The original haunting unfolds during the later part of the second film’s timeline.",
+      "tt2109184": "The main story resumes in 2011, five years after the two overlapping films.",
+      "tt2473682": "The main events take place in 2012 despite a connection to an earlier period.",
+      "tt2473510": "The 2013 story follows the events of The Marked Ones.",
+      "tt10515988": "This standalone story takes place in 2021, separate from the earlier family history."
+    }
+  },
+  "apes": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The original films form a time loop. This order starts with the earliest setting, then groups the remake and reboot separately.",
+    "sources": [
+      {
+        "title": "Dexerto",
+        "url": "https://www.dexerto.com/tv-movies/planet-of-the-apes-timeline-explained-2549440/"
+      }
+    ],
+    "notes": {
+      "tt0067065": "Time travel brings the characters to 1973, the earliest main setting in the original branch.",
+      "tt0068408": "The story advances from the arrival in 1973 to 1991.",
+      "tt0069768": "The next chapter follows Conquest in the early 2000s.",
+      "tt0063442": "The original film’s main action unfolds centuries after the events of Battle.",
+      "tt0065462": "The second film continues the far-future story begun in the 1968 film.",
+      "tt0133152": "The 2001 adaptation tells a separate version of the story in its own future.",
+      "tt1318514": "Rise starts a new version of the timeline in the 2010s.",
+      "tt2103281": "The story resumes ten years after Rise in the reboot continuity.",
+      "tt3450958": "War follows the conflict established in Dawn.",
+      "tt11389872": "The reboot’s story jumps centuries ahead from War."
+    }
+  },
+  "power-universe": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Raising Kanan precedes Power. Ghost and Force run in parallel, so their crossover and finales guide the switches between shows.",
+    "sources": [
+      {
+        "title": "Showbiz Cheat Sheet",
+        "url": "https://www.cheatsheet.com/news/power-shows-order-watch-chronologically.html/"
+      },
+      {
+        "title": "Digital Spy",
+        "url": "https://www.digitalspy.com/tv/ustv/a43986684/power-ghost-season-3-joseph-sikora-return/"
+      },
+      {
+        "title": "TV Insider",
+        "url": "https://www.tvinsider.com/1239663/power-force-series-finale-tommy-tariq-spinoff-ending-joseph-sikora-interview/"
+      }
+    ],
+    "notes": {
+      "kanan-1": "Kanan’s early story opens in 1991, well before Ghost’s time in the original series.",
+      "kanan-2": "Kanan’s teenage years continue in the early 1990s.",
+      "kanan-3": "The prequel still follows Kanan’s early life, years before his part in Power.",
+      "kanan-4": "Kanan’s 1990s story continues in the years before the original series.",
+      "kanan-5": "Finish Kanan’s prequel run before moving to the adult characters in Power.",
+      "power-1": "Power begins after the prequel years and establishes the characters followed in Ghost and Force.",
+      "power-2": "The second season carries on Ghost’s New York story before the spin-offs.",
+      "power-3": "Ghost and Tommy’s story continues from the second season, before their paths separate.",
+      "power-4": "The fourth season follows the events of the third in Ghost’s original run.",
+      "power-5": "This season sets up the end of the original series, before the next generation takes over.",
+      "power-6": "The end of Power sets the starting point for the two contemporary spin-offs.",
+      "ghost-1": "Ghost follows Tariq’s story after the original series ends.",
+      "ghost-2": "Tariq’s second season follows his first year after Power, before the overlap with Force.",
+      "ghost-3": "Tommy’s appearance near the end of the season connects the story to Force.",
+      "ghost-3@301-308": "The first eight episodes follow Tariq up to the point where his story reconnects with Tommy’s Chicago storyline.",
+      "force-1": "Tommy’s move to Chicago fits before his appearance near the end of Ghost’s third season.",
+      "ghost-3@309-310": "This block brings Tommy back into the Ghost storyline after the first Chicago season.",
+      "force-2": "Return to Chicago after Tommy’s visit in Ghost. The two stories overlap around this point.",
+      "ghost-4": "The last season overlaps the final Chicago storyline. The two finales play back to back.",
+      "ghost-4@401-409": "Leave the Ghost finale until the Chicago story reaches its own final stretch.",
+      "force-3": "The final Chicago season links back to Tariq’s story in Ghost.",
+      "force-3@301-309": "Watch the first nine episodes to bring Tommy’s story up to the two linked finales.",
+      "ghost-4@410": "Finish Tariq’s series before the final link between Ghost and Force.",
+      "force-3@310": "The closing events connect the two series, so the Force finale comes after the Ghost finale."
+    }
+  },
+  "prime-suspect": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Follow Jane Tennison from her first police posting in 1973 through the seven British series.",
+    "sources": [
+      {
+        "title": "Radio Times · 1973",
+        "url": "https://www.radiotimes.com/tv/drama/what-time-is-prime-suspect-1973-on-tv/"
+      },
+      {
+        "title": "TheTVDB · British series",
+        "url": "https://www.thetvdb.com/series/prime-suspect/allseasons/official"
+      }
+    ],
+    "notes": {
+      "tt5936838-1": "The prequel introduces Tennison in 1973, eighteen years before the first series.",
+      "tt0098898-1": "The original British run starts in 1991, later in Tennison’s career.",
+      "tt0098898-2": "Tennison’s next investigation follows her 1991 case by about a year.",
+      "tt0098898-3": "The third British series follows Tennison’s early 1990s investigations.",
+      "tt0098898-4": "This group of cases moves Tennison’s career into the mid-1990s.",
+      "tt0098898-5": "The 1996 case precedes a longer gap in Tennison’s story.",
+      "tt0098898-6": "Tennison’s story resumes around 2003, several years after the fifth series.",
+      "tt0098898-7": "The 2006 story closes the British run after the earlier investigations."
+    }
+  },
+  "saw": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The order follows the main investigations. Flashbacks stay in their films, and the events of Saw III and IV overlap.",
+    "sources": [
+      {
+        "title": "CineSort",
+        "url": "https://cinesort.com/watch-orders/saw/story-timeline"
+      }
+    ],
+    "notes": {
+      "tt0387564": "The original game introduces the period revisited immediately afterward in Saw X.",
+      "tt21807222": "The events of Saw X take place between the original film and Saw II.",
+      "tt0432348": "The second film follows the events of Saw X despite its earlier release.",
+      "tt0489270": "The story continues from Saw II and runs alongside the fourth film.",
+      "tt0890870": "The fourth film revisits the same period from another perspective.",
+      "tt1132626": "The investigation continues after the overlapping events of III and IV.",
+      "tt1233227": "The sixth film follows the events of Saw V.",
+      "tt1477076": "This chapter closes the original run after Saw VI.",
+      "tt3348730": "The film crosses two periods. Its later investigation places it after Saw 3D.",
+      "tt10342730": "The new investigation fits after Jigsaw in the later part of the series."
+    }
+  },
+  "spartacus": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The prequel opens the story. After Vengeance, War of the Damned and House of Ashur explore different outcomes.",
+    "sources": [
+      {
+        "title": "STARZ",
+        "url": "https://starztca.starz.com/announcements/spartacus-house-of-ashur-casting-release"
+      },
+      {
+        "title": "TheTVDB · Prequel numbering",
+        "url": "https://thetvdb.com/series/spartacus/seasons/official/0"
+      }
+    ],
+    "notes": {
+      "tt1758429-1": "The early gladiator stories precede the revolt. The framing scenes can spoil Blood and Sand.",
+      "tt1442449-1": "The uprising begins around 73 BC, after the events in the prequel.",
+      "tt1442449-2": "The revolt continues from Blood and Sand and reaches the point where the later stories diverge.",
+      "tt1442449-3": "This is the original continuation of Vengeance, following the war into 71 BC.",
+      "tt29921437-1": "This alternative story branches from Vengeance and explores another outcome at Vesuvius."
+    }
+  },
+  "startrek": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Follow the main eras of the prime timeline. The Kelvin films form a separate detour, while Discovery’s time jump separates its early and later seasons.",
+    "sources": [
+      {
+        "title": "Paramount+",
+        "url": "https://www.paramountplus.com/sneak-peak/star-trek-viewing-order-guide/"
+      },
+      {
+        "title": "TheTVDB · Short Treks",
+        "url": "https://www.thetvdb.com/series/star-trek-short-treks/allseasons/official"
+      },
+      {
+        "title": "Paramount+ · Short Treks",
+        "url": "https://www.paramountplus.com/shows/star-trek-short-treks/episodes/"
+      },
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/tv/sci-fi/star-trek-in-order-release-chronological/"
+      }
+    ],
+    "notes": {
+      "enterprise": "Enterprise begins in 2151, over a century before the original series.",
+      "discovery-s1-2": "Discovery’s first two seasons unfold in the 2250s. The rest of the series takes place centuries later.",
+      "short-treks": "These live-action shorts span several eras. They sit together near the early Discovery stories.",
+      "strange-new-worlds": "Pike’s missions begin around 2259, after early Discovery and before Kirk’s original voyages.",
+      "tos": "Kirk’s television missions begin in the 2260s before the original crew’s films.",
+      "motion-picture": "The crew reunites in the 2270s after its original television missions.",
+      "wrath-of-khan": "The 2285 story starts a connected run of three films.",
+      "search-for-spock": "The search follows directly from The Wrath of Khan in 2285.",
+      "voyage-home": "The crew’s mission starts in 2286, even though much of it takes place in 1986.",
+      "final-frontier": "The next mission follows the crew’s voyage home in the late 2280s.",
+      "undiscovered-country": "The 2293 story closes the original crew’s run before the next era.",
+      "section-31": "The main action fits in the early 2300s, between the original crew and The Next Generation.",
+      "tng": "Picard’s first voyages begin in 2364 and overlap the start of Deep Space Nine.",
+      "generations": "The opening returns to 2293. The main story follows Picard’s television run in 2371.",
+      "ds9": "The station’s story begins in 2369 and overlaps both neighbouring series. The guide keeps its seasons together.",
+      "voyager": "Voyager sets off in 2371 while Deep Space Nine is still running.",
+      "first-contact": "The crew leaves from 2373, so its visit to 2063 stays with the Next Generation films.",
+      "insurrection": "The 2375 mission belongs between First Contact and Nemesis.",
+      "nemesis": "This final Next Generation film takes place in 2379, before Picard’s later series.",
+      "star-trek-2009": "This film creates a separate Kelvin timeline. The guide groups its three films before returning to Picard.",
+      "into-darkness": "The 2259 mission continues the Kelvin story established in Star Trek (2009).",
+      "beyond": "The Kelvin crew’s 2263 adventure closes this parallel run.",
+      "picard": "The story returns to Picard near the end of the twenty-fourth century, two decades after Nemesis.",
+      "discovery-s3-5": "Discovery’s jump to the 32nd century puts these seasons centuries after Picard.",
+      "starfleet-academy": "The academy story belongs in the 32nd century alongside late Discovery."
+    }
+  },
+  "starwars": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The live-action order follows the Star Wars viewing guide. Andor’s three-episode arcs count down to the Battle of Yavin, the dividing line between BBY and ABY.",
+    "sources": [
+      {
+        "title": "StarWars.com",
+        "url": "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+      },
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/star-wars-movies-order-first-chronological/"
+      },
+      {
+        "title": "TheWrap",
+        "url": "https://www.thewrap.com/andor-season-2-star-wars-timeline/"
+      }
+    ],
+    "notes": {
+      "acolyte": "The Acolyte opens a century before The Phantom Menace, during the High Republic.",
+      "phantom-menace": "Episode I begins the Skywalker prequels 32 years before the Battle of Yavin.",
+      "attack-of-the-clones": "The action jumps ten years ahead from The Phantom Menace.",
+      "revenge-of-the-sith": "The end of the Clone Wars marks the transition into the Imperial era.",
+      "solo": "Han’s early adventures fall between the rise of the Empire and Obi-Wan’s return.",
+      "obi-wan-kenobi": "The series takes place ten years after Revenge of the Sith, before Andor.",
+      "andor": "Cassian’s story begins five years before the Battle of Yavin. The last four arcs lead directly into Rogue One.",
+      "andor@101-112": "Cassian’s story begins five years before the Battle of Yavin. The following season advances one year at a time.",
+      "andor@201-203": "The first three episodes of season two take place four years before the Battle of Yavin.",
+      "andor@204-206": "The second arc jumps forward a year to 3 BBY.",
+      "andor@207-209": "The third arc moves to 2 BBY, two years before the Battle of Yavin.",
+      "andor@210-212": "The final arc takes place in the last year before the battle and leads into Rogue One.",
+      "rogue-one": "Cassian’s next mission begins after Andor and leads straight into A New Hope.",
+      "a-new-hope": "The story picks up from Rogue One. The Battle of Yavin sets the calendar’s reference point.",
+      "empire-strikes-back": "Three years have passed since the Battle of Yavin.",
+      "return-of-the-jedi": "The story advances another year and leads into the New Republic era.",
+      "mandalorian-s1": "Din and Grogu’s first season begins about five years after Return of the Jedi.",
+      "mandalorian-s2": "The second season continues Din and Grogu’s story before their appearance in The Book of Boba Fett.",
+      "book-of-boba-fett": "This series bridges Din and Grogu’s story between seasons two and three of The Mandalorian.",
+      "mandalorian-s3": "Season three picks up changes in Din and Grogu’s lives from The Book of Boba Fett.",
+      "ahsoka": "Ahsoka’s story continues in the New Republic era after her appearance in The Mandalorian.",
+      "skeleton-crew": "This adventure shares the New Republic setting of The Mandalorian and Ahsoka.",
+      "mandalorian-and-grogu": "The film follows Din and Grogu’s television adventures before the sequel trilogy.",
+      "force-awakens": "Episode VII opens in 34 ABY, decades after the original trilogy.",
+      "last-jedi": "The story continues immediately from The Force Awakens in 34 ABY.",
+      "rise-of-skywalker": "The final chapter moves into 35 ABY, about a year after The Last Jedi."
+    }
+  },
+  "stargate": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Origins opens in 1939. SG-1 and Atlantis overlap for several seasons, with a specific break for Continuum after the Atlantis season five premiere.",
+    "sources": [
+      {
+        "title": "GateWorld",
+        "url": "https://www.gateworld.net/news/2024/09/optimized-stargate-watch-order/"
+      },
+      {
+        "title": "SlashFilm",
+        "url": "https://www.slashfilm.com/2004662/stargate-movies-tv-shows-in-order/"
+      }
+    ],
+    "notes": {
+      "tt7161862-1": "The 1939 expedition precedes the original film by more than fifty years.",
+      "tt0111282": "The 1990s expedition sets up the regular SG-1 missions.",
+      "tt0118480-1": "The first SG-1 missions follow the events of the film.",
+      "tt0118480-2": "The early years of SG-1 continue into 1998 and 1999.",
+      "tt0118480-3": "The team’s missions take the story to the turn of the millennium.",
+      "tt0118480-4": "These missions follow the third season and continue into 2001.",
+      "tt0118480-5": "The team’s fifth year falls between the 2000 and 2002 missions.",
+      "tt0118480-6": "The story advances through 2002 and 2003 before the Atlantis expedition.",
+      "tt0118480-7": "This is the last full season before the Atlantis storyline begins.",
+      "tt0118480-8": "The eighth season begins the period shared with Atlantis.",
+      "tt0374455-1": "Atlantis begins alongside the eighth season of SG-1.",
+      "tt0118480-9": "Both teams are active in 2005 and 2006. This season is paired with Atlantis season two.",
+      "tt0374455-2": "The expedition continues during the ninth season of SG-1.",
+      "tt0118480-10": "The final SG-1 season overlaps the third Atlantis season.",
+      "tt0374455-3": "The third expedition season shares the final year of the regular SG-1 missions.",
+      "tt0942903": "The Ark of Truth continues the events of SG-1 after its final season.",
+      "tt0374455-4": "The fourth Atlantis season falls between the final SG-1 run and Continuum.",
+      "tt0374455-5": "The first episode leads into Continuum. Return to Atlantis for the rest of the season afterward.",
+      "tt0374455-5@501": "The season five premiere sets up the mission in Continuum.",
+      "tt0929629": "The mission fits directly after the Atlantis season five premiere.",
+      "tt0374455-5@502-599": "Return to Atlantis from episode two after the Continuum mission.",
+      "tt1286039-1": "The Universe expedition follows the final Atlantis season.",
+      "tt1286039-2": "The Destiny expedition continues from the first Universe season and closes the timeline."
+    }
+  },
+  "ted": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The series follows John and Ted’s school years in the 1990s. The films pick up their lives as adults.",
+    "sources": [
+      {
+        "title": "Peacock · Season one",
+        "url": "https://www.peacocktv.com/blog/ted-premiere-date-first-look-images-teaser"
+      },
+      {
+        "title": "Peacock · Season two",
+        "url": "https://www.peacocktv.com/blog/ted-season-2-now-streaming-exclusively-on-peacock"
+      }
+    ],
+    "notes": {
+      "tt14824792-1": "The series opens in 1993, when John and Ted are still at school.",
+      "tt14824792-2": "The story moves to 1994, nearly two decades before the first film.",
+      "tt1637725": "John and Ted are adults in the film’s main 2012 story.",
+      "tt2637276": "The 2015 sequel follows the friends’ first film."
+    }
+  },
+  "terminator": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Main story years set the order. The films branch into different futures, so adjacent titles may follow different histories.",
+    "sources": [
+      {
+        "title": "iTechGuides",
+        "url": "https://www.itechguides.com/terminator-movies-in-order-how-to-watch-chronologically-and-by-release-date/"
+      }
+    ],
+    "notes": {
+      "tt0088247": "The 1984 mission begins the shared story.",
+      "tt0103064": "The return to 1995 establishes the point from which several later stories diverge.",
+      "tt0181852": "This continuation of Judgment Day takes place in the early 2000s.",
+      "tt1340138": "The story revisits 1984 and jumps to an altered 2017, placing it before Salvation by year.",
+      "tt0438488": "The 2018 setting puts this after Genisys by year, but it follows the Rise of the Machines branch.",
+      "tt6450804": "This film returns to the Judgment Day branch for a different version of the late 2010s."
+    }
+  },
+  "big-bang": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The Texas years come before Sheldon’s life in Pasadena. Stuart’s story explores alternate universes separately.",
+    "sources": [
+      {
+        "title": "TV Insider",
+        "url": "https://www.tvinsider.com/321735/young-sheldon-big-bang-theory-the-wonder-years-tca/"
+      }
+    ],
+    "notes": {
+      "tt6226232-1": "Sheldon’s childhood in Texas begins in 1989, years before his move to Pasadena.",
+      "tt6226232-2": "Sheldon’s early Texas school days continue in 1990.",
+      "tt6226232-3": "The school years move from 1990 to 1991.",
+      "tt6226232-4": "The story resumes in 1991 before Sheldon’s next school year.",
+      "tt6226232-5": "The Texas story moves from 1991 into 1992.",
+      "tt6226232-6": "The family’s story reaches 1993, just before the final Young Sheldon season.",
+      "tt6226232-7": "The family’s story reaches 1994, when Georgie and Mandy’s own series begins.",
+      "tt31589662-1": "The couple’s story continues in Texas after Young Sheldon ends.",
+      "tt31589662-2": "Georgie and Mandy continue their life in Texas in the mid-1990s.",
+      "tt31589662-3": "Their third season follows the early years of their marriage, still before the Pasadena story.",
+      "tt0898266-1": "The Pasadena years begin in the 2000s, well after the Texas prequels.",
+      "tt0898266-2": "The Pasadena story continues around 2008–09, following season 1.",
+      "tt0898266-3": "The Pasadena story continues around 2009–10, following season 2.",
+      "tt0898266-4": "The Pasadena story continues around 2010–11, following season 3.",
+      "tt0898266-5": "The Pasadena story continues around 2011–12, following season 4.",
+      "tt0898266-6": "The Pasadena story continues around 2012–13, following season 5.",
+      "tt0898266-7": "The Pasadena story continues around 2013–14, following season 6.",
+      "tt0898266-8": "The Pasadena story continues around 2014–15, following season 7.",
+      "tt0898266-9": "The Pasadena story continues around 2015–16, following season 8.",
+      "tt0898266-10": "The Pasadena story continues around 2016–17, following season 9.",
+      "tt0898266-11": "The Pasadena story continues around 2017–18, following season 10.",
+      "tt0898266-12": "The last Pasadena season closes the original run before Stuart’s separate story.",
+      "tt27497393-1": "Stuart’s multiverse story draws on the original series and sits outside the main calendar."
+    }
+  },
+  "conjuring": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Follow the cases by their main year. Annabelle’s origin falls between the two Nun films.",
+    "sources": [
+      {
+        "title": "What to Watch",
+        "url": "https://www.whattowatch.com/watching-guides/how-to-watch-the-conjuring-movies-in-order"
+      }
+    ],
+    "notes": {
+      "the-nun": "The 1952 case in Romania begins the sequence.",
+      "annabelle-creation": "The doll’s origin story takes place in 1955, between the two Nun cases.",
+      "the-nun-2": "The 1956 investigation follows Annabelle’s origin and precedes the 1967 story.",
+      "annabelle": "The doll’s 1967 haunting takes place before the Warrens’ first film.",
+      "the-conjuring": "The 1971 case comes after Annabelle’s early history.",
+      "annabelle-comes-home": "The doll reaches the Warrens’ home around 1972, shortly after the original film.",
+      "the-curse-of-la-llorona": "This 1973 case falls between the doll’s arrival and the Enfield investigation.",
+      "the-conjuring-2": "The main Enfield case takes place in 1977, before the 1981 investigation.",
+      "the-devil-made-me-do-it": "The 1981 case follows the Warrens’ work in Enfield.",
+      "last-rites": "The 1986 investigation closes this run of cases."
+    }
+  },
+  "dark-crystal": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The Gelfling rebellion precedes the Great Conjunction in the original film.",
+    "sources": [
+      {
+        "title": "Jim Henson Company",
+        "url": "https://www.darkcrystal.com/mythology/canon/age-of-resistance/"
+      }
+    ],
+    "notes": {
+      "tt6905542-1": "The series follows the Gelfling during the Age of Division, before the Great Conjunction.",
+      "tt0083791": "The film brings the story forward to the Great Conjunction after the prequel series."
+    }
+  },
+  "exorcist": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Two prequels retell Father Merrin’s past. The original film also leads to several separate continuations.",
+    "sources": [
+      {
+        "title": "Digital Spy",
+        "url": "https://www.digitalspy.com/movies/g45187690/exorcist-movies-in-order/"
+      },
+      {
+        "title": "JustWatch",
+        "url": "https://guides.justwatch.com/us/the-exorcist-movies-and-tv-shows-in-order"
+      }
+    ],
+    "notes": {
+      "tt0449086": "This version of Father Merrin’s early story takes place in 1947.",
+      "tt0204313": "The 1949 story is a different telling of Merrin’s past, also set before Georgetown.",
+      "tt0070047": "The 1973 Georgetown case is the shared reference point for the sequels.",
+      "tt0076009": "The Heretic returns to the case four years after Georgetown.",
+      "tt0099528": "The third film takes place fifteen years after the original case.",
+      "tt5368542-1": "The television series takes its own path from the events of the original film.",
+      "tt5368542-2": "The next investigation continues the television branch of the story.",
+      "tt12921446": "Believer follows the 1973 case by fifty years in a separate continuation."
+    }
+  },
+  "godfather": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The earliest-event order starts with Vito’s childhood. Part II also shows Michael’s later life, so release order follows Michael more closely.",
+    "sources": [
+      {
+        "title": "University of Michigan",
+        "url": "https://websites.umich.edu/~themafia/timelineweb.htm"
+      }
+    ],
+    "notes": {
+      "tt0071562": "Vito’s story starts in 1901. Keeping the film intact also brings Michael’s 1950s scenes forward.",
+      "tt0068646": "The 1945–55 story falls between the two periods covered by Part II.",
+      "tt0099674": "The final chapter takes place around 1979 and 1980, after both earlier films."
+    }
+  },
+  "hunger-games": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The numbered Games set the timeline, starting with the tenth and moving through the rebellion.",
+    "sources": [
+      {
+        "title": "Rotten Tomatoes",
+        "url": "https://editorial.rottentomatoes.com/guide/hunger-games-movies-in-order"
+      }
+    ],
+    "notes": {
+      "ballad-of-songbirds-and-snakes": "The tenth Games take place sixty-four years before Katniss’s first arena.",
+      "sunrise-on-the-reaping": "The fiftieth Games sit between the tenth and Katniss’s seventy-fourth.",
+      "hunger-games": "Katniss enters the seventy-fourth Games, twenty-four years after Sunrise on the Reaping.",
+      "catching-fire": "The seventy-fifth Games follow Katniss’s first year in the arena.",
+      "mockingjay-part-1": "The rebellion takes centre stage after the events of the seventy-fifth Games.",
+      "mockingjay-part-2": "The final chapter continues the rebellion from Mockingjay Part 1."
+    }
+  },
+  "mummy": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Mathayus’s youth comes first. The five ancient adventures precede the three twentieth-century expeditions.",
+    "sources": [
+      {
+        "title": "Universal",
+        "url": "https://www.universalpicturesathome.com/movies/the-mummy-8-movie-collection"
+      },
+      {
+        "title": "It’s A Stampede! · Watch order",
+        "url": "https://itsastampede.com/2021/01/25/how-to-watch-the-mummy-scorpion-king-movies-in-chronological-order/"
+      }
+    ],
+    "notes": {
+      "tt1104123": "Rise of a Warrior depicts Mathayus as a young man, before his first film.",
+      "tt0277296": "The story follows Mathayus’s rise after his early years.",
+      "tt1781896": "This chapter follows Mathayus’s reign in the ancient world.",
+      "tt3086386": "The next quest continues from Battle for Redemption.",
+      "tt7338690": "The last ancient adventure comes before the jump to the twentieth century.",
+      "tt0120616": "The main expedition takes place in 1926, centuries after the Scorpion King stories.",
+      "tt0209163": "The 1933 expedition follows the first film by seven years.",
+      "tt0859163": "The next expedition takes place in 1947, after the earlier Egyptian adventures."
+    }
+  },
+  "the-omen": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The First Omen opens the original story. The Damien series and the 2006 remake follow separate paths.",
+    "sources": [
+      {
+        "title": "JustWatch",
+        "url": "https://guides.justwatch.com/uk/the-omen-in-order"
+      },
+      {
+        "title": "The First Omen · Production notes (PDF)",
+        "url": "https://www.appuntamentoalcinema.it/multimedia/files/film/docs/omen-l-origine-del-presagio/omen_pb_0.pdf#page=1"
+      }
+    ],
+    "notes": {
+      "tt5672290": "The 1971 events in Rome lead into the original film.",
+      "tt0075005": "The story begins around the same time as the Rome prequel and moves into the mid-1970s.",
+      "tt0077394": "This sequel follows Damien into his teenage years.",
+      "tt0082377": "The original storyline reaches Damien’s adulthood after the second film.",
+      "tt0102585": "This continuation picks up after The Final Conflict.",
+      "tt4337944-1": "The series returns to the 1976 film and imagines a different adulthood for Damien.",
+      "tt0466909": "The 2006 film retells the original story in a separate continuity."
+    }
+  },
+  "purge": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Follow the evolution of the Purge from the first experiment to the later elections. Both television seasons fit after Anarchy.",
+    "sources": [
+      {
+        "title": "ComicBook",
+        "url": "https://comicbook.com/movies/news/the-purge-movies-tv-show-timeline-explained-how-watch-order/"
+      }
+    ],
+    "notes": {
+      "tt6133466": "The first experiment in 2017 takes place five years before the original film.",
+      "tt2184339": "The 2022 story shows the annual event after its introduction.",
+      "tt2975578": "Anarchy follows the next annual event in 2023.",
+      "tt6110648-1": "The series begins in 2027, after Anarchy and before Election Year.",
+      "tt6110648-2": "The second season moves into the 2030s, still before the 2040 election.",
+      "tt4094724": "The 2040 election takes place after both television seasons.",
+      "tt10327252": "This film explores the period following Election Year."
+    }
+  },
+  "sopranos": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The Many Saints of Newark shows Tony’s youth before the six seasons of his adult life.",
+    "sources": [
+      {
+        "title": "BFI",
+        "url": "https://www.bfi.org.uk/sight-and-sound/reviews/many-saints-newark-cant-escape-baggage-sopranos"
+      }
+    ],
+    "notes": {
+      "tt8110232": "The story moves from 1967 into the early 1970s, decades before Tony’s first therapy session.",
+      "tt0141842-1": "The series opens in the late 1990s with Tony already an adult.",
+      "tt0141842-2": "Tony’s second season crosses from the 1990s into 2000.",
+      "tt0141842-3": "The story picks up at the turn of the millennium and continues into 2001.",
+      "tt0141842-4": "Tony’s family story moves into 2002 after the third season.",
+      "tt0141842-5": "The story resumes in 2004, about two years after season four.",
+      "tt0141842-6": "The final season reaches 2006 and 2007, decades beyond Tony’s childhood in Newark."
+    }
+  },
+  "texas-chainsaw": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "This order follows the main setting across conflicting histories. Several films are direct sequels to the 1974 original, while the remake has its own prequel.",
+    "sources": [
+      {
+        "title": "Netflix",
+        "url": "https://www.netflix.com/tudum/articles/texas-chainsaw-massacre-movies-timeline"
+      },
+      {
+        "title": "SlashFilm",
+        "url": "https://www.slashfilm.com/1438846/texas-chainsaw-massacre-movies-correct-order/"
+      }
+    ],
+    "notes": {
+      "tt2620590": "The 1950s and 1960s story leads into the history of the 1974 film.",
+      "tt0420294": "The 1969 story sets up the 2003 remake in a separate continuity.",
+      "tt0072271": "The original 1973 incident is the starting point for several sequel paths.",
+      "tt0324216": "The remake retells the 1973 incident and follows The Beginning in its own branch.",
+      "tt0092076": "The original film’s first sequel takes place in 1986.",
+      "tt0099994": "This branch reaches roughly 1990. Details conflict with the other sequels.",
+      "tt0110978": "This version of the family’s story takes place in the 1990s.",
+      "tt1572315": "The opening revisits the original incident before jumping forward decades along a separate sequel path.",
+      "tt11755740": "This direct sequel to the 1974 film picks up 48 years after its events."
+    }
+  },
+  "the-thing": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Follow the two Antarctic camps in sequence. The earlier Arctic adaptation tells a separate story.",
+    "sources": [
+      {
+        "title": "SYFY",
+        "url": "https://www.syfy.com/syfy-wire/how-the-thing-prequel-connects-to-the-john-carpenter-version"
+      },
+      {
+        "title": "SlashFilm",
+        "url": "https://www.slashfilm.com/1746827/the-thing-movies-correct-order-watch/"
+      }
+    ],
+    "notes": {
+      "tt0905372": "The 2011 prequel shows what happened at the Norwegian camp in 1982.",
+      "tt0084787": "The story moves directly from the Norwegian camp to the American camp.",
+      "tt0044121": "This 1950s adaptation takes place in the Arctic and stands apart from the two Antarctic films."
+    }
+  },
+  "vampire-diaries": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The Vampire Diaries and The Originals overlap. Their shared stories determine the episode switches, then Legacies continues the next generation’s story.",
+    "sources": [
+      {
+        "title": "Grand Grimoire",
+        "url": "https://grandgrimoirevault.com/vampire-diaries-universe-watch-order/"
+      },
+      {
+        "title": "The Vampire Diaries Wiki",
+        "url": "https://vampirediaries.fandom.com/wiki/Timeline"
+      }
+    ],
+    "notes": {
+      "tt1405406-1": "The Mystic Falls story begins several years before The Originals branches off.",
+      "tt1405406-2": "Mystic Falls continues into 2010 before the New Orleans spin-off.",
+      "tt1405406-3": "The season closes in 2011, before the next season introduces The Originals.",
+      "tt1405406-4": "The New Orleans story in episode twenty overlaps the pilot of The Originals.",
+      "tt1405406-4@401-420": "Episode twenty introduces the New Orleans story that the pilot of The Originals revisits.",
+      "tt2632424-1": "The pilot revisits The Vampire Diaries S04E20 before the spin-off follows its own path.",
+      "tt2632424-1@101": "The pilot shows another side of the events of The Vampire Diaries S04E20.",
+      "tt1405406-4@421-423": "Return to Mystic Falls after seeing the pilot’s view of the same events.",
+      "tt1405406-5": "This season overlaps the rest of the first season of The Originals.",
+      "tt2632424-1@102-122": "The New Orleans story resumes after the pilot, during the same period as season five in Mystic Falls.",
+      "tt1405406-6": "The two shows continue in parallel around 2012 and 2013.",
+      "tt2632424-2": "This New Orleans season shares its period with The Vampire Diaries season six.",
+      "tt1405406-7": "The fourteenth episode starts a shared story that continues on The Originals.",
+      "tt1405406-7@701-713": "Stop after episode thirteen to bring the New Orleans story up to the crossover.",
+      "tt2632424-3": "Episode fourteen follows the same numbered episode of The Vampire Diaries season seven.",
+      "tt2632424-3@301-313": "The first thirteen episodes bring The Originals to the same crossover point.",
+      "tt1405406-7@714": "This episode starts the shared story that continues in The Originals S03E14.",
+      "tt2632424-3@314": "The New Orleans episode picks up the crossover from The Vampire Diaries S07E14.",
+      "tt1405406-7@715-722": "Return to Mystic Falls after both halves of the crossover.",
+      "tt2632424-3@315-322": "Resume the New Orleans story once the crossover is complete.",
+      "tt1405406-8": "The original series closes before the next major jump in The Originals.",
+      "tt2632424-4": "A time jump advances the New Orleans storyline beyond the earlier overlap.",
+      "tt2632424-5": "The final season carries the family story into the period before Legacies.",
+      "tt8103070-1": "The next generation’s story follows the end of The Originals.",
+      "tt8103070-2": "The students’ story continues from the first Salvatore School season.",
+      "tt8103070-3": "The next year at the Salvatore School follows the events of season two.",
+      "tt8103070-4": "The final school storyline closes the generation that followed The Originals."
+    }
+  },
+  "walking-dead": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Fear opens with the outbreak. Overlapping seasons fit around the original pilot, the season nine time jump and the break after season ten’s sixteenth episode.",
+    "sources": [
+      {
+        "title": "GamesRadar+",
+        "url": "https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/"
+      },
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/tv/sci-fi/the-walking-dead-spin-offs-in-order/"
+      },
+      {
+        "title": "Nerdist",
+        "url": "https://nerdist.com/article/the-walking-dead-and-upcoming-spinoffs-entire-timeline-explained-by-season/"
+      }
+    ],
+    "notes": {
+      "fear-1": "Fear shows the beginning of the outbreak before Rick’s story begins.",
+      "fear-2": "The early outbreak continues while Rick’s first episode is still ahead.",
+      "fear-3": "The later part of the season overlaps Rick’s first episode in The Walking Dead.",
+      "fear-3@301-310": "The first ten episodes cover the early outbreak, leading into the period shared with Rick’s first episode.",
+      "twd-1": "The pilot overlaps Fear’s third season. The remaining episodes follow that season’s finale.",
+      "twd-1@101": "Rick’s first episode roughly overlaps the later part of Fear’s third season.",
+      "fear-3@311-316": "Finish the overlapping outbreak story after Rick’s first episode.",
+      "twd-1@102-106": "Rick’s group takes centre stage after the events of Fear’s third season and the original pilot.",
+      "twd-2": "Rick’s group reaches the farm during the first year of the outbreak.",
+      "twd-3": "The story moves into 2011 after the group’s time at the farm.",
+      "twd-4": "The story resumes in 2012, the period shared by the next several seasons.",
+      "twd-5": "The group continues its journey in the same year as the fourth season.",
+      "twd-6": "This stretch of the original show follows season five closely, before the Fear crossover.",
+      "twd-7": "The conflict continues into season eight before the main story connects with Fear again.",
+      "twd-8": "The season closes the main storyline that leads into Fear’s fourth season.",
+      "fear-4": "This season picks up a thread from the end of The Walking Dead’s eighth season.",
+      "tales-1": "The anthology spans multiple years. This break between the two shows keeps its stories together.",
+      "twd-9": "The time jump after episode five leaves room for three seasons of Fear.",
+      "twd-9@901-905": "The first five episodes precede the large jump in time that opens a gap for Fear.",
+      "fear-5": "Fear’s fifth season fits inside the time jump after The Walking Dead S09E05.",
+      "fear-6": "The story continues in the years skipped by The Walking Dead’s ninth season.",
+      "fear-7": "Finish this stretch of Fear before returning to the later period of The Walking Dead.",
+      "twd-9@906-916": "Episode six returns to the main group after the time jump.",
+      "twd-10": "The break after episode sixteen allows both seasons of World Beyond to play together.",
+      "twd-10@1001-1016": "These sixteen episodes follow the time jump in season nine and overlap the events of World Beyond.",
+      "beyond-1": "The first season of World Beyond shares the 2020 period with The Walking Dead season ten.",
+      "beyond-2": "The second season follows directly from the first and introduces connections to The Ones Who Live.",
+      "twd-10@1017-1022": "The six additional episodes resume the main story after the World Beyond detour.",
+      "twd-11": "Finish the original series here to preserve its finale before the later spin-offs.",
+      "fear-8": "Fear’s final jump forward brings it closer to the end of the original series.",
+      "ones-1": "Parts of this story overlap earlier years. Watching it here preserves the original finale.",
+      "daryl-1": "Daryl’s new journey follows his departure at the end of the original series.",
+      "daryl-2": "Daryl’s story continues from his first season in Europe.",
+      "daryl-3": "This chapter follows the second European season before the jump to Dead City.",
+      "city-1": "The New York story takes place several years beyond the original finale, after Daryl’s earlier travels.",
+      "city-2": "The New York storyline continues several years beyond the original show.",
+      "city-3": "The third season carries on the New York story from Dead City season two."
+    }
+  },
+  "witcher": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Blood Origin explores the Conjunction era. The main series then follows Geralt and the people whose lives intersect with his.",
+    "sources": [
+      {
+        "title": "Netflix · Blood Origin",
+        "url": "https://media.netflix.com/en/only-on-netflix/81279312"
+      }
+    ],
+    "notes": {
+      "tt12785720-1": "The Conjunction story takes place around 1,200 years before Geralt’s adventures.",
+      "tt5180504-1": "Several periods converge during the first season, so the episodes stay in their original sequence.",
+      "tt5180504-2": "The second season follows the convergence of the earlier stories around 1263.",
+      "tt5180504-3": "The next chapter advances the story towards the events at Thanedd.",
+      "tt5180504-4": "Geralt’s journey continues after the events at Thanedd."
+    }
+  },
+  "transformers": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "Bumblebee and Rise of the Beasts share an early setting. The original five films form a separate run with some conflicting history.",
+    "sources": [
+      {
+        "title": "Transformers",
+        "url": "https://transformers.tv/movies/in-order/"
+      }
+    ],
+    "notes": {
+      "bumblebee": "The 1987 story starts the earlier branch before Rise of the Beasts.",
+      "rise-of-the-beasts": "The action moves to 1994, seven years after Bumblebee.",
+      "transformers": "This 2007 adventure begins the original film continuity.",
+      "revenge-of-the-fallen": "The second film returns to the first crew two years later.",
+      "dark-of-the-moon": "The main action takes place in the early 2010s, despite the opening in the space race.",
+      "age-of-extinction": "The story jumps five years beyond the events of Dark of the Moon.",
+      "the-last-knight": "This film continues the storyline from Age of Extinction."
+    }
+  },
+  "tremors": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The 1889 prequel opens the story. The series follows the creators’ intended order and uses the episode numbers from the original broadcasts.",
+    "sources": [
+      {
+        "title": "Fiction Horizon",
+        "url": "https://fictionhorizon.com/tremors-movies-in-order-the-chronological-watch-order/"
+      },
+      {
+        "title": "Stampede Entertainment",
+        "url": "https://stampede-entertainment.com/site/fan-extras/tremors-faq/?include_category=series"
+      },
+      {
+        "title": "TVDB",
+        "url": "https://thetvdb.com/series/tremors/allseasons/official"
+      }
+    ],
+    "notes": {
+      "tt0334541": "The 1889 story takes place a century before the original film.",
+      "tt0100814": "The modern Perfection story starts around 1990, after the events of The Legend Begins.",
+      "tt0114720": "The next encounter takes place about six years after the first film.",
+      "tt0259685": "The return to Perfection sets up the television series.",
+      "tt0327375-1": "The series falls between Back to Perfection and Bloodlines. Broadcast episode thirteen is the second story in the creators’ order.",
+      "tt0327375-1@101": "The series opens after Back to Perfection. Watch broadcast episode thirteen next.",
+      "tt0327375-1@113": "Shriek and Destroy aired last, but the creators placed it second.",
+      "tt0327375-1@104": "Broadcast episode four is the third story in the creators’ sequence.",
+      "tt0327375-1@106": "The creators placed broadcast episode six after episode four and before episode eight.",
+      "tt0327375-1@108": "Broadcast episode eight closes the opening run before the guide returns to episode two.",
+      "tt0327375-1@102-103": "Broadcast episodes two and three form the sixth and seventh stories in the intended sequence.",
+      "tt0327375-1@107": "Episode seven follows that two-part story in the creators’ order.",
+      "tt0327375-1@105": "The creators placed broadcast episode five after seven and before nine.",
+      "tt0327375-1@109": "This is the tenth story in the intended order, just before broadcast episode twelve.",
+      "tt0327375-1@112": "The creators placed episode twelve ahead of the closing pair of episodes.",
+      "tt0327375-1@110-111": "Broadcast episodes ten and eleven close the series in its intended order.",
+      "tt4180514": "Bloodlines resumes the film series after the adventures in Perfection.",
+      "tt6086082": "This expedition takes place after Bloodlines and before the island story.",
+      "tt8322060": "The island expedition follows A Cold Day in Hell."
+    }
+  },
+  "twin-peaks": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The prequel reveals the central mystery. The Missing Pieces extends the season two finale, so it stays after that season.",
+    "sources": [
+      {
+        "title": "ComicBook · Viewing order",
+        "url": "https://comicbook.com/tv-shows/news/twin-peaks-correct-watch-order-streaming-david-lynch/"
+      },
+      {
+        "title": "Wikipedia · Finale connections",
+        "url": "https://en.wikipedia.org/wiki/Episode_29_%28Twin_Peaks%29"
+      },
+      {
+        "title": "TVDB",
+        "url": "https://thetvdb.com/series/twin-peaks/seasons/official/3"
+      }
+    ],
+    "notes": {
+      "tt0105665": "Laura’s final days precede the series but reveal the answer to its central mystery.",
+      "tt0098936-1": "The investigation follows the events of Fire Walk with Me in early 1989.",
+      "tt0098936-2": "The second season continues the investigation in March 1989.",
+      "tt5334704": "Some scenes extend the second season’s finale, even though much of this material comes from the prequel.",
+      "tt4093826-1": "The Return picks up roughly twenty-five years after the original series."
+    }
+  },
+  "underworld": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The origins of the conflict come first, centuries before the modern story.",
+    "sources": [
+      {
+        "title": "Radio Times",
+        "url": "https://www.radiotimes.com/movies/underworld-movies-in-order-chronological/"
+      }
+    ],
+    "notes": {
+      "tt0834001": "The medieval revolt predates the modern conflict by centuries.",
+      "tt0320691": "The modern struggle follows the earlier events of Rise of the Lycans.",
+      "tt0401855": "Evolution continues directly from the first film’s modern story.",
+      "tt1496025": "A twelve-year jump moves the story forward after Evolution.",
+      "tt3717252": "The conflict continues from the events of Awakening."
+    }
+  },
+  "wet-hot-american-summer": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The prequel and original film bookend the same summer at camp. The reunion follows a decade later.",
+    "sources": [
+      {
+        "title": "TIME",
+        "url": "https://time.com/4883343/michael-showalter-wet-hot-american-summer-interview/"
+      },
+      {
+        "title": "Netflix",
+        "url": "https://media.netflix.com/en/only-on-netflix/80117800"
+      },
+      {
+        "title": "TVDB",
+        "url": "https://thetvdb.com/series/wet-hot-american-summer/seasons/official/2"
+      }
+    ],
+    "notes": {
+      "tt4341500-1": "The series shows the first day of camp in 1981.",
+      "tt0243655": "The film follows the last day of the same summer, after the prequel series.",
+      "tt5669272-1": "The group reunites in 1991. Some libraries treat this as the second television season."
+    }
+  },
+  "harry-potter": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "Follow Newt’s adventures through the 1920s and 1930s, then Harry’s school years beginning in 1991.",
+    "sources": [
+      {
+        "title": "Rotten Tomatoes",
+        "url": "https://editorial.rottentomatoes.com/guide/harry-potter-movies-in-order/"
+      },
+      {
+        "title": "JustWatch",
+        "url": "https://guides.justwatch.com/uk/best-watch-order-harry-potter-fantastic-beasts-films"
+      }
+    ],
+    "notes": {
+      "fantastic-beasts-and-where-to-find-them": "Newt’s 1926 visit to New York takes place decades before Harry starts school.",
+      "fantastic-beasts-the-crimes-of-grindelwald": "Newt’s next adventure takes place in 1927, one year after his New York visit.",
+      "fantastic-beasts-the-secrets-of-dumbledore": "This 1932 story closes the prequel run before the jump to Harry’s school years.",
+      "harry-potter-and-the-sorcerers-stone": "Harry arrives at Hogwarts in 1991, nearly sixty years after the third Fantastic Beasts story.",
+      "harry-potter-and-the-chamber-of-secrets": "Harry’s second year at Hogwarts begins in 1992.",
+      "harry-potter-and-the-prisoner-of-azkaban": "The third school year spans 1993 and 1994.",
+      "harry-potter-and-the-goblet-of-fire": "The tournament takes place during Harry’s fourth year, in 1994 and 1995.",
+      "harry-potter-and-the-order-of-the-phoenix": "The fifth school year follows the end of the tournament.",
+      "harry-potter-and-the-half-blood-prince": "Harry’s sixth year begins in 1996, before the final two-part story.",
+      "harry-potter-and-the-deathly-hallows-part-1": "The quest begins after Harry’s sixth year and continues into 1998.",
+      "harry-potter-and-the-deathly-hallows-part-2": "The second part completes the quest in 1998 before the closing jump to 2017."
+    }
+  },
+  "x-trilogy": {
+    "verified": "2026-12-18",
+    "confidence": "researched",
+    "summary": "The dates of the three stories put Pearl before X and MaXXXine after it.",
+    "sources": [
+      {
+        "title": "Tubi",
+        "url": "https://tubitv.com/the-t/articles/x-pearl-and-maxxxine-are-ready-for-their-close-up-and-so-is-the-body-count"
+      }
+    ],
+    "notes": {
+      "tt18925334": "Pearl’s younger years in 1918 take place over sixty years before X.",
+      "tt13560574": "The 1979 story connects Pearl’s earlier life with Maxine’s future.",
+      "tt22048412": "Maxine’s story continues in 1985, six years after X."
+    }
+  },
+  "xmen": {
+    "verified": "2026-12-18",
+    "confidence": "approximate",
+    "summary": "The original history runs up to Days of Future Past. Follow the revised timeline from there before the later multiverse stories.",
+    "sources": [
+      {
+        "title": "TheWrap",
+        "url": "https://www.thewrap.com/x-men-movies-in-chronological-order-how-to-watch/"
+      }
+    ],
+    "notes": {
+      "first-class": "The 1962 story introduces the younger team before the timeline changes.",
+      "origins-wolverine": "Wolverine’s main 1979 story belongs to the original branch.",
+      "x-men": "The original team’s modern adventures follow the earlier lives shown in First Class and Origins.",
+      "x2": "The second film continues the original team’s history.",
+      "last-stand": "The original trilogy concludes here, setting up Wolverine’s next solo story.",
+      "the-wolverine": "Logan’s trip to Japan follows The Last Stand in the original history.",
+      "days-of-future-past": "This story connects 2023 with 1973 and marks the turn into a revised history.",
+      "apocalypse": "The new version of 1983 follows the changes in Days of Future Past.",
+      "dark-phoenix": "The revised timeline continues into 1992 after Apocalypse.",
+      "deadpool": "Wade’s first solo story fits in the modern period, after the revised team’s early adventures.",
+      "deadpool-2": "Wade’s second adventure follows his first and introduces more time travel.",
+      "new-mutants": "This modern story has a loose connection to the other films. Its precise position is uncertain.",
+      "logan": "The 2029 story comes before the multiverse film because the latter refers to Logan’s ending.",
+      "deadpool-wolverine": "The main story reaches back to 2024 but draws on events from Logan and the Deadpool films."
+    }
+  },
+  "yellowstone": {
+    "verified": "2026-12-18",
+    "confidence": "official",
+    "summary": "Paramount+ follows the Dutton family from 1883 to 1923 and then Yellowstone, with Marshals and Dutton Ranch continuing the modern story.",
+    "sources": [
+      {
+        "title": "Paramount+",
+        "url": "https://www.paramountplus.com/sneak-peak/dutton-story-viewing-order-guide/"
+      }
+    ],
+    "notes": {
+      "tt13991232-1": "The family’s 1883 journey begins the story of the Montana ranch.",
+      "tt18335752-1": "A new generation carries the family story forward forty years.",
+      "tt18335752-2": "This season continues the Duttons’ story in the 1920s before the jump to modern Montana.",
+      "tt4236770-1": "The original series returns to the ranch almost a century after 1923.",
+      "tt4236770-2": "The ranch’s modern story continues from the first season in the late 2010s.",
+      "tt4236770-3": "The next chapter moves the Dutton family into the 2020s.",
+      "tt4236770-4": "This season follows the end of the third and leads into the final Yellowstone run.",
+      "tt4236770-5": "The final Yellowstone season sets up the family’s later stories.",
+      "tt36849871-1": "Kayce’s new role follows his time on the ranch in Yellowstone.",
+      "tt34991493-1": "The next chapter for Beth and Rip follows the end of Yellowstone."
+    }
+  }
+}

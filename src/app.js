@@ -1,3 +1,4 @@
+import {researchGuide,storyOrder} from './research.mjs'
 import {setupNavigation} from './navigation.mjs'
 import {setupCards,cardStats,peekButton} from './cards.mjs'
 import {refreshSettings} from './settings.mjs'
@@ -34,11 +35,29 @@ $('#install').onclick=async()=>{
 window.addEventListener('appinstalled',()=>$('#installation').hidden=true)
 
 let sectionWrites=Promise.resolve()
+let catalogRevision,reloading
+async function sameCatalog(response){
+  const revision=response.headers.get('X-Watchpath-Catalog')
+  if(!revision)return
+  catalogRevision??=revision
+  if(revision===catalogRevision)return
+  // Never apply new progress rows to an older map. Finish any section saves
+  // and let the viewer close an open title before refreshing this page.
+  reloading??=(async()=>{
+    const panel=$('#panel')
+    if(panel.open)await new Promise(resolve=>panel.addEventListener('close',resolve,{once:true}))
+    await sectionWrites
+    location.reload()
+    throw Error('A newer catalog is available')
+  })()
+  return reloading
+}
 async function api(path,extra={},keepalive=false){
   if(path==='logout'||path.startsWith('disconnect/'))await sectionWrites
   const res=await fetch('/'+path,{method:'POST',keepalive,headers:{'X-Watchpath':'1','X-Version':version||'',...extra}})
   if(res.status===401){location.reload();throw Error()}
   if(!res.ok)throw Error()
+  if(/^(session|catalog-update|dashboard|progress|cached|check|sync)(\/|$)/.test(path))await sameCatalog(res)
   return res.json()
 }
 function providerLogo(provider){
@@ -153,7 +172,9 @@ async function start(){
 const prefix='watchpath.'
 const services=['Plex','Silo'].filter(s=>session.connected.includes(s))
 const icons={Plex:'/plex.svg',Silo:'/silo.webp'}
-const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.json','/story.json'].map(async url=>(await fetch(url)).json()))
+const response=await fetch('/watch-data')
+await sameCatalog(response)
+const {catalog,portraits,story,cast,research}=await response.json()
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
@@ -179,6 +200,7 @@ const svg=(kind,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24
 $$('[data-icon]').forEach(x=>x.innerHTML=svg(x.dataset.icon,x.dataset.icon==='search'?22:18))
 const media=(n,t)=>`https://images.metahub.space/${t}/${t==='background'?'large':'medium'}/${n.imdb}/img`
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const guide=researchGuide(research,story,escape,svg)
 const num=i=>String(i).padStart(2,'0')
 const dialog=$('#panel'),content=$('.content')
 function expandPanel(wide){
@@ -196,7 +218,7 @@ function pop(t,html,titlePanel=false){
  dialog.classList.toggle('titlePanel',titlePanel)
  expandPanel(false)
  content.innerHTML=html
- dialog.classList.toggle('toolsSheet',!!content.querySelector('#watchOptions,#chapterList,#miniChapters,#comparison'))
+ dialog.classList.toggle('toolsSheet',!!content.querySelector('#watchOptions,#chapterList,#miniChapters,#comparison,#orderGuide'))
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
@@ -249,7 +271,7 @@ const themes={
 for(const p of catalog)if(p.theme){
  const [accent,base,,imdb]=p.theme
  themes[p.id]=[accent,base,imdb]
-}
+}else themes[p.id]??=['#ff5358','#0f1015',p.nodes[0].imdb]
 
 function applyTheme(){
  const [accent,base,imdb]=themes[franchise.id]||themes.mcu
@@ -395,7 +417,6 @@ function watchStatus(n){
 function episodeLabel(ep){
  return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
 }
-let castRequest
 function portrait({actor,name,photo,photoFallback}){
  // Role stills belong to the individual credit. Only headshots can follow an actor across titles.
  const shots=portraits[actor]||[]
@@ -425,24 +446,13 @@ content.addEventListener('toggle',e=>{
  group.dataset.open=String(group.open)
  saveSections([group.dataset.section],!group.open)
 },true)
-async function loadCast(n,target,key,focusEpisodes){
- try{
-   castRequest??=fetch('/cast.json').then(r=>{
-     if(!r.ok)throw Error()
-     return r.json()
-   })
-   const credits=(await castRequest)[n.imdb]||[]
-   if(!target.isConnected)return
-   const list=credits.map(c=>{
-     const debut=n.introduces?.find(x=>x.actor===c.actor)
-     return {...c,name:c.name||debut?.name}
-   })
-   if(!list.length){target.remove();return}
-   target.innerHTML=section(key,n.type==='movie'?'Cast':'Series cast','<div class="castGrid">'+creditFaces(list)+'</div>',focusEpisodes?false:undefined)
- }catch{
-   castRequest=null
-   target.remove()
- }
+function castSection(n,key,focusEpisodes){
+ const list=(cast[n.imdb]||[]).map(c=>{
+   const debut=n.introduces?.find(x=>x.actor===c.actor)
+   return {...c,name:c.name||debut?.name}
+ })
+ if(!list.length)return ''
+ return '<div class="castPanel">'+section(key,n.type==='movie'?'Cast':'Series cast','<div class="castGrid">'+creditFaces(list)+'</div>',focusEpisodes?false:undefined)+'</div>'
 }
 function details(n,episodeId,episodeFocus=false){
  const d=story[franchise.id]
@@ -472,10 +482,10 @@ function details(n,episodeId,episodeFocus=false){
  const prefix=franchise.id+'/title/'+(n.base||n.key)+'/'
  const focusEpisodes=!!episodeId||episodeFocus
  const epPanel=episodes?section(prefix+'episodes','Episodes','<ol class="episodes">'+episodes+'</ol>',focusEpisodes?true:undefined):''
- const castPanel='<div class="castPanel"><div class="ghostCast" aria-label="Loading cast"></div></div>'
+ const castPanel=castSection(n,prefix+'cast',focusEpisodes)
+ const placement=guide.placement(franchise,storyOrder(franchise,route),n,session.collapsed[prefix+'placement']===false)
  const debuts=n.introduces?.length?section(prefix+'debuts','Character debuts','<div class="castGrid">'+creditFaces(n.introduces,true)+'</div>'):''
- pop(n.title,summary+'<div class="detailBody">'+castPanel+epPanel+debuts+'</div>',true)
- loadCast(n,content.querySelector('.castPanel'),prefix+'cast',focusEpisodes)
+ pop(n.title,summary+'<div class="detailBody">'+placement+castPanel+epPanel+debuts+'</div>',true)
  if(episodeId){
    const selected=content.querySelector('[data-episode="'+CSS.escape(episodeId)+'"]')
    selected?.classList.add('targetEpisode')
@@ -737,7 +747,9 @@ function renderUpNext(){
  fallback.textContent=hint
 }
 function render(){
- chronology=timelineRows(franchise,progress)
+ const order=storyOrder(franchise,route)
+ chronology=timelineRows(franchise,progress,order)
+ $(isTimeline?'#timelineGuide':'#watchGuide').innerHTML=guide.bar(franchise,order)
  if(isTimeline){next=chronology.find(n=>!n.seen);renderStory();return}
  rows=steps(route).map((k,i)=>({...entry(franchise,k),pos:i+1}))
  for(const n of rows){
@@ -1031,12 +1043,13 @@ $('#search').onclick=()=>{
  input.focus();input.oninput()
 }
 $('#compare').onclick=()=>{
- const items=compareOrders(franchise)
+ const storyRoute=storyOrder(franchise,route)
+ const items=compareOrders(franchise,storyRoute)
  const moved=items.filter(i=>i.chronological!==i.release).length
  const split=items.some(i=>i.parts.length>1)
- let order=route===franchise.routes.chronological?'chronological':'release'
+ let order=route===storyRoute?'chronological':'release'
  const lead=moved?moved+' of '+items.length+' titles change position.':'Both orders have the same title sequence.'
- pop('Compare orders','<section id="comparison"><p>'+escape(franchise.name)+' · '+lead+'</p>'+
+ pop('Compare orders','<section id="comparison"><p>'+escape(franchise.name)+(storyRoute.research?' · '+escape(storyRoute.name):'')+' · '+lead+'</p>'+
    '<div class="compareControls"><div class="switch"><button data-sort="release">Release</button><button data-sort="chronological">Chronological</button></div>'+
    (moved?'<label><input type="checkbox"> Moved only</label>':'')+'</div>'+
    '<div class="compareHeader"><span>Title</span><span>Release</span><span>Story</span><span>Shift</span></div>'+
@@ -1068,7 +1081,7 @@ $('#compare').onclick=()=>{
      b.classList.toggle('selected',b.dataset.sort===order)
      b.setAttribute('aria-pressed',String(b.dataset.sort===order))
    }
-   apply.disabled=route===franchise.routes[order]
+   apply.disabled=route===(order==='chronological'?storyRoute:franchise.routes.release)
    apply.textContent=apply.disabled?'Current order':order==='release'?'Use release order':'Use chronological order'
    if(selected?.isConnected)selected.scrollIntoView({block:'nearest',behavior:'instant'})
    else list.scrollTop=0
@@ -1106,6 +1119,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.guide!==undefined)pop('Story order guide',guide.guide(franchise,route))
  if(d.go!==undefined)goToChapter(d.go)
  if(d.fold)toggleSection(b)
  if(d.missing){
@@ -1146,9 +1160,10 @@ document.addEventListener('click',e=>{
  }
  if(d.route){
    const p=franchise
+   if(dialog.open)dialog.close()
    preference('route/'+p.id+'/'+d.route,()=>{
      session.routes[p.id]=d.route
-     if(p!==franchise||screenName!=='watch'||isTimeline||!ready)return
+     if(p!==franchise||screenName!=='watch'||!ready)return
      route=p.routes[d.route]
      filter='All titles'
      render()

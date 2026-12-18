@@ -20,8 +20,8 @@ export function credit(d,n,id){
 export function events(d,n){
  return [...new Set((d.events||[]).filter(([a,b])=>[a,b].some(k=>k===n.key||(!n.base&&k.split('@')[0]===n.key))).map(x=>x[2]))]
 }
-export function timelineRows(p,progress){
- return steps(p.routes.chronological).map((key,i)=>({
+export function timelineRows(p,progress,order=p.routes.chronological){
+ return steps(order).map((key,i)=>({
    ...entry(p,key),pos:i+1,state:progress.states[key],seen:progress.states[key].done,
    episodes:progress.episodeList[key]||[],counts:progress.counts[key],services:progress.sources[key]||[],links:progress.links[key]||{}
  }))
@@ -62,6 +62,7 @@ export function diagram(d,list,selected,full){
  const controls='<div class="pan"><button data-pan="-1" aria-label="Scroll paths left">‹</button><button data-pan="1" aria-label="Scroll paths right">›</button></div>'
  const milestones=(d.events||[]).map(([a,b,label])=>{
    const i=list.findIndex(n=>n.key===a),j=list.findIndex(n=>n.key===b)
+   if(i<0||j<0)return ''
    return '<button data-start="'+i+'" data-end="'+j+'">'+esc(label)+' · '+(i+1)+' ↔ '+(j+1)+'</button>'
  }).join('')
  const labelsHead=full?'<button data-lane="" aria-pressed="'+!selected+'">All stories</button>':'<button data-timeline>Full timeline ↗</button>'

@@ -72,6 +72,7 @@ Use server addresses **reachable from the Watchpath container**. Localhost point
 | `TMDB_API_KEY` | Leave blank by default | Optional [TMDB API key or API Read Access Token](https://developer.themoviedb.org/docs/authentication-application) for missing TMDB scores. Enter the value without a Bearer prefix. |
 | `OMDB_API_KEY` | Leave blank by default | Optional [OMDb key](https://www.omdbapi.com/apikey.aspx) for missing IMDb scores. |
 | `PROXY_NETWORK` | `proxy` | Proxy stack only. Defaults to `proxy`. Set this if the external network has a different name. |
+| `CATALOG_AUTO_UPDATE` | `true` | Optional. Automatically check the public Watchpath catalog on startup and every six hours. Set to `false` for manual checks only. |
 | `SECURE_COOKIE` | `true` | Set to `true` for HTTPS, including HTTPS terminated by NPM. Defaults to `true` in the proxy stack and `false` in the published stack. Use `false` only for direct trusted LAN HTTP. |
 | `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays `8098`. |
 
@@ -122,13 +123,27 @@ Watchpath needs a connection to your server. Its service worker caches only a se
 
 ## Update Watchpath
 
-**Check for updates** in **Settings → Data** compares the installed version with [version.json on the main branch](https://raw.githubusercontent.com/Sietsevdm/watchpath/main/version.json). The server contacts GitHub only when asked and sends no provider credentials or watch history. It caches successful checks for five minutes. Checking never deploys an update.
+Upgrading from 2.1.x or earlier requires one **Pull and redeploy** to install the updater. Keep the same stack name, Compose path and `progress` volume. No new environment variable or GitHub token is required.
+
+### Catalog updates
+
+Starting with 2.2.0, Watchpath checks [the public catalog manifest](https://github.com/Sietsevdm/watchpath/blob/main/data/manifest.json) about ten seconds after startup and every six hours. Leave Portainer GitOps polling off if you only want catalog updates. Allow outbound HTTPS to `raw.githubusercontent.com` from the Watchpath container.
+
+- **Settings → Data → Catalog** shows the installed revision, last check and result. **Check catalog** checks immediately, including when automatic checks are disabled. Repeated requests within 30 seconds share a result. The catalog is shared by all viewers. **Sync now** separately refreshes personal playback history.
+- A new revision can update franchises, orders, episode data, dates, source notes, cast and portraits. It downloads changed JSON files from this repository and verifies their checksums and relationships before activating them together. No code, environment variables or account data are exchanged with the catalog feed.
+- The server uses a compatible revision immediately. An open page refreshes on its next progress or dashboard request after any open details panel closes. Refresh your browser to see changes sooner. No stack redeployment or sign-in is required.
+- The last valid download lives in `/home/node/sessions/catalog-cache.json` on the existing `progress` volume. If GitHub is unreachable or a download is invalid, Watchpath keeps serving the active catalog. Automatic checks retry download or storage failures after 15 minutes. A missing or unreadable cache falls back to the bundled catalog on restart.
+- To disable scheduled checks, set `CATALOG_AUTO_UPDATE=false` and redeploy for that configuration change. This keeps the saved revision. Future incompatible catalog formats require an app upgrade.
+
+### App updates
+
+**Check for updates** in **Settings → Data** compares the installed version with [version.json on the main branch](https://raw.githubusercontent.com/Sietsevdm/watchpath/main/version.json). The app version check runs on request and sends no provider credentials or watch history. It caches successful checks for five minutes. Checking never deploys an update.
 
 1. Open **Stacks → watchpath → Pull and redeploy** to fetch the latest main commit. Keep the same stack name and its `progress` volume to preserve saved sessions and preferences.
 2. Wait for the container to become healthy and refresh Watchpath. The first upgrade from memory-only sessions requires signing in again once.
 3. Verify the installed version under **Settings → Data**.
 
-Keep the stack connected to Git for future updates. For automatic updates you can enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off.
+Keep the stack connected to Git for future updates. For automatic stack redeployments you can enable **GitOps updates → Polling** where available, for example every 15 minutes. Leave forced redeployment off.
 
 ## Troubleshooting
 

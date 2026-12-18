@@ -45,7 +45,7 @@ export function poster(n,season){
 export function enrich(pack,data,guide={}){
   const {watched,counts,links,sources,episodeList,movies}=data
   const states=data.states={}
-  for(const key of new Set([...pack.nodes.map(n=>n.key),...steps(pack.routes.chronological)])){
+  for(const key of new Set([...pack.nodes.map(n=>n.key),...Object.values(pack.routes).flatMap(steps)])){
     const n=entry(pack,key)
     const done=watched.includes(key)
     const state=states[key]=movies[key]||{}
@@ -135,8 +135,8 @@ export function upcoming(rows){
 
 // Compare each catalog title once. Keep the actual chronological step
 // numbers as well, so interleaved episode ranges can be inspected.
-export function compareOrders(pack){
-  const {release,chronological}=pack.routes
+export function compareOrders(pack,chronological=pack.routes.chronological){
+  const {release}=pack.routes
   const positions=new Map()
   for(const [i,key] of steps(chronological).entries()){
     const item=entry(pack,key),base=item.base||key

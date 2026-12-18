@@ -33,9 +33,17 @@ Open [the local app](http://127.0.0.1:8098/) or request [the health endpoint](ht
 | [version.json](../version.json) | Installed release number and public version check |
 | [docs/](./) | Deployment instructions, viewer guide and [screenshots](SHOWCASE.md) |
 
-The [showcase branch](https://github.com/Sietsevdm/watchpath/tree/codex/showcase) holds the two MP4 trailers separately from the app. Neither the videos nor the screenshots are included in the generated Portainer stacks.
+The [showcase branch](https://github.com/Sietsevdm/watchpath/tree/codex/showcase) holds the high-quality and compact MP4 trailers separately from the app. Neither the videos nor the screenshots are included in the generated Portainer stacks.
 
 New franchises need a documented difference between release and story order. Keep the catalog focused on English-language live action. Record placement decisions in [TIMELINES.md](../TIMELINES.md) and confirmed credits scenes in [CREDITS.md](../CREDITS.md). Both may contain spoilers.
+
+## Publish a catalog revision
+
+1. Edit the six JSON datasets as needed. Keep franchise and node identifiers stable for saved progress. Document the evidence in [TIMELINES.md](../TIMELINES.md) and [data/research.json](../data/research.json). Only change a verification date after checking the sequence against its documented sources. Add any alternative chronology as a `story-*` route with its own `research` object, rationale and complete title coverage.
+2. Run `node publish-catalog.mjs --write` once the data is ready. This validates the datasets and increments [data/manifest.json](../data/manifest.json) when their contents change. Checksums cover the UTF-8 bytes with LF line endings. Commit all changed files and the manifest together. Keep the revision monotonically increasing, including for corrections that restore earlier content.
+3. Run the tests below. Rebuild the generated stacks for new installations. Existing installations with the compatible updater need only the new data and manifest published on `main`. They never execute remote app code. If a change requires new runtime logic or a different schema, ship an app release and change the schema version before publishing incompatible data.
+
+The fixed HTTPS source is the public Watchpath repository. Checksums catch incomplete or mixed downloads. The manifest and data share a trust boundary, so protect write access to the release branch. The updater does not scrape linked sites or generate new chronologies.
 
 ## Run the tests
 
@@ -43,13 +51,17 @@ New franchises need a documented difference between release and story order. Kee
 node tests/test.mjs
 node tests/settings.test.mjs
 node tests/rating-lookup.test.mjs
+node tests/validate-catalog.test.mjs
+node tests/catalog-store.test.mjs
 node bundle.mjs
+python tests/catalog-live.py
 python tests/smoke.py
 ```
 
 - **Catalog and playback** tests validate the cast, orders, episode ranges, order comparison, queue, merged playback and remaining time.
 - **Settings** tests cover viewer statistics, deduplication, version comparisons, caching and update checks when offline.
 - **Ratings** tests use simulated responses to check movie and episode matches, attribution, provider failures, credentials and caching. The browser suite uses the Plex and Silo fixtures with external lookups disabled.
+- **Catalog updates** test data validation, partial releases, cache recovery and automatic activation on a running generated stack with a simulated GitHub release.
 - **Browser** tests require Python, Playwright for Python and Microsoft Edge. Rebuild the stacks first. The suite starts the generated app at `127.0.0.1:18099` using [mock provider responses](../tests/mock.cjs). Live-server compatibility still requires testing with actual accounts.
 
 The browser suite covers loading and motion preferences, artwork, title panels, favourite and hidden franchises, chapter state, zoom, focus, minimap navigation, order comparison, timelines and exact episode links. It checks every order in both layouts, the offline notice, viewer isolation, saved preferences, playback positions, fallback, read-only sync, disconnection, restart and outage handling.
@@ -57,7 +69,7 @@ The browser suite covers loading and motion preferences, artwork, title panels, 
 ## Build a release
 
 1. Set a numeric `major.minor.patch` in [version.json](../version.json). Settings reads this value and compares it with the version on `main` when asked.
-2. Run `node bundle.mjs` after runtime changes. If you add runtime files, include their paths in the generator. Each stack embeds a Brotli-compressed, base64-encoded copy of the app and extracts it into temporary storage on startup.
+2. Publish any catalog changes as described above, then run `node bundle.mjs` after runtime changes. If you add runtime files, include their paths in the generator. Each stack embeds a Brotli-compressed, base64-encoded copy of the app and extracts it into temporary storage on startup.
 3. Run the tests above. Commit both generated files, [portainer.yml](../portainer.yml) and [portainer-proxy.yml](../portainer-proxy.yml), with the corresponding sources. Keep both Compose paths at the repository root for existing deployments.
 
 References include [Plex authentication](https://forums.plex.tv/t/authenticating-with-plex/609370), [Silo authentication](https://github.com/Silo-Server/silo-server/blob/e03023e/docs/auth-api.md) and [Silo v2 API](https://github.com/Silo-Server/silo-server/blob/e03023e/contracts/api/v2/openapi.json).

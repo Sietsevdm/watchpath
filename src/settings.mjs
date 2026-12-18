@@ -50,9 +50,44 @@ function showRelease(release){
   else label.textContent='Up to date · Checked '+date.format(release.checked)
 }
 
-let revision=0,checking=false
+const catalogMessages={
+  fallback:'Saved catalog unavailable. Using the bundled copy.',
+  offline:'Could not reach GitHub. Kept the current catalog.',
+  invalid:'The download did not pass validation. Kept the current catalog.',
+  storage:'Could not save the download. Check the progress volume.',
+  older:'GitHub returned an older revision. Kept the current catalog.',
+  incompatible:'This catalog needs a newer Watchpath app. Check for an app update above.',
+  updated:'Catalog updated successfully.',
+  current:'Catalog is up to date.'
+}
+function showCatalog({revision,automatic,checked,updated,state}){
+  find('catalogVersion').textContent='r'+revision
+  const lines=[automatic?'Checks GitHub automatically every 6 hours.':'Automatic checks are off.']
+  if(catalogMessages[state])lines.push(catalogMessages[state])
+  if(updated)lines.push('Last updated · '+date.format(updated))
+  if(checked)lines.push('Last checked · '+date.format(checked))
+  find('catalogStatus').textContent=lines.join('\n')
+}
+
+let revision=0,checking=false,checkingCatalog=false
 export async function refreshSettings(api){
   const current=++revision
+  const catalogButton=find('checkCatalog')
+  catalogButton.onclick=async()=>{
+    if(checkingCatalog)return
+    checkingCatalog=true
+    catalogButton.disabled=true
+    catalogButton.setAttribute('aria-busy','true')
+    catalogButton.textContent='Checking…'
+    try{showCatalog(await api('catalog-update'))}
+    catch{find('catalogStatus').textContent='Could not check the catalog. Please try again.'}
+    finally{
+      checkingCatalog=false
+      catalogButton.disabled=false
+      catalogButton.removeAttribute('aria-busy')
+      catalogButton.textContent='Check catalog'
+    }
+  }
   const button=find('checkVersion')
   button.onclick=async()=>{
     if(checking)return
@@ -70,11 +105,15 @@ export async function refreshSettings(api){
     }
   }
   try{
-    const {connections,stats,release}=await api('dashboard')
+    const {connections,stats,release,catalog}=await api('dashboard')
     if(current!==revision)return
     showStats(stats,showConnections(connections))
     if(!checking)showRelease(release)
+    if(!checkingCatalog)showCatalog(catalog)
   }catch{
-    if(current===revision)find('statHelp').textContent='Could not refresh statistics. Try syncing again.'
+    if(current===revision){
+      find('statHelp').textContent='Could not refresh statistics. Try syncing again.'
+      find('catalogStatus').textContent='Catalog status unavailable.'
+    }
   }
 }

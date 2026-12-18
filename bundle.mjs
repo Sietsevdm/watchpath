@@ -1,9 +1,13 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {brotliCompressSync} from 'node:zlib'
 
+import './publish-catalog.mjs'
+
 // Include only runtime files and font licenses in the self-contained stacks.
 const files=[
   'server.mjs','version.json',
+  'src/catalog-store.mjs','src/validate-catalog.mjs','src/research.mjs','public/research.css',
+  'data/manifest.json','data/research.json',
   'src/app.js','src/atlas.mjs','src/cards.mjs','src/contrast.mjs','src/insights.mjs',
   'src/interactions.mjs','src/navigation.mjs','src/providers.mjs','src/rating-lookup.mjs','src/scroll.mjs',
   'src/sessions.mjs','src/settings.mjs','src/sw.js','src/timing.mjs',
@@ -55,6 +59,7 @@ services:
 ${connection}
     environment:
       SESSION_DIR: /home/node/sessions
+      CATALOG_AUTO_UPDATE: "${'$'}{CATALOG_AUTO_UPDATE:-true}"
       SILO_WEB_URL: "${'$'}{SILO_WEB_URL:-}"
       PLEX_URL: "${'$'}{PLEX_URL:-}"
       SILO_URL: "${'$'}{SILO_URL:-}"

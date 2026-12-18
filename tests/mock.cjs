@@ -7,9 +7,14 @@ global.fetch=async (url,{method,headers,body})=>{
   const respond=data=>Response.json(data)
   const media=data=>respond({MediaContainer:data})
   fs.appendFileSync('calls',method+' '+path+'\n')
+  if(u.origin==='https://raw.githubusercontent.com'&&path.startsWith('/Sietsevdm/watchpath/main/data/')){
+    const name=path.split('/').at(-1)
+    if(method!=='GET'||headers||!/^[a-z]+\.json$/.test(name))throw Error('Unexpected catalog request')
+    return new Response(fs.readFileSync((fs.existsSync('published/'+name)?'published/':'data/')+name))
+  }
   if(u.origin==='https://raw.githubusercontent.com'&&path==='/Sietsevdm/watchpath/main/version.json'){
     if(method!=='GET'||headers?.Authorization||headers?.['X-Plex-Token']||headers?.['X-Profile-Id'])throw Error()
-    return respond({version:'2.2.0'})
+    return respond({version:'2.3.0'})
   }
   if(path==='/artwork/dex'&&u.searchParams.get('sig')==='silo-image-secret'){
     if(headers.Authorization||headers['X-Plex-Token'])throw Error('Unexpected artwork credentials')

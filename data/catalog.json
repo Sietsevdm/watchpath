@@ -1426,6 +1426,84 @@
           "fantastic-four"
         ]
       },
+      "story-1964": {
+        "name": "1964 detour",
+        "description": "Watch The Fantastic Four in the 1960s between Captain America and Captain Marvel.",
+        "keys": [
+          "captain-america-first-avenger",
+          "fantastic-four",
+          "captain-marvel",
+          "iron-man",
+          "iron-man-2",
+          "incredible-hulk",
+          "thor",
+          "avengers",
+          "iron-man-3",
+          "thor-dark-world",
+          "winter-soldier",
+          "guardians",
+          "guardians-2",
+          "age-of-ultron",
+          "ant-man",
+          "civil-war",
+          "black-widow",
+          "black-panther",
+          "spider-man-homecoming",
+          "doctor-strange",
+          "thor-ragnarok",
+          "ant-man-wasp",
+          "infinity-war",
+          "endgame",
+          "loki-s1",
+          "loki-s2",
+          "wandavision",
+          "shang-chi",
+          "deadpool-wolverine",
+          "falcon-winter-soldier",
+          "far-from-home",
+          "no-way-home",
+          "eternals",
+          "hawkeye",
+          "multiverse-of-madness",
+          "moon-knight",
+          "wakanda-forever",
+          "echo",
+          "she-hulk",
+          "ms-marvel",
+          "the-marvels",
+          "love-and-thunder",
+          "ironheart",
+          "werewolf-by-night",
+          "guardians-holiday-special",
+          "quantumania",
+          "guardians-3",
+          "secret-invasion",
+          "agatha",
+          "wonder-man",
+          "daredevil-born-again-s1",
+          "brave-new-world",
+          "thunderbolts",
+          "punisher-one-last-kill",
+          "daredevil-born-again-s2",
+          "brand-new-day",
+          "visionquest"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "researched",
+          "summary": "This order follows the calendar across universes. Visit Earth 828 for one film, then return to the main Marvel timeline.",
+          "sources": [
+            {
+              "title": "Space.com · Marvel timeline",
+              "url": "https://www.space.com/marvel-movies-in-order"
+            }
+          ],
+          "notes": {
+            "fantastic-four": "The main story takes place on Earth 828 in 1964. That puts it between Steve Rogers in the 1940s and Carol Danvers in 1995, even though the characters live in different universes.",
+            "captain-marvel": "After a detour to Earth 828 in 1964, Carol Danvers brings the story back to the main universe in 1995."
+          }
+        }
+      },
       "essentials": {
         "name": "Road to Doomsday",
         "tagline": "The essentials",
@@ -2155,6 +2233,79 @@
           "last-jedi",
           "rise-of-skywalker"
         ]
+      },
+      "story-crew": {
+        "name": "Crew before Ahsoka",
+        "description": "Follow Skeleton Crew straight after The Mandalorian season three.",
+        "keys": [
+          "acolyte",
+          "phantom-menace",
+          "attack-of-the-clones",
+          "revenge-of-the-sith",
+          "solo",
+          "obi-wan-kenobi",
+          "andor",
+          "rogue-one",
+          "a-new-hope",
+          "empire-strikes-back",
+          "return-of-the-jedi",
+          "mandalorian-s1",
+          "mandalorian-s2",
+          "book-of-boba-fett",
+          "mandalorian-s3",
+          "skeleton-crew",
+          "ahsoka",
+          "mandalorian-and-grogu",
+          "force-awakens",
+          "last-jedi",
+          "rise-of-skywalker"
+        ],
+        "steps": [
+          "acolyte",
+          "phantom-menace",
+          "attack-of-the-clones",
+          "revenge-of-the-sith",
+          "solo",
+          "obi-wan-kenobi",
+          "andor@101-112",
+          "andor@201-203",
+          "andor@204-206",
+          "andor@207-209",
+          "andor@210-212",
+          "rogue-one",
+          "a-new-hope",
+          "empire-strikes-back",
+          "return-of-the-jedi",
+          "mandalorian-s1",
+          "mandalorian-s2",
+          "book-of-boba-fett",
+          "mandalorian-s3",
+          "skeleton-crew",
+          "ahsoka",
+          "mandalorian-and-grogu",
+          "force-awakens",
+          "last-jedi",
+          "rise-of-skywalker"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "approximate",
+          "summary": "The creators placed Skeleton Crew just before Ahsoka in an interview. The official viewing guide lists them in the opposite order. Both stories take place during the New Republic.",
+          "sources": [
+            {
+              "title": "Première · Interview with Jon Watts and Christopher Ford (French)",
+              "url": "https://www.premiere.fr/Series/News-Series/Skeleton-Crew-Nos-enfants-ne-savent-meme-pas-qui-est-Dark-Vador-"
+            },
+            {
+              "title": "StarWars.com · Viewing guide",
+              "url": "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+            }
+          ],
+          "notes": {
+            "skeleton-crew": "Jon Watts and Christopher Ford put this adventure around the time of The Mandalorian and just before Ahsoka. The exact dates are uncertain.",
+            "ahsoka": "This order finishes the children’s adventure before following Ahsoka. The official viewing guide puts Ahsoka first."
+          }
+        }
       },
       "machete": {
         "name": "Machete order",
@@ -4005,6 +4156,54 @@
           "discovery-s3-5",
           "starfleet-academy"
         ]
+      },
+      "story-kelvin": {
+        "name": "Early Kelvin",
+        "description": "Visit the Kelvin timeline between Strange New Worlds and The Original Series.",
+        "keys": [
+          "enterprise",
+          "discovery-s1-2",
+          "short-treks",
+          "strange-new-worlds",
+          "star-trek-2009",
+          "into-darkness",
+          "beyond",
+          "tos",
+          "motion-picture",
+          "wrath-of-khan",
+          "search-for-spock",
+          "voyage-home",
+          "final-frontier",
+          "undiscovered-country",
+          "section-31",
+          "tng",
+          "generations",
+          "ds9",
+          "voyager",
+          "first-contact",
+          "insurrection",
+          "nemesis",
+          "picard",
+          "discovery-s3-5",
+          "starfleet-academy"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "researched",
+          "summary": "Watch the three Kelvin films together in the 23rd century. They share an era with the original crew, even though their version of history diverges.",
+          "sources": [
+            {
+              "title": "SlashFilm · Parallel Star Trek timelines",
+              "url": "https://www.slashfilm.com/1932561/every-star-trek-tv-show-movie-chronological-order/"
+            }
+          ],
+          "notes": {
+            "star-trek-2009": "The opening reaches back to 2233, but most of Kirk’s story takes place in 2258. This route visits that parallel history alongside Pike’s era.",
+            "into-darkness": "The Kelvin crew’s next mission takes place in 2259. Keep it with the 2009 film despite the overlap with Strange New Worlds.",
+            "beyond": "By 2263 the Kelvin crew is on its five-year mission. Finish the trilogy here before returning to the original timeline.",
+            "tos": "Return to the prime timeline for Kirk’s mission in the 2260s. The Kelvin films follow a separate history."
+          }
+        }
       }
     }
   },
@@ -5137,6 +5336,49 @@
           "logan",
           "deadpool-wolverine"
         ]
+      },
+      "story-eras": {
+        "name": "By era",
+        "description": "Move through the decades across both histories, starting with First Class in 1962.",
+        "keys": [
+          "first-class",
+          "days-of-future-past",
+          "origins-wolverine",
+          "apocalypse",
+          "dark-phoenix",
+          "x-men",
+          "x2",
+          "last-stand",
+          "the-wolverine",
+          "deadpool",
+          "deadpool-2",
+          "new-mutants",
+          "logan",
+          "deadpool-wolverine"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "researched",
+          "summary": "Use the main setting of each early film, including the 1973 mission in Days of Future Past. This crosses between histories and can reveal changes to the original trilogy early.",
+          "sources": [
+            {
+              "title": "Tom’s Guide · X-Men watch orders",
+              "url": "https://www.tomsguide.com/news/x-men-movies-in-order"
+            },
+            {
+              "title": "TechRadar · The two X-Men histories",
+              "url": "https://www.techradar.com/how-to/how-to-watch-the-x-men-movies-in-order"
+            }
+          ],
+          "notes": {
+            "days-of-future-past": "The story spans 1973 and 2023. Following the mission in 1973 puts this film straight after First Class.",
+            "origins-wolverine": "The opening covers earlier decades, but the main events in 1979 fit between the 1973 mission and Apocalypse in 1983.",
+            "apocalypse": "This chapter follows the revised history into 1983, before the original trilogy’s setting.",
+            "dark-phoenix": "The main story takes place in 1992. Finish this part of the revised history before crossing back to the original team.",
+            "x-men": "The first film follows a different version of events. Its near-future setting places it after the 1990s stories on this route.",
+            "deadpool-wolverine": "This adventure crosses timelines and draws on events in Logan, so Logan still comes first."
+          }
+        }
       }
     }
   },
@@ -7589,6 +7831,73 @@
           "force-3@310"
         ]
       },
+      "story-chicago": {
+        "name": "Early Chicago",
+        "description": "Follow Tommy to Chicago after the first season of Ghost, then return to Tariq.",
+        "keys": [
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "force-1",
+          "ghost-2",
+          "ghost-3",
+          "force-2",
+          "ghost-4",
+          "force-3"
+        ],
+        "steps": [
+          "kanan-1",
+          "kanan-2",
+          "kanan-3",
+          "kanan-4",
+          "kanan-5",
+          "power-1",
+          "power-2",
+          "power-3",
+          "power-4",
+          "power-5",
+          "power-6",
+          "ghost-1",
+          "force-1",
+          "ghost-2",
+          "ghost-3@301-308",
+          "ghost-3@309-310",
+          "force-2",
+          "ghost-4@401-409",
+          "force-3@301-309",
+          "ghost-4@410",
+          "force-3@310"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "approximate",
+          "summary": "The start of Force lines up with the end of Ghost season one. This order follows Tommy immediately, then catches up with Tariq before the season three crossover.",
+          "sources": [
+            {
+              "title": "Digital Spy · When Force begins",
+              "url": "https://www.digitalspy.com/tv/ustv/a38733233/power-force-isaac-keys-tommy-egan-disruption/"
+            },
+            {
+              "title": "TVLine · Joseph Sikora on the Ghost crossover",
+              "url": "https://www.tvline.com/news/power-book-2-ghost-season-3-episode-9-tommy-joseph-sikora-interview-1234990403/"
+            }
+          ],
+          "notes": {
+            "force-1": "Tommy’s Chicago story opens after the Ghost season one finale. Watching it here follows his departure while Tariq’s story continues in parallel.",
+            "ghost-2": "Return to Tariq after Tommy’s first Chicago season. The two stories overlap, so the exact handoff is a viewing choice.",
+            "ghost-3@309-310": "Tommy’s return in episode nine follows the first Force finale. This route has already covered that season, so stay with Ghost through its finale."
+          }
+        }
+      },
       "series": {
         "name": "Series by series",
         "keys": [
@@ -8499,6 +8808,98 @@
           "city-2",
           "city-3"
         ]
+      },
+      "story-overlap": {
+        "name": "Overlapping arcs",
+        "description": "Finish Fear season three before the pilot and watch The Ones Who Live before season eleven.",
+        "keys": [
+          "fear-1",
+          "fear-2",
+          "fear-3",
+          "twd-1",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "twd-6",
+          "twd-7",
+          "twd-8",
+          "fear-4",
+          "tales-1",
+          "twd-9",
+          "fear-5",
+          "fear-6",
+          "fear-7",
+          "twd-10",
+          "beyond-1",
+          "beyond-2",
+          "ones-1",
+          "twd-11",
+          "fear-8",
+          "daryl-1",
+          "daryl-2",
+          "daryl-3",
+          "city-1",
+          "city-2",
+          "city-3"
+        ],
+        "steps": [
+          "fear-1",
+          "fear-2",
+          "fear-3@301-310",
+          "fear-3@311-316",
+          "twd-1@101",
+          "twd-1@102-106",
+          "twd-2",
+          "twd-3",
+          "twd-4",
+          "twd-5",
+          "twd-6",
+          "twd-7",
+          "twd-8",
+          "fear-4",
+          "tales-1",
+          "twd-9@901-905",
+          "fear-5",
+          "twd-9@906-916",
+          "fear-6",
+          "fear-7",
+          "twd-10@1001-1016",
+          "twd-10@1017-1022",
+          "beyond-1",
+          "beyond-2",
+          "ones-1",
+          "twd-11",
+          "fear-8",
+          "daryl-1",
+          "daryl-2",
+          "daryl-3",
+          "city-1",
+          "city-2",
+          "city-3"
+        ],
+        "research": {
+          "verified": "2026-12-18",
+          "confidence": "approximate",
+          "summary": "This order follows the GamesRadar+ chronology through overlapping stories. It brings The Ones Who Live forward, which can reveal details of the original series finale.",
+          "sources": [
+            {
+              "title": "GamesRadar+ · The Walking Dead chronology",
+              "url": "https://www.gamesradar.com/how-to-watch-walking-dead-order-chronological-release/"
+            }
+          ],
+          "notes": {
+            "fear-3@311-316": "The Atlanta and ranch stories overlap. Finish the ranch story in one stretch before switching to Atlanta.",
+            "twd-1@101": "This route completes the opening three seasons of Fear before starting the original series. Stay with the original cast after the pilot.",
+            "twd-9@906-916": "Only Fear season five fills the break after episode five here. The rest of season nine comes before the next two seasons of Fear.",
+            "fear-6": "This guide follows the later part of season nine first, then returns to Fear for two seasons before the original series reaches season ten.",
+            "fear-7": "Keep the Texas storyline together by finishing season seven before switching back for season ten of the original series.",
+            "twd-10@1017-1022": "Finish the extra six episodes of season ten here. The World Beyond story runs alongside this period.",
+            "beyond-1": "Both seasons of World Beyond form a single detour after the complete tenth season. They introduce the organisation explored in The Ones Who Live.",
+            "ones-1": "This story covers several years. Its overlap with the original series puts it here, ahead of season eleven. Some scenes can spoil the finale.",
+            "twd-11": "Return to the main story after The Ones Who Live, then finish Fear before following Daryl."
+          }
+        }
       },
       "series": {
         "name": "Series by series",

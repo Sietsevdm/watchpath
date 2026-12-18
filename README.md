@@ -2,7 +2,7 @@
 
 **A self-hosted watch guide for Plex and Silo.** Follow a franchise in release or story order and open the next movie or episode in your preferred player. Watchpath combines your progress across both services with read-only access to your watch history.
 
-**68 franchises** · **173 watch orders** · **739 catalog entries**
+**68 franchises** · **179 watch orders** · **739 catalog entries**
 
 [Deploy with Portainer](docs/DEPLOYMENT.md) · [Viewer guide](docs/VIEWER.md) · [Development](docs/DEVELOPMENT.md)
 
@@ -18,6 +18,7 @@ Both silent trailers use demo accounts. [Compact versions for sharing](docs/SHOW
 | --- | --- |
 | [![A chapter map with watched checkmarks and the next movie highlighted](docs/screenshots/map.jpg)](docs/screenshots/map.jpg) | [![The same chapter as a row of posters with playback links](docs/screenshots/grid.jpg)](docs/screenshots/grid.jpg) |
 
+- **See why a title fits.** Open **Sources & notes** to see how a chronology was verified, or **Why here?** inside any title. Explore [six alternative timelines](docs/VIEWER.md#understand-the-story-order) without losing your progress.
 - **Compare orders.** See which titles move between watch orders. Follow parallel stories and switch shows at the right episode for crossovers.
 - **Explore the map.** Jump between chapters with the minimap, highlight Up Next and the five entries that follow or switch to a poster grid.
 - **Resume on Plex or Silo.** Preview the next episode and time remaining. Up Next shows [TMDB and IMDb ratings](docs/DEPLOYMENT.md#optional-up-next-ratings) for the movie or episode when available. If your preferred service lacks a title, Watchpath offers the other when available.
@@ -38,6 +39,8 @@ Use **Docker Standalone**. In Portainer, open **Stacks → Add stack**, name it 
 2. Add `PLEX_URL`, `SILO_URL` or both under **Environment variables**. Use server addresses the container can reach. [See examples and optional settings](docs/DEPLOYMENT.md#environment-variables).
 3. **Deploy the stack** and wait for **healthy**. For the proxy stack, [forward your HTTPS hostname](docs/DEPLOYMENT.md#4-configure-nginx-proxy-manager) to `http://watchpath:8098`. For direct LAN access, open the Docker host’s address on port `8098`.
 4. [Sign in with Plex or Silo](docs/VIEWER.md#connect-your-accounts). Keep Watchpath private and use HTTPS for sign-in.
+
+**Already running Watchpath?** Pull and redeploy once to install 2.2.0. After that, [catalog updates](docs/DEPLOYMENT.md#catalog-updates) arrive automatically without a stack restart. Check the revision under **Settings → Data**.
 
 [Full deployment guide](docs/DEPLOYMENT.md) · [Update an existing stack](docs/DEPLOYMENT.md#update-watchpath) · [Troubleshooting](docs/DEPLOYMENT.md#troubleshooting)
 

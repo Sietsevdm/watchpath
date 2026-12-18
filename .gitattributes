@@ -1,2 +1,3 @@
+data/*.json text eol=lf
 portainer.yml text eol=lf linguist-generated=true
 portainer-proxy.yml text eol=lf linguist-generated=true

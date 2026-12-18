@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#090b10"><link rel="apple-touch-icon" href="/watchpath-192.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Watchpath · Franchise tracker</title><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cards.css"><link rel="stylesheet" href="chapters.css">
-<link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="settings.css"><script type="module" src="app.js"></script></head>
+<link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="research.css"><script type="module" src="app.js"></script></head>
 <body class="road">
 <header><div class="wrap head">
 <a href="#home" class="brand"><svg width="35" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M5 4L26 16 5 28V18l7-4"/></svg>Watchpath</a>
@@ -69,6 +69,7 @@
 <a id="returnOrder" href="#home"><i data-icon="back"></i> Watchlist</a>
 <div class="kicker">Story timeline</div><h1></h1>
 <p id="eraGuide"></p>
+<div id="timelineGuide"></div>
 <div id="timelineGraph"></div>
 <label class="finder"><i data-icon="search"></i><input type="search" id="findYear" aria-label="Search the timeline" placeholder="Find a year, title or episode"></label>
 <div id="timeRows"></div>
@@ -92,6 +93,7 @@
 <button id="compare" aria-label="Compare watch orders" data-tip="Compare watch orders"><i data-icon="compare"></i><span>Compare</span></button>
 <button id="filter" data-tip="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
 <div class="switch"><button id="road" data-tip="Map view" aria-label="Map view"><i data-icon="route"></i><span>Map</span></button><button id="shelf" data-tip="Grid view" aria-label="Grid view"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
+<div class="wrap" id="watchGuide"></div>
 <section class="wrap" id="queue" aria-labelledby="queueHeading" hidden>
 <div class="queueHead"><h2><button id="queueHeading" data-fold="queue" aria-controls="upcoming" aria-expanded="true"></button></h2><span></span>
 <div class="push"></div><div id="queueArrows" hidden><button data-scroll="-1" aria-label="Previous titles"><i data-icon="prev"></i></button><button data-scroll="1" aria-label="More titles"><i data-icon="next"></i></button></div></div>
@@ -175,6 +177,9 @@
 <div class="versionLine"><h3>Watchpath <span id="installedVersion"></span></h3>
 <button id="checkVersion">Check for updates</button></div>
 <p id="versionStatus" role="status">Check the latest version on GitHub.</p>
+<div class="versionLine catalogLine"><h3>Catalog <span id="catalogVersion"></span></h3>
+<button id="checkCatalog">Check catalog</button></div>
+<p id="catalogStatus" role="status">Loading catalog status…</p>
 <h3>Your watch statistics</h3>
 <p>Time is estimated from runtimes and saved playback positions. Each movie or episode counts once, even across services. Only unwatched episodes in your connected libraries count towards the remaining total.</p>
 <div id="tmdbCredit">

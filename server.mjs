@@ -1,6 +1,7 @@
 import {chapters,entry,enrich,steps} from './src/timing.mjs'
 import {statistics,releaseStatus,checkRelease} from './src/insights.mjs'
 import {ratingSources,lookupRatings} from './src/rating-lookup.mjs'
+import {createCatalogStore} from './src/catalog-store.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
@@ -19,14 +20,12 @@ const files=new Map(Object.entries({
   '/interactions.mjs':['src/interactions.mjs','text/javascript'],
   '/contrast.mjs':['src/contrast.mjs','text/javascript'],
   '/scroll.mjs':['src/scroll.mjs','text/javascript'],
-  '/story.json':['data/story.json','application/json'],
+  '/research.mjs':['src/research.mjs','text/javascript'], '/research.css':['public/research.css','text/css'],
   '/cinzel.woff2':['public/assets/cinzel.woff2','font/woff2'],
   '/orbitron.woff2':['public/assets/orbitron.woff2','font/woff2'],
   '/barlowcondensed.woff2':['public/assets/barlowcondensed.woff2','font/woff2'],
   '/timing.mjs':['src/timing.mjs','text/javascript'],
   '/title.woff2':['public/assets/title.woff2','font/woff2'], '/OFL.txt':['public/assets/OFL.txt','text/plain'],
-  '/cast.json':['data/cast.json','application/json'],
-  '/portraits.json':['data/portraits.json','application/json'],
   '/favicon.svg':['public/assets/favicon.svg','image/svg+xml'],
   '/marvel.svg':['public/assets/marvel.svg','image/svg+xml'], '/dc.svg':['public/assets/dc.svg','image/svg+xml'],
   '/wizarding-world.svg':['public/assets/wizarding-world.svg','image/svg+xml'],
@@ -35,29 +34,39 @@ const files=new Map(Object.entries({
   '/lotr.svg':['public/assets/lotr.svg','image/svg+xml'], '/monsterverse.png':['public/assets/monsterverse.png','image/png'],
   '/tmdb.svg':['public/assets/tmdb.svg','image/svg+xml'], '/imdb.svg':['public/assets/imdb.svg','image/svg+xml'],
   '/plex.svg':['public/assets/plex.svg','image/svg+xml'], '/silo.webp':['public/assets/silo.webp','image/webp'],
-  '/app.js':['src/app.js','text/javascript'], '/catalog.json':['data/catalog.json','application/json']
+  '/app.js':['src/app.js','text/javascript']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
-const guide=JSON.parse(readFileSync('data/episodes.json','utf8'))
-const catalog=JSON.parse(files.get('/catalog.json')[0])
 const providers=Object.keys(bases).filter(k=>bases[k])
 import {session,save,logout,connect,preferences,setPreference,setSections} from './src/sessions.mjs'
 
-// Only accept section IDs that can be built from this catalog.
-const sectionKeys=new Set()
-for(const pack of catalog){
-  sectionKeys.add(pack.id+'/queue')
-  sectionKeys.add(pack.id+'/branches')
-  for(const [order,route] of Object.entries(pack.routes)){
-    const rows=steps(route).map(key=>entry(pack,key))
-    for(const block of chapters(rows,pack.name))sectionKeys.add(pack.id+'/'+order+'/'+block.key)
+function prepareCatalog({catalog,story,research,portraits,cast}){
+  // The client takes one snapshot. It never mixes two releases during a refresh.
+  const client=JSON.stringify({catalog,story,research,portraits,cast})
+  // Only accept section IDs that can be built from this catalog.
+  const sectionKeys=new Set()
+  for(const pack of catalog){
+    sectionKeys.add(pack.id+'/queue')
+    sectionKeys.add(pack.id+'/branches')
+    for(const [order,route] of Object.entries(pack.routes)){
+      const rows=steps(route).map(key=>entry(pack,key))
+      for(const block of chapters(rows,pack.name))sectionKeys.add(pack.id+'/'+order+'/'+block.key)
+    }
+    for(const n of pack.nodes){
+      const key=pack.id+'/title/'+n.key+'/'
+      sectionKeys.add(key+'cast')
+      sectionKeys.add(key+'placement')
+      if(n.type!=='movie')sectionKeys.add(key+'episodes')
+      if(n.introduces?.length)sectionKeys.add(key+'debuts')
+    }
   }
-  for(const n of pack.nodes){
-    const key=pack.id+'/title/'+n.key+'/'
-    sectionKeys.add(key+'cast')
-    if(n.type!=='movie')sectionKeys.add(key+'episodes')
-    if(n.introduces?.length)sectionKeys.add(key+'debuts')
-  }
+  return {sectionKeys,client}
 }
+const store=createCatalogStore({
+  dir:process.env.SESSION_DIR||'.watchpath-sessions',
+  automatic:process.env.CATALOG_AUTO_UPDATE!=='false',
+  prepare:prepareCatalog
+})
+store.schedule()
 
 // Return only the next unplayed episode per entry for the home carousel.
 function summary({watched,counts,links,episodeList,states},failed=[]){
@@ -67,7 +76,7 @@ function summary({watched,counts,links,episodeList,states},failed=[]){
   }
   return {watched,counts,links,episodes,failed,states}
 }
-function snapshot(s,pack){
+function snapshot(s,pack,guide){
   const results=[]
   for(const [provider,a] of s.accounts){
     const data=a.snapshots?.[pack.id]
@@ -75,10 +84,10 @@ function snapshot(s,pack){
   }
   if(results.length)return enrich(pack,combine(pack.nodes,results),guide)
 }
-function library(s,failed=[]){
+function library(s,{catalog,episodes:guide},failed=[]){
   const data={}
   for(const pack of catalog){
-    const result=snapshot(s,pack)
+    const result=snapshot(s,pack,guide)
     if(result)data[pack.id]=summary(result,failed)
   }
   return data
@@ -95,7 +104,8 @@ function enqueue(s,a,task){
   a.queue=job.then(()=>{},()=>{})
   return job
 }
-async function syncAll(s){
+async function syncAll(s,generation){
+  const {catalog}=generation.data
   const {version}=s
   const failures=await Promise.all([...s.accounts].map(async([name,a])=>{
     try{
@@ -109,9 +119,9 @@ async function syncAll(s){
         for(const pack of catalog){
           if(s.version!==version)return
           const data=await collect(a,pack.nodes,cache)
-          snapshots[pack.id]={...data,at:cache.at}
+          snapshots[pack.id]={...data,at:cache.at,revision:generation.manifest.revision}
         }
-        if(s.version!==version)return
+        if(s.version!==version||generation!==store.current)return
         a.snapshots=snapshots
         a.cache=cache
         a.libraries=cache.libraries
@@ -129,6 +139,13 @@ async function handle(req,res){
   res.setHeader('Referrer-Policy','no-referrer')
   const send=(code,body='',type='text/plain')=>res.writeHead(code,{'Content-Type':type+'; charset=utf-8'}).end(body)
   const json=value=>send(200,JSON.stringify(value),'application/json')
+  const generation=store.current
+  const {catalog,episodes:guide}=generation.data
+  const {sectionKeys,client}=generation.prepared
+  res.setHeader('X-Watchpath-Catalog',String(generation.manifest.revision))
+  if(req.method==='GET'&&req.url==='/watch-data')return send(200,client,'application/json')
+  const dataset=req.url.match(/^\/(catalog|story|cast|research|portraits)\.json$/)
+  if(req.method==='GET'&&dataset)return send(200,generation.files[dataset[1]],'application/json')
   if(req.method==='GET'&&files.has(req.url))return send(200,...files.get(req.url))
   if(req.method==='GET'&&req.url==='/health')return send(200,'ok')
   const image=req.method==='GET'&&req.url.match(/^\/art\/(Plex|Silo)\/([a-f0-9]{32})$/)
@@ -144,7 +161,7 @@ async function handle(req,res){
   if(!s)return send(401)
   if(req.url==='/session'){
     const {view,service,order,hideDone,hidden,favourites,routes,collapsed}=preferences(s)
-    return json({providers,ratingSources,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s),synced:synced(s),connected:[...s.accounts.keys()],version:s.version})
+    return json({providers,ratingSources,order:order||'release',hideDone:!!hideDone,hidden:hidden||[],favourites:favourites||[],routes:routes||{},collapsed:collapsed||{},view:view||'map',service:service||null,library:library(s,generation.data),synced:synced(s),connected:[...s.accounts.keys()],version:s.version})
   }
   if(req.headers['x-version']!==s.version)return send(401)
   const [,action,name,route]=req.url.split('/')
@@ -158,7 +175,7 @@ async function handle(req,res){
     if(!node||parts.length!==(movie?4:5))return send(400)
     // Resolve only catalog movies and actual episodes in this viewer's library.
     // The browser cannot supply external IDs, API endpoints or arbitrary seasons.
-    const data=snapshot(s,pack)
+    const data=snapshot(s,pack,guide)
     const target=movie?data?.states[route]:data?.episodeList[route]?.find(e=>e.id===episodeId)
     if(!target)return send(400)
     const missing=ratingSources.filter(key=>!target.ratings?.[key])
@@ -182,7 +199,13 @@ async function handle(req,res){
       const a=s.accounts.get(name)
       return [name,a?{synced:a.synced??null,libraries:a.libraries??null}:null]
     }))
-    return json({connections,stats:statistics(catalog,pack=>snapshot(s,pack)),release:releaseStatus()})
+    return json({connections,stats:statistics(catalog,pack=>snapshot(s,pack,guide)),release:releaseStatus(),catalog:store.status()})
+  }
+  if(req.url==='/catalog-update'){
+    if(!s.accounts.size)return send(401)
+    const result=await store.check()
+    res.setHeader('X-Watchpath-Catalog',String(result.revision))
+    return json(result)
   }
   if(req.url==='/updates'){
     if(!s.accounts.size)return send(401)
@@ -191,12 +214,12 @@ async function handle(req,res){
   if(req.url==='/sync'){
     if(!s.accounts.size)return send(400)
     // A second tab requesting a refresh can join the in-flight scan.
-    if(s.manual?.version!==s.version)s.manual={version:s.version,job:syncAll(s)}
+    if(s.manual?.version!==s.version||s.manual.generation!==generation)s.manual={version:s.version,generation,job:syncAll(s,generation)}
     const scan=s.manual
     try{
       const failed=await scan.job
       if(s.version!==scan.version)return send(401)
-      return json({library:library(s,failed),failed,synced:synced(s)})
+      return json({library:library(s,generation.data,failed),failed,synced:synced(s)})
     }finally{if(s.manual===scan)delete s.manual}
   }
   if(['progress','cached','check'].includes(action)){
@@ -210,12 +233,13 @@ async function handle(req,res){
         try{
           await enqueue(s,a,async()=>{
             if(req.headers['x-version']!==s.version)return
-            if(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.at)return
+            if(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.at&&a.snapshots[name].revision===generation.manifest.revision)return
             const data=await collect(a,pack.nodes)
+            if(generation!==store.current)return
             a.libraries=a.cache.libraries
             const at=a.cache.at
-            a.snapshots[name]={...data,at}
-            if(catalog.every(p=>a.snapshots[p.id]?.at===at))a.synced=Date.now()
+            a.snapshots[name]={...data,at,revision:generation.manifest.revision}
+            if(catalog.every(p=>a.snapshots[p.id]?.at===at&&a.snapshots[p.id].revision===generation.manifest.revision))a.synced=Date.now()
             updated=true
           })
         }catch{failed.push(provider)}
