@@ -556,11 +556,13 @@
         "introduces": [
           {
             "name": "Agatha Harkness",
-            "actor": "Kathryn Hahn"
+            "actor": "Kathryn Hahn",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/292/732148.jpg"
           },
           {
             "name": "Monica Rambeau",
-            "actor": "Teyonah Parris"
+            "actor": "Teyonah Parris",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/292/732147.jpg"
           }
         ],
         "minutes": 36,
@@ -584,11 +586,13 @@
         "introduces": [
           {
             "name": "U.S. Agent",
-            "actor": "Wyatt Russell"
+            "actor": "Wyatt Russell",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/301/753199.jpg"
           },
           {
             "name": "Valentina",
-            "actor": "Julia Louis-Dreyfus"
+            "actor": "Julia Louis-Dreyfus",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/310/775496.jpg"
           }
         ],
         "minutes": 50,
@@ -609,15 +613,18 @@
         "introduces": [
           {
             "name": "Sylvie",
-            "actor": "Sophia Di Martino"
+            "actor": "Sophia Di Martino",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/332/831013.jpg"
           },
           {
             "name": "Mobius",
-            "actor": "Owen Wilson"
+            "actor": "Owen Wilson",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/321/804325.jpg"
           },
           {
             "name": "He Who Remains",
-            "actor": "Jonathan Majors"
+            "actor": "Jonathan Majors",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/341/854612.jpg"
           }
         ],
         "minutes": 50,
@@ -709,15 +716,18 @@
         "introduces": [
           {
             "name": "Kate Bishop",
-            "actor": "Hailee Steinfeld"
+            "actor": "Hailee Steinfeld",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/383/959478.jpg"
           },
           {
             "name": "Echo",
-            "actor": "Alaqua Cox"
+            "actor": "Alaqua Cox",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/383/959477.jpg"
           },
           {
             "name": "Kingpin",
-            "actor": "Vincent D'Onofrio"
+            "actor": "Vincent D'Onofrio",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/385/963193.jpg"
           }
         ],
         "minutes": 48,
@@ -757,11 +767,13 @@
         "introduces": [
           {
             "name": "Moon Knight",
-            "actor": "Oscar Isaac"
+            "actor": "Oscar Isaac",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/399/998263.jpg"
           },
           {
             "name": "Scarlet Scarab",
-            "actor": "May Calamawy"
+            "actor": "May Calamawy",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/405/1014755.jpg"
           }
         ],
         "minutes": 50,
@@ -805,7 +817,8 @@
         "introduces": [
           {
             "name": "Ms. Marvel",
-            "actor": "Iman Vellani"
+            "actor": "Iman Vellani",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/410/1026292.jpg"
           }
         ],
         "minutes": 46,
@@ -849,7 +862,8 @@
         "introduces": [
           {
             "name": "She-Hulk",
-            "actor": "Tatiana Maslany"
+            "actor": "Tatiana Maslany",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/418/1046282.jpg"
           }
         ],
         "minutes": 33,
@@ -959,7 +973,8 @@
         "introduces": [
           {
             "name": "Gravik",
-            "actor": "Kingsley Ben-Adir"
+            "actor": "Kingsley Ben-Adir",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/462/1155271.jpg"
           }
         ],
         "minutes": 44,
@@ -1065,11 +1080,13 @@
         "introduces": [
           {
             "name": "Rio Vidal",
-            "actor": "Aubrey Plaza"
+            "actor": "Aubrey Plaza",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/538/1345228.jpg"
           },
           {
             "name": "Teen",
-            "actor": "Joe Locke"
+            "actor": "Joe Locke",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/543/1357804.jpg"
           }
         ],
         "minutes": 40,
@@ -1143,7 +1160,8 @@
         "introduces": [
           {
             "name": "The Hood",
-            "actor": "Anthony Ramos"
+            "actor": "Anthony Ramos",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/580/1450162.jpg"
           }
         ],
         "minutes": 50,
@@ -1203,7 +1221,8 @@
         "introduces": [
           {
             "name": "Wonder Man",
-            "actor": "Yahya Abdul-Mateen II"
+            "actor": "Yahya Abdul-Mateen II",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/610/1527179.jpg"
           }
         ],
         "minutes": 33,
@@ -1265,11 +1284,13 @@
         "introduces": [
           {
             "name": "Jocasta",
-            "actor": "T'Nia Miller"
+            "actor": "T'Nia Miller",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/650/1625381.jpg"
           },
           {
             "name": "Paladin",
-            "actor": "Todd Stashwick"
+            "actor": "Todd Stashwick",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1617186.jpg"
           }
         ],
         "minutes": 54,
@@ -1453,27 +1474,33 @@
         "introduces": [
           {
             "name": "Osha",
-            "actor": "Amandla Stenberg"
+            "actor": "Amandla Stenberg",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305901.jpg"
           },
           {
             "name": "Mae",
-            "actor": "Amandla Stenberg"
+            "actor": "Amandla Stenberg",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305703.jpg"
           },
           {
             "name": "Master Sol",
-            "actor": "Lee Jung-jae"
+            "actor": "Lee Jung-jae",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305705.jpg"
           },
           {
             "name": "Qimir",
-            "actor": "Manny Jacinto"
+            "actor": "Manny Jacinto",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305911.jpg"
           },
           {
             "name": "Jecki Lon",
-            "actor": "Dafne Keen"
+            "actor": "Dafne Keen",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305910.jpg"
           },
           {
             "name": "Vernestra Rwoh",
-            "actor": "Rebecca Henderson"
+            "actor": "Rebecca Henderson",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/522/1305902.jpg"
           }
         ],
         "minutes": 40,
@@ -1587,7 +1614,8 @@
         "introduces": [
           {
             "name": "Reva",
-            "actor": "Moses Ingram"
+            "actor": "Moses Ingram",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/410/1026557.jpg"
           }
         ],
         "minutes": 45,
@@ -1612,19 +1640,23 @@
         "introduces": [
           {
             "name": "Dedra Meero",
-            "actor": "Denise Gough"
+            "actor": "Denise Gough",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/568/1421871.jpg"
           },
           {
             "name": "Syril Karn",
-            "actor": "Kyle Soller"
+            "actor": "Kyle Soller",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/568/1421866.jpg"
           },
           {
             "name": "Bix Caleen",
-            "actor": "Adria Arjona"
+            "actor": "Adria Arjona",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/568/1421867.jpg"
           },
           {
             "name": "Luthen Rael",
-            "actor": "Stellan Skarsgård"
+            "actor": "Stellan Skarsgård",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/568/1421868.jpg"
           }
         ],
         "minutes": 48,
@@ -1761,27 +1793,33 @@
         "introduces": [
           {
             "name": "The Mandalorian",
-            "actor": "Pedro Pascal"
+            "actor": "Pedro Pascal",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/450/1127373.jpg"
           },
           {
             "name": "Cara Dune",
-            "actor": "Gina Carano"
+            "actor": "Gina Carano",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/450/1127384.jpg"
           },
           {
             "name": "Greef Karga",
-            "actor": "Carl Weathers"
+            "actor": "Carl Weathers",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/450/1127374.jpg"
           },
           {
             "name": "Moff Gideon",
-            "actor": "Giancarlo Esposito"
+            "actor": "Giancarlo Esposito",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/456/1142174.jpg"
           },
           {
             "name": "IG-11",
-            "actor": "Taika Waititi"
+            "actor": "Taika Waititi",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/217/544704.jpg"
           },
           {
             "name": "Fennec Shand",
-            "actor": "Ming-Na Wen"
+            "actor": "Ming-Na Wen",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/289/722571.jpg"
           }
         ],
         "minutes": 40,
@@ -1805,11 +1843,13 @@
         "introduces": [
           {
             "name": "Morgan Elsbeth",
-            "actor": "Diana Lee Inosanto"
+            "actor": "Diana Lee Inosanto",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/285/713418.jpg"
           },
           {
             "name": "Cobb Vanth",
-            "actor": "Timothy Olyphant"
+            "actor": "Timothy Olyphant",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/281/702714.jpg"
           }
         ],
         "minutes": 40,
@@ -1869,27 +1909,33 @@
         "introduces": [
           {
             "name": "Jod Na Nawood",
-            "actor": "Jude Law"
+            "actor": "Jude Law",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1583305.jpg"
           },
           {
             "name": "Wim",
-            "actor": "Ravi Cabot-Conyers"
+            "actor": "Ravi Cabot-Conyers",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1583306.jpg"
           },
           {
             "name": "Fern",
-            "actor": "Ryan Kiera Armstrong"
+            "actor": "Ryan Kiera Armstrong",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1583307.jpg"
           },
           {
             "name": "KB",
-            "actor": "Kyriana Kratter"
+            "actor": "Kyriana Kratter",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/558/1395663.jpg"
           },
           {
             "name": "Neel",
-            "actor": "Robert Timothy Smith"
+            "actor": "Robert Timothy Smith",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/558/1395664.jpg"
           },
           {
             "name": "SM-33",
-            "actor": "Nick Frost"
+            "actor": "Nick Frost",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/558/1395665.jpg"
           }
         ],
         "minutes": 40,
@@ -1913,11 +1959,13 @@
         "introduces": [
           {
             "name": "Baylan Skoll",
-            "actor": "Ray Stevenson"
+            "actor": "Ray Stevenson",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/474/1185932.jpg"
           },
           {
             "name": "Shin Hati",
-            "actor": "Ivanna Sakhno"
+            "actor": "Ivanna Sakhno",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/474/1185934.jpg"
           }
         ],
         "minutes": 45,
@@ -2513,27 +2561,33 @@
         "introduces": [
           {
             "name": "Arondir",
-            "actor": "Ismael Cruz Córdova"
+            "actor": "Ismael Cruz Córdova",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/420/1052089.jpg"
           },
           {
             "name": "Durin IV",
-            "actor": "Owain Arthur"
+            "actor": "Owain Arthur",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/420/1052030.jpg"
           },
           {
             "name": "Nori Brandyfoot",
-            "actor": "Markella Kavenagh"
+            "actor": "Markella Kavenagh",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/420/1052072.jpg"
           },
           {
             "name": "Míriel",
-            "actor": "Cynthia Addai-Robinson"
+            "actor": "Cynthia Addai-Robinson",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/420/1052081.jpg"
           },
           {
             "name": "Celebrimbor",
-            "actor": "Charles Edwards"
+            "actor": "Charles Edwards",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/420/1052090.jpg"
           },
           {
             "name": "Adar",
-            "actor": "Joseph Mawle"
+            "actor": "Joseph Mawle",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/427/1067801.jpg"
           }
         ],
         "minutes": 67,
@@ -2557,7 +2611,8 @@
         "introduces": [
           {
             "name": "Tom Bombadil",
-            "actor": "Rory Kinnear"
+            "actor": "Rory Kinnear",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/534/1336391.jpg"
           }
         ],
         "minutes": 67,
@@ -3171,27 +3226,33 @@
         "introduces": [
           {
             "name": "Jonathan Archer",
-            "actor": "Scott Bakula"
+            "actor": "Scott Bakula",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15046.jpg"
           },
           {
             "name": "T'Pol",
-            "actor": "Jolene Blalock"
+            "actor": "Jolene Blalock",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/83/209006.jpg"
           },
           {
             "name": "Trip Tucker",
-            "actor": "Connor Trinneer"
+            "actor": "Connor Trinneer",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15048.jpg"
           },
           {
             "name": "Malcolm Reed",
-            "actor": "Dominic Keating"
+            "actor": "Dominic Keating",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15051.jpg"
           },
           {
             "name": "Hoshi Sato",
-            "actor": "Linda Park"
+            "actor": "Linda Park",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15049.jpg"
           },
           {
             "name": "Phlox",
-            "actor": "John Billingsley"
+            "actor": "John Billingsley",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/6/15050.jpg"
           }
         ],
         "minutes": 60,
@@ -3219,27 +3280,33 @@
         "introduces": [
           {
             "name": "Michael Burnham",
-            "actor": "Sonequa Martin-Green"
+            "actor": "Sonequa Martin-Green",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706952.jpg"
           },
           {
             "name": "Saru",
-            "actor": "Doug Jones"
+            "actor": "Doug Jones",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706953.jpg"
           },
           {
             "name": "Gabriel Lorca",
-            "actor": "Jason Isaacs"
+            "actor": "Jason Isaacs",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/117/294120.jpg"
           },
           {
             "name": "Paul Stamets",
-            "actor": "Anthony Rapp"
+            "actor": "Anthony Rapp",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706954.jpg"
           },
           {
             "name": "Sylvia Tilly",
-            "actor": "Mary Wiseman"
+            "actor": "Mary Wiseman",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706955.jpg"
           },
           {
             "name": "Philippa Georgiou",
-            "actor": "Michelle Yeoh"
+            "actor": "Michelle Yeoh",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/128/322311.jpg"
           }
         ],
         "minutes": 51,
@@ -3299,15 +3366,18 @@
         "introduces": [
           {
             "name": "La'An Noonien-Singh",
-            "actor": "Christina Chong"
+            "actor": "Christina Chong",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/472/1180836.jpg"
           },
           {
             "name": "Erica Ortegas",
-            "actor": "Melissa Navia"
+            "actor": "Melissa Navia",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/472/1180837.jpg"
           },
           {
             "name": "Hemmer",
-            "actor": "Bruce Horak"
+            "actor": "Bruce Horak",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/406/1015062.jpg"
           }
         ],
         "minutes": 53,
@@ -3336,27 +3406,33 @@
         "introduces": [
           {
             "name": "James T. Kirk",
-            "actor": "William Shatner"
+            "actor": "William Shatner",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1075001.jpg"
           },
           {
             "name": "Spock",
-            "actor": "Leonard Nimoy"
+            "actor": "Leonard Nimoy",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1075002.jpg"
           },
           {
             "name": "Leonard McCoy",
-            "actor": "DeForest Kelley"
+            "actor": "DeForest Kelley",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1077230.jpg"
           },
           {
             "name": "Montgomery Scott",
-            "actor": "James Doohan"
+            "actor": "James Doohan",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1077225.jpg"
           },
           {
             "name": "Nyota Uhura",
-            "actor": "Nichelle Nichols"
+            "actor": "Nichelle Nichols",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/430/1077226.jpg"
           },
           {
             "name": "Hikaru Sulu",
-            "actor": "George Takei"
+            "actor": "George Takei",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/347/869160.jpg"
           }
         ],
         "minutes": 60,
@@ -3480,27 +3556,33 @@
         "introduces": [
           {
             "name": "Jean-Luc Picard",
-            "actor": "Patrick Stewart"
+            "actor": "Patrick Stewart",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9466.jpg"
           },
           {
             "name": "William Riker",
-            "actor": "Jonathan Frakes"
+            "actor": "Jonathan Frakes",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9467.jpg"
           },
           {
             "name": "Geordi La Forge",
-            "actor": "LeVar Burton"
+            "actor": "LeVar Burton",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9501.jpg"
           },
           {
             "name": "Worf",
-            "actor": "Michael Dorn"
+            "actor": "Michael Dorn",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9469.jpg"
           },
           {
             "name": "Deanna Troi",
-            "actor": "Marina Sirtis"
+            "actor": "Marina Sirtis",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9472.jpg"
           },
           {
             "name": "Data",
-            "actor": "Brent Spiner"
+            "actor": "Brent Spiner",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9470.jpg"
           }
         ],
         "minutes": 60,
@@ -3552,27 +3634,33 @@
         "introduces": [
           {
             "name": "Benjamin Sisko",
-            "actor": "Avery Brooks"
+            "actor": "Avery Brooks",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472430.jpg"
           },
           {
             "name": "Odo",
-            "actor": "René Auberjonois"
+            "actor": "René Auberjonois",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472433.jpg"
           },
           {
             "name": "Julian Bashir",
-            "actor": "Alexander Siddig"
+            "actor": "Alexander Siddig",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472443.jpg"
           },
           {
             "name": "Jadzia Dax",
-            "actor": "Terry Farrell"
+            "actor": "Terry Farrell",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472456.jpg"
           },
           {
             "name": "Quark",
-            "actor": "Armin Shimerman"
+            "actor": "Armin Shimerman",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472452.jpg"
           },
           {
             "name": "Kira Nerys",
-            "actor": "Nana Visitor"
+            "actor": "Nana Visitor",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/188/472438.jpg"
           }
         ],
         "minutes": 60,
@@ -3608,27 +3696,33 @@
         "introduces": [
           {
             "name": "Kathryn Janeway",
-            "actor": "Kate Mulgrew"
+            "actor": "Kate Mulgrew",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/453/1132862.jpg"
           },
           {
             "name": "Chakotay",
-            "actor": "Robert Beltran"
+            "actor": "Robert Beltran",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9478.jpg"
           },
           {
             "name": "B'Elanna Torres",
-            "actor": "Roxann Dawson"
+            "actor": "Roxann Dawson",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9483.jpg"
           },
           {
             "name": "The Doctor",
-            "actor": "Robert Picardo"
+            "actor": "Robert Picardo",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9477.jpg"
           },
           {
             "name": "Tuvok",
-            "actor": "Tim Russ"
+            "actor": "Tim Russ",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9503.jpg"
           },
           {
             "name": "Seven of Nine",
-            "actor": "Jeri Ryan"
+            "actor": "Jeri Ryan",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/3/9485.jpg"
           }
         ],
         "minutes": 60,
@@ -3702,23 +3796,28 @@
         "introduces": [
           {
             "name": "Soji Asha",
-            "actor": "Isa Briones"
+            "actor": "Isa Briones",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/292/730527.jpg"
           },
           {
             "name": "Raffi Musiker",
-            "actor": "Michelle Hurd"
+            "actor": "Michelle Hurd",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/243/609027.jpg"
           },
           {
             "name": "Cristóbal Rios",
-            "actor": "Santiago Cabrera"
+            "actor": "Santiago Cabrera",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/237/593918.jpg"
           },
           {
             "name": "Agnes Jurati",
-            "actor": "Alison Pill"
+            "actor": "Alison Pill",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/237/593919.jpg"
           },
           {
             "name": "Elnor",
-            "actor": "Evan Evagora"
+            "actor": "Evan Evagora",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/237/593923.jpg"
           }
         ],
         "minutes": 50,
@@ -3746,11 +3845,13 @@
         "introduces": [
           {
             "name": "Cleveland Booker",
-            "actor": "David Ajala"
+            "actor": "David Ajala",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706959.jpg"
           },
           {
             "name": "Adira Tal",
-            "actor": "Blu del Barrio"
+            "actor": "Blu del Barrio",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/282/706958.jpg"
           }
         ],
         "minutes": 51,
@@ -3776,15 +3877,18 @@
         "introduces": [
           {
             "name": "Nahla Ake",
-            "actor": "Holly Hunter"
+            "actor": "Holly Hunter",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/609/1523401.jpg"
           },
           {
             "name": "Caleb Mir",
-            "actor": "Sandro Rosta"
+            "actor": "Sandro Rosta",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/608/1522156.jpg"
           },
           {
             "name": "Nus Braka",
-            "actor": "Paul Giamatti"
+            "actor": "Paul Giamatti",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/613/1533364.jpg"
           }
         ],
         "minutes": 62,
@@ -4163,7 +4267,9 @@
           },
           {
             "name": "Little Brian",
-            "actor": "James Ayoub"
+            "actor": "James Ayoub",
+            "photo": "https://clip.cafe/img400/i-want-to-introduce-you-to-the-most-important-person-in-my-universe.jpg",
+            "photoFallback": "https://clip.cafe/img800/i-want-to-introduce-you-to-the-most-important-person-in-my-universe.jpg"
           },
           {
             "name": "Queenie Shaw",
@@ -6085,23 +6191,28 @@
         "introduces": [
           {
             "name": "Leota Adebayo",
-            "actor": "Danielle Brooks"
+            "actor": "Danielle Brooks",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/384/960768.jpg"
           },
           {
             "name": "Vigilante",
-            "actor": "Freddie Stroma"
+            "actor": "Freddie Stroma",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/384/960765.jpg"
           },
           {
             "name": "Clemson Murn",
-            "actor": "Chukwudi Iwuji"
+            "actor": "Chukwudi Iwuji",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/384/960764.jpg"
           },
           {
             "name": "Auggie Smith",
-            "actor": "Robert Patrick"
+            "actor": "Robert Patrick",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/587/1468919.jpg"
           },
           {
             "name": "Eagly",
-            "actor": "Dee Bradley Baker"
+            "actor": "Dee Bradley Baker",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/389/973273.jpg"
           }
         ],
         "minutes": 43,
@@ -6999,31 +7110,38 @@
         "introduces": [
           {
             "name": "Wendy",
-            "actor": "Sydney Chandler"
+            "actor": "Sydney Chandler",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456108.jpg"
           },
           {
             "name": "Kirsh",
-            "actor": "Timothy Olyphant"
+            "actor": "Timothy Olyphant",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456107.jpg"
           },
           {
             "name": "Joe Hermit",
-            "actor": "Alex Lawther"
+            "actor": "Alex Lawther",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456109.jpg"
           },
           {
             "name": "Boy Kavalier",
-            "actor": "Samuel Blenkin"
+            "actor": "Samuel Blenkin",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456110.jpg"
           },
           {
             "name": "Morrow",
-            "actor": "Babou Ceesay"
+            "actor": "Babou Ceesay",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456122.jpg"
           },
           {
             "name": "Dame Sylvia",
-            "actor": "Essie Davis"
+            "actor": "Essie Davis",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456115.jpg"
           },
           {
             "name": "Slightly",
-            "actor": "Adarsh Gourav"
+            "actor": "Adarsh Gourav",
+            "photo": "https://static.tvmaze.com/uploads/images/medium_portrait/582/1456112.jpg"
           }
         ],
         "minutes": 79,

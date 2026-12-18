@@ -197,6 +197,15 @@ with tempfile.TemporaryDirectory() as d:
             page.locator('.phaseName button').first.click()
             assert not page.locator('#n1').is_visible()
             page.locator('.phaseName button').first.click()
+            faces=page.locator('.phase .cast').first
+            assert faces.locator('button[data-tip]').count()==faces.locator('img').count()==5
+            faces.locator('button').last.click()
+            assert page.locator('.debutList img').count()>5
+            assert page.locator('.debutList .performer').count()==page.locator('.debutList img').count()
+            assert page.locator('.debutList').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            assert page.locator('.debutList strong').first.inner_text()=='Iron Man'
+            assert 'Robert Downey Jr.' in page.locator('.debutList').inner_text()
+            page.click('#close')
             page.click('#n1 .cover')
             page.wait_for_selector('#panel .castPanel .performer')
             assert 'Robert Downey Jr.' in page.locator('#panel .castPanel').inner_text()
@@ -210,6 +219,7 @@ with tempfile.TemporaryDirectory() as d:
             with page.expect_response(url+'/expand/mcu/title/iron-man/debuts') as saved:
                 page.click('[data-section$="/debuts"] summary')
             assert saved.value.ok
+            assert page.locator('[data-section$="/debuts"] img').count()==len(catalog[0]['nodes'][0]['introduces'])
             page.click('#expandPanel')
             page.click('#close')
             page.reload()
@@ -422,6 +432,17 @@ with tempfile.TemporaryDirectory() as d:
                 assert page.locator('#wordmark').get_attribute('src')!=home_art['alien-predator'][1]
                 assert not page.locator('#pick svg').count()
                 assert page.get_by_text('Predators on Earth',exact=True).first.is_visible()
+                dutch=page.locator('.cast [data-tip="Arnold Schwarzenegger"] img').first
+                # Exercise a genuine load error with local fixtures regardless of CDN availability.
+                assert dutch.evaluate("""img=>[img.src,img.dataset.fallback].some(url=>url.includes('image.tmdb.org/t/p/'))""")
+                dutch.evaluate("""img=>{
+                    img.hidden=false
+                    img.loading='eager'
+                    img.dataset.fallback='/watchpath-192.png'
+                    img.src='/missing-portrait.jpg'
+                }""")
+                page.wait_for_function("""img=>!img.hidden&&img.naturalWidth===192&&img.src.endsWith('/watchpath-192.png')""",
+                                       arg=dutch.element_handle())
                 check_text_fit()
                 if width==2560:
                     for w in [320,390,761,1280,1920,2560]:
@@ -849,6 +870,11 @@ with tempfile.TemporaryDirectory() as d:
                         page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]',state='attached')
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
                         check_text_fit()
+                        assert page.locator('.cast [data-tip]:not(:has(.portrait img))').count()==0,(p['id'],key)
+                        if mode=='map' and p['id']=='starwars' and key=='chronological':
+                            # The five Andor story steps share a single set of debuts.
+                            assert page.locator('.cast [data-tip="Denise Gough"]').count()==1
+                            assert page.locator('.cast [data-tip="Amandla Stenberg"]').count()==2
                         assert page.locator('#mobileOptions').evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(p['id'],key)
                         if mode=='map':
                             assert page.locator('#miniStrip').evaluate("""strip=>strip.scrollWidth<=strip.clientWidth+1 &&

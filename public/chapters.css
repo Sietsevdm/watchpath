@@ -73,6 +73,20 @@
  .shelf .phase:not(.folded) .phaseHead{margin-bottom:20px}
 }
 
+/* Show the same credit in the chapter, its full list and the title details. */
+.portrait>svg{color:#969eaf}
+.portrait:has(.readyArt:not([hidden]))>svg{visibility:hidden}
+.portrait img[src^="https://clip.cafe/"]{object-position:right center;scale:1.75}
+#panel:has(.debutList){width:min(720px,94%);padding:0}
+#panel:has(.debutList) .topline{
+ position:sticky;top:0;z-index:1;margin:0;padding:18px 22px;
+ background:#12161a;border-bottom:1px solid var(--line)
+}
+.debutList{grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));padding:22px}
+.debutList .performer{gap:14px}
+.debutList .portrait{width:56px;border:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.debutList .debutFilm{color:var(--accent);font-size:12px;text-wrap:pretty}
+
 /* A single poster needs no space for the path's entry and exit curves. */
 .road .trail:has(> .node:only-child){padding:0;align-self:center}
 

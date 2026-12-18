@@ -142,7 +142,6 @@ try{
       viewer.append(providerLogo(name),label)
     })
     $('#settingsLink').hidden=false
-    $('#tmdbCredit').hidden=!session.ratingSources.includes('tmdb')
     await start()
   }else{loading.hidden=true;$('#viewer').click()}
 }catch{
@@ -158,6 +157,7 @@ const [catalog,portraits,story]=await Promise.all(['/catalog.json','/portraits.j
 let ready=false,progress=null,saving=false
 const $$=s=>[...document.querySelectorAll(s)]
 const drawings={
+ person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
  focus:'M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5M9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0',
  info:'M12 8v.1M12 11v5m10-4a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
  chapters:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
@@ -396,13 +396,22 @@ function episodeLabel(ep){
  return [episodeCode(ep),ep.title].filter(Boolean).join(' · ')
 }
 let castRequest
-function creditFaces(list){
- return list.map(({name,actor,photo})=>{
-   const label=actor||name
-   const initials=label.split(' ').map(part=>part[0]).join('').slice(0,2)
-   return '<div class="performer"><span class="portrait" aria-hidden="true">'+escape(initials)+
-     artTag([photo,portraits[actor]])+'</span><div><strong>'+escape(label)+'</strong>'+
-     (actor&&name?'<small>'+escape(name)+'</small>':'')+'</div></div>'
+function portrait({actor,name,photo,photoFallback}){
+ // Role stills belong to the individual credit. Only headshots can follow an actor across titles.
+ const shots=portraits[actor]||[]
+ const face=shots.find(url=>url.startsWith('https://media.themoviedb.org/'))
+ const alternate=face&&'https://image.tmdb.org/t/p/w185/'+face.split('/').at(-1)
+ const image=artTag([photo,photoFallback,...shots,alternate])
+ const placeholder=image?svg('person',20):escape((actor||name).split(' ').map(part=>part[0]).join('').slice(0,2))
+ return '<span class="portrait" aria-hidden="true">'+placeholder+image+'</span>'
+}
+function creditFaces(list,debuts=false){
+ return list.map(c=>{
+   const label=debuts?c.name:c.actor||c.name
+   const subtitle=debuts?c.actor:c.actor&&c.name
+   return '<div class="performer">'+portrait(c)+'<div><strong>'+escape(label)+'</strong>'+
+     (subtitle?'<small>'+escape(subtitle)+'</small>':'')+
+     (c.film?'<small class="debutFilm">'+escape(c.film)+'</small>':'')+'</div></div>'
  }).join('')
 }
 function section(key,label,body,forceOpen){
@@ -464,7 +473,7 @@ function details(n,episodeId,episodeFocus=false){
  const focusEpisodes=!!episodeId||episodeFocus
  const epPanel=episodes?section(prefix+'episodes','Episodes','<ol class="episodes">'+episodes+'</ol>',focusEpisodes?true:undefined):''
  const castPanel='<div class="castPanel"><div class="ghostCast" aria-label="Loading cast"></div></div>'
- const debuts=n.introduces?.length?section(prefix+'debuts','Character debuts','<div class="castGrid">'+creditFaces(n.introduces)+'</div>'):''
+ const debuts=n.introduces?.length?section(prefix+'debuts','Character debuts','<div class="castGrid">'+creditFaces(n.introduces,true)+'</div>'):''
  pop(n.title,summary+'<div class="detailBody">'+castPanel+epPanel+debuts+'</div>',true)
  loadCast(n,content.querySelector('.castPanel'),prefix+'cast',focusEpisodes)
  if(episodeId){
@@ -788,12 +797,13 @@ function chapter(block,index,order){
  if(!visible.length)return ''
  const seen=ns.filter(n=>n.seen).length
  const done=seen===ns.length
- const cast=ns.flatMap(n=>(n.introduces||[]).map(c=>({...c,film:n.title,seen:n.seen})))
+ // A title split into several story steps still contributes its debut photos once.
+ const debuts=ns.filter((n,i)=>!n.base||ns.findIndex(first=>first.base===n.base)===i)
+ const cast=debuts.flatMap(n=>(n.introduces||[]).map(c=>({...c,film:n.title,seen:n.seen})))
  const start=Math.min(...ns.map(n=>n.year)),end=Math.max(...ns.map(n=>n.year))
- const f=cast.filter(c=>portraits[c.actor])
- const faces=(f.length>=4?[...f,...cast.filter(c=>!portraits[c.actor])]:cast).slice(0,5)
+ const faces=cast.slice(0,5)
  const badge=cast.length>5?`<button data-cast="${index}"><span class="portrait">+${cast.length-5}</span><span>More</span></button>`:''
- const castMarkup=faces.map(c=>`<button data-cast="${index}" data-tip="${escape(c.actor)}" class="${c.seen?'seen':''}"><span class="portrait">${escape(c.name.split(' ').map(q=>q[0]).join('').slice(0,2))}${portraits[c.actor]?`<img alt="" loading="lazy" src="${portraits[c.actor]}">`:''}</span><span>${escape(c.name)}</span></button>`).join('')
+ const castMarkup=faces.map(c=>`<button data-cast="${index}" data-tip="${escape(c.actor)}" class="${c.seen?'seen':''}">${portrait(c)}<span>${escape(c.name)}</span></button>`).join('')
  // Use a still from the opening episode of this chapter before series-wide art.
  const lead=ns[0],opening=lead.episodes[0]
  const still=opening?.fallback||lead.state.fallback
@@ -1146,7 +1156,7 @@ document.addEventListener('click',e=>{
  }
  if(d.filter){dialog.close();filter=d.filter;draw()}
  if(d.jump){dialog.close();jump(d.jump)}
- if(d.cast)pop('Character debuts',people[+d.cast].map(c=>`<p><b>${escape(c.name)}</b> · ${escape(c.actor||'')}<br><small>${escape(c.film)}</small></p>`).join(''))
+ if(d.cast)pop('Character debuts','<div class="castGrid debutList">'+creditFaces(people[+d.cast],true)+'</div>')
  if(d.details)details(rows[d.details-1],null,b.classList.contains('episodeButton'))
 })
 const library=session.library

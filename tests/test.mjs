@@ -33,6 +33,20 @@ for(const [id,actors] of Object.entries(cast)){
   assert(actors.length>=3&&actors.length<=6,id)
   assert(actors.every(c=>c.actor?.trim()&&(!c.photo||c.photo.startsWith('https://static.tvmaze.com/'))),id)
 }
+const portraits=JSON.parse(readFileSync('data/portraits.json'))
+const photoUrl=url=>/^https:\/\/(?:static\.tvmaze\.com|media\.themoviedb\.org|clip\.cafe)\/[^\s]+$/.test(url)
+for(const [actor,urls] of Object.entries(portraits)){
+  assert(Array.isArray(urls)&&urls.length&&urls.every(photoUrl),actor)
+}
+const debuts=catalog.flatMap(p=>p.nodes.flatMap(n=>n.introduces||[]))
+for(const {actor,name,photo,photoFallback} of debuts){
+  assert(photo||portraits[actor]?.length,'Missing debut photo for '+name+' · '+actor)
+  if(photo)assert(photoUrl(photo),name)
+  if(photoFallback)assert(photo&&photoUrl(photoFallback),name)
+}
+const twins=debuts.filter(c=>c.actor==='Amandla Stenberg'&&['Osha','Mae'].includes(c.name))
+assert.equal(new Set(twins.map(c=>c.photo).filter(Boolean)).size,2)
+console.log(debuts.length+' Character Debuts credits have photos')
 const guide=JSON.parse(readFileSync('data/episodes.json'))
 let split=0,covered=0
 for(const p of catalog){
