@@ -1,7 +1,5 @@
 name: Watchpath catalog
 on:
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -39,6 +37,7 @@ jobs:
           node tests/movies.test.mjs
           node tests/catalog-policy.test.mjs
       - name: Research movies and TV episodes
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/scan-catalog.mjs --write
       - name: Validate the proposed revision
         run: |
@@ -49,7 +48,7 @@ jobs:
           node tests/catalog-store.test.mjs
           git diff --check
       - name: Publish only eligible catalog changes
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

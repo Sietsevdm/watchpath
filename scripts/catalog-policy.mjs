@@ -10,7 +10,7 @@ export function parseFiles(files){
   return Object.fromEntries(Object.entries(files).map(([name,value])=>[name,JSON.parse(value)]))
 }
 
-// A scheduled scan is allowed to extend seasons, never to move or drop titles.
+// A discovery scan is allowed to extend seasons, never to move or drop titles.
 // Research can insert a new title between existing anchors in each full order.
 export function checkAdditions(before,after,{episodesOnly=false}={}){
   validateCatalog(after,before)

@@ -13,7 +13,7 @@ async function query(fetcher,sparql,pause){
   try{return await request(fetcher,sparql)}
   catch(e){
     // A throttled client must wait for the service's retry window. Leave
-    // such responses to the next scheduled scan instead of retrying now.
+    // such responses to the next scan instead of retrying now.
     if(!['TimeoutError','AbortError','TypeError'].includes(e?.name)&&!e?.transient)throw e
     await pause(1500)
     return request(fetcher,sparql)

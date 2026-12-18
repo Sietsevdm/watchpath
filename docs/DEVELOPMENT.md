@@ -39,7 +39,7 @@ New franchises need a documented difference between release and story order. Kee
 
 ## Publish a catalog revision
 
-See [catalog research and publishing](CATALOG.md) for daily discovery, release checks and the evidence requirements for new titles.
+See [catalog research and publishing](CATALOG.md) for on-demand discovery, release checks and the evidence requirements for new titles.
 
 1. Edit the six JSON datasets as needed. Keep franchise and node identifiers stable for saved progress. Document the evidence in [TIMELINES.md](../TIMELINES.md) and [data/research.json](../data/research.json). Only change a verification date after checking the sequence against its documented sources. Add any alternative chronology as a `story-*` route with its own `research` object, rationale and complete title coverage.
 2. Run `node publish-catalog.mjs --write` once the data is ready. This validates the datasets and increments [data/manifest.json](../data/manifest.json) when their contents change. Checksums cover the UTF-8 bytes with LF line endings. Commit all changed files and the manifest together. Keep the revision monotonically increasing, including for corrections that restore earlier content.
