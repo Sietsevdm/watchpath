@@ -730,7 +730,8 @@
       "daredevil-born-again-s2": "Late 2020s",
       "punisher-one-last-kill": "Late 2020s",
       "brand-new-day": "After No Way Home",
-      "visionquest": "After WandaVision"
+      "visionquest": "After WandaVision",
+      "avengers-doomsday": "c. 2028 · Earth 616"
     },
     "tracks": {
       "iron-man": "Earth 616",
@@ -789,7 +790,8 @@
       "loki-s1": "TVA",
       "loki-s2": "TVA",
       "deadpool-wolverine": "Multiverse",
-      "fantastic-four": "Earth 828"
+      "fantastic-four": "Earth 828",
+      "avengers-doomsday": "Earth 616"
     },
     "events": [
       [
@@ -801,6 +803,11 @@
         "endgame",
         "deadpool-wolverine",
         "TVA connection"
+      ],
+      [
+        "fantastic-four",
+        "avengers-doomsday",
+        "Earth 828 meets Earth 616"
       ]
     ],
     "seasons": {
@@ -2496,7 +2503,8 @@
       "tt18335752-1": "1923",
       "tt18335752-2": "1920s",
       "tt36849871-1": "After Yellowstone",
-      "tt34991493-1": "After Yellowstone"
+      "tt34991493-1": "After Yellowstone",
+      "tt36849871-2": "After Marshals season 1"
     },
     "tracks": {
       "tt4236770-1": "Yellowstone",
@@ -2508,7 +2516,8 @@
       "tt18335752-1": "Dutton ancestors",
       "tt18335752-2": "Dutton ancestors",
       "tt36849871-1": "Marshals",
-      "tt34991493-1": "Dutton Ranch"
+      "tt34991493-1": "Dutton Ranch",
+      "tt36849871-2": "Marshals"
     },
     "seasons": {
       "tt4236770-1": {
@@ -2540,6 +2549,9 @@
       },
       "tt34991493-1": {
         "1": 9
+      },
+      "tt36849871-2": {
+        "2": 9
       }
     }
   },
@@ -2671,14 +2683,16 @@
       "tt5180504-2": "c. 1263",
       "tt5180504-3": "c. 1267",
       "tt5180504-4": "After Thanedd",
-      "tt12785720-1": "Conjunction era"
+      "tt12785720-1": "Conjunction era",
+      "tt28283547": "Before the season 3 finale"
     },
     "tracks": {
       "tt5180504-1": "Geralt",
       "tt5180504-2": "Geralt",
       "tt5180504-3": "Geralt",
       "tt5180504-4": "Geralt",
-      "tt12785720-1": "Prequels"
+      "tt12785720-1": "Prequels",
+      "tt28283547": "The Rats"
     },
     "seasons": {
       "tt5180504-1": {
@@ -2696,7 +2710,14 @@
       "tt12785720-1": {
         "1": 4
       }
-    }
+    },
+    "events": [
+      [
+        "tt28283547",
+        "tt5180504-3@308",
+        "Ciri and the Rats"
+      ]
+    ]
   },
   "battlestar": {
     "font": "future",

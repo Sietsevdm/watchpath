@@ -839,9 +839,18 @@ h1 .franchiseLogo img{object-position:left center}
 #panel:has(#comparison){width:min(740px,95%);background:linear-gradient(150deg,var(--glow),transparent 40%),#0f1219;max-height:92dvh;overflow:auto}
 #panel:has(#comparison) h2{margin:0;font-size:32px}
 #panel #close{width:34px;height:34px;flex:none;border-radius:50%;background:#ffffff0b}
-#comparison p{margin:0 0 17px;font-size:14px}
+#comparison p{margin:0 0 17px;font-size:14px;text-wrap:balance}
 .compareControls,.compareFoot{justify-content:space-between;gap:12px}
 .compareControls label{gap:7px;cursor:pointer;font-size:14px;white-space:nowrap}
+.compareControls{flex-wrap:wrap}
+.compareControls .switch{min-width:0;max-width:100%;flex-wrap:wrap}
+.compareControls .switch button{min-height:34px;flex:1 1 auto;text-wrap:balance}
+.compareControls:has(.compareAgainst) .switch button{padding-inline:9px}
+.compareControls .compareAgainst{color:#bdc2cd;font-size:13px;min-width:0}
+.compareAgainst select{font:inherit;font-weight:600;color:var(--fg);max-width:172px;min-width:0;padding:7px 8px;min-height:34px;border-radius:7px;background:#1a1e26;border:1px solid #ffffff24;cursor:pointer}
+.compareAgainst select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.compareAgainst select:hover{border-color:var(--accent)}
+.orderItem>div strong{display:block;color:var(--fg);margin-top:9px}
 .compareControls input{margin:0;accent-color:var(--accent);width:16px;height:16px}
 #positions{max-height:min(48dvh,max(160px,92dvh - 286px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:#454956 transparent}
 .compareHeader,.orderItem button{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,76px);gap:4px;padding:8px 10px;width:100%;text-align:center;align-items:center;font-variant-numeric:tabular-nums}
@@ -854,7 +863,7 @@ h1 .franchiseLogo img{object-position:left center}
 .orderItem img{width:32px;height:46px;object-fit:cover;border-radius:4px;flex:none}
 .orderItem button b{font-weight:500;color:#abb3c0}
 .orderItem button>span:last-child{font-size:13px;color:#8b92a1}
-#positions[data-sort=release] b:first-of-type,#positions[data-sort=chronological] b:last-of-type,.orderItem button>span.moved{color:var(--accent);font-weight:700}
+#positions[data-column=left] b:first-of-type,#positions[data-column=right] b:last-of-type,.orderItem button>span.moved{color:var(--accent);font-weight:700}
 .orderItem button:hover,.orderItem [aria-expanded=true]{background:var(--glow);color:white}
 .orderItem button:focus-visible{outline-offset:-2px}
 .orderItem>div{padding:10px 12px;color:#d0d5dd;font-size:13px}
@@ -908,14 +917,24 @@ h1 .franchiseLogo img{object-position:left center}
  .orderItem button>span:first-child{gap:7px}
  .orderItem button>span:last-child{font-size:12px}
  .orderItem img{width:23px;height:34px}
- .compareControls{gap:6px;flex-wrap:wrap}
+ .compareControls{gap:8px}
+ .compareControls:has(.compareAgainst) .switch{flex:1 1 100%;align-items:stretch}
+ .compareControls:has(.compareAgainst) .switch button{flex:1 1 min-content;min-height:39px;padding:5px}
+ .compareControls:has(.compareAgainst) .switch button:nth-child(n+3){flex-grow:3}
+ .compareControls .compareAgainst{flex:1;min-width:0;font-size:12px}
+ .compareAgainst select{padding-inline:4px;flex:1;font-size:12px;min-height:36px}
+ #panel.toolsSheet[open]:has(#comparison){width:100%}
+ #comparison:has(.compareAgainst) #positions{max-height:min(44dvh,max(140px,90dvh - 337px))}
  .compareControls .switch button{padding:7px 8px;font-size:12px}
  .compareControls label{font-size:12px}
  .compareFoot{flex-wrap:wrap}
- .compareFoot small{font-size:12px}
+ .compareFoot small{font-size:12px;text-wrap:balance}
  #applyOrder{width:100%}
 }
 @media(max-width:380px){
+ .compareControls .compareAgainst{flex-direction:column;align-items:flex-start;gap:3px}
+ .compareAgainst select{width:100%}
+ .compareControls:has(.compareAgainst) label:last-child{align-self:flex-end;height:36px}
  .orderItem img{display:none}
  .compareHeader,.orderItem button{grid-template-columns:minmax(0,1fr) 46px 38px 35px}
 }

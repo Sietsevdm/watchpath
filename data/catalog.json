@@ -1298,6 +1298,15 @@
           "1": "637/1592620.jpg"
         },
         "expected": 8
+      },
+      {
+        "key": "avengers-doomsday",
+        "type": "movie",
+        "imdb": "tt21357150",
+        "title": "Avengers: Doomsday",
+        "year": 2026,
+        "group": "Phase Six",
+        "minutes": 151
       }
     ],
     "routes": {
@@ -1361,7 +1370,8 @@
           "daredevil-born-again-s2",
           "punisher-one-last-kill",
           "brand-new-day",
-          "visionquest"
+          "visionquest",
+          "avengers-doomsday"
         ]
       },
       "chronological": {
@@ -1423,7 +1433,8 @@
           "daredevil-born-again-s2",
           "brand-new-day",
           "visionquest",
-          "fantastic-four"
+          "fantastic-four",
+          "avengers-doomsday"
         ]
       },
       "story-1964": {
@@ -1486,7 +1497,8 @@
           "punisher-one-last-kill",
           "daredevil-born-again-s2",
           "brand-new-day",
-          "visionquest"
+          "visionquest",
+          "avengers-doomsday"
         ],
         "research": {
           "verified": "2026-12-18",
@@ -1496,18 +1508,27 @@
             {
               "title": "Space.com · Marvel timeline",
               "url": "https://www.space.com/marvel-movies-in-order"
+            },
+            {
+              "title": "GamesRadar+ · Doomsday timeline",
+              "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-timeline/"
+            },
+            {
+              "title": "Disney+ · Avengers: Doomsday",
+              "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday"
             }
           ],
           "notes": {
             "fantastic-four": "The main story takes place on Earth 828 in 1964. That puts it between Steve Rogers in the 1940s and Carol Danvers in 1995, even though the characters live in different universes.",
-            "captain-marvel": "After a detour to Earth 828 in 1964, Carol Danvers brings the story back to the main universe in 1995."
+            "captain-marvel": "After a detour to Earth 828 in 1964, Carol Danvers brings the story back to the main universe in 1995.",
+            "avengers-doomsday": "The story returns to Earth 616 around 2028. The earlier detour to Earth 828 sets up the crossover here."
           }
         }
       },
       "essentials": {
         "name": "Road to Doomsday",
         "tagline": "The essentials",
-        "description": "The short list: the core saga plus the multiverse threads that lead into Doomsday.",
+        "description": "The core saga and the multiverse stories that lead into Avengers: Doomsday.",
         "keys": [
           "iron-man",
           "captain-america-first-avenger",
@@ -1528,7 +1549,8 @@
           "brave-new-world",
           "thunderbolts",
           "fantastic-four",
-          "brand-new-day"
+          "brand-new-day",
+          "avengers-doomsday"
         ]
       }
     }
@@ -10178,6 +10200,22 @@
           "1": "625/1563071.jpg"
         },
         "expected": 9
+      },
+      {
+        "key": "tt36849871-2",
+        "type": "tv",
+        "imdb": "tt36849871",
+        "title": "Marshals (Season 2)",
+        "year": 2026,
+        "group": "Marshals",
+        "seasons": [
+          2
+        ],
+        "minutes": 60,
+        "posters": {
+          "2": "640/1600225.jpg"
+        },
+        "expected": 9
       }
     ],
     "routes": {
@@ -10193,7 +10231,8 @@
           "tt18335752-1",
           "tt18335752-2",
           "tt36849871-1",
-          "tt34991493-1"
+          "tt34991493-1",
+          "tt36849871-2"
         ]
       },
       "chronological": {
@@ -10208,6 +10247,7 @@
           "tt4236770-4",
           "tt4236770-5",
           "tt36849871-1",
+          "tt36849871-2",
           "tt34991493-1"
         ]
       }
@@ -10702,6 +10742,15 @@
           "1": "430/1075722.jpg"
         },
         "expected": 4
+      },
+      {
+        "key": "tt28283547",
+        "type": "movie",
+        "imdb": "tt28283547",
+        "title": "The Rats: A Witcher Tale",
+        "year": 2025,
+        "group": "The Witcher",
+        "minutes": 83
       }
     ],
     "routes": {
@@ -10712,7 +10761,8 @@
           "tt5180504-2",
           "tt12785720-1",
           "tt5180504-3",
-          "tt5180504-4"
+          "tt5180504-4",
+          "tt28283547"
         ]
       },
       "chronological": {
@@ -10722,6 +10772,16 @@
           "tt5180504-1",
           "tt5180504-2",
           "tt5180504-3",
+          "tt28283547",
+          "tt5180504-4"
+        ],
+        "steps": [
+          "tt12785720-1",
+          "tt5180504-1",
+          "tt5180504-2",
+          "tt5180504-3@301-307",
+          "tt28283547",
+          "tt5180504-3@308",
           "tt5180504-4"
         ]
       }

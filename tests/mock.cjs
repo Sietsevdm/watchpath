@@ -14,7 +14,7 @@ global.fetch=async (url,{method,headers,body})=>{
   }
   if(u.origin==='https://raw.githubusercontent.com'&&path==='/Sietsevdm/watchpath/main/version.json'){
     if(method!=='GET'||headers?.Authorization||headers?.['X-Plex-Token']||headers?.['X-Profile-Id'])throw Error()
-    return respond({version:'2.3.0'})
+    return respond({version:'2.4.0'})
   }
   if(path==='/artwork/dex'&&u.searchParams.get('sig')==='silo-image-secret'){
     if(headers.Authorization||headers['X-Plex-Token'])throw Error('Unexpected artwork credentials')

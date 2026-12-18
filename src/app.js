@@ -1043,46 +1043,87 @@ $('#search').onclick=()=>{
  input.focus();input.oninput()
 }
 $('#compare').onclick=()=>{
- const storyRoute=storyOrder(franchise,route)
- const items=compareOrders(franchise,storyRoute)
- const moved=items.filter(i=>i.chronological!==i.release).length
- const split=items.some(i=>i.parts.length>1)
- let order=route===storyRoute?'chronological':'release'
- const lead=moved?moved+' of '+items.length+' titles change position.':'Both orders have the same title sequence.'
- pop('Compare orders','<section id="comparison"><p>'+escape(franchise.name)+(storyRoute.research?' · '+escape(storyRoute.name):'')+' · '+lead+'</p>'+
-   '<div class="compareControls"><div class="switch"><button data-sort="release">Release</button><button data-sort="chronological">Chronological</button></div>'+
-   (moved?'<label><input type="checkbox"> Moved only</label>':'')+'</div>'+
-   '<div class="compareHeader"><span>Title</span><span>Release</span><span>Story</span><span>Shift</span></div>'+
-   '<div id="positions"></div><div class="compareFoot"><small>'+(split?'Seasons rank by first appearance. Select one to see its steps.':'Select a title to see its dates and follow its position.')+
-   '</small><button id="applyOrder"></button></div></section>')
- const list=$('#positions'),apply=$('#applyOrder'),only=$('#comparison input')
- const parts=new Map()
- for(const {node:n,release,chronological,parts:ranges} of items){
+ const {routes}=franchise
+ const ids=['release','chronological',...Object.keys(routes).filter(k=>routes[k].research)]
+ const name=k=>k==='release'?'Release':routes[k].name
+ const column=k=>k==='release'?'Release':k==='chronological'?'Story':ids.length===3?'Alt.':'Alt. '+(ids.indexOf(k)-1)
+ const tabs=ids.map(k=>'<button data-sort="'+escape(k)+'">'+escape(name(k))+'</button>').join('')
+ const choose=ids.length>2?'<label class="compareAgainst">Compare with <select id="against"></select></label>':''
+ pop('Compare orders','<section id="comparison"><p aria-live="polite"></p>'+
+   '<div class="compareControls"><div class="switch" role="group" aria-label="Sort titles by watch order">'+tabs+'</div>'+choose+
+   '<label><input type="checkbox"> Moved only</label></div>'+
+   '<div class="compareHeader"><span>Title</span><span></span><span></span><span>Shift</span></div>'+
+   '<div id="positions"></div><div class="compareFoot"><small></small><button id="applyOrder"></button></div></section>')
+ const list=$('#positions'),apply=$('#applyOrder'),only=$('#comparison input'),picker=$('#against')
+ let order=ids.find(k=>routes[k]===route)||'release'
+ let against=order==='release'?'chronological':'release'
+ // All full-length orders share a release index. Retain the same title buttons
+ // across comparisons so an expanded row and its artwork follow the title.
+ const stories=new Map(ids.slice(1).map(k=>[k,compareOrders(franchise,routes[k])]))
+ const rank=(k,i)=>k==='release'?i+1:stories.get(k)[i].chronological
+ const rows=stories.get('chronological').map(({node:n,release,parts})=>{
    const el=document.createElement('div')
-   const delta=release-chronological
-   const change=delta?(delta>0?'↑ ':'↓ ')+Math.abs(delta):'–'
    el.className='orderItem'
-   const info='Released '+n.year+' · Story setting · '+escape(period(story[franchise.id],n))
-   const blocks=ranges.length>1?ranges.map(({pos,item})=>'<span>Step '+num(pos)+' · '+escape(item.title.split(' · ').at(-1))+'</span>').join(''):''
    el.innerHTML='<button data-rank="'+release+'" aria-expanded="false"><span>'+artTag([n.posters?poster(n,n.seasons?.[0]??1):null,media(n,'poster')])+
-     '<strong>'+escape(n.title)+(ranges.length>1?' <small> · '+ranges.length+' parts</small>':'')+'</strong></span>'+
-     '<b>'+num(release)+'</b><b>'+num(chronological)+'</b><span class="'+(delta?'moved':'')+'" aria-label="'+
-     (delta?Math.abs(delta)+(delta>0?' earlier':' later'):'Unchanged')+'">'+change+'</span></button>'+
-     '<div hidden>'+info+blocks+'</div>'
-   parts.set(release,el)
+     '<strong>'+escape(n.title)+(parts.length>1?' <small> · '+parts.length+' parts</small>':'')+'</strong></span>'+
+     '<b></b><b></b><span></span></button><div hidden></div>'
+   return {el,i:release-1,info:'Released '+n.year+' · Story setting · '+escape(period(story[franchise.id],n))}
+ })
+ function compare(){
+   // Keep Release on the left whenever present. Otherwise, show the default
+   // chronology first, so the shift always reads from left to right.
+   const [left,right]=ids.filter(k=>k===order||k===against)
+   if(picker){
+     picker.replaceChildren(...ids.filter(k=>k!==order).map(k=>new Option(name(k),k)))
+     picker.value=against
+   }
+   const headings=$$('.compareHeader span')
+   for(const [index,k] of [left,right].entries()){
+     const heading=headings[index+1]
+     heading.textContent=column(k)
+     heading.dataset.tip=name(k)
+     heading.setAttribute('aria-label',name(k)+' position')
+   }
+   const split=rows.some(({i})=>[left,right].some(k=>stories.get(k)?.[i].parts.length>1))
+   let moved=0
+   for(const row of rows){
+     const {el,i,info}=row
+     const [a,b]=[rank(left,i),rank(right,i)]
+     const delta=a-b
+     row.moved=delta!==0
+     if(row.moved)moved++
+     const [,start,end,shift]=el.firstChild.children
+     start.textContent=num(a)
+     end.textContent=num(b)
+     shift.classList.toggle('moved',row.moved)
+     shift.textContent=delta?(delta>0?'↑ ':'↓ ')+Math.abs(delta):'–'
+     shift.setAttribute('aria-label',delta?Math.abs(delta)+(delta>0?' earlier':' later'):'Unchanged')
+     let detail=info
+     if(split)for(const k of [left,right]){
+       const ranges=stories.get(k)?.[i].parts
+       if(!ranges||ranges.length<2)continue
+       if(left!=='release')detail+='<strong>'+escape(name(k))+'</strong>'
+       detail+=ranges.map(({pos,item})=>'<span>Step '+num(pos)+' · '+escape(item.title.split(' · ').at(-1))+'</span>').join('')
+     }
+     el.lastChild.innerHTML=detail
+   }
+   $('#comparison p').textContent=franchise.name+' · '+(moved?moved+' of '+rows.length+' titles change position.':'Both orders have the same title sequence.')
+   $('.compareFoot small').textContent=split?'Seasons rank by first appearance. Select one to see its steps.':'Select a title to see its dates and follow its position.'
+   if(!moved)only.checked=false
+   only.closest('label').hidden=!moved
+   list.dataset.column=order===left?'left':'right'
  }
  const show=(animate=false)=>{
    const boxes=new Map([...list.children].map(el=>[el,el.getBoundingClientRect().top]))
    const selected=list.querySelector('[aria-expanded=true]')?.parentElement
-   const ordered=items.filter(i=>!only?.checked||i.release!==i.chronological).sort((a,b)=>a[order]-b[order])
-   list.dataset.sort=order
-   list.replaceChildren(...ordered.map(i=>parts.get(i.release)))
+   const ordered=rows.filter(row=>!only.checked||row.moved).sort((a,b)=>rank(order,a.i)-rank(order,b.i))
+   list.replaceChildren(...ordered.map(row=>row.el))
    for(const b of $$('#comparison [data-sort]')){
      b.classList.toggle('selected',b.dataset.sort===order)
      b.setAttribute('aria-pressed',String(b.dataset.sort===order))
    }
-   apply.disabled=route===(order==='chronological'?storyRoute:franchise.routes.release)
-   apply.textContent=apply.disabled?'Current order':order==='release'?'Use release order':'Use chronological order'
+   apply.disabled=route===routes[order]
+   apply.textContent=apply.disabled?'Current order':order==='release'?'Use release order':order==='chronological'?'Use chronological order':'Use '+name(order)
    if(selected?.isConnected)selected.scrollIntoView({block:'nearest',behavior:'instant'})
    else list.scrollTop=0
    if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -1094,7 +1135,12 @@ $('#compare').onclick=()=>{
  }
  $('#comparison').onclick=e=>{
    const b=e.target.closest('button')
-   if(b?.dataset.sort){order=b.dataset.sort;show(true)}
+   if(b?.dataset.sort&&order!==b.dataset.sort){
+     if(order==='release'||against===b.dataset.sort)against=order
+     order=b.dataset.sort
+     compare()
+     show(true)
+   }
    if(b?.dataset.rank){
      const open=b.getAttribute('aria-expanded')!=='true'
      for(const button of $$('#positions [aria-expanded=true]')){
@@ -1106,11 +1152,13 @@ $('#compare').onclick=()=>{
      b.parentElement.scrollIntoView({block:'nearest'})
    }
  }
- if(only)only.onchange=()=>show()
+ if(picker)picker.onchange=()=>{against=picker.value;compare();show()}
+ only.onchange=()=>show()
  apply.onclick=()=>{
    dialog.close()
    $('#routes [data-route="'+order+'"]').click()
  }
+ compare()
  show()
 }
 $('#road').onclick=()=>saveChoice('view','road')

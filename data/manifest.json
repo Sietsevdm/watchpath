@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "hashes": {
-    "catalog": "265b00f7d547f18ced8d929a8508b79e252b0278091465d77f36a2c9df3e4ddc",
-    "story": "d73feb2e6152a5ce42f6339a1ac6a841759ab945fb62db6aaada7e575006e474",
-    "research": "a319265fd8ed672502d15429dff77bc37c1b452285359b4b9082f369acf401ce",
-    "episodes": "4b3d0f75b7f36799c286a42b6740dc303a72f96b51996e76dda386d87a6a0815",
-    "cast": "ddc8d0862185a2b94b5b37f7d2dbf57fe4c7f75580adc01bf819b9809af3314c",
+    "catalog": "c53f268be1aec1ffc11e420593a09d4c21e99940d7f1fde1c92f1b4c4ae92455",
+    "story": "7030f6d10d32954759f46866cde72f9dd8413affd85d2f5d56f0d651493f6437",
+    "research": "5a50c844ca4ae716dcc9ced5a4e4cab21dc45edbef2600ceced873dbc6acb66f",
+    "episodes": "f513f84209b7e6a9b07d58373e24a7f57c6da1a3be4d27efd3b017a94aaa99b0",
+    "cast": "67e3fabdcf1976e37089e8c4b8896dfdade5cd10341e7b57f3a0a31c6c5cfc41",
     "portraits": "fa04f48b25031b083159c8cbf17a69467738e37a2af0cd169d1f274456696087"
   }
 }

@@ -731,6 +731,14 @@
       {
         "title": "Space.com",
         "url": "https://www.space.com/marvel-movies-in-order"
+      },
+      {
+        "title": "GamesRadar+ · Doomsday timeline",
+        "url": "https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-timeline/"
+      },
+      {
+        "title": "Disney+ · Avengers: Doomsday",
+        "url": "https://www.disneyplus.com/explore/articles/avengers-doomsday"
       }
     ],
     "notes": {
@@ -790,7 +798,8 @@
       "daredevil-born-again-s2": "The second season continues Matt’s story from Born Again’s first season.",
       "brand-new-day": "Peter’s next chapter follows No Way Home. The wider timeline placement is approximate.",
       "visionquest": "Vision’s story follows WandaVision. The precise year remains uncertain.",
-      "fantastic-four": "The retro 1960s setting belongs to Earth 828, so this guide treats it as a separate final story."
+      "fantastic-four": "The retro 1960s setting belongs to Earth 828. Visit that world just before its story meets the main timeline.",
+      "avengers-doomsday": "The Earth 616 story picks up after Thunderbolts*. The events on Earth 828 connect this chapter to The Fantastic Four."
     }
   },
   "middle-earth": {
@@ -1675,11 +1684,15 @@
   "witcher": {
     "verified": "2026-12-18",
     "confidence": "researched",
-    "summary": "Blood Origin explores the Conjunction era. The main series then follows Geralt and the people whose lives intersect with his.",
+    "summary": "Blood Origin opens the timeline. Switch to The Rats after S03E07, then return to the season finale. The special includes later framing scenes.",
     "sources": [
       {
         "title": "Netflix · Blood Origin",
         "url": "https://media.netflix.com/en/only-on-netflix/81279312"
+      },
+      {
+        "title": "Netflix Tudum · The Rats",
+        "url": "https://www.netflix.com/tudum/articles/the-rats-a-witcher-tale-explainer"
       }
     ],
     "notes": {
@@ -1687,7 +1700,10 @@
       "tt5180504-1": "Several periods converge during the first season, so the episodes stay in their original sequence.",
       "tt5180504-2": "The second season follows the convergence of the earlier stories around 1263.",
       "tt5180504-3": "The next chapter advances the story towards the events at Thanedd.",
-      "tt5180504-4": "Geralt’s journey continues after the events at Thanedd."
+      "tt5180504-4": "Geralt’s journey continues after the events at Thanedd.",
+      "tt28283547": "The main adventure takes place just before Ciri meets the Rats. The framing scenes reveal later events, so first-time viewers may prefer release order.",
+      "tt5180504-3@301-307": "Follow Geralt, Yennefer and Ciri through the desert episode, then switch to the Rats before the finale.",
+      "tt5180504-3@308": "The finale brings Ciri and the Rats together after the adventure shown in the special."
     }
   },
   "transformers": {
@@ -1897,6 +1913,14 @@
       {
         "title": "Paramount+",
         "url": "https://www.paramountplus.com/sneak-peak/dutton-story-viewing-order-guide/"
+      },
+      {
+        "title": "Paramount+ · Marshals season two",
+        "url": "https://www.paramountplus.com/sneak-peak/marshals-season-2-mid-season-recap/"
+      },
+      {
+        "title": "TVmaze · Marshals episodes",
+        "url": "https://www.tvmaze.com/shows/84526/marshals/episodes"
       }
     ],
     "notes": {
@@ -1909,7 +1933,8 @@
       "tt4236770-4": "This season follows the end of the third and leads into the final Yellowstone run.",
       "tt4236770-5": "The final Yellowstone season sets up the family’s later stories.",
       "tt36849871-1": "Kayce’s new role follows his time on the ranch in Yellowstone.",
-      "tt34991493-1": "The next chapter for Beth and Rip follows the end of Yellowstone."
+      "tt34991493-1": "The next chapter for Beth and Rip follows the end of Yellowstone.",
+      "tt36849871-2": "Kayce picks up plans he made in the first season finale. The guide keeps his story together before switching to Beth and Rip on Dutton Ranch."
     }
   }
 }

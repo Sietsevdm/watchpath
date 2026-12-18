@@ -90,6 +90,32 @@ with tempfile.TemporaryDirectory() as work:
                     page.screenshot(path=str(Path(os.environ['WATCHPATH_GUIDE_PROOFS'])/('guide-'+str(width)+'.png')))
             page.click('#orderGuide [data-route=chronological]')
             page.wait_for_selector('#routes [data-route=chronological][aria-pressed=true]')
+            # Compare must follow the downloaded route name and its actual ranks.
+            page.click('#compare')
+            assert page.inner_text('[data-sort=story-crew]') == alternate['name']
+            page.click('[data-sort=story-crew]')
+            assert page.input_value('#against') == 'release'
+            page.select_option('#against', 'chronological')
+            page.check('#comparison input')
+            default = star['routes']['chronological']['keys']
+            changed = [key for i,key in enumerate(alternate['keys']) if default[i] != key]
+            assert changed == ['skeleton-crew', 'ahsoka']
+            ranks = page.locator('#positions button').evaluate_all(
+                "rows=>rows.map(row=>[...row.querySelectorAll('b')].map(cell=>+cell.textContent))")
+            assert ranks == [[default.index(k)+1, alternate['keys'].index(k)+1] for k in changed]
+            for width in [320,375,768,1440]:
+                page.set_viewport_size(dict(width=width,height=820))
+                assert page.evaluate('''() => [...document.querySelectorAll(
+                    '#panel,#comparison,.compareControls,.compareControls .switch,#positions button'
+                )].every(el=>el.scrollWidth<=el.clientWidth+1)'''),width
+            assert post('session').json()['routes']['starwars'] == 'chronological'
+            page.click('#applyOrder')
+            page.wait_for_selector('#routes [data-route=story-crew][aria-pressed=true]')
+            page.click('#compare')
+            assert page.locator('#applyOrder').is_disabled()
+            page.click('[data-sort=chronological]')
+            page.click('#applyOrder')
+            page.wait_for_selector('#routes [data-route=chronological][aria-pressed=true]')
             page.click('#timelineLink')
             page.click('#timelineGuide button')
             page.click('#orderGuide [data-route=story-crew]')

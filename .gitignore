@@ -1,3 +1,4 @@
 progress.json*
 .watchpath-sessions/
 __pycache__/
+.catalog-scan.json
