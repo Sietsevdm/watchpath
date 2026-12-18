@@ -10,16 +10,16 @@
   "background_color": "#090b10",
   "icons": [
     {
-      "src": "/watchpath-192.png",
+      "src": "/icons/watchpath-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/watchpath-512.png",
+      "src": "/icons/watchpath-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

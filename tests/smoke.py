@@ -9,6 +9,26 @@ mcu_size=next(len(p['nodes']) for p in catalog if p['id']=='mcu')
 def stack_command(filename):
     return json.loads(Path(filename).read_text().split('command: ')[1].splitlines()[0])
 
+def check_app_icons(page):
+    manifest=page.request.get(url+'/watchpath.webmanifest').json()
+    def check_icon(src, size):
+        response=page.request.get(url+src)
+        assert response.ok and response.headers['content-type'].startswith('image/png')
+        png=response.body()
+        assert png==Path('public/assets',Path(src).name).read_bytes()
+        assert png[:8]==b'\x89PNG\r\n\x1a\n' and png[16:24]==size.to_bytes(4,'big')*2
+        assert png[25]==6  # RGBA, including the transparent corners
+    assert {icon['sizes'] for icon in manifest['icons']}=={'192x192','512x512'}
+    for icon in manifest['icons']:
+        assert icon['purpose']=='any'
+        check_icon(icon['src'],int(icon['sizes'].split('x')[0]))
+    for rel,icon_size in [('icon',64),('apple-touch-icon',180)]:
+        link=page.locator(f'link[rel="{rel}"]')
+        assert link.get_attribute('sizes')==f'{icon_size}x{icon_size}'
+        check_icon(link.get_attribute('href'),icon_size)
+    for legacy in ['/favicon.svg','/favicon.ico']:
+        assert page.request.get(url+legacy).body()==Path('public/assets/favicon.png').read_bytes()
+
 cmd=stack_command('portainer.yml')
 assert cmd==stack_command('portainer-proxy.yml')
 with tempfile.TemporaryDirectory() as d:
@@ -98,9 +118,7 @@ with tempfile.TemporaryDirectory() as d:
                 const css=getComputedStyle(document.querySelector('#scene'))
                 return css.animationName==='none' && css.transform==='none' && css.getPropertyValue('--copy-opacity')==='0.38'
             }""")
-            manifest=page.request.get(url+'/watchpath.webmanifest').json()
-            for icon in manifest['icons']:
-                assert page.request.get(url+icon['src']).body()[:4]==bytes([137,80,78,71])
+            check_app_icons(page)
             page.evaluate("navigator.serviceWorker.ready.then(r=>!!r.active)")
             assert page.evaluate("caches.open('watchpath-offline-v1').then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))")==['/offline.html']
             assert page.locator('#top').is_hidden()
@@ -491,8 +509,7 @@ with tempfile.TemporaryDirectory() as d:
             assert targets('The Incredible Hulk')==[['https://silo.example/item/h','_blank']]
             assert sources('Iron Man')==sources('WandaVision')==['Watched on Plex','Watched on Silo']
             assert sources('The Incredible Hulk')==['Watched on Silo']
-            icon=page.locator('link[rel=icon]').get_attribute('href')
-            assert page.request.get(url+icon).headers['content-type'].startswith('image/svg+xml')
+            check_app_icons(page)
             if os.environ.get('WATCHPATH_ROWS'):
                 page.screenshot(path=os.environ['WATCHPATH_ROWS'],clip=dict(x=0,y=530,width=375,height=280))
             page.set_viewport_size(dict(width=1200,height=800))

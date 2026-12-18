@@ -26,7 +26,8 @@ const files=new Map(Object.entries({
   '/barlowcondensed.woff2':['public/assets/barlowcondensed.woff2','font/woff2'],
   '/timing.mjs':['src/timing.mjs','text/javascript'],
   '/title.woff2':['public/assets/title.woff2','font/woff2'], '/OFL.txt':['public/assets/OFL.txt','text/plain'],
-  '/favicon.svg':['public/assets/favicon.svg','image/svg+xml'],
+  '/favicon.png':['public/assets/favicon.png','image/png'],
+  '/apple-touch-icon.png':['public/assets/apple-touch-icon.png','image/png'],
   '/marvel.svg':['public/assets/marvel.svg','image/svg+xml'], '/dc.svg':['public/assets/dc.svg','image/svg+xml'],
   '/wizarding-world.svg':['public/assets/wizarding-world.svg','image/svg+xml'],
   '/indiana-jones.svg':['public/assets/indiana-jones.svg','image/svg+xml'],
@@ -36,6 +37,8 @@ const files=new Map(Object.entries({
   '/plex.svg':['public/assets/plex.svg','image/svg+xml'], '/silo.webp':['public/assets/silo.webp','image/webp'],
   '/app.js':['src/app.js','text/javascript']
 }).map(([url,[file,type]])=>[url,[readFileSync(file),type]]))
+// New manifest URLs refresh installed icons while older shortcuts still work.
+for(const size of [192,512])files.set('/icons/watchpath-'+size+'.png',files.get('/watchpath-'+size+'.png'))
 const providers=Object.keys(bases).filter(k=>bases[k])
 import {session,save,logout,connect,preferences,setPreference,setSections} from './src/sessions.mjs'
 
@@ -146,6 +149,9 @@ async function handle(req,res){
   if(req.method==='GET'&&req.url==='/watch-data')return send(200,client,'application/json')
   const dataset=req.url.match(/^\/(catalog|story|cast|research|portraits)\.json$/)
   if(req.method==='GET'&&dataset)return send(200,generation.files[dataset[1]],'application/json')
+  if(req.method==='GET'&&(req.url==='/favicon.svg'||req.url==='/favicon.ico')){
+    return res.writeHead(302,{Location:'/favicon.png'}).end()
+  }
   if(req.method==='GET'&&files.has(req.url))return send(200,...files.get(req.url))
   if(req.method==='GET'&&req.url==='/health')return send(200,'ok')
   const image=req.method==='GET'&&req.url.match(/^\/art\/(Plex|Silo)\/([a-f0-9]{32})$/)

@@ -17,7 +17,7 @@ const files=[
   'public/assets/tmdb.svg','public/assets/imdb.svg',
   'public/assets/plex.svg','public/assets/silo.webp','public/assets/dc.svg',
   'public/assets/lotr.svg','public/assets/marvel.svg','public/assets/monsterverse.png',
-  'public/assets/wizarding-world.svg','public/assets/favicon.svg',
+  'public/assets/wizarding-world.svg','public/assets/favicon.png','public/assets/apple-touch-icon.png',
   'public/assets/indiana-jones.svg','public/assets/kingsman.svg',
   'public/assets/watchpath-192.png','public/assets/watchpath-512.png',
   'public/assets/title.woff2','public/assets/OFL.txt',
