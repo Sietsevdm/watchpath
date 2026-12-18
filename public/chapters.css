@@ -51,6 +51,9 @@
  .shelf .phase:not(.folded) .phaseHead{margin-bottom:20px}
 }
 
+/* A single poster needs no space for the path's entry and exit curves. */
+.road .trail:has(> .node:only-child){padding:0;align-self:center}
+
 /* Grazing light on the spine and a softer reflection across the jacket. */
 #chapters .cover{
  --light-angle:123deg;--rim:color-mix(in srgb,var(--accent) 26%,#fff);

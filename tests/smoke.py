@@ -524,6 +524,15 @@ with tempfile.TemporaryDirectory() as d:
             assert 'Captain America' in page.locator('article').first.text_content()
             choose_order('release')
             page.wait_for_selector('[data-route=release][aria-pressed=true]',state='attached')
+            # The watched filter leaves WandaVision alone in its chapter.
+            wandavision=page.locator('.trail').filter(has=page.locator('.nodeTitle',has_text='WandaVision'))
+            page.click('#mobileOptions')
+            page.click('[data-filter=Watched]')
+            assert wandavision.locator('article').count()==1
+            assert not wandavision.locator('svg.track').count()
+            page.click('#mobileOptions')
+            page.click('[data-filter="All titles"]')
+            assert wandavision.locator('svg.track').count()==1
             for width in [375,1280]:
                 page.set_viewport_size(dict(width=width,height=825))
                 before=page.locator('article').first.bounding_box()['height']
@@ -789,6 +798,10 @@ with tempfile.TemporaryDirectory() as d:
                         choose_order(key)
                         page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]',state='attached')
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
+                        if mode=='map':
+                            assert page.locator('#chapters .trail:not([hidden])').evaluate_all("""trails=>trails.every(t=>
+                                t.querySelectorAll('svg.track').length===Number(t.querySelectorAll('article').length>1)
+                            )"""),(p['id'],key)
                         if p['id']=='harry-potter':
                             assert not page.locator('#label').is_visible()
                             check_ratings([])

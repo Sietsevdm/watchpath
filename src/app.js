@@ -921,7 +921,10 @@ function roads(){
  if(!zoom)return overview()
  for(const el of $$('.trail:not([hidden])')){
   el.querySelector('svg.track')?.remove()
-  const list=[...el.querySelectorAll('article')],W=el.offsetWidth,H=el.offsetHeight,step=list[0].getBoundingClientRect().height
+  const list=[...el.querySelectorAll('article')]
+  // A chapter needs two visible titles to draw a connection, even after filtering.
+  if(list.length<2)continue
+  const W=el.offsetWidth,H=el.offsetHeight,step=list[0].getBoundingClientRect().height
   const x=i=>W*(i%2?.73:.27),y=i=>48+(i+.5)*step
   const parts=list.map((n,i)=>{
    const a=x(i),b=x(i+1),t=y(i),bend=step*.64
