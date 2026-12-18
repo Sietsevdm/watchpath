@@ -1,0 +1,135 @@
+name: Watchpath Codex research
+on:
+  schedule:
+    - cron: '15 8 * * *'
+      timezone: Europe/Amsterdam
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified catalog additions
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/research.yml
+      - .github/codex/research.md
+      - scripts/hosted-research.mjs
+      - tests/hosted-research.test.mjs
+
+concurrency:
+  group: watchpath-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      configured: ${{ steps.config.outputs.ready }}
+    steps:
+      - name: Check configuration
+        id: config
+        env:
+          READY: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: echo "ready=$READY" >> "$GITHUB_OUTPUT"
+      - name: Waiting for OPENAI_API_KEY
+        if: steps.config.outputs.ready != 'true'
+        run: |
+          echo 'Codex research is inactive. Add OPENAI_API_KEY under Settings → Secrets and variables → Actions.' >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Missing OPENAI_API_KEY. No research or publication will run."
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: github.event_name == 'push' || steps.config.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: github.event_name == 'push' || steps.config.outputs.ready == 'true'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check the catalog and build the response schema
+        if: github.event_name == 'push' || steps.config.outputs.ready == 'true'
+        run: |
+          node publish-catalog.mjs
+          node tests/hosted-research.test.mjs
+          node scripts/hosted-research.mjs --schema > "$RUNNER_TEMP/schema.json"
+      - name: Use an empty test report without calling OpenAI
+        if: github.event_name == 'push'
+        run: |
+          echo '{"summary":"Workflow self-test only. No API call or publication.","additions":[]}' > "$RUNNER_TEMP/proposal.json"
+      - name: Refresh the research queue
+        if: github.event_name != 'push' && steps.config.outputs.ready == 'true'
+        run: node scripts/scan-catalog.mjs --report
+      - name: Research with Codex
+        if: github.event_name != 'push' && steps.config.outputs.ready == 'true'
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt-file: .github/codex/research.md
+          output-schema-file: ${{ runner.temp }}/schema.json
+          output-file: ${{ runner.temp }}/proposal.json
+          sandbox: read-only
+          safety-strategy: drop-sudo
+          codex-args: '["--ephemeral","-c","web_search=\"live\""]'
+      - name: Transfer the proposal only
+        if: github.event_name == 'push' || steps.config.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-proposal
+          path: ${{ runner.temp }}/proposal.json
+          if-no-files-found: error
+          retention-days: 1
+
+  validate:
+    needs: research
+    if: github.event_name == 'push' || needs.research.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: research-proposal
+          path: ${{ runner.temp }}/incoming
+      - name: Apply proposed additions in a fresh checkout
+        run: |
+          node scripts/hosted-research.mjs "$RUNNER_TEMP/incoming/proposal.json"
+          node publish-catalog.mjs --write
+          node scripts/catalog-policy.mjs
+      - name: Check watch orders, metadata, playback and feed compatibility
+        run: |
+          node tests/hosted-research.test.mjs
+          node tests/catalog-policy.test.mjs
+          node tests/episodes.test.mjs
+          node tests/movies.test.mjs
+          node tests/validate-catalog.test.mjs
+          node tests/test.mjs
+          node tests/catalog-store.test.mjs
+          git diff --check
+      - name: Publish verified additions
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- data/catalog.json data/story.json data/research.json data/episodes.json data/cast.json data/manifest.json README.md TIMELINES.md
+          if git diff --cached --quiet; then
+            echo "No additions to publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish researched Watchpath additions"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+          echo "Published $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"

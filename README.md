@@ -40,7 +40,7 @@ Use **Docker Standalone**. In Portainer, open **Stacks → Add stack**, name it 
 3. **Deploy the stack** and wait for **healthy**. For the proxy stack, [forward your HTTPS hostname](docs/DEPLOYMENT.md#4-configure-nginx-proxy-manager) to `http://watchpath:8098`. For direct LAN access, open the Docker host’s address on port `8098`.
 4. [Sign in with Plex or Silo](docs/VIEWER.md#connect-your-accounts). Keep Watchpath private and use HTTPS for sign-in.
 
-**Already running Watchpath?** Pull and redeploy once to install 2.2.0. After that, [catalog updates](docs/DEPLOYMENT.md#catalog-updates) arrive automatically without a stack restart. Check the revision under **Settings → Data**. [Catalog research and publishing](docs/CATALOG.md) explains how new releases are identified and checked.
+**Already running Watchpath?** Pull and redeploy once to install 2.2.0. After that, [catalog updates](docs/DEPLOYMENT.md#catalog-updates) arrive automatically without a stack restart. Check the revision under **Settings → Data**. [Catalog research and publishing](docs/CATALOG.md) explains how GitHub Actions finds new releases and [checks story placement with Codex](docs/CATALOG.md#hosted-codex-research).
 
 [Full deployment guide](docs/DEPLOYMENT.md) · [Update an existing stack](docs/DEPLOYMENT.md#update-watchpath) · [Troubleshooting](docs/DEPLOYMENT.md#troubleshooting)
 
