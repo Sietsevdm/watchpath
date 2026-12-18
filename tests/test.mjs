@@ -26,6 +26,8 @@ assert.deepEqual(editions.movies[film.key],{position:90,ratings:{imdb:7.7,tmdb:7
 assert.match(editions.links[film.key],/metadata%2F1$/)
 assert.deepEqual(copies.get(1).stream.ratings,{imdb:7.7})
 const cast=JSON.parse(readFileSync('data/cast.json'))
+// Cast and title fields are plain text. Encoded entities display literally after escaping.
+for(const data of [catalog,cast])assert.equal(JSON.stringify(data).match(/&(?:apos|amp|quot|lt|gt|#\d+);/g),null)
 assert.deepEqual(new Set(Object.keys(cast)),new Set(catalog.flatMap(p=>p.nodes.map(n=>n.imdb))))
 for(const [id,actors] of Object.entries(cast)){
   assert(actors.length>=3&&actors.length<=6,id)

@@ -2110,8 +2110,8 @@
       },
       "machete": {
         "name": "Machete order",
-        "tagline": "IV, V, II, III, VI",
-        "description": "Rod Hilton's famous film order: IV, V, then the prequels as a flashback before VI, keeping Vader's reveal intact. Skips Episode I, then the sequels.",
+        "tagline": "IV, V, II, III, VI, VII, VIII, IX",
+        "description": "Rod Hilton’s Machete order places Episodes II and III between V and VI to preserve Vader’s reveal. This version skips Episode I and ends with the sequel trilogy.",
         "keys": [
           "a-new-hope",
           "empire-strikes-back",
@@ -6765,7 +6765,7 @@
         "tmdb": 440,
         "imdb": "tt0758730",
         "type": "movie",
-        "title": "Aliens vs Predator: Requiem",
+        "title": "Aliens vs. Predator: Requiem",
         "year": 2007,
         "group": "Alien vs. Predator",
         "introduces": [
@@ -6910,7 +6910,7 @@
             "actor": "Jacob Tremblay"
           },
           {
-            "name": "Casey Bracket",
+            "name": "Casey Brackett",
             "actor": "Olivia Munn"
           },
           {
@@ -8736,7 +8736,7 @@
         "key": "tt14539740",
         "type": "movie",
         "imdb": "tt14539740",
-        "title": "Godzilla X Kong: The New Empire",
+        "title": "Godzilla x Kong: The New Empire",
         "year": 2024,
         "group": "MonsterVerse",
         "minutes": 115
@@ -11497,7 +11497,7 @@
         "key": "tt7349950",
         "type": "movie",
         "imdb": "tt7349950",
-        "title": "It: Chapter Two",
+        "title": "It Chapter Two",
         "year": 2019,
         "group": "IT",
         "minutes": 169

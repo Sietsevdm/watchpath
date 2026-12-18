@@ -376,6 +376,30 @@ with tempfile.TemporaryDirectory() as d:
             assert 'Resume in Silo' in page.inner_text('#open-title')
             assert 'left' in page.inner_text('#timeLeft')
             assert page.locator('svg.track path.lit').count()>0
+            def check_text_fit():
+                # Detect both split words and intact words running outside their column.
+                page.evaluate('document.fonts.ready')
+                errors=page.evaluate(r"""() => {
+                    const errors=[],range=document.createRange()
+                    for(const label of document.querySelectorAll(
+                        '.phaseName button span,.cast button span:last-child,.nodeTitle span'
+                    )){
+                        if(!label.getClientRects().length)continue
+                        const text=label.firstChild
+                        const area=label.closest('.phaseName,.cast,.nodeText').getBoundingClientRect()
+                        for(const word of text.data.matchAll(/[\p{L}\d]+/gu)){
+                            range.setStart(text,word.index)
+                            range.setEnd(text,word.index+word[0].length)
+                            const lines=range.getClientRects()
+                            const box=range.getBoundingClientRect()
+                            if((lines.length>1&&lines[lines.length-1].top-lines[0].top>3)||
+                               box.left<area.left-2||box.right>area.right+2)
+                                errors.push([word[0],text.data])
+                        }
+                    }
+                    return errors.slice(0,5)
+                }""")
+                assert not errors,(page.url,page.viewport_size,errors)
             def nav_bounds():
                 page.evaluate('document.fonts.ready')
                 return page.locator('.brand,#homeNav a,#viewer').evaluate_all("""els=>els.map(el=>{
@@ -397,6 +421,12 @@ with tempfile.TemporaryDirectory() as d:
                 assert page.get_by_role('link',name='Alien & Predator',exact=True).is_visible()
                 assert page.locator('#wordmark').get_attribute('src')!=home_art['alien-predator'][1]
                 assert not page.locator('#pick svg').count()
+                assert page.get_by_text('Predators on Earth',exact=True).first.is_visible()
+                check_text_fit()
+                if width==2560:
+                    for w in [320,390,761,1280,1920,2560]:
+                        page.set_viewport_size(dict(width=w,height=850))
+                        check_text_fit()
                 page.click('#pick')
                 page.wait_for_selector('#browse')
                 assert page.url.endswith('#franchises')
@@ -513,6 +543,12 @@ with tempfile.TemporaryDirectory() as d:
             page.wait_for_selector('#chapters article.next.jumpFocus')
             page.click('#compare')
             assert page.locator('#positions button').count()==mcu_size
+            def rank_centres(selector):
+                return page.locator(selector).first.evaluate("""row=>[...row.children].slice(1).map(cell=>{
+                    const rect=cell.getBoundingClientRect()
+                    return Math.round(rect.left+rect.width/2)
+                })""")
+            assert rank_centres('.compareHeader')==rank_centres('#positions button')
             page.click('[data-rank="4"]')
             page.click('[data-sort=chronological]')
             assert 'Captain America' in page.locator('#positions button').first.inner_text()
@@ -533,6 +569,20 @@ with tempfile.TemporaryDirectory() as d:
             page.click('#mobileOptions')
             page.click('[data-filter="All titles"]')
             assert wandavision.locator('svg.track').count()==1
+            # Long titles can grow taller when zoomed. Paths must still hit each poster.
+            page.set_viewport_size(dict(width=320,height=825))
+            page.click('[data-zoom=in]')
+            page.click('[data-zoom=in]')
+            check_text_fit()
+            page.wait_for_function("""() => [...document.querySelectorAll('.trail .track')].every(track=>{
+                const cards=track.parentElement.querySelectorAll('.node')
+                return [...track.querySelectorAll('.connection[data-to]:not([data-to=""])')].every((link,i)=>{
+                    const end=link.getPointAtLength(link.getTotalLength()).matrixTransform(link.getScreenCTM())
+                    const box=cards[i].querySelector('.cover').getBoundingClientRect()
+                    return Math.abs(end.y-(box.top+box.height/2))<2
+                })
+            })""")
+            page.click('[data-zoom=reset]')
             for width in [375,1280]:
                 page.set_viewport_size(dict(width=width,height=825))
                 before=page.locator('article').first.bounding_box()['height']
@@ -798,7 +848,11 @@ with tempfile.TemporaryDirectory() as d:
                         choose_order(key)
                         page.wait_for_selector('[data-route="'+key+'"][aria-pressed=true]',state='attached')
                         assert page.locator('article').count()==len(r.get('steps',r['keys']))
+                        check_text_fit()
+                        assert page.locator('#mobileOptions').evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(p['id'],key)
                         if mode=='map':
+                            assert page.locator('#miniStrip').evaluate("""strip=>strip.scrollWidth<=strip.clientWidth+1 &&
+                                [...strip.children].every(mark=>mark.getBoundingClientRect().width>0)"""),(p['id'],key)
                             assert page.locator('#chapters .trail:not([hidden])').evaluate_all("""trails=>trails.every(t=>
                                 t.querySelectorAll('svg.track').length===Number(t.querySelectorAll('article').length>1)
                             )"""),(p['id'],key)

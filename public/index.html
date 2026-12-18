@@ -59,7 +59,7 @@
 <section id="browse" class="wrap" role="main" hidden>
 <div class="catalogHead"><div><div class="kicker">Watchpath library</div><h1>Franchises</h1></div>
 <label class="finder"><i data-icon="search"></i><input id="findPack" type="search" aria-label="Search franchises and titles" placeholder="Search franchises or titles"></label></div>
-<div id="tabs" class="pills"><button data-tab="all">All</button><button data-tab="favourites"><i data-icon="star"></i>Favourites</button><button data-tab="started">In progress</button><button data-tab="new">Unstarted</button><button data-tab="finished">Completed</button><button data-tab="hidden">Hidden</button></div>
+<div id="tabs" class="pills"><button data-tab="all">All</button><button data-tab="favourites"><i data-icon="star"></i>Favourites</button><button data-tab="started">In progress</button><button data-tab="new">Not started</button><button data-tab="finished">Completed</button><button data-tab="hidden">Hidden</button></div>
 <p role="status" id="matchCount"></p>
 <div id="collection"></div>
 </section>
@@ -86,12 +86,12 @@
 <div class="bar"><div class="wrap toolbar">
 <button id="mobileOptions" aria-label="Watchlist options" aria-haspopup="dialog"><i data-icon="filter"></i><span>Watch order</span><i data-icon="down"></i></button>
 <div id="routes"></div>
-<a id="timelineLink" data-tip="Explore the story timeline"><i data-icon="timeline" aria-hidden="true"></i>Timeline</a>
+<a id="timelineLink" aria-label="Timeline" data-tip="Explore the story timeline"><i data-icon="timeline" aria-hidden="true"></i>Timeline</a>
 <div class="push"></div>
 <button id="chaptersNav" aria-label="Jump to chapter" data-tip="Jump to chapter" aria-haspopup="dialog"><i data-icon="chapters"></i><span>Chapters</span></button>
 <button id="compare" aria-label="Compare watch orders" data-tip="Compare watch orders"><i data-icon="compare"></i><span>Compare</span></button>
 <button id="filter" data-tip="Filter titles" aria-label="Filter titles"><i data-icon="filter"></i><span>All titles</span><i data-icon="down"></i></button>
-<div class="switch"><button id="road" data-tip="Roadmap" aria-label="Roadmap"><i data-icon="route"></i><span>Map</span></button><button id="shelf" data-tip="Poster grid" aria-label="Poster grid"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
+<div class="switch"><button id="road" data-tip="Map view" aria-label="Map view"><i data-icon="route"></i><span>Map</span></button><button id="shelf" data-tip="Grid view" aria-label="Grid view"><i data-icon="grid"></i><span>Grid</span></button></div></div></div>
 <section class="wrap" id="queue" aria-labelledby="queueHeading" hidden>
 <div class="queueHead"><h2><button id="queueHeading" data-fold="queue" aria-controls="upcoming" aria-expanded="true"></button></h2><span></span>
 <div class="push"></div><div id="queueArrows" hidden><button data-scroll="-1" aria-label="Previous titles"><i data-icon="prev"></i></button><button data-scroll="1" aria-label="More titles"><i data-icon="next"></i></button></div></div>
@@ -176,7 +176,7 @@
 <button id="checkVersion">Check for updates</button></div>
 <p id="versionStatus" role="status">Check the latest version on GitHub.</p>
 <h3>Your watch statistics</h3>
-<p>Time is estimated from runtimes and saved playback positions. Each movie or episode counts once, even across services. Remaining episodes include unwatched episodes in your linked libraries.</p>
+<p>Time is estimated from runtimes and saved playback positions. Each movie or episode counts once, even across services. Only unwatched episodes in your connected libraries count towards the remaining total.</p>
 <div id="tmdbCredit" hidden>
 <h3>Ratings credits</h3>
 <p><img src="/tmdb.svg" alt="TMDB" width="72"> This product uses the TMDB API but is not endorsed or certified by TMDB.</p>

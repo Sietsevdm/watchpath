@@ -22,6 +22,8 @@
 #settings .settingBlock p{font-size:13px;color:#b8bdca;margin:6px 0 14px}
 #settings .settingBlock p:last-child{margin-bottom:0}
 #settings .choices{gap:8px}
+#settings .choices button{overflow-wrap:normal}
+#settings #serviceChoice:has(.disconnected) button{flex-basis:100%}
 #settings .choices button,#checkVersion{background:#ffffff05;border:1px solid #ffffff21;min-height:44px;font-size:14px;transition:background .18s,border-color .18s}
 #settings .choices button:hover,#checkVersion:hover{background:#ffffff0b;border-color:#ffffff48}
 #settings .choices button[aria-pressed=true]{background:var(--glow);border-color:color-mix(in srgb,var(--accent) 80%,transparent)}

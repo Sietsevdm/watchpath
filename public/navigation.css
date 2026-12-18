@@ -39,12 +39,17 @@ header{
  #timelineLink i{display:none}
  #timelineLink:before{margin:0;height:16px}
 }
-@media(max-width:400px){
+@media(max-width:450px){
  #watchlist #mobileOptions{gap:4px;font-size:13px}
  #watchlist #mobileOptions i:first-child{display:none}
  #timelineLink{padding-right:2px;font-size:15px}
 }
-@media(max-width:350px){
+@media(max-width:370px){
+ #timelineLink{font-size:0;gap:0;min-width:32px;justify-content:center}
+ #timelineLink i{display:flex}
+ #timelineLink:before{display:none}
+}
+@media(max-width:395px){
  #watchlist #mobileOptions{gap:2px;font-size:12px;letter-spacing:-.3px}
  #mobileOptions i:last-child svg{width:13px}
 }
@@ -104,6 +109,14 @@ header{
 #miniStrip{display:flex;align-items:center;gap:1px;height:13px;margin-top:3px}
 #miniStrip i{height:4px;flex:1;min-width:0;background:#424c5c;border-radius:1px}
 #miniStrip i.boundary{margin-left:3px}
+/* Keep space for each title even on long, interleaved timelines. */
+#pathMini{container-type:inline-size}
+@container(max-width:400px){
+ #miniStrip:has(i:nth-child(40)) i.boundary{margin-left:1px}
+}
+@container(max-width:255px){
+ #miniStrip:has(i:nth-child(40)) i.boundary{margin-left:0}
+}
 #miniStrip i.watched{background:color-mix(in srgb,var(--accent) 76%,#333)}
 #miniStrip i.complete{background:var(--accent)}
 #miniStrip i.upcoming{height:8px;background:var(--accent);box-shadow:0 0 7px var(--glow)}
@@ -133,7 +146,7 @@ header{
  #watchlist .toolbar :is(#compare,#chaptersNav){padding:0;width:36px;height:40px}
  #watchlist .switch button{min-width:34px;padding:7px 8px}
  #mobileOptions{display:flex;flex:1;min-width:0;justify-content:flex-start;gap:8px;height:44px;font-size:14px}
- #mobileOptions span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mobileOptions span{text-align:left;line-height:1.15;text-wrap:balance}
  #mobileOptions i{flex:none;color:var(--accent)}
  #mobileOptions i:last-child{color:#b6bcc8}
  #mobileOptions.filtered:after{content:"";height:6px;width:6px;border-radius:50%;background:var(--accent);flex:none}
@@ -150,7 +163,7 @@ header{
 @media(max-width:760px) and (min-height:560px){
  #mapDock:has(#pathMini:not([hidden])){position:sticky;top:calc(var(--stick) - 50px)}
 }
-@media(max-width:370px){
+@media(max-width:405px){
  #watchlist .toolbar{gap:2px}
  #mobileOptions{gap:4px;font-size:12px}
  #watchlist .toolbar :is(#compare,#chaptersNav){width:31px}

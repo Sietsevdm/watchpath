@@ -43,13 +43,26 @@ header{position:absolute;inset:0 0 auto;z-index:5;background:linear-gradient(180
 .eyebrow span{color:#e0e2e4;text-shadow:0 1px 5px #090a0c}
 .eyebrow span b{font-weight:inherit;color:#888e98;margin:0 4px}
 h1{font-size:clamp(46px,6.8vw,102px);letter-spacing:-.02em;line-height:.98;margin:20px 0 18px;filter:drop-shadow(0 6px 12px #0008)}
-h1 span{display:block;overflow-wrap:anywhere;font-size:clamp(34px,5.1vw,76px)}
+/* When logo art is unavailable, fit the title to its column, not the viewport. */
+.hero h1,#home h1,#timeline h1{container-type:inline-size}
+[data-font=future]{--title-limit:9.6cqi}
+[data-font=classic]{--title-limit:12cqi}
+h1 span{display:block;font-size:min(clamp(34px,5.1vw,76px),var(--title-limit,16cqi));text-wrap:balance;line-height:1.1}
 .hero h1{--logo-height:clamp(114px,9vw,153px);display:grid;align-items:center;min-height:var(--logo-height)}
 #wordmark:not(.readyArt),#wordmark.readyArt+span{display:none}
 #wordmark{object-fit:contain;object-position:left center;width:100%;max-width:475px;height:var(--logo-height)}
 #meta{gap:10px 36px;overflow:clip;overflow-clip-margin:4px;font-size:15px;font-weight:500;color:#e4e6ea;text-shadow:0 1px 3px #000;flex-wrap:wrap}
 #meta .basicInfo,.ratingPair,.ratingMark{display:inline-flex;align-items:center}
-#meta .basicInfo{gap:12px;flex-wrap:wrap}
+#meta .basicInfo{gap:6px 26px;flex-wrap:wrap}
+#meta .basicInfo,#home #featureMeta,.phaseMeta{overflow:clip;overflow-clip-margin:3px}
+#meta .basicInfo span,#featureMeta span,.phaseMeta span{position:relative}
+#meta .basicInfo span+span:before,#featureMeta span+span:before,.phaseMeta span+span:before{
+ content:"";position:absolute;top:calc(.725em - 2px);left:-15px;width:4px;height:4px;border-radius:50%;background:#a4a8ae
+}
+#featureMeta span+span:before,.phaseMeta span+span:before{background:var(--accent)}
+.phaseMeta span+span:before{border-radius:0}
+#featureMeta span:last-child{display:inline-flex;align-items:center;gap:6px}
+#featureMeta svg{flex:none}
 .ratingPair{position:relative;gap:20px;font:700 15px/1 "Segoe UI",system-ui,sans-serif;color:white;font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 1px 5px #000;white-space:nowrap}
 /* Clip the divider when a long title pushes the ratings to a new line. */
 .ratingPair:before{content:"";position:absolute;left:-18px;height:19px;border-left:1px solid #ffffff47}
@@ -58,7 +71,7 @@ h1 span{display:block;overflow-wrap:anywhere;font-size:clamp(34px,5.1vw,76px)}
 .ratingMark.imdb img{width:38px}
 .ratingMark small{font-size:12px;font-weight:500;color:#b5b8c2;margin-left:2px}
 @media(max-width:1130px){.ratingPair{flex-basis:100%}}
-#meta u,.phaseMeta u{display:inline-block;width:4px;height:4px;border-radius:50%;background:#a4a8ae}
+
 .actions{gap:12px;margin-top:24px}
 .actions a{border:1px solid #ffffff4a;min-height:47px;padding:0 21px;border-radius:6px;background:#1a1c21bd;font-weight:650;font-size:15px;gap:10px}
 .actions a:first-child{background:var(--action);color:var(--contrast);border-color:transparent}
@@ -96,9 +109,8 @@ h1 span{display:block;overflow-wrap:anywhere;font-size:clamp(34px,5.1vw,76px)}
 .chapterNo{display:flex;align-items:center;gap:13px}
 .chapterNo:before{content:"";height:2px;background:var(--accent);width:32px}
 h2,h3{margin:0}
-.phaseName{font-size:clamp(48px,6.3vw,102px);letter-spacing:-.015em;line-height:1.08;margin:10px 0 14px;overflow-wrap:anywhere}
-.phaseMeta{display:flex;align-items:center;gap:11px;color:#c5c6cb;font-size:15px;font-weight:500}
-.phaseMeta u{background:var(--accent);border-radius:0}
+.phaseName{font-size:clamp(48px,6.3vw,102px);letter-spacing:-.015em;line-height:1.08;margin:10px 0 14px}
+.phaseMeta{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;color:#c5c6cb;font-size:15px;font-weight:500}
 .chapterBg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .chapterBg img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .phaseHead .miniLabel{color:#e4e4e6;margin:36px 0 13px;letter-spacing:1.9px;font-size:15px}
@@ -120,7 +132,7 @@ h2,h3{margin:0}
 .cover img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
 .cover:hover{transform:translateY(-3px);color:inherit}
 .cover:before{content:"";position:absolute;inset:0;border:1px solid #ffffff33;border-radius:inherit;pointer-events:none}
-.road .node{height:208px;display:flex;align-items:center;gap:24px}
+.road .node{display:flex;align-items:center;gap:24px;padding-block:14px;min-height:235px;zoom:var(--map-scale,1)}
 .road .node:nth-of-type(even){flex-direction:row-reverse;--poster-angle:4deg}
 .road .node:nth-of-type(even) .nodeText{text-align:right}
 .road .node:nth-of-type(even) .nodeLabel,.road .node:nth-of-type(even) .credits{justify-content:flex-end}
@@ -196,7 +208,8 @@ h2{overflow-wrap:anywhere;font-size:31px;line-height:1.1}
   .eyebrow{font-size:12px;letter-spacing:1.7px;gap:10px}
   .eyebrow strong{padding:5px 8px}
   #meta{font-size:13px}
-  #meta .basicInfo{gap:8px}
+  #meta .basicInfo{column-gap:18px}
+  #meta .basicInfo span+span:before{left:-11px}
   .ratingPair{gap:17px}
   .ratingMark{gap:7px}
   .ratingMark img{width:65px}
@@ -228,7 +241,7 @@ h2{overflow-wrap:anywhere;font-size:31px;line-height:1.1}
   .cast{gap:10px}.cast button{max-width:16%;font-size:11px}.portrait{width:48px}
 
   .phaseHead .miniLabel{margin:22px 0 10px}
-  .road .node{height:182px;gap:15px}
+  .road .node{min-height:206px;gap:15px}
   .road .cover{width:82px}
 
   .road .node:nth-of-type(odd){padding-left:calc(27% - 41px)}
@@ -247,7 +260,7 @@ h2{overflow-wrap:anywhere;font-size:31px;line-height:1.1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-.road .nodeTitle{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+.road .nodeTitle{max-width:100%;text-wrap:balance}
 .road .track{overflow:hidden}
 .road .nodeText{text-shadow:0 3px 4px #090a0c,0 0 8px #090a0c}
 .road .node:nth-of-type(even) .nodeTitle{margin-left:auto}
@@ -298,15 +311,14 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 .episodeButton{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:inherit;color:#e0e2e8}
 .actions .episodeButton{font-size:14px;padding:8px}
 .shelf .nodeText{container-type:inline-size}
-.shelf .nodeTitle{overflow-wrap:anywhere}
 @container(max-width:184px){
   .providers .service span{display:none}
   .providers .service{min-width:44px;min-height:36px}
 }
 .cast{flex-wrap:wrap}
-.cast button{overflow-wrap:anywhere}
 @media(max-width:1040px){
-  .phaseMeta{flex-wrap:wrap}
+  .phaseMeta{column-gap:18px}
+  .phaseMeta span+span:before{left:-11px}
   #routes{min-width:0}
   .toolbar>.push{display:none}
   #filter{margin-left:auto;white-space:nowrap}
@@ -388,14 +400,13 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #results a{display:block;color:white;text-decoration:none;padding:10px}
 #results a:hover{color:var(--accent)}
 #home .spotlight h1{margin-left:0}
-#home h1 span:not(.sr-only){font-size:clamp(30px,3.8vw,60px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home h1 span:not(.sr-only){font-size:min(clamp(30px,3.8vw,60px),var(--title-limit,16cqi))}
+#home h1:has(#featureLogo[hidden]){height:auto}
 #home .detail{width:fit-content}
 #home .detail:hover{color:var(--accent)}
 #home .episode{max-width:min(94%,600px);overflow-wrap:anywhere}
 #home .episode b{flex:none}
 #home .detail{flex-wrap:wrap}
-#home .detail i{flex:none}
-#home .detail i{display:inline-block}
 #home .title h2{color:white}
 @media(max-width:1050px){
   #homeNav{margin-left:0;gap:14px}
@@ -424,8 +435,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 #home #featureLogo[hidden]{display:none}
 #home .episode{gap:13px;font-size:clamp(21px,1.9vw,29px);font-weight:650;letter-spacing:-.4px;text-shadow:0 2px 6px #0009}
 #home .episode b{font-size:1.04em;color:var(--accent);letter-spacing:.6px}
-#home .detail{color:#d7d9de;gap:11px;font-size:15px;margin-top:8px}
-#home .detail i{width:4px;height:4px;background:var(--accent);border-radius:50%}
+#home .detail{color:#d7d9de;gap:4px 26px;font-size:15px;margin-top:8px}
 #home .actions{margin-top:27px;gap:12px}
 #home .actions a{gap:10px;justify-content:center;min-height:48px;font-weight:650;border-radius:7px;padding:0 22px;background:#15171cce;border:1px solid #ffffff47}
 #home .actions a:first-child{background:var(--accent);color:#110f0b;border-color:transparent}
@@ -543,8 +553,7 @@ main.loading #error{background:none;border:none;color:white;bottom:50%}
 [data-font=adventure]{--story:Barlow,Impact,sans-serif;--slant:italic}
 [data-font=bold]{--story:Barlow,Impact,sans-serif}
 body[data-font] :is(#timeline h1,.hero h1,.phaseName,#pick),#home[data-font] h1{font-family:var(--story);font-style:var(--slant,normal);font-weight:700}
-body[data-font] .road .phaseName,.road[data-font] .phaseName{font-size:clamp(34px,4vw,70px)}
-body[data-font=future] .phaseName{font-size:clamp(24px,2.9vw,54px)}
+.road[data-font] .phaseName{font-size:clamp(34px,4vw,70px)}
 body[data-font] #pick{font-size:16px}
 body[data-font=future] #pick{font-size:13px}
 body[data-font=classic] #pick{font-size:14px}
@@ -572,7 +581,6 @@ header{position:fixed;z-index:10;background:linear-gradient(#06080df5,#07090ce0)
 .episodeDate{display:block;font-size:12px}
 .extra{color:var(--accent);display:inline-flex;font-weight:600;font-size:12px;line-height:1.3;letter-spacing:0}
 #storyMeta .extra,.storyInfo .extra,.episodeDate .extra{margin-left:10px}
-.road .node{height:235px}
 .node .extra{margin-top:5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #browse,#timeline,.emptyState{padding-top:120px;min-height:80vh;padding-bottom:50px}
@@ -591,7 +599,7 @@ body.historyView{background:linear-gradient(180deg,var(--shade),var(--base) 560p
 #matchCount,#eraGuide,.diagram p,.collectionCard small{color:#bdc0ca;font-size:14px}
 #collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;margin-top:22px}
 .collectionCard{position:relative;min-width:0}
-.collectionCard>a{display:block}
+.collectionCard>a{display:flex;flex-direction:column;height:100%}
 /* Shared Home and Franchises artwork. Only the backdrop zooms. */
 .art{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;aspect-ratio:1.92;display:grid;place-items:center;container-type:inline-size;background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 28%,#090b10),#10131c)}
 .art>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2;transition:transform .35s}
@@ -604,7 +612,7 @@ a:hover>.art>img{transform:scale(1.055)}
 h1 .franchiseLogo{width:min(100%,475px);height:var(--logo-height);gap:4%}
 h1 .franchiseLogo img{object-position:left center}
 #timeline h1 .franchiseLogo{width:min(100%,360px);height:clamp(72px,8vw,104px)}
-#timeline .fallback{font-size:inherit}
+#timeline .fallback{font-size:min(1em,var(--title-limit,16cqi))}
 .franchiseLogo:has(img:not([hidden]))+.fallback{display:none}
 .art .fallback{font:800 9cqw/1 var(--big);text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000;max-width:90%;overflow-wrap:anywhere;text-wrap:balance}
 /* Keep the original silhouettes legible on dark backdrops. */
@@ -621,7 +629,7 @@ h1 .franchiseLogo img{object-position:left center}
 .collectionCard progress{height:4px;width:100%;display:block;accent-color:var(--tone);margin-top:8px;border:0;background:#292c35}
 .collectionCard progress::-webkit-progress-bar{background:#292c35}
 .collectionCard progress::-webkit-progress-value{background:var(--tone)}
-.collectionCard>button{position:absolute;top:7px;right:7px;width:32px;height:32px;border-radius:50%;background:#08090bc9;color:white}
+.collectionCard>button{position:absolute;border-radius:50%;background:#08090bc9;color:white}
 .collectionCard>button:hover{background:#313641}
 .toggle{display:flex;align-items:center;gap:8px;margin-top:18px;cursor:pointer}
 .toggle input{accent-color:var(--accent);height:20px;width:20px;margin:0}
@@ -660,8 +668,9 @@ h1 .franchiseLogo img{object-position:left center}
 .storyRow time{font-weight:700;color:var(--accent);font-size:16px}
 .storyRow small{display:block;color:#b8bdca;font-weight:500;font-size:13px}
 .storyRow strong{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
-.storyRow summary{font-size:13px;cursor:pointer;color:#d5d8e5;padding:0 0 10px calc(18% + 16px)}
+.storyRow summary{font-size:13px;cursor:pointer;color:#d5d8e5;padding:0 0 10px calc(max(135px,18%) + 16px)}
 .storyRow summary:hover{color:var(--accent)}
+@media(min-width:761px){.storyRow>button>b{grid-column:4}}
 .storyRow details :is(div,button){font-size:14px;border-top:1px solid #ffffff13}
 .storyRow details time{font-size:13px}
 @media(max-width:1140px){
@@ -688,11 +697,9 @@ h1 .franchiseLogo img{object-position:left center}
  #pick{max-width:140px}
  #pick .franchiseLogo{height:34px}
  body[data-font] #pick{font:600 12px system-ui}
- .road .node{height:206px}
  .pills button{padding:6px 11px;font-size:13px}
  .collectionCard strong{font-size:14px}
  .art{aspect-ratio:1.48}
- .collectionCard>button{width:28px;height:28px;top:4px;right:4px}
  .diagram{padding:12px}
  .labels{padding:2px 6px}
  .labels button{max-width:92px;font-size:11px;gap:5px}
@@ -721,7 +728,10 @@ h1 .franchiseLogo img{object-position:left center}
 .milestones [aria-pressed=true]{background:var(--glow);border-color:var(--accent);color:var(--accent)}
 .stop.eventPoint{outline:2px solid currentColor;outline-offset:3px}
 #home .episode .extra{display:block;margin-left:10px;font:600 13px system-ui}
-#home .episode{flex-wrap:wrap}
+#home .episode{flex-wrap:wrap;row-gap:7px}
+#home .episode:has(b){align-items:baseline}
+#home .episode b+span,#episode span{flex:1;min-width:min(100%,170px);text-wrap:pretty}
+#episode{flex-wrap:wrap;row-gap:4px}
 @media(max-width:550px){
  .diagramHead{gap:7px}
  .diagramHead b{font-size:20px}
@@ -741,10 +751,9 @@ h1 .franchiseLogo img{object-position:left center}
 .star:hover,.visibility:hover{background:#242934;color:white;border-color:#ffffff66}
 .star[aria-pressed=true]{color:#ffce64}
 .star[aria-pressed=true] svg{fill:currentColor}
-.homeCard>.star,.homeCard>.visibility{position:absolute;top:9px;z-index:2}
-.homeCard>.star{right:9px}
-.homeCard>.visibility{left:9px}
-.collectionCard>.star{left:8px;top:8px;right:auto;z-index:2}
+:is(.homeCard,.collectionCard)>:is(.star,.visibility){position:absolute;top:9px;z-index:2}
+:is(.homeCard,.collectionCard)>.star{right:9px}
+:is(.homeCard,.collectionCard)>.visibility{left:9px}
 #savePack{position:absolute;right:0;top:0;z-index:1;display:flex;gap:8px}
 #savePack button{width:40px;height:40px}
 #home .tray .badge{position:absolute;top:12px;right:52px;background:var(--tone);color:#101219;border-radius:50%;padding:5px;z-index:2}
@@ -766,8 +775,9 @@ h1 .franchiseLogo img{object-position:left center}
 #queue{padding:25px 0 23px;border-bottom:1px solid var(--line)}
 .queueHead,#queueArrows,#mapTools,.compareControls,.compareControls label,.compareFoot{display:flex;align-items:center}
 .queueHead{gap:12px;margin-bottom:12px}
+#queueArrows{margin-left:auto}
 .queueHead h2{flex:none;margin:0;line-height:1;font-size:27px;letter-spacing:.65px}
-.queueHead>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #ffffff30;padding-left:12px;color:#b8bfca;font-size:13px}
+.queueHead>span{min-width:0;text-wrap:pretty;border-left:1px solid #ffffff30;padding-left:12px;color:#b8bfca;font-size:13px}
 #queueArrows{flex:none;gap:6px}
 #queueArrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}
 #queueArrows button:disabled,#mapTools button:disabled{opacity:.36;cursor:default}
@@ -800,9 +810,20 @@ h1 .franchiseLogo img{object-position:left center}
 #mapTools [data-zoom=reset]{width:49px;font-size:13px;font-variant-numeric:tabular-nums}
 #mapTools [data-zoom=fit]{margin-right:5px;padding:0 12px;border-right:1px solid var(--line);border-radius:7px 0 0 7px;width:auto;font-size:13px}
 #mapSummary{font-size:14px;font-weight:600;align-self:center;margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.road .node{zoom:var(--map-scale,1)}
-.road .nodeText{min-width:0}
-.road .nodeTitle{overflow-wrap:anywhere}
+.road .nodeText{flex:1;container-type:inline-size}
+.road .node .credits{flex-wrap:wrap}
+@container(max-width:150px){
+ .road .nodeTitle{font-size:min(21px,16.5cqi)}
+ .road .nodeLabel{font-size:12px;gap:6px;letter-spacing:1px}
+ .road .node .credits{gap:4px}
+ .road .node .extra{padding:3px 5px;text-wrap:balance;font-size:11px}
+}
+@container(max-width:115px){
+ .road .node .providers .service{width:36px;min-width:36px}
+ .road .episodeButton{font-size:11px;white-space:normal;text-align:inherit}
+ .road .nodeLabel{letter-spacing:.5px;gap:4px}
+ .road .node .extra svg{display:none}
+}
 #overview{padding:0 0 24px}
 .overviewLabel{font-weight:600;min-height:24px;text-align:center;margin:0 0 12px}
 .miniMap{margin:auto;position:relative}
@@ -824,12 +845,12 @@ h1 .franchiseLogo img{object-position:left center}
 .compareControls input{margin:0;accent-color:var(--accent);width:16px;height:16px}
 #positions{max-height:min(48dvh,max(160px,92dvh - 286px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:#454956 transparent}
 .compareHeader,.orderItem button{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,76px);gap:4px;padding:8px 10px;width:100%;text-align:center;align-items:center;font-variant-numeric:tabular-nums}
-.compareHeader{color:#a7afbd;font-size:12px;font-weight:650;margin-top:12px;padding-right:20px}
+.compareHeader{color:#a7afbd;font-size:12px;font-weight:650;margin-top:12px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin}
 .compareHeader span:first-child{text-align:left}
 .orderItem{border-top:1px solid #ffffff10}
 .orderItem button{border-radius:8px;font-size:14px}
 .orderItem strong{font-weight:600}
-.orderItem button>span:first-child{display:flex;align-items:center;gap:12px;text-align:left;overflow-wrap:anywhere;min-width:0}
+.orderItem button>span:first-child{display:flex;align-items:center;gap:12px;text-align:left;min-width:0}
 .orderItem img{width:32px;height:46px;object-fit:cover;border-radius:4px;flex:none}
 .orderItem button b{font-weight:500;color:#abb3c0}
 .orderItem button>span:last-child{font-size:13px;color:#8b92a1}
@@ -853,10 +874,9 @@ h1 .franchiseLogo img{object-position:left center}
 @media(max-width:760px){
  #home .tray .homeCard{flex:0 0 65vw;scroll-snap-align:center}
  #home .tray .tile{scroll-snap-align:none}
- .homeCard>button,.collectionCard>.star{width:30px;height:30px;top:5px}
- .collectionCard>.star{left:5px}
- .homeCard>.star{right:5px}
- .homeCard>.visibility{left:5px}
+ :is(.homeCard,.collectionCard)>:is(.star,.visibility){width:30px;height:30px;top:5px}
+ :is(.homeCard,.collectionCard)>.star{right:5px}
+ :is(.homeCard,.collectionCard)>.visibility{left:5px}
  #home .tray .badge{top:6px;right:40px}
  #savePack{top:-105px}
  #savePack button{width:36px;height:36px}
@@ -868,9 +888,12 @@ h1 .franchiseLogo img{object-position:left center}
  #queue{padding:18px 0}
  .queueHead h2{font-size:23px}
  .queueHead>span{font-size:12px}
+ .queueHead{flex-wrap:wrap}
+ .queueHead>span{order:1;flex-basis:100%;border:0}
+ #queue .queueHead>span{padding-left:0}
  .queueCard strong{font-size:14px}
  .queued .providers{flex-wrap:nowrap}
- .queued .service{padding:4px 7px;min-height:33px}
+ .queued .service{min-height:33px}
  .still b,.still small{font-size:10px;padding:4px 5px}
  .still b{left:6px;top:6px}
  .still small{right:6px;bottom:6px}
@@ -878,7 +901,6 @@ h1 .franchiseLogo img{object-position:left center}
  #mapSummary{font-size:12px;padding-right:10px}
  #mapTools [data-zoom=fit]{padding:0 9px}
  #mapTools [data-zoom=fit][aria-pressed=true] span{display:none}
- .road .node .credits{flex-wrap:wrap}
  .road .node .service span{display:none}
  #panel:has(#comparison){padding:15px}
  .compareHeader,.orderItem button{grid-template-columns:minmax(0,1fr) 52px 44px 39px;font-size:12px;gap:3px;padding:9px 3px}
@@ -892,6 +914,10 @@ h1 .franchiseLogo img{object-position:left center}
  .compareFoot{flex-wrap:wrap}
  .compareFoot small{font-size:12px}
  #applyOrder{width:100%}
+}
+@media(max-width:380px){
+ .orderItem img{display:none}
+ .compareHeader,.orderItem button{grid-template-columns:minmax(0,1fr) 46px 38px 35px}
 }
 @media(max-width:520px){
  .switch span{display:none}
@@ -964,17 +990,15 @@ h1 .franchiseLogo img{object-position:left center}
 
 /* Shared type scales and aligned metadata across rows. */
 .collectionCard strong,.shelf .nodeTitle{
- display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
- font-size:clamp(14px,1.08vw,16px);font-weight:600;line-height:1.31;letter-spacing:-.01em;overflow-wrap:anywhere
+ font-size:clamp(14px,1.08vw,16px);font-weight:600;line-height:1.31;letter-spacing:-.01em;text-wrap:pretty
 }
-.collectionCard strong{min-height:2.62em;margin:12px 0 4px}
+.collectionCard strong{display:block;min-height:2.62em;margin:12px 0 4px;flex:1}
 #home .stats,#number,#percent,.nodeLabel,.phaseMeta,.credits,.resumeBar,.detailMeta,.detailState,.storyInfo{font-variant-numeric:tabular-nums}
 .shelf .trail{align-items:stretch}
 .shelf .node{display:flex;flex-direction:column;min-width:0}
 .shelf .cover{flex:none}
 .shelf .nodeText{flex:1;display:flex;flex-direction:column;align-items:flex-start;width:100%}
 .shelf .nodeTitle{display:flex;align-items:flex-start;justify-content:flex-start;margin:0 0 7px;text-align:left;width:100%;min-height:2.62em}
-.shelf .nodeTitle span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .shelf .nodeText .extra{margin:6px 0 0;font-size:12px}
 .shelf .nodeText .providers{margin-top:auto;padding-top:12px;max-width:100%;flex-wrap:wrap}
 .shelf .node .credits{min-height:20px}
@@ -1023,7 +1047,7 @@ body:has(dialog[open]){overflow:hidden}
 .storyInfo,.connections{margin-top:7px;font-size:13px;font-weight:600}
 .storyInfo{color:var(--accent)}
 .detailHeader .providers{margin-top:18px;flex-wrap:wrap;gap:9px}
-.detailHeader .providers .service{font-size:14px;padding:8px 15px;min-height:39px;background:#1a1e25ce;gap:8px;text-shadow:none}
+.detailHeader .providers .service{font-size:14px;padding:0;min-height:39px;background:#1a1e25ce;gap:8px;text-shadow:none}
 .detailHeader .providers a:first-child{background:var(--accent);color:var(--contrast);border-color:transparent}
 .detailHeader .providers a:first-child svg{color:inherit}
 .detailHeader .providers a:hover{filter:brightness(1.13)}
@@ -1039,7 +1063,7 @@ body:has(dialog[open]){overflow:hidden}
 .detailGroup summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .detailGroup summary:hover,.detailGroup summary svg{color:var(--accent)}
 .detailGroup[open] summary svg,[data-fold][aria-expanded=true] svg{transform:rotate(180deg)}
-.castGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+.castGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr));gap:18px 22px}
 .performer{display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 .performer .portrait{width:49px;flex:none;border:1px solid #ffffff20;background:linear-gradient(140deg,var(--glow),#202631);color:#e5e9f1;font-weight:600}
 .performer strong{font-weight:600}
@@ -1064,13 +1088,12 @@ body:has(dialog[open]){overflow:hidden}
  .detailMeta,.connections,.storyInfo{font-size:13px}
  .detailPoster{width:85px}
  .detailGroup summary{font-size:21px;padding:15px 0}
- .castGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .castGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px}
  .performer{gap:8px;font-size:13px}
  .performer small{font-size:12px}
  .performer .portrait{width:39px}
  #panel .episodeLine{font-size:14px;gap:12px}
  #panel .episodes .providers{justify-content:flex-end}
- .detailHeader .providers .service{padding:7px 12px}
 }
 @media(max-width:530px){
  .detailPoster{display:none}
@@ -1081,12 +1104,14 @@ body:has(dialog[open]){overflow:hidden}
  #panel.titlePanel .storyInfo{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:baseline}
  #panel.titlePanel .storyInfo .extra{margin:0}
 }
-@media(max-width:380px){.castGrid{grid-template-columns:1fr}}
+#panel .episodes li:has(> [role=status]){flex-wrap:wrap}
+#panel .episodes li>[role=status]{flex-basis:100%;margin:6px 0 0}
+@media(max-width:960px){#error{bottom:calc(78px + env(safe-area-inset-bottom))}main.loading #error{bottom:50%}}
 
 /* The chapter heading is always the control that reopens its contents. */
 [data-fold],.diagramHead b [data-fold]{font:inherit;text-transform:inherit;letter-spacing:inherit;text-align:inherit;line-height:inherit;gap:12px}
 [data-fold] svg,.detailGroup summary svg,#foldChapters svg{flex:none;color:var(--accent);transition:transform .22s}
-.phaseName [data-fold]{max-width:100%;text-align:left;overflow-wrap:anywhere;justify-content:flex-start}
+.phaseName [data-fold]{max-width:100%;text-align:left;justify-content:flex-start}
 .phaseName [data-fold] svg{width:24px;height:24px}
 #queue:has(#upcoming[hidden]) .queueHead,.diagram.folded .diagramHead{margin-bottom:0}
 .diagram.folded{padding-bottom:18px}
@@ -1120,7 +1145,6 @@ body:has(dialog[open]){overflow:hidden}
  #queueHeading{gap:6px}
  .queueHead{gap:9px}
  .diagramHead b [data-fold]{font-size:18px;gap:5px}
- #queue .queueHead>span{padding-left:9px}
  .shelf .nodeTitle,.collectionCard strong{font-size:14px}
 }
 @media(max-width:380px){
@@ -1179,7 +1203,7 @@ body:has(dialog[open]){overflow:hidden}
 #chapterList button:hover{background:var(--glow)}
 #chapterList b{color:var(--accent);font:800 19px var(--big);letter-spacing:.5px}
 #chapterList span{flex:1;overflow-wrap:anywhere}
-#chapterList small{color:#bcc3cf;font-variant-numeric:tabular-nums}
+#chapterList small{white-space:nowrap;color:#bcc3cf;font-variant-numeric:tabular-nums}
 #chapterList svg{flex:none;color:var(--accent)}
 #mapDock{top:var(--stick)}
 #mapStage{scroll-margin-top:calc(var(--stick) - 78px)}
@@ -1260,7 +1284,7 @@ body:has(dialog[open]){overflow:hidden}
  vertical-align:middle;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent)
 }
 .extra svg{flex:none}
-.queueCard strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.32;min-height:2.64em;overflow-wrap:anywhere}
+.queueCard strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.32;min-height:2.64em;text-wrap:pretty}
 .providers .service{position:relative;flex:none;width:43px;min-width:43px;height:34px;padding:0;border-color:#ffffff2e;background:#ffffff0b;border-radius:9px}
 .providers .service span{display:none}
 .providers .service img{border-radius:4px;width:18px;height:18px}

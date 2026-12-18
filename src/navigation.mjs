@@ -1,5 +1,5 @@
 // The minimap follows the rendered watch order, including filtered or collapsed chapters.
-export function setupNavigation({read,jump,pop,svg,escape}){
+export function setupNavigation({read,jump,pop,svg,escape,watchStatus}){
  const $=s=>document.querySelector(s)
  const header=$('header'),stage=$('#mapStage'),mini=$('#pathMini'),range=$('#miniPosition')
  const strip=$('#miniStrip'),caption=$('.miniReadout'),panel=$('#panel')
@@ -72,7 +72,7 @@ export function setupNavigation({read,jump,pop,svg,escape}){
    if(shown===i||!items[i])return
    markers[shown]?.classList.remove('previewing')
    const {n,chapter,phase}=items[i]
-   const status=n.seen?'Watched':n===read().next?'Up next':'Unwatched'
+   const status=watchStatus(n)
    shown=i
    if(i!==current)markers[i].classList.add('previewing')
    range.value=i+1
@@ -138,7 +138,7 @@ export function setupNavigation({read,jump,pop,svg,escape}){
        const completed=phase.classList.contains('complete')?' ✓':''
        markup+='<h3>Chapter '+number(chapter)+' · '+escape(name)+completed+'</h3>'
      }
-     const status=n.seen?'Watched':n===read().next?'Up next':'Upcoming'
+     const status=watchStatus(n)
      markup+='<button data-jump="'+n.pos+'"'+(i===current?' aria-current="location"':'')+'><b>'+number(n.pos)+'</b><span>'+escape(n.title)+'</span><small>'+status+'</small></button>'
    }
    pop('Map overview','<div id="miniChapters">'+markup+'</div>')

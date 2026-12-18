@@ -11,7 +11,7 @@ export function peekButton(p){
    '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button>'
 }
 
-export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
+export function setupCards({get,timeLabel,episodeLabel,seriesName,serviceButtons}){
  const selector='.homeCard,.collectionCard'
  const panel=document.createElement('div')
  panel.id='cardPreview'
@@ -79,13 +79,13 @@ export function setupCards({get,timeLabel,episodeLabel,serviceButtons}){
    const link=card.querySelector('a')
    const {p,node,data,ep,complete,state,total}=get(card.dataset.id||link.dataset.id)
    const play=ep||state
-   const title=ep?node.title.split(' · S')[0].replace(/ \(Seasons? [^)]+\)$/,''):node?.title
-   const status=!data?'Watch history':!node?(complete?'Complete':'Order complete'):play?.elapsed?'Resume':'Up next'
+   const title=ep?seriesName(node):node?.title
+   const status=!data?'Watch history':!node?(complete?'Completed':'Order complete'):play?.elapsed?'Resume':'Up next'
    const time=data?timeLabel(p.routes.release.keys,data.states):''
    const links=ep?ep.links:data?.links[node?.key]
    const actions=data&&node?serviceButtons(title+(ep?' '+episodeLabel(ep):''),links,[],true,data.failed,play):''
    const unavailable=data?.failed?.length?'Service unavailable':'No matching stream'
-   const label=!data?'History has not synced yet':node?title:complete?total+' of '+total+' titles watched':'All titles in this order watched'
+   const label=!data?'History has not synced yet':node?title:complete?total+' of '+total+' titles watched':'You’ve watched every title in this order.'
    panel.setAttribute('aria-label','Preview '+p.name)
    panel.innerHTML='<button class="closePreview" aria-label="Close preview">×</button>'+
      '<div class="previewMeta"><b>'+status+'</b><span>'+escape(time)+'</span></div>'+

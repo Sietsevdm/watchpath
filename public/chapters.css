@@ -17,7 +17,29 @@
 }
 #chapters .phaseHead{text-shadow:0 2px 6px #000b}
 #chapters .phaseMeta{color:#d5d7df}
-#chapters .phaseName button{text-shadow:inherit}
+/* Let the label wrap between words. Reserve the chevron and, on completed
+   chapters, the checkmark before sizing for each display face's widest words. */
+#chapters .phaseName button{text-shadow:inherit;overflow-wrap:normal}
+#chapters .phaseName button span{text-wrap:balance}
+#chapters .phase:not(.folded) .phaseName{container-type:inline-size;--controls:36px}
+#chapters .phase.complete:not(.folded) .phaseName{--controls:70px}
+#chapters .phase:not(.folded) .phaseName button{font-size:min(1em,calc((100cqi - var(--controls)) / 5.9))}
+:is([data-font=future],[data-font=classic]) #chapters .phase:not(.folded) .phaseName button{
+ font-size:min(1em,calc((100cqi - var(--controls)) / 8.2))
+}
+#chapters .phaseMeta span{white-space:nowrap}
+#chapters .cast{gap:14px 6px}
+#chapters .cast button{
+ flex:0 1 clamp(62px,calc((100% - 30px) / 6),78px);
+ min-width:min-content;max-width:none;overflow-wrap:normal;text-wrap:balance
+}
+#chapters .cast .portrait{max-width:100%}
+@media(max-width:405px){
+ #chapters .phaseMeta{font-size:12px}
+}
+@container(max-width:1080px){
+ .road #chapters .cast button{flex-basis:clamp(69px,calc((100% - 12px) / 3),90px)}
+}
 #chapters .phase.folded .phaseHead{position:relative;top:0}
 #chapters .phase.folded .chapterBg{opacity:.32}
 #chapters .finishedMark{flex:none}
