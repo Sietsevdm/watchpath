@@ -6,6 +6,8 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {bases,begin,poll,select,collect,combine,picture,freshCache} from './src/providers.mjs'
+import {createReviewSync} from './src/review-sync.mjs'
+const review=createReviewSync()
 
 const files=new Map(Object.entries({
   '/':['public/index.html','text/html'], '/style.css':['public/style.css','text/css'],
@@ -129,6 +131,7 @@ async function syncAll(s,generation){
         a.cache=cache
         a.libraries=cache.libraries
         a.synced=Date.now()
+        review.refreshed(a)
       })
     }catch{return name}
   }))
@@ -146,6 +149,7 @@ async function handle(req,res){
   const {catalog,episodes:guide}=generation.data
   const {sectionKeys,client}=generation.prepared
   res.setHeader('X-Watchpath-Catalog',String(generation.manifest.revision))
+  if(req.url.startsWith(review.endpoint))return review.handle(req,catalog,send,json)
   if(req.method==='GET'&&req.url==='/watch-data')return send(200,client,'application/json')
   const dataset=req.url.match(/^\/(catalog|story|cast|research|portraits)\.json$/)
   if(req.method==='GET'&&dataset)return send(200,generation.files[dataset[1]],'application/json')
@@ -205,7 +209,7 @@ async function handle(req,res){
       const a=s.accounts.get(name)
       return [name,a?{synced:a.synced??null,libraries:a.libraries??null}:null]
     }))
-    return json({connections,stats:statistics(catalog,pack=>snapshot(s,pack,guide)),release:releaseStatus(),catalog:store.status()})
+    return json({connections,review:review.status(s),stats:statistics(catalog,pack=>snapshot(s,pack,guide)),release:releaseStatus(),catalog:store.status()})
   }
   if(req.url==='/catalog-update'){
     if(!s.accounts.size)return send(401)
@@ -241,10 +245,11 @@ async function handle(req,res){
             if(req.headers['x-version']!==s.version)return
             if(a.cache?.until>Date.now()&&a.snapshots[name]?.at===a.cache.at&&a.snapshots[name].revision===generation.manifest.revision)return
             const data=await collect(a,pack.nodes)
-            if(generation!==store.current)return
+            if(generation!==store.current||req.headers['x-version']!==s.version)return
             a.libraries=a.cache.libraries
             const at=a.cache.at
             a.snapshots[name]={...data,at,revision:generation.manifest.revision}
+            review.refreshed(a,name)
             if(catalog.every(p=>a.snapshots[p.id]?.at===at&&a.snapshots[p.id].revision===generation.manifest.revision))a.synced=Date.now()
             updated=true
           })
@@ -263,7 +268,14 @@ async function handle(req,res){
     return json({...data,available:results.length,failed,stale,synced:synced(s)})
   }
   if(!providers.includes(name))return send(400)
+  if(action==='review'){
+    if(!review.enabled)return send(404)
+    if(!['enable','disable'].includes(route)||req.url!=='/review/'+name+'/'+route)return send(400)
+    if(!review.set(s.accounts.get(name),route==='enable'))return send(403)
+    return json({review:review.status(s)})
+  }
   if(action==='disconnect'){
+    review.set(s.accounts.get(name),false)
     s.accounts.delete(name)
     s.pending=null
     s.version=randomUUID()

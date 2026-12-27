@@ -61,6 +61,9 @@ export async function poll(p){
   if(d.status==='pending'){p.public.delay=d.poll_after;return null}
   if(d.status!=='approved')throw Error()
   const a={provider:'Silo',tokens:d.tokens}
+  // A household can reuse another household's profile ID. Keep the approved
+  // Silo account ID with the profile across token refreshes and restarts.
+  if(!d.temporary&&!d.profile_id)a.viewerId=d.tokens.user?.id
   const {items}=await request(silo+'/profiles',{Authorization:'Bearer '+d.tokens.access_token})
   if(!items.length)throw Error()
   a.choices=items.map(({name,id,has_pin})=>({name,id,has_pin}))
@@ -84,7 +87,9 @@ async function read(a,path){
   const get=()=>request(silo+path,{...a.headers,Authorization:'Bearer '+a.tokens.access_token})
   try{return await get()}catch(e){
     if(e.message!=='Provider HTTP 401')throw e
-    a.tokens=await request(silo+'/auth/refresh',{}, {refresh_token:a.tokens.refresh_token})
+    const tokens=await request(silo+'/auth/refresh',{}, {refresh_token:a.tokens.refresh_token})
+    if(a.viewerId!=null&&tokens.user?.id!=null&&String(tokens.user.id)!==String(a.viewerId))throw Error('Silo account changed')
+    a.tokens=tokens
     a.onRefresh?.()
     return get()
   }

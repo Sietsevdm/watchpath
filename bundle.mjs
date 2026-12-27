@@ -10,7 +10,7 @@ const files=[
   'data/manifest.json','data/research.json',
   'src/app.js','src/atlas.mjs','src/cards.mjs','src/contrast.mjs','src/insights.mjs',
   'src/interactions.mjs','src/navigation.mjs','src/providers.mjs','src/rating-lookup.mjs','src/scroll.mjs',
-  'src/sessions.mjs','src/settings.mjs','src/sw.js','src/timing.mjs',
+  'src/sessions.mjs','src/settings.mjs','src/sw.js','src/timing.mjs','src/review-sync.mjs',
   'data/cast.json','data/catalog.json','data/episodes.json','data/portraits.json','data/story.json',
   'public/cards.css','public/chapters.css','public/index.html','public/navigation.css',
   'public/offline.html','public/settings.css','public/style.css','public/watchpath.webmanifest',
@@ -59,6 +59,7 @@ services:
 ${connection}
     environment:
       SESSION_DIR: /home/node/sessions
+      WATCHPATH_SYNC_SECRET: "${'$'}{WATCHPATH_SYNC_SECRET:-}"
       CATALOG_AUTO_UPDATE: "${'$'}{CATALOG_AUTO_UPDATE:-true}"
       SILO_WEB_URL: "${'$'}{SILO_WEB_URL:-}"
       PLEX_URL: "${'$'}{PLEX_URL:-}"

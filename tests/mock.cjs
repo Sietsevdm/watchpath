@@ -14,7 +14,7 @@ global.fetch=async (url,{method,headers,body})=>{
   }
   if(u.origin==='https://raw.githubusercontent.com'&&path==='/Sietsevdm/watchpath/main/version.json'){
     if(method!=='GET'||headers?.Authorization||headers?.['X-Plex-Token']||headers?.['X-Profile-Id'])throw Error()
-    return respond({version:'2.4.0'})
+    return respond({version:'99.0.0'})
   }
   if(path==='/artwork/dex'&&u.searchParams.get('sig')==='silo-image-secret'){
     if(headers.Authorization||headers['X-Plex-Token'])throw Error('Unexpected artwork credentials')
@@ -28,7 +28,10 @@ global.fetch=async (url,{method,headers,body})=>{
     }
     if(path==='/pins')return respond({id:42,code:'example'})
     if(path==='/auth/device/start')return respond({device_code:'example',user_code:'1234-5678',verification_uri_complete:'https://silo.example/activate',interval:1})
-    if(path==='/auth/device/poll')return respond({status:'approved',tokens:{access_token:'silo-secret',refresh_token:'initial-refresh'}})
+    if(path==='/auth/device/poll')return respond({status:'approved',tokens:{
+      user:fs.existsSync('legacy-silo')?undefined:{id:fs.existsSync('other-silo')?'8':'7'},
+      access_token:'silo-secret',refresh_token:'initial-refresh'
+    }})
     if(path==='/profiles/2/verify-pin'&&JSON.parse(body).pin==='1234')return respond({valid:true,profile_token:'viewer'})
     throw Error()
   }
