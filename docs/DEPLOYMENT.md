@@ -75,6 +75,20 @@ Use server addresses **reachable from the Watchpath container**. Localhost point
 | `CATALOG_AUTO_UPDATE` | `true` | Optional. Automatically check the public Watchpath catalog on startup and every six hours. Set to `false` for manual checks only. |
 | `SECURE_COOKIE` | `true` | Set to `true` for HTTPS, including HTTPS terminated by NPM. Defaults to `true` in the proxy stack and `false` in the published stack. Use `false` only for direct trusted LAN HTTP. |
 | `WATCHPATH_PORT` | `8098` | Published stack only. Change the host port if occupied. The internal port stays `8098`. |
+| `WATCHPATH_SYNC_SECRET` | Leave blank by default | Optional secret shared with your Re-View server. Use at least 32 random characters. |
+
+### Optional Re-View progress
+
+Watchpath 2.4.0 lets viewers share their latest synced progress with [Re-View](https://github.com/Sietsevdm/Re-View). Use one trusted pair of installations connected to the same Plex and Silo servers. Different Silo installations can assign the same IDs to unrelated viewers.
+
+1. Generate a fresh secret for this pair only, for example with `openssl rand -hex 32`. Keep it out of Git, logs and browser code. Anyone with this secret and a viewer’s IDs can request that viewer’s shared progress.
+2. Set `WATCHPATH_SYNC_SECRET` to that same value in both stacks. Leaving it blank or providing fewer than 32 characters after trimming disables the endpoint and hides the sharing controls.
+3. In Re-View, set `WATCHPATH_URL` to the Watchpath address reachable from the Re-View container. Use HTTPS or a trusted private container network. If using an internal address, set `WATCHPATH_PUBLIC_URL` to the HTTPS address viewers open.
+4. Redeploy both stacks. Each viewer can now [choose which services to share](VIEWER.md#share-progress-with-re-view) and run **Sync now** in Watchpath.
+
+Re-View requests saved progress directly from Watchpath with an authenticated `POST /integrations/re-view/progress`. The request uses keyed identifiers for the signed-in viewer. Watchpath reads only the shared copies for those identifiers. This request never starts a library scan or opens a browser session.
+
+Watchpath stores encrypted `.review` files on the `progress` volume, scoped to the secret, service address and verified viewer. Protect the volume and its backups. To rotate the secret, set a new value in both stacks and redeploy. Changing the secret or service address isolates old copies without deleting them. Viewers need to opt in again under the new configuration.
 
 ### Optional Up Next ratings
 

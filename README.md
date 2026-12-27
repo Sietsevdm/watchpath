@@ -40,7 +40,9 @@ Use **Docker Standalone**. In Portainer, open **Stacks → Add stack**, name it 
 3. **Deploy the stack** and wait for **healthy**. For the proxy stack, [forward your HTTPS hostname](docs/DEPLOYMENT.md#4-configure-nginx-proxy-manager) to `http://watchpath:8098`. For direct LAN access, open the Docker host’s address on port `8098`.
 4. [Sign in with Plex or Silo](docs/VIEWER.md#connect-your-accounts). Keep Watchpath private and use HTTPS for sign-in.
 
-**Already running Watchpath?** Pull and redeploy once to install 2.2.0. After that, [catalog updates](docs/DEPLOYMENT.md#catalog-updates) arrive automatically without a stack restart. Check the revision under **Settings → Data**. Maintainers can [check for new releases and publish catalog updates manually](docs/CATALOG.md).
+**Already running Watchpath?** Pull and redeploy once to install 2.4.0. After that, [catalog updates](docs/DEPLOYMENT.md#catalog-updates) arrive automatically without a stack restart. Check the revision under **Settings → Data**. Maintainers can [check for new releases and publish catalog updates manually](docs/CATALOG.md).
+
+**Also running Re-View?** [Connect the two servers](docs/DEPLOYMENT.md#optional-re-view-progress) to let each viewer [share their franchise progress](docs/VIEWER.md#share-progress-with-re-view) from Plex, Silo or both. Sharing is off by default.
 
 [Full deployment guide](docs/DEPLOYMENT.md) · [Update an existing stack](docs/DEPLOYMENT.md#update-watchpath) · [Troubleshooting](docs/DEPLOYMENT.md#troubleshooting)
 
