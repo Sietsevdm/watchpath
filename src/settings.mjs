@@ -40,42 +40,6 @@ function showConnections(connections){
   return stale
 }
 
-let sharing=false
-function showSharing(review,api){
-  if(sharing)return
-  const section=find('reviewSharing')
-  section.hidden=!review||!Object.keys(review).length
-  if(section.hidden)return
-  const reconnect=[]
-  const result=find('reviewResult')
-  for(const name of ['Plex','Silo']){
-    const input=find('review'+name)
-    input.parentElement.hidden=!Object.hasOwn(review,name)
-    input.checked=review[name]===true
-    input.disabled=review[name]==null
-    if(review[name]===null)reconnect.push(name)
-    input.onchange=async()=>{
-      const enabled=input.checked
-      sharing=true
-      for(const field of section.querySelectorAll('input'))field.disabled=true
-      result.textContent='Saving…'
-      let next=review
-      try{
-        const data=await api('review/'+name+'/'+(enabled?'enable':'disable'))
-        next=data.review
-        result.textContent=enabled?name+' sharing enabled. Choose Sync now to refresh progress.':name+' sharing turned off.'
-      }catch{result.textContent='Could not confirm the change. Reload Settings and check sharing.'}
-      finally{
-        sharing=false
-        showSharing(next,api)
-        input.focus({preventScroll:true})
-      }
-    }
-  }
-  find('reviewReconnect').hidden=!reconnect.length
-  find('reviewReconnect').textContent='Reconnect '+reconnect.join(' and ')+' to verify your account before sharing.'
-}
-
 function showRelease(release){
   find('installedVersion').textContent='v'+release.installed
   const label=find('versionStatus')
@@ -108,7 +72,6 @@ function showCatalog({revision,automatic,checked,updated,state}){
 let revision=0,checking=false,checkingCatalog=false
 export async function refreshSettings(api){
   const current=++revision
-  if(!sharing)find('reviewResult').textContent=''
   const catalogButton=find('checkCatalog')
   catalogButton.onclick=async()=>{
     if(checkingCatalog)return
@@ -142,9 +105,8 @@ export async function refreshSettings(api){
     }
   }
   try{
-    const {connections,stats,release,catalog,review}=await api('dashboard')
+    const {connections,stats,release,catalog}=await api('dashboard')
     if(current!==revision)return
-    showSharing(review,api)
     showStats(stats,showConnections(connections))
     if(!checking)showRelease(release)
     if(!checkingCatalog)showCatalog(catalog)

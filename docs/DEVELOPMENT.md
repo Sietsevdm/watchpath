@@ -47,18 +47,11 @@ See [catalog research and publishing](CATALOG.md) for on-demand discovery, relea
 
 The fixed HTTPS source is the public Watchpath repository. Checksums catch incomplete or mixed downloads. The manifest and data share a trust boundary, so protect write access to the release branch. The updater does not scrape linked sites or generate new chronologies.
 
-## Re-View integration
-
-After [both servers are configured](DEPLOYMENT.md#optional-re-view-progress), Re-View sends `POST /integrations/re-view/progress` with `Authorization: Bearer <secret>` and `Content-Type: application/json`. The body contains `plex`, `silo` or both, limited to 512 bytes. Each value is the lowercase hexadecimal HMAC-SHA256 of `re-view:v1:` followed by the verified viewer identifier, keyed by the shared secret. Use the decimal Plex account ID or `silo:<accountId>:<profile>` with the Silo profile ID encoded by `encodeURIComponent`.
-
-The version 1 response lists contributing `providers`, latest `syncedAt` in Unix milliseconds and `franchises`. Each franchise contains its catalog `id`, `available` and `watched` node keys, a `started` flag and an `episodes` map of watched `season.episode` numbers for unfinished series. Missing or unshared viewers return empty lists and a zero timestamp. [The integration](../src/review-sync.mjs) uses the same `combine` logic as the viewer and has no access to session cookies.
-
 ## Run the tests
 
 ```sh
 node tests/test.mjs
 node tests/settings.test.mjs
-node tests/review-sync.test.mjs
 node tests/rating-lookup.test.mjs
 node tests/episodes.test.mjs
 node tests/movies.test.mjs
@@ -66,13 +59,14 @@ node tests/catalog-policy.test.mjs
 node tests/validate-catalog.test.mjs
 node tests/catalog-store.test.mjs
 node bundle.mjs
+node tests/server.test.mjs
 python tests/catalog-live.py
 python tests/smoke.py
 ```
 
 - **Catalog and playback** tests validate the cast, orders, episode ranges, order comparison, queue, merged playback and remaining time.
 - **Settings** tests cover viewer statistics, deduplication, version comparisons, caching and update checks when offline.
-- **Re-View** tests cover explicit consent, identity and profile isolation, encrypted storage, partial and full refreshes, combined episode checks, revocation and both generated stacks. Rebuild the stacks first with `node bundle.mjs` after changing runtime files.
+- **Server** tests check both generated stacks, public catalog access, local Plex and Silo progress, saved sessions and cleanup of retired exports.
 - **Ratings** tests use simulated responses to check movie and episode matches, attribution, provider failures, credentials and caching. The browser suite uses the Plex and Silo fixtures with external lookups disabled.
 - **Catalog updates** test data validation, partial releases, cache recovery and automatic activation on a running generated stack with a simulated GitHub release.
 - **Browser** tests require Python, Playwright for Python and Microsoft Edge. Rebuild the stacks first. The suite starts the generated app at `127.0.0.1:18099` using [mock provider responses](../tests/mock.cjs). Live-server compatibility still requires testing with actual accounts.
