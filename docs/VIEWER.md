@@ -136,18 +136,6 @@ Watchpath combines matching episode numbers per season across the two libraries.
 - *Short Treks* supports both single-season and two-season numbering.
 - *Twin Peaks: The Return* and *Wet Hot American Summer: Ten Years Later* can match standalone series or seasons 3 and 2 of their respective originals.
 
-### Share progress with Re-View
-
-[![Share Plex progress and Share Silo progress switches in Watchpath settings](screenshots/re-view-sharing.jpg)](screenshots/re-view-sharing.jpg)
-
-If your server owner has [connected Re-View](DEPLOYMENT.md#optional-re-view-progress), open **Settings → Connections → Share progress with Re-View**. Sharing starts off. Choose Plex, Silo or both. If a switch is unavailable, reconnect that service so Watchpath can verify your account and, for Silo, your selected profile.
-
-Select **Sync now**, then refresh Re-View while signed in with the same account or linked accounts. Watchpath shares the latest progress across all years, even when viewing a single year in Re-View. Each successful refresh updates the shared copy. If a service is unavailable, its last successful results stay in place.
-
-Re-View can see which titles are available, which franchises you started, completed movies and series, watched episodes for unfinished series and the last sync time. Watchpath keeps names, credentials, viewing dates and exact playback positions private. Neither app changes your watch status on Plex or Silo.
-
-Sharing stays on after signing out. To stop sharing a service across all browsers and delete its shared copy, turn off its switch or disconnect that service in Watchpath.
-
 ### Refresh watch progress
 
 Refresh runs every five minutes in visible tabs. Each connection caches its library for five minutes. Initial sync scans accessible movie and series metadata and reads episodes for matching shows in the selected franchise. Large libraries can take time. If a provider fails before its first successful load, the partial progress warning means only the responding provider contributes. Disconnect and reconnect if access expires.

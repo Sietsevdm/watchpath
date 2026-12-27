@@ -50,12 +50,6 @@
 #settings #syncResult:not(:empty){color:#e4e6ed;margin-top:0}
 #settings #manage,#settings .manageList,#settings #install{min-height:30px;font-size:14px;justify-content:flex-start}
 #settings #manage{color:var(--accent)}
-#reviewSharing{border-top:1px solid var(--line);margin-top:16px}
-#settings #reviewSharing .toggle{min-height:44px;margin:0}
-#settings #reviewSharing .toggle[hidden]{display:none}
-#reviewSharing .toggle:has(:disabled){opacity:.6}
-#settings #reviewReconnect{color:#ffd39d}
-#settings #reviewResult:empty{margin:0}
 .versionLine{margin-top:18px;gap:8px}
 #settings .versionLine h3{margin:0}
 #installedVersion{font-weight:500;color:#c2c7d2;font-variant-numeric:tabular-nums}

@@ -154,14 +154,23 @@ export function logout(s,res){
 setInterval(()=>{
   for(const [key,s] of active)if(s.last<Date.now()-3600000||s.until<=Date.now())active.delete(key)
 },60000).unref()
-function clean(){
+function clean(upgrading=false){
   try{
-    for(const name of readdirSync(dir)){
+    for(const entry of readdirSync(dir,{withFileTypes:true})){
+      if(!entry.isFile())continue
+      const {name}=entry
+      // Version 2.4 kept a separate encrypted export for each shared account.
+      // Retire only those files on startup. Keep sessions and viewer preferences.
+      if(upgrading&&/^[a-f0-9]{64}\.review(\.tmp)?$/.test(name)){
+        try{rmSync(join(dir,name),{force:true})}
+        catch{console.warn('Could not remove a retired progress export. Check the progress volume.')}
+        continue
+      }
       if(!/^[a-f0-9]{64}\.session(\.tmp)?$/.test(name))continue
       const path=join(dir,name)
       if(statSync(path).mtimeMs<Date.now()-lifetime*1000)rmSync(path,{force:true})
     }
   }catch{console.warn('Session cleanup failed')}
 }
-clean()
+clean(true)
 setInterval(clean,86400000).unref()
